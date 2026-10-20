@@ -135,3 +135,12 @@ def test_a_restart_file_runs_on_the_host_runner_once(repo, monkeypatch):
 def test_answers_never_carry_the_account_number_or_money():
     out = ops.redact("broker icmarkets: connected · account 10119668 equity 998361.43\nbalance: 1,000,000.00 · positions 0")
     assert "10119668" not in out and "998361" not in out and "1,000,000" not in out and "positions 0" in out
+
+
+def test_harvester_ping_is_a_host_kind_with_a_fixed_command(tmp_path):
+    from tradelab import ops
+    kind, cmd = ops.validate({"kind": "harvester_ping"}, tmp_path)
+    assert ops.WHERE[kind] == "host"
+    assert cmd == ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "ping"]
+    with pytest.raises(ops.OpsError):
+        ops.validate({"kind": "harvester_ping", "service": "db"}, tmp_path)

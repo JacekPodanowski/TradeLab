@@ -372,3 +372,37 @@ def test_a_news_result_goes_to_research_news_not_the_inbox(tmp_path):
     assert (news / "20261012.md").read_text().startswith("# news")
     assert not (root / "research" / "inbox" / "free" / "news-20261012.md").exists()
     assert len(list(news.glob("*.md"))) == hv.NEWS_KEEP and not (news / "20260901.md").exists()
+
+
+# ---------------- ping: a hello to the free model ----------------
+
+def _fake_run(out="", err="", code=0, boom=None):
+    import subprocess as sp
+
+    def run(cmd, **kw):
+        if boom:
+            raise boom
+        return sp.CompletedProcess(cmd, code, out, err)
+    return run
+
+
+def test_ping_ok_when_the_model_says_pong(monkeypatch):
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(out="\x1b[0mpong\n"))
+    ok, line = hv.ping()
+    assert ok and line.startswith("OK") and "pong" in line
+
+
+def test_ping_names_the_free_limit(monkeypatch):
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(err="Error: rate limit reached, try again in 3 hours", code=1))
+    ok, line = hv.ping()
+    assert not ok and line.startswith("LIMITED") and "180 min" in line
+
+
+def test_ping_no_pong_timeout_and_missing_opencode(monkeypatch):
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(out="401 Unauthorized", code=1))
+    ok, line = hv.ping()
+    assert not ok and line.startswith("FAILED") and "401" in line
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(boom=hv.subprocess.TimeoutExpired("opencode", 1)))
+    assert hv.ping(timeout_s=1)[1].startswith("NO ANSWER")
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(boom=FileNotFoundError("opencode")))
+    assert hv.ping()[1].startswith("CANNOT START")

@@ -22,6 +22,7 @@ list built from validated values, run without a shell.
     kind: broker_symbols                                      the symbol names the broker offers, asked of the Trader
                                                               (its /symbols; never a token or account)
     kind: auth_status                                         does each outside login of the VPS work (never a value)
+    kind: harvester_ping                                      a hello to the harvester's free model: does it answer pong?
     kind: rebuild         service: research                  `docker compose up -d --build` of a Lab service whose image
                                                               is out of date; once an hour each; never the Trader or db
     kind: deployed        commit: 1a2b3c4                    does every Lab service (and the Trader) run that commit or
@@ -32,7 +33,7 @@ list built from validated values, run without a shell.
 Two runners share this module, each with its own state file so they never write the same one:
 - `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle, broker_symbols) run in the
   research service (research/worker.py), in a thread; `pytest` waits while research is asleep.
-- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild, deployed) need Docker, git or
+- `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, harvester_ping, rebuild, deployed) need Docker, git or
   the host's .env, so `scripts/lab_ops.py` runs them from the VPS's cron (every minute).
 A kind may hold its answer (`deployed` while a Lab service is still restarting on the new code): the file stays
 pending and is looked at again by the next run, at most DEPLOY_WAIT_S from the first look.
@@ -64,11 +65,16 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
+<<<<<<< HEAD
              "env_keys": 30, "bundle": 300, "broker_symbols": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120}
+=======
+             "env_keys": 30, "bundle": 300, "auth_status": 180, "rebuild": 1800, "deployed": 120,
+             "harvester_ping": 180}
+>>>>>>> e7aa88ef (harvester ping: a hello to the free model (research harvester ping, ops kind harvester_ping))
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
          "research_sleep": "container", "research_wake": "container", "bundle": "container", "broker_symbols": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
-         "env_keys": "host", "auth_status": "host", "rebuild": "host", "deployed": "host"}
+         "env_keys": "host", "auth_status": "host", "rebuild": "host", "deployed": "host", "harvester_ping": "host"}
 # the keys each kind takes: required, optional (`note` is always optional)
 KEYS = {"pytest": ({"path"}, set()), "logs": ({"service", "lines"}, set()), "restart": ({"service"}, set()),
         "research_sleep": ({"for", "reason"}, set()), "research_wake": (set(), {"reason"}),
@@ -168,6 +174,8 @@ def validate(spec: dict[str, str], root: Path) -> tuple[str, list[str]]:
     if kind == "stats":
         return kind, ["docker", "stats", "--no-stream", "--format",
                       "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.PIDs}}"]
+    if kind == "harvester_ping":
+        return kind, ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "ping"]
     if kind == "restart":
         ok = [s for s in RESTARTABLE if s in compose_services(root)]
         if spec["service"] not in ok:

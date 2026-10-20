@@ -22,6 +22,7 @@ import getpass
 import json
 import logging
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -882,6 +883,17 @@ def _research_harvester(args) -> int:
             return 0
         hv.run_forever(work)
         return 0
+    if args.what == "ping":                          # a hello to the free model through the harvester's own login
+        if Path("/.dockerenv").exists():
+            ok, line = hv.ping()
+            print(line)
+            return 0 if ok else 2
+        cmd = ["docker", "compose", "exec", "-T", "harvester", "python", "-m", "tradelab.research.harvester", "ping"]
+        try:
+            return subprocess.run(cmd, cwd=root).returncode
+        except OSError:
+            print("no docker here; from anywhere: tradelab ops ask harvester_ping --wait")
+            return 2
     if args.what == "sync":
         print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
         return 0
@@ -1563,8 +1575,8 @@ def build_parser() -> argparse.ArgumentParser:
                                       "hold up over 10Y, and how many are on the demo")
     p.set_defaults(fn=_research_sources)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
-                                        "| convert (once: the waiting reports into draft files)")
-    p.add_argument("what", choices=("status", "sync", "run", "check", "convert"), nargs="?", default="status")
+                                        "| convert (once: the waiting reports into draft files) | ping (does the free model answer?)")
+    p.add_argument("what", choices=("status", "sync", "run", "check", "convert", "ping"), nargs="?", default="status")
     p.add_argument("file", nargs="?", help="check: an inbox file (research/inbox/free/<id>.md)")
     p.add_argument("--again", metavar="ID", help="convert: run one job again (a report id, or <id>__<k> for a catalogue part)")
     p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")

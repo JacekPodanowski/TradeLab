@@ -246,6 +246,33 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
     return None, used
 
 
+PING_PROMPT = "Reply with exactly one word and nothing else: pong"
+PING_TIMEOUT_S = 120
+
+
+def ping(opencode: str = "opencode", timeout_s: int = PING_TIMEOUT_S) -> tuple[bool, str]:
+    """A hello to the free model, the way an agent reaches it (same login, same `opencode run`), with no tools and
+    no topic: (answered, one report line). Says the free limit or the expired key when OpenCode names it. Run it in
+    the harvester container (`tradelab research harvester ping`)."""
+    t0 = time.monotonic()
+    with tempfile.TemporaryDirectory() as tmp:               # not /work: the model sees nothing and writes nothing
+        try:
+            p = subprocess.run([opencode, "run", "-m", MODEL, PING_PROMPT], cwd=tmp, stdin=subprocess.DEVNULL,
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout_s)
+            text = ANSI.sub("", (p.stdout or "") + "\n" + (p.stderr or "")).strip()
+        except subprocess.TimeoutExpired:
+            return False, f"NO ANSWER: {MODEL} said nothing in {timeout_s} s (the free service is slow or down)"
+        except OSError as e:
+            return False, f"CANNOT START: {type(e).__name__}: {e} (is this the harvester container?)"
+    secs = round(time.monotonic() - t0, 1)
+    if hit := quota_hit(text):
+        return False, f"LIMITED: {hit[0]} (the agents wait about {round(hit[1].total_seconds() / 60)} min)"
+    if "pong" in text.lower():
+        return True, f"OK: {MODEL} answered pong in {secs} s"
+    last = " | ".join(text.splitlines()[-3:])[-240:] or "(no output)"
+    return False, f"FAILED: {MODEL} gave no pong after {secs} s (exit {p.returncode}); last lines: {last}"
+
+
 def _git_commit(work: Path, msg: str) -> None:
     if not (work / ".git").exists():
         return
@@ -877,5 +904,9 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
 
 if __name__ == "__main__":                              # the harvester service: python -m tradelab.research.harvester /work
     import sys
+    if sys.argv[1:] == ["ping"]:                        # docker compose exec harvester python -m tradelab.research.harvester ping
+        ok, line = ping()
+        print(line)
+        sys.exit(0 if ok else 2)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     run_forever(Path(sys.argv[1] if len(sys.argv) > 1 else "/work"))

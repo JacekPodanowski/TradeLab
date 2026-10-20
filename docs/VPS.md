@@ -370,7 +370,7 @@ breaks a rule gets a `refused` answer saying why.
 Every night after 03:00 UTC the `research` service also runs the whole suite (`pytest -q -n 2`, 30 min at most, only while research is awake) and writes `results/TESTS.md` (counts, each red test with its last commit and author); `tradelab doctor` fails on a red test or a report older than 36 h (research/nightly_tests.py).
 
 The container kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle) run in the
-`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, rebuild, deployed)
+`research` service (a thread of its own); the host kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, harvester_ping, rebuild, deployed)
 need Docker, git or the host's `.env`, so cron runs them: add `* * * * * cd /opt/tradelab/TradeLab && python3
 scripts/lab_ops.py >/dev/null 2>&1` to the VPS crontab (move, step 6; every minute since T-109, a lock keeps runs from overlapping). Only `LAB_MODE=vps` runs ops files. An answer
 keeps the last 300 lines, hides values after words like token, secret, password, and hides the account number and
