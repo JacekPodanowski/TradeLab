@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `book-diversifiers-fx-rates-commodity-trend-after-costs` since 2026-10-20T18:17:15Z
+**Agent:** running `strong-year-trend-gate-time-series-momentum-evidence` since 2026-10-20T19:17:18Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `book-diversifiers-fx-rates-commodity-trend-after-costs` | running |
-| `strong-year-trend-gate-time-series-momentum-evidence` | queued |
+| `book-diversifiers-fx-rates-commodity-trend-after-costs` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `strong-year-trend-gate-time-series-momentum-evidence` | running |
 | `repo-strategy-search-overfitting-controls` | queued |
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | result in research/inbox/free/crypto-btc-eth-h4-d1-published-trend-rules-b.md (2026-10-20) · 16 searches of about 10 |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
