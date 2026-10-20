@@ -1436,9 +1436,20 @@
    "backtest_s": 151.8,
    "backtests": 292,
    "from_cells": 8
+  },
+  "gold_btc_dual_mom": {
+   "key": "gold_btc_dual_mom@v1|costs_v3|climb4",
+   "at": "2026-10-20T16:46:18+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0316",
+   "duration_s": 96.5,
+   "backtest_s": 223.9,
+   "backtests": 68,
+   "from_cells": 1
   }
  },
- "seq": 315,
+ "seq": 316,
  "lifecycle_day": "2026-10-20",
  "noise_done": [
   "C-0141"

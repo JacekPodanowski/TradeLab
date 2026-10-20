@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-19
+# EVOLVER · 2026-10-20
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -38,6 +38,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ger40_late_lunch_long | ger40_late_lunch_long@v1 · costs_v3 · climb4 | 2026-10-14T13:56 | too_few | 0.04 | 153 | 1 | too few trades to check (each evolution under 100 on check) |
 | ger40_ma_stack_rsi_engulf_long | ger40_ma_stack_rsi_engulf_long@v1 · costs_v3 · climb4 | 2026-10-15T06:44 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
+| gold_btc_dual_mom | gold_btc_dual_mom@v1 · costs_v3 · climb4 | 2026-10-20T16:46 | nothing | 0.03 | 68 | 1 | no evolution: no step better on train, at full and half steps |
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:56 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
 | gold_friday_calendar_long | gold_friday_calendar_long@v1 · costs_v3 · climb4 | 2026-10-14T13:54 | too_few | 0.01 | 92 | 1 | too few trades to check (each evolution under 100 on check) |
 | gold_friday_reversal | gold_friday_reversal@v1 · costs_v3 · climb4 | 2026-10-14T13:58 | nothing | 0.04 | 192 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
@@ -128,8 +129,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-16T23:24 SEARCH keltner_breakout variant=keltner_breakout@v6 search=C-0301: climb (10Y +251.0R on 3454): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
-- 2026-10-16T23:24 REFUSED keltner_breakout variant=keltner_breakout@v6 search=C-0301: no evolution: no step better on train, at full and half steps
 - 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
 - 2026-10-17T16:13 REFUSED h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02
 - 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -158,3 +157,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-19T01:42 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: the base on train: 83 trades < 100
 - 2026-10-19T07:24 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: climb (10Y +64.7R on 189): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100
+- 2026-10-20T16:44 SEARCH gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-20T16:46 REFUSED gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: no evolution: no step better on train, at full and half steps
