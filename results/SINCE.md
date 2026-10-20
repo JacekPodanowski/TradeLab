@@ -20,28 +20,8 @@ Decisions left for the Executor:
 - with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Inventor: since its last run (2026-10-19 23:08, dcfdda3)
-- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - gold_btc_dual_mom@v1 (new): 3Y +0.10R/tr ±0.09 on 162 · 5Y +0.07R/tr ±0.07 on 242 · 10Y +0.04R/tr ±0.06 on 409
-  - crypto_multi_lookback_trend@v1 (new): 3Y +0.14R/tr ±0.24 on 65 · 5Y +0.02R/tr ±0.15 on 106 · 10Y +0.07R/tr ±0.14 on 171
-  - crypto_donchian_sma_trail_h4@v1 (new): 3Y -0.00R/tr ±0.21 on 98 · 5Y +0.06R/tr ±0.17 on 152 · 10Y +0.05R/tr ±0.15 on 244
-  - … 2 more
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - nikkei_tokyo_fix_dip: rejected (no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.04R after costs on 2572)
-  - letf_big_day_close: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 323)
-- job answers: 6 new → results/jobs/<name>.md: auto-placebo-gold_btc_dual_mom-v1, auto-regime-gold_btc_dual_mom-v1, auto-regime-tokyo_fix_gotobi-v5 …
-- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
-  - crypto_donchian_sma_trail_h4: nothing (no evolution: no step better on train, at full and half steps)
-  - crypto_multi_lookback_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 11 archived, 10 imported
-- archived: 14 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7
-  - 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or 
-  - … 12 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
-  - tokyo_fix_gotobi: pin ['v5'], prune ['v1'] (was ['v1'], -)
-  - worked.md entry tokyo_fix_gotobi v5 over v1 · 2026-10-20
-- nothing new: strategies from formations
+## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
