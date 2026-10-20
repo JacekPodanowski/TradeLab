@@ -1,8 +1,9 @@
-# Equal-swing sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);
-# manual = enabled / cluster_budget as written. enabled: false = every family at 1.
-v: 3
+# The demo's sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);
+# manual = enabled / scheme (equal_swing, cluster, hrp) as written. enabled: false = every family at 1.
+v: 4
 mode: auto
 enabled: true
+scheme: equal_swing
 cluster_budget: false
 why: 'auto: the risk book''s demo verdict is equal_swing'
 target_sd_day: 1.5934
