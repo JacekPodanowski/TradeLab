@@ -4,13 +4,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-19 17:12, a13e58e)
-- drafts from the free agents → research/intake.jsonl: 6 archived
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7
-  - 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or 
-  - … 4 more
-- nothing new: backfill, formation verdicts, job answers, evolver searches, version switches, strategies from formations
+## Executor: since its last run (2026-10-20 01:13, 7c362c5)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (77 in all) → results/BACKFILL.md, results/jobs/
@@ -25,7 +20,10 @@ Decisions left for the Executor:
   - 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7
   - 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or 
   - … 4 more
-- nothing new: backfill, formation verdicts, job answers, evolver searches, version switches, strategies from formations
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
+  - tokyo_fix_gotobi: pin ['v5'], prune ['v1'] (was ['v1'], -)
+  - worked.md entry tokyo_fix_gotobi v5 over v1 · 2026-10-20
+- nothing new: backfill, formation verdicts, job answers, evolver searches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm, index_event_day_ftse_uk100 …
