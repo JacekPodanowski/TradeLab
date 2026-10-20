@@ -1,0 +1,3 @@
+kind: restart
+service: harvester
+note: "Keeper: harvester_ping NO ANSWER at 22:20 UTC (OK at 13:58); 2 topics failed twice"
