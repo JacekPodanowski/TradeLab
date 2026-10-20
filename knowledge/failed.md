@@ -326,6 +326,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Oil and gas breaks above the Keltner band in a strong year fail (producers hedge into the rally)** · formation commodity_strong_year_band_fade → archived: rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674 (2026-10-17)
 - **Control: mid-month in a strong year (no rebalance), against the month turn** · formation cta_mid_month_strong_year_control → archived: rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665 (2026-10-18)
 - **A reclaimed prior-day extreme in a strong year (the trend books buy the dip)** · formation strong_year_pdl_reclaim → archived: rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978 (2026-10-19)
+- **Leveraged-ETF rebalance into the close on big days** · formation letf_big_day_close → archived: rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323 (2026-10-20)
+- **Nikkei dips after the Tokyo 09:55 fix** · formation nikkei_tokyo_fix_dip → archived: rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572 (2026-10-20)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

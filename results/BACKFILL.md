@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-19 17:15 UTC
-cells 1848: done 1848
+# BACKFILL  2026-10-20 01:17 UTC
+cells 1740: done 1740
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -19,7 +19,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ftse_rebalance_auction_short@v1 | +2.2R 4tr (+0.55R/tr ±0.92) score +0.98 n<100 | +5.5R 12tr (+0.46R/tr ±0.49) score +1.47 n<100 | +6.2R 20tr (+0.31R/tr ±0.43) score +1.16 n<100 | +3.6R 40tr (+0.09R/tr ±0.32) score +0.46 n<100 |
 | ftse_rebalance_auction_short_wide@v1 | +0.2R 8tr (+0.03R/tr ±0.61) score +0.11 n<100 | +4.4R 24tr (+0.18R/tr ±0.36) score +0.70 n<100 | +0.9R 40tr (+0.02R/tr ±0.29) score +0.11 n<100 | -6.1R 80tr (-0.08R/tr ±0.20) score -0.49 n<100 |
 | fx_carry_calm@v1 | +3.1R 36tr (+0.09R/tr ±0.22) score +0.68 n<100 | +1.7R 84tr (+0.02R/tr ±0.11) score +0.31 n<100 | -2.1R 96tr (-0.02R/tr ±0.10) score -0.36 n<100 | +2.0R 225tr (+0.01R/tr ±0.09) score +0.17 |
-| gaussian_macd_rsi@v1 | +7.6R 39tr (+0.19R/tr ±0.23) score +1.35 n<100 | +6.4R 123tr (+0.05R/tr ±0.14) score +0.60 | -4.4R 222tr (-0.02R/tr ±0.11) score -0.30 | -3.9R 455tr (-0.01R/tr ±0.07) score -0.19 |
 | ger40_four_ema_long@v1 | +0.3R 427tr (+0.00R/tr ±0.00) score +2.66 | +0.5R 1042tr (+0.00R/tr ±0.00) score +2.80 | +0.6R 1734tr (+0.00R/tr ±0.00) score +2.23 | +0.4R 2910tr (+0.00R/tr ±0.00) score +1.03 |
 | ger40_four_ema_long@v2 | +19.5R 427tr (+0.05R/tr ±0.02) score +2.62 | +26.9R 1042tr (+0.03R/tr ±0.01) score +2.77 | +28.4R 1734tr (+0.02R/tr ±0.01) score +2.33 | +24.3R 2910tr (+0.01R/tr ±0.01) score +1.71 |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) score +0.99 n<100 | +72.4R 283tr (+0.26R/tr ±0.13) score +3.28 | +71.7R 477tr (+0.15R/tr ±0.10) score +2.59 | +102.2R 950tr (+0.11R/tr ±0.07) score +2.76 |
@@ -47,12 +46,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | golden_master@v9 | +1.7R 50tr (+0.03R/tr ±0.29) score +0.19 n<100 | +8.4R 152tr (+0.06R/tr ±0.15) score +0.62 | +6.7R 252tr (+0.03R/tr ±0.10) score +0.41 | -14.8R 471tr (-0.03R/tr ±0.08) score -0.66 |
 | h_ichimoku_tk_cloud@v1 | +33.0R 747tr (+0.04R/tr ±0.08) score +0.82 | +93.4R 2293tr (+0.04R/tr ±0.05) score +1.26 | +173.9R 3834tr (+0.05R/tr ±0.04) score +1.68 | +146.5R 7282tr (+0.02R/tr ±0.03) score +1.05 ! |
 | h_turnaround_tuesday@v1 | +5.8R 28tr (+0.21R/tr ±0.12) score +2.04 n<100 | +5.6R 85tr (+0.07R/tr ±0.10) score +0.89 n<100 | +17.6R 171tr (+0.10R/tr ±0.07) score +1.92 | +23.1R 350tr (+0.07R/tr ±0.05) score +1.81 |
-| ichimoku_chikou_kijun_di@v1 | -2.8R 47tr (-0.06R/tr ±0.60) score -0.16 n<100 | +6.7R 157tr (+0.04R/tr ±0.31) score +0.23 | -24.7R 278tr (-0.09R/tr ±0.22) score -0.66 | -32.6R 546tr (-0.06R/tr ±0.17) score -0.59 |
-| ichimoku_dax_kumo@v1 | -4.0R 41tr (-0.10R/tr ±0.22) score -0.74 n<100 | +4.9R 124tr (+0.04R/tr ±0.18) score +0.36 | +0.3R 234tr (+0.00R/tr ±0.13) score +0.02 | -17.5R 470tr (-0.04R/tr ±0.09) score -0.67 |
 | ichimoku_gold_breakout@v1 | +27.5R 116tr (+0.24R/tr ±0.21) score +1.78 | +53.6R 347tr (+0.15R/tr ±0.12) score +2.03 | +31.0R 547tr (+0.06R/tr ±0.10) score +0.97 | +40.6R 1050tr (+0.04R/tr ±0.07) score +0.92 |
 | ichimoku_silver_h1@v1 | +9.8R 15tr (+0.65R/tr ±0.53) score +1.86 n<100 | +17.9R 48tr (+0.37R/tr ±0.29) score +2.03 n<100 | +20.5R 77tr (+0.27R/tr ±0.23) score +1.88 n<100 | +24.4R 141tr (+0.17R/tr ±0.17) score +1.72 |
-| ichimoku_tk_cloud@v1 | +81.9R 473tr (+0.17R/tr ±0.22) score +1.00 | +231.4R 1451tr (+0.16R/tr ±0.13) score +1.53 | +120.0R 2165tr (+0.06R/tr ±0.10) score +0.68 | -97.3R 4506tr (-0.02R/tr ±0.06) score -0.42 |
-| ichimoku_tk_cloud@v2 | +123.3R 602tr (+0.20R/tr ±0.15) score +2.06 | +167.6R 1858tr (+0.09R/tr ±0.08) score +1.64 | +51.4R 3102tr (+0.02R/tr ±0.06) score +0.40 | -320.0R 5747tr (-0.06R/tr ±0.04) score -1.89 |
 | index_event_day_ftse_uk100@v1 | -1.1R 8tr (-0.14R/tr ±0.56) score -0.40 n<100 | -3.3R 24tr (-0.14R/tr ±0.31) score -0.58 n<100 | -8.1R 40tr (-0.20R/tr ±0.25) score -1.08 n<100 | -12.5R 80tr (-0.16R/tr ±0.18) score -1.12 n<100 |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) score +0.70 | +60.7R 514tr (+0.12R/tr ±0.16) score +1.25 | +125.0R 868tr (+0.14R/tr ±0.12) score +1.94 | +251.7R 1687tr (+0.15R/tr ±0.09) score +2.72 |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) score +0.78 | +65.9R 508tr (+0.13R/tr ±0.16) score +1.36 | +132.2R 860tr (+0.15R/tr ±0.12) score +2.06 | +259.9R 1676tr (+0.16R/tr ±0.09) score +2.81 |
@@ -112,8 +107,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v4 | +20.5R 162tr (+0.13R/tr ±0.09) score +1.39 | +67.3R 492tr (+0.14R/tr ±0.06) score +2.32 | +102.9R 813tr (+0.13R/tr ±0.04) score +3.04 | +107.5R 1629tr (+0.07R/tr ±0.03) score +2.47 |
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | tsmom_sign_12m_monthly@v1 | +3.6R 75tr (+0.05R/tr ±0.09) score +0.69 n<100 | +11.7R 206tr (+0.06R/tr ±0.06) score +1.08 | +9.6R 321tr (+0.03R/tr ±0.05) score +0.69 | -16.9R 686tr (-0.02R/tr ±0.03) score -0.91 ! |
-| turtle_fixed_bracket@v1 | +28.1R 96tr (+0.29R/tr ±0.30) score +1.55 n<100 | +12.0R 280tr (+0.04R/tr ±0.17) score +0.41 | +12.4R 433tr (+0.03R/tr ±0.14) score +0.33 | -66.0R 891tr (-0.07R/tr ±0.09) score -1.24 |
-| turtle_fixed_bracket@v2 | +38.8R 80tr (+0.49R/tr ±0.47) score +1.52 n<100 | +40.4R 266tr (+0.15R/tr ±0.20) score +1.14 | +15.2R 459tr (+0.03R/tr ±0.14) score +0.37 | -9.0R 925tr (-0.01R/tr ±0.10) score -0.15 |
 | usd_month_end_hedge_flow@v1 | -3.0R 44tr (-0.07R/tr ±0.15) score -0.42 n<100 | +20.5R 140tr (+0.15R/tr ±0.08) score +1.61 | +0.6R 232tr (+0.00R/tr ±0.07) score +0.04 | +14.4R 452tr (+0.03R/tr ±0.05) score +0.62 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | volatility_regime_momentum@v1 | +10.0R 92tr (+0.11R/tr ±0.08) score +2.03 n<100 | +14.4R 267tr (+0.05R/tr ±0.05) score +1.78 | +16.3R 375tr (+0.04R/tr ±0.04) score +1.71 | +3.9R 689tr (+0.01R/tr ±0.03) score +0.30 ! |
@@ -139,7 +132,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v6 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +52.3R 103tr (+0.51R/tr ±0.24) score +3.34 | +52.2R 131tr (+0.40R/tr ±0.21) score +3.07 | +41.8R 215tr (+0.19R/tr ±0.16) score +2.00 |
 | xauusd_h4_donchian@v7 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +54.8R 95tr (+0.58R/tr ±0.25) score +3.61 n<100 | +52.6R 100tr (+0.53R/tr ±0.24) score +3.40 | +49.9R 160tr (+0.31R/tr ±0.19) score +2.69 |
 | xauusd_h4_donchian@v8 | +29.2R 46tr (+0.63R/tr ±0.28) score +3.38 n<100 | +56.8R 112tr (+0.51R/tr ±0.19) score +4.25 | +59.1R 117tr (+0.51R/tr ±0.18) score +4.26 | +64.7R 189tr (+0.34R/tr ±0.15) score +3.74 |
-| xauusd_vwap_ema_regime@v1 | +78.1R 378tr (+0.21R/tr ±0.31) score +1.07 | +78.7R 1219tr (+0.06R/tr ±0.15) score +0.66 | -196.1R 2118tr (-0.09R/tr ±0.11) score -1.32 | -395.0R 4237tr (-0.09R/tr ±0.08) score -1.87 |
 | xrp_d1_adx_directional@v1 | -0.6R 4tr (-0.16R/tr ±0.50) score -0.57 n<100 | +16.4R 18tr (+0.91R/tr ±1.70) score +0.89 n<100 | +18.7R 30tr (+0.62R/tr ±1.02) score +1.01 n<100 | +31.6R 59tr (+0.53R/tr ±0.61) score +1.45 n<100 ! |
 | xrp_d1_adx_directional_wide@v1 | -7.4R 35tr (-0.21R/tr ±0.13) score -2.26 n<100 | +19.1R 96tr (+0.20R/tr ±0.34) score +0.90 n<100 ! | +23.2R 140tr (+0.17R/tr ±0.24) score +1.07 ! | +38.9R 220tr (+0.18R/tr ±0.18) score +1.56 ! |
 | xrp_d1_bb_breakout@v1 | +1.7R 5tr (+0.33R/tr ±0.58) score +0.95 n<100 | +21.4R 22tr (+0.97R/tr ±1.62) score +0.99 n<100 | +26.6R 36tr (+0.74R/tr ±1.01) score +1.20 n<100 | +39.5R 60tr (+0.66R/tr ±0.71) score +1.51 n<100 ! |
@@ -151,7 +143,6 @@ Per period: the cells measured under an older cost model (`costs_v` in brackets)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| ichimoku_tk_cloud@v1 | v2 +0.184R/tr n=473 → +0.173R/tr n=473 9/9 | v2 +0.178R/tr n=1451 → +0.159R/tr n=1451 9/9 | v2 +0.068R/tr n=2165 → +0.055R/tr n=2165 9/9 | v2 -0.002R/tr n=4503 → -0.022R/tr n=4506 9/9 |
 | index_orb@v1 | v2 +0.104R/tr n=172 → +0.104R/tr n=172 1/1 | v2 +0.118R/tr n=514 → +0.118R/tr n=514 1/1 | v2 +0.144R/tr n=868 → +0.144R/tr n=868 1/1 | v2 +0.150R/tr n=1687 → +0.149R/tr n=1687 1/1 |
 | index_orb@v2 | v2 +0.117R/tr n=170 → +0.117R/tr n=170 1/1 | v2 +0.130R/tr n=508 → +0.130R/tr n=508 1/1 | v2 +0.154R/tr n=860 → +0.154R/tr n=860 1/1 | v2 +0.155R/tr n=1676 → +0.155R/tr n=1676 1/1 |
 | supertrend_ema200_trend@v1 | v2 +0.118R/tr n=223 → +0.120R/tr n=223 4/4 | v2 +0.089R/tr n=639 → +0.093R/tr n=639 4/4 | v2 +0.036R/tr n=1004 → +0.040R/tr n=1004 4/4 | v2 +0.040R/tr n=1754 → +0.048R/tr n=1754 4/4 |
@@ -162,11 +153,8 @@ Per period: the cells measured under an older cost model (`costs_v` in brackets)
 | xauusd_h4_breakout_ema@v1 | v2 +0.553R/tr n=43 → +0.554R/tr n=43 1/1 | v2 +0.380R/tr n=114 → +0.381R/tr n=114 1/1 | v2 +0.271R/tr n=168 → +0.272R/tr n=168 1/1 | v2 +0.100R/tr n=325 → +0.100R/tr n=325 1/1 |
 | xauusd_h4_donchian@v1 | v2 +0.694R/tr n=39 → +0.695R/tr n=39 1/1 | v2 +0.507R/tr n=103 → +0.507R/tr n=103 1/1 | v2 +0.317R/tr n=156 → +0.318R/tr n=156 1/1 | v2 +0.139R/tr n=291 → +0.140R/tr n=291 1/1 |
 
-5Y/10Y re-gated on the new 3Y result: 5 newly last in the queue (they ran under the old costs), 0 newly promising (they never ran), 0 still held
+5Y/10Y re-gated on the new 3Y result: 2 newly last in the queue (they ran under the old costs), 0 newly promising (they never ran), 0 still held
 Newly last in the queue:
-- ichimoku_tk_cloud@v1|US500|H1: 3Y -0.072R/tr n=187 → -0.118R/tr n=187
-- ichimoku_tk_cloud@v1|US500|H4: 3Y -0.006R/tr n=56 → -0.027R/tr n=56
-- ichimoku_tk_cloud@v1|US500|M30: 3Y -0.166R/tr n=274 → -0.192R/tr n=274
 - supertrend_ema200_trend@v3|BTCUSD|H1: 3Y -0.153R/tr n=102 → -0.150R/tr n=102
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 

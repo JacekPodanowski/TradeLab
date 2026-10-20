@@ -1,8 +1,4 @@
 strategy,period,old_costs_v,old_trades,old_mean_r,new_costs_v,new_trades,new_mean_r,redone,cells
-ichimoku_tk_cloud@v1,1Y,2,473,0.1836,3,473,0.1731,9,9
-ichimoku_tk_cloud@v1,3Y,2,1451,0.1775,3,1451,0.1595,9,9
-ichimoku_tk_cloud@v1,5Y,2,2165,0.0683,3,2165,0.0554,9,9
-ichimoku_tk_cloud@v1,10Y,2,4503,-0.002,3,4506,-0.0216,9,9
 index_orb@v1,1Y,2,172,0.1036,3,172,0.1036,1,1
 index_orb@v1,3Y,2,514,0.1184,3,514,0.1182,1,1
 index_orb@v1,5Y,2,868,0.1442,3,868,0.144,1,1

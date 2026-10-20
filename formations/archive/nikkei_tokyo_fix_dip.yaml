@@ -24,4 +24,26 @@ claim:
   horizon: 25m
   direction: with
   move_atr: 0.15
-status: untested
+status: rejected
+results:
+  tested: '2026-10-20'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2572
+  excess_r: -0.002
+  ci: [-0.006, 0.002]
+  p: 0.34207
+  q: 0.7587
+  hit: 0.182
+  baseline_hit: 0.231
+  backtest:
+    trades: 2572
+    e_r: -0.041
+    ci: [-0.045, -0.037]
+    pf: 0.41
+    total_r: -105.3
+    cost_atr: 0.039
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.04R after costs on 2572'
+  report: results/formations/nikkei_tokyo_fix_dip.md

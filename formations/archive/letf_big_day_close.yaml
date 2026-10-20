@@ -28,4 +28,26 @@ claim:
   horizon: 25m
   direction: with
   move_atr: 0.15
-status: untested
+status: rejected
+results:
+  tested: '2026-10-20'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 323
+  excess_r: 0.001
+  ci: [-0.019, 0.02]
+  p: 0.95583
+  q: 1.0
+  hit: 0.396
+  baseline_hit: 0.186
+  backtest:
+    trades: 323
+    e_r: -0.016
+    ci: [-0.036, 0.004]
+    pf: 0.79
+    total_r: -5.1
+    cost_atr: 0.021
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 323'
+  report: results/formations/letf_big_day_close.md

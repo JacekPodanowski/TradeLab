@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-20 00:08 UTC)
+# Strategies against their yardsticks (2026-10-20 01:17 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -12,7 +12,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | xauusd_h4_breakout_ema@v4 | drift | yes | beats holding: 1 (tracks) | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | beats holding: 1 (tracks) | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v13 | drift | yes | beats holding: 2, mixed: 1 (tracks) | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
-| tokyo_fix_gotobi@v1 | trading | yes | – | +0.166 vs +0.166, p 1.000 · +0.078 vs +0.078, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
+| tokyo_fix_gotobi@v5 | trading | yes | – | +0.116 vs +0.116, p 1.000 · +0.059 vs +0.059, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | bb_rsi_mean_reversion_h4@v1 | trading |  | – | +0.032 vs -0.022, p 0.033 · +0.003 vs -0.026, p 0.102 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | envelope_reversion_index@v1 | drift |  | under 100 trades | +0.045 vs -0.007, p 0.001 · +0.032 vs -0.012, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -47,7 +47,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
-| tokyo_fix_gotobi@v5 | trading |  | – | +0.116 vs +0.116, p 1.000 · +0.059 vs +0.059, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | mixed: 1 (tracks) | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | volatility_regime_momentum@v1 | drift |  | under 100 trades | +0.043 vs +0.023, p 0.166 · +0.006 vs +0.002, p 0.415 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | vwap_trend_pullback@v1 | trading |  | – | +0.194 vs -0.045, p 0.001 · +0.072 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -330,8 +329,8 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.59 · 0.14 (172 · 15167) | 0.376 · 0.030 (474 · 22) | luck can explain it |
 | keltner_breakout@v13 | 5Y | 937 | +0.116 | 0.83 · 0.31 (174 · 15169) | 0.281 · 0.061 (480 · 49) | luck can explain it |
 | keltner_breakout@v13 | 10Y | 1721 | +0.106 | 0.97 · 0.70 (172 · 15167) | 0.111 · 0.008 (474 · 47) | mixed |
-| tokyo_fix_gotobi@v1 | 5Y | 813 | +0.264 | 1.00 · 1.00 (174 · 15169) | 0.040 · 0.005 (480 · 27) | beats luck |
-| tokyo_fix_gotobi@v1 | 10Y | 1629 | +0.137 | 1.00 · 0.94 (172 · 15167) | 0.230 · 0.034 (474 · 27) | mixed |
+| tokyo_fix_gotobi@v5 | 5Y | 813 | +0.278 | 1.00 · 1.00 (174 · 15169) | 0.030 · 0.004 (480 · 27) | beats luck |
+| tokyo_fix_gotobi@v5 | 10Y | 1629 | +0.156 | 1.00 · 0.99 (172 · 15167) | 0.122 · 0.016 (474 · 27) | mixed |
 | bb_rsi_mean_reversion_h4@v1 | 5Y | 630 | +0.038 | 0.04 · 0.00 (174 · 15169) | 1.000 · 0.233 (480 · 2) | luck can explain it |
 | bb_rsi_mean_reversion_h4@v1 | 10Y | 1302 | +0.003 | 0.00 · 0.00 (172 · 15167) | 1.000 · 0.424 (474 · 2) | luck can explain it |
 | bb_rsi_mean_reversion_h4@v2 | 5Y | 633 | +0.045 | 0.05 · 0.00 (174 · 15169) | 1.000 · 0.191 (480 · 2) | luck can explain it |
@@ -400,8 +399,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | tokyo_fix_gotobi@v3 | 10Y | 1755 | +0.136 | 1.00 · 0.96 (172 · 15167) | 0.201 · 0.030 (474 · 27) | mixed |
 | tokyo_fix_gotobi@v4 | 5Y | 813 | +0.175 | 0.99 · 0.86 (174 · 15169) | 0.345 · 0.018 (480 · 27) | mixed |
 | tokyo_fix_gotobi@v4 | 10Y | 1629 | +0.099 | 0.90 · 0.51 (172 · 15167) | 0.706 · 0.067 (474 · 27) | luck can explain it |
-| tokyo_fix_gotobi@v5 | 5Y | 813 | +0.278 | 1.00 · 1.00 (174 · 15169) | 0.030 · 0.004 (480 · 27) | beats luck |
-| tokyo_fix_gotobi@v5 | 10Y | 1629 | +0.156 | 1.00 · 0.99 (172 · 15167) | 0.122 · 0.016 (474 · 27) | mixed |
 | usdjpy_spx_selloff_rebound@v1 | 5Y | 311 | +0.050 | 0.03 · 0.00 (174 · 15169) | 1.000 · 0.210 (480 · 1) | luck can explain it |
 | usdjpy_spx_selloff_rebound@v1 | 10Y | 593 | +0.056 | 0.08 · 0.00 (172 · 15167) | 0.996 · 0.091 (474 · 1) | luck can explain it |
 | volatility_regime_momentum@v1 | 5Y | 375 | +0.093 | 0.18 · 0.02 (174 · 15169) | 0.985 · 0.037 (480 · 1) | luck can explain it |
