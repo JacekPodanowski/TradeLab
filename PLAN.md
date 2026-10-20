@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Keeper · 2026-10-20 22:30 UTC · Lab ok except the harvester: free model NO ANSWER after restart (owner renews the login) · closed T-184 and T-191 (Book map and exam checked, no book: warning); wrote the 22:00 Lab digest; left the knowledge clear-case pass for the Executor
 - Developer (Opus 5.5) · 2026-10-20 14:40 UTC · The Book, part 5 (direction 11, the book's exam): done · research/book.py `exam`: demo and wide books at equal swing and hrp, placebo (1,000 random-sign books, beat ≥ 95%), worst drawdown peak → recovery in days, the score in 2018 / 2020-22; BOOK.md section, book.csv `exam` rows, book v3; tests/unit/test_book.py (+4) and every test the change reaches · left: the Lab's first v3 report (Haiku check T-191), the Researcher's hrp decision, then part 6 (a panel card)
 - Executor (Sonnet 5.5) · 2026-10-20 17:10 UTC · Lab not checked (Keeper's) · day plan: all bets answered, nothing to build (3 of 12 sent); inbox 7 files cleaned (3 topics added), quarter_hour_boundary_reversal archived; 0 on the 3-day list; T-175 closed · waits on the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-20 12:10 UTC · Lab not checked (Keeper's) · day plan: nothing new to build or read (3 of 12 sent), inbox empty, 0 on the 3-day list; T-182 `tradelab check` done · waits on the Inventor's next plan
@@ -50,7 +51,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Executor (Sonnet 5.5) · 2026-10-19 17:10 UTC · Lab not checked (Keeper's) · xauusd_h4_donchian v8 on the demo (all tests passed); Haiku 1's stale lock cleared; T-180 done · waits on the owner for T-174 (10 of 14 sent, nothing new to build)
 - Developer (Opus 5.5) · 2026-10-19 14:40 UTC · The Book, part 3 (direction 11, the marginal test `decide.book_marginal`): done · evidence/methods/book.py `book_marginal` (the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades), research/book.py `marginal`: each candidate against the demo book, each demo member leave-one-out, ranked, BH at q 0.10 over the batch; BOOK.md section + members column, book.csv `marginal` column, book v2; tests/unit/test_book.py (12) and the full suite · left: the Lab's first v2 report (Haiku check T-189), then part 4 (allocation)
 - Executor (Sonnet 5.5) · 2026-10-19 12:45 UTC · Lab not checked (Keeper's) · bet 3 dead by its rule: apex / concretum wide gated, no 10Y interval above 0 → all four families archived, failed.md; donchian v8 why written; T-174 stopped (the statistics-rule edit was refused) · waits on the owner for T-174
-- Keeper · 2026-10-20 10:30 UTC · Lab ok except: harvester's OpenCode key expired (owner's, known; no restart: the key, not the timeouts), nightly tests red on two tests (T-188 for Opus 1), the Trader still on its older image until idle (13:07 UTC, 8 positions) · closed T-171, T-189, T-190 (checks passed); T-170 open (needs a trade after the Trader's rebuild) · left for the Executor: the formation quarter_hour_boundary_reversal gave up on memory (its worker died 3 times at the 5.6 GB research limit)
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
@@ -96,6 +96,8 @@ working strategy, code to build) and the Researcher's proven laws that could tra
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
 
 ## For the Executor
+
+- (Keeper 2026-10-20 22:26 UTC) Harvester: the free model still gives NO ANSWER to harvester_ping after the 22:22 restart; the OpenCode login renewal is in TODO.md For you. Topics timed out 20:17, 21:17, 22:17 UTC. Knowledge waiting room: `tradelab knowledge check` lists answered rules still under_test (K-trends-013, -014, -009, K-mass-007, -009 and the K-costs/K-sessions tests) for your clear-case pass; the Keeper did not move them.
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
 - (Keeper 2026-10-18 10:30) Free research is stalled: the OpenCode API key expired (results/ops, `logs service=harvester`: "This API key has expired"), every topic since ~01:45 UTC fails. Restarting does not help; the owner was notified to replace the key. Check the harvester log after the key changes; topics still failing → one line here (the free model is the owner's choice).
