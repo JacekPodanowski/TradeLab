@@ -1447,9 +1447,31 @@
    "backtest_s": 223.9,
    "backtests": 68,
    "from_cells": 1
+  },
+  "crypto_multi_lookback_trend": {
+   "key": "crypto_multi_lookback_trend@v1|costs_v3|climb4",
+   "at": "2026-10-20T17:15:53+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0317",
+   "duration_s": 310.0,
+   "backtest_s": 857.3,
+   "backtests": 136,
+   "from_cells": 0
+  },
+  "crypto_donchian_sma_trail_h4": {
+   "key": "crypto_donchian_sma_trail_h4@v1|costs_v3|climb4",
+   "at": "2026-10-20T17:17:20+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0318",
+   "duration_s": 84.5,
+   "backtest_s": 130.1,
+   "backtests": 76,
+   "from_cells": 0
   }
  },
- "seq": 316,
+ "seq": 318,
  "lifecycle_day": "2026-10-20",
  "noise_done": [
   "C-0141"

@@ -157,6 +157,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-06 · **fx_ema_cross_daily_trend** · lost money in 2 periods: 1Y -0.2R on 106, 10Y -22.6R (-0.02R/tr ±0.07) on 981 (3Y +0.04, 5Y +0.04 ±0.11)
 - strategy: 2026-10-06 · **double_bottom_measured** · 5Y -0.04R/tr ±0.03 on 2033, 10Y -0.05R/tr ±0.02 on 3737: both long periods below 0 (3Y -0.02 on 1200)
 - strategy: 2026-10-06 · **btc_night_drift** · 3Y -0.02R/tr, 90% CI [-0.052, +0.009] on 734 trades, 1Y -0.03R on 260 (results/data/backtests.csv): no edge after costs; a 1h45m hold pays BTC's ~30-dollar spread and slippage each way, which the published gross effect (Padysak & Vojtko) never covered; stuck in the backfill (5Y/10Y skipped, the 3Y interval touches 0), archived by hand (PLAN improvement 5)
+- formation: 2026-10-20 · **quarter_hour_boundary_reversal** · worker died 3 times at ~5 GB on 10Y of M1 crypto (96 time_is terms); a one-minute reversal is below the crypto round-trip cost and the paper (arXiv 2607.09426) has no net-of-cost test; not tested, archived by the Executor 2026-10-20
 - formation: 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572
 - formation: 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323
 - formation: 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
@@ -605,6 +606,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
+- **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)

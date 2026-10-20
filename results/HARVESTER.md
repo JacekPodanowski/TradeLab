@@ -2,16 +2,16 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `crypto-btc-eth-h4-d1-published-trend-rules-b` since 2026-10-20T17:02:21Z
+**Agent:** running `book-diversifiers-fx-rates-commodity-trend-after-costs` since 2026-10-20T17:17:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-published-rules-b` | result in research/inbox/free/tv-nas100-us500-h1-h4-published-rules-b.md (2026-10-20) · 29 searches of about 10 |
-| `ctrader-cbots-gold-fx-h1-h4-scan-b` | result in research/inbox/free/ctrader-cbots-gold-fx-h1-h4-scan-b.md (2026-10-20) · 15 searches of about 10 |
-| `quantconnect-d1-trend-and-carry-rules-after-costs-b` | result in research/inbox/free/quantconnect-d1-trend-and-carry-rules-after-costs-b.md (2026-10-20) · 61 searches of about 10 |
-| `crypto-btc-eth-h4-d1-published-trend-rules-b` | running |
+| `book-diversifiers-fx-rates-commodity-trend-after-costs` | running |
+| `strong-year-trend-gate-time-series-momentum-evidence` | queued |
+| `repo-strategy-search-overfitting-controls` | queued |
+| `crypto-btc-eth-h4-d1-published-trend-rules-b` | result in research/inbox/free/crypto-btc-eth-h4-d1-published-trend-rules-b.md (2026-10-20) · 16 searches of about 10 |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `explore-20261018-2131` | queued |

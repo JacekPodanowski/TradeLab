@@ -1,0 +1,85 @@
+# Evolution e1 of crypto_multi_lookback_trend@v1 (C-0317): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/crypto_multi_lookback_trend/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: crypto_multi_lookback_trend
+  version: 1e1
+  name: Crypto multi-lookback trend vote ensemble (long-only)
+  author: webharvester
+  created: 2026-10-20
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long while at least 3 of the 4 daily lookback returns (20/60/120/250
+    days, read as D1 context ROC) are positive; exit when the vote drops below 3. No short side in the source. Source:
+    creditcomebackclub/crypto-trend-research, locked OOS snapshot 2018-01 to 2026-09, next-open fills, 25 bps/side
+    plus volume-scaled slippage: BTC trend CAGR 28.0%, Sharpe 1.00 [0.23, 1.73], maxDD -33.6%; ETH trend CAGR 29.9%,
+    Sharpe 1.02, maxDD -35.3%; avg hold ~20 days. The repo''s own 4h study was not estimable (Kraken 4h history
+    too short).
+
+    '
+  tags: [trend, momentum, crypto, long-only]
+  lineage:
+    parent: crypto_multi_lookback_trend@v1
+    origin: evolver
+    created: 2026-10-20T17:13Z
+    changes:
+    - {path: params.sl_atr, from: 10.0, to: 9.0}
+    evidence:
+      chain: C-0317
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: [sl_atr 10.0→9.0]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 107, total_r: 2.51, r_per_trade: 0.023, score: 0.211}
+        new: {n: 107, total_r: 3.63, r_per_trade: 0.034, score: 0.278}
+      check: {base: null, new: null}
+  source: crypto-btc-eth-h4-d1-published-trend-rules#1
+market:
+  symbols: [BTCUSD, ETHUSD]
+  timeframes: [H4]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 60d
+params: {lb1: 20, lb2: 60, lb3: 120, lb4: 250, sl_atr: 9.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  r1: {fn: roc, length: $lb1, tf: D1}
+  r2: {fn: roc, length: $lb2, tf: D1}
+  r3: {fn: roc, length: $lb3, tf: D1}
+  r4: {fn: roc, length: $lb4, tf: D1}
+open:
+  long:
+    trigger: (r1 > 0 and r2 > 0 and r3 > 0) or (r1 > 0 and r2 > 0 and r4 > 0) or (r1 > 0 and r3 > 0 and r4 > 0)
+      or (r2 > 0 and r3 > 0 and r4 > 0) or (r1 > 0 and r2 > 0 and r3 > 0 and r4 > 0)
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: not ((r1 > 0 and r2 > 0 and r3 > 0) or (r1 > 0 and r2 > 0 and r4 > 0) or (r1 > 0 and r3 > 0 and r4
+    > 0) or (r2 > 0 and r3 > 0 and r4 > 0) or (r1 > 0 and r2 > 0 and r3 > 0 and r4 > 0))
+evolution:
+  tune:
+    sl_atr: {role: stop}
+    lb1:
+      role: entry
+      choices: [10, 20]
+    lb2:
+      role: entry
+      choices: [40, 60]
+    lb3:
+      role: entry
+      choices: [120, 180]
+    lb4:
+      role: entry
+      choices: [250, 375]
+  constraints: [lb1 < lb2, lb2 < lb3, lb3 < lb4]
+risk: {size: default}

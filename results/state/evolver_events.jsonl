@@ -636,3 +636,7 @@
 {"at":"2026-10-19T07:24:33+00:00","event":"REFUSED","family":"xauusd_h4_donchian","search":"C-0315","why":"the base on train: 77 trades < 100","variant":"xauusd_h4_donchian@v8"}
 {"at":"2026-10-20T16:44:39+00:00","event":"SEARCH","family":"gold_btc_dual_mom","variant":"gold_btc_dual_mom@v1","search":"C-0316","why":"climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
 {"at":"2026-10-20T16:46:18+00:00","event":"REFUSED","family":"gold_btc_dual_mom","search":"C-0316","why":"no evolution: no step better on train, at full and half steps","variant":"gold_btc_dual_mom@v1"}
+{"at":"2026-10-20T17:10:39+00:00","event":"SEARCH","family":"crypto_multi_lookback_trend","variant":"crypto_multi_lookback_trend@v1","search":"C-0317","why":"climb (10Y +11.8R on 171): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
+{"at":"2026-10-20T17:15:53+00:00","event":"REFUSED","family":"crypto_multi_lookback_trend","search":"C-0317","why":"too few trades to check (each evolution under 100 on check)","variant":"crypto_multi_lookback_trend@v1"}
+{"at":"2026-10-20T17:15:53+00:00","event":"SEARCH","family":"crypto_donchian_sma_trail_h4","variant":"crypto_donchian_sma_trail_h4@v1","search":"C-0318","why":"climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
+{"at":"2026-10-20T17:17:20+00:00","event":"REFUSED","family":"crypto_donchian_sma_trail_h4","search":"C-0318","why":"no evolution: no step better on train, at full and half steps","variant":"crypto_donchian_sma_trail_h4@v1"}

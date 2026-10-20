@@ -13,8 +13,10 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
 | concretum_donchian_trend_wide | concretum_donchian_trend_wide@v1 · costs_v3 · climb4 | 2026-10-18T10:44 | nothing | 0.08 | 218 | 7 | no evolution: no step better on train, at full and half steps |
+| crypto_donchian_sma_trail_h4 | crypto_donchian_sma_trail_h4@v1 · costs_v3 · climb4 | 2026-10-20T17:17 | nothing | 0.02 | 76 | 0 | no evolution: no step better on train, at full and half steps |
 | crypto_donchian_trend | crypto_donchian_trend@v2 · costs_v3 · climb4 | 2026-10-15T03:35 | refused | 0.00 | 2 | 0 | the base on train: 77 trades < 100 |
 | crypto_ma_momentum_d1 | crypto_ma_momentum_d1@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | refused | 0.00 | 2 | 0 | the base on train: 79 trades < 100 |
+| crypto_multi_lookback_trend | crypto_multi_lookback_trend@v1 · costs_v3 · climb4 | 2026-10-20T17:15 | too_few | 0.09 | 136 | 0 | too few trades to check (each evolution under 100 on check) |
 | crypto_weekend_monday_continuation_f | crypto_weekend_monday_continuation_f@v1 · costs_v3 · climb4 | 2026-10-16T11:52 | nothing | 0.13 | 74 | 2 | no evolution: no step better on train, at full and half steps |
 | cta_month_turn_strong_year_f | cta_month_turn_strong_year_f@v1 · costs_v3 · climb4 | 2026-10-18T09:54 | nothing | 0.62 | 603 | 28 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | d1_breakout_55_h4 | d1_breakout_55_h4@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:32 | error | 0.01 | 9 | 0 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
@@ -129,10 +131,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-17T02:33 SEARCH h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: climb (10Y +146.5R on 7282): train 2016-04-01..2023-04-01, check ..2026-04-01, 10 tracks
-- 2026-10-17T16:13 REFUSED h_ichimoku_tk_cloud variant=h_ichimoku_tk_cloud@v1 search=C-0302: the climb finds as much on shuffled prices: gain +1.430R a trade; 2 of 77 shuffled paths at least as good (best +5.318), p ≥ 0.030 > 0.02
-- 2026-10-17T16:13 SEARCH nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: climb (10Y +20.6R on 648): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-17T16:21 REFUSED nas100_macd_session variant=nas100_macd_session@v2 search=C-0303: too few trades to check (each evolution under 100 on check)
 - 2026-10-18T00:27 SEARCH nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: climb (10Y +31.3R on 337): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T00:41 REFUSED nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: no evolution: no step better on train, at full and half steps
 - 2026-10-18T00:41 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: climb (10Y +49.9R on 160): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -159,3 +157,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100
 - 2026-10-20T16:44 SEARCH gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-20T16:46 REFUSED gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: no evolution: no step better on train, at full and half steps
+- 2026-10-20T17:10 SEARCH crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: climb (10Y +11.8R on 171): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-20T17:15 REFUSED crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: too few trades to check (each evolution under 100 on check)
+- 2026-10-20T17:15 SEARCH crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-20T17:17 REFUSED crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: no evolution: no step better on train, at full and half steps

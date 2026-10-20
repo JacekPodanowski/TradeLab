@@ -2,6 +2,29 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## crypto_donchian_sma_trail_h4: C-0318 from crypto_donchian_sma_trail_h4@v1 · 2026-10-20 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +11.0R on 244; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 76 backtests (0 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +11.2R (+0.076R/tr, 147, score 0.51) | - | 19 (invented: trend <= -2.426 (short), range100 <= 0.309 (short), trend_h4 <= -2.585 (short); 72 cuts made) | 0 | losers at +1R first 12%, winners' MFE 2.49R, TP 0%, stops back +1R 25% | no |
+| 2 (½ step) | e1 | - | +11.2R (+0.076R/tr, 147, score 0.51) | - | 3 | 0 | losers at +1R first 12%, winners' MFE 2.49R, TP 0%, stops back +1R 25% | no |
+
+## crypto_multi_lookback_trend: C-0317 from crypto_multi_lookback_trend@v1 · 2026-10-20 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +11.8R on 171; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 136 backtests (0 from backfill cells), 0.09 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | sl_atr 10.0→9.0 | +2.5R (+0.023R/tr, 107, score 0.21) | +3.6R (+0.034R/tr, 107, score 0.28) | 17 (invented: none; 0 cuts made) | 1 | losers at +1R first 6%, winners' MFE 1.65R, TP 0%, stops back +1R 12% | yes |
+| 2 | e2 | - | +3.6R (+0.034R/tr, 107, score 0.28) | - | 17 (invented: none; 0 cuts made) | 0 | losers at +1R first 6%, winners' MFE 1.83R, TP 0%, stops back +1R 12% | no |
+| 3 (½ step) | e2 | - | +3.6R (+0.034R/tr, 107, score 0.28) | - | 2 | 0 | losers at +1R first 6%, winners' MFE 1.83R, TP 0%, stops back +1R 12% | no |
+
+Check (base: +9.1R (+0.141R/tr, 65, score 0.98)):
+
+- e1 (sl_atr 10.0→9.0): train +3.6R (+0.034R/tr, 107, score 0.28), check +10.1R (+0.153R/tr, 66): 66 trades < 100
+
 ## gold_btc_dual_mom: C-0316 from gold_btc_dual_mom@v1 · 2026-10-20 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +17.3R on 409; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 68 backtests (1 from backfill cells), 0.03 h.
