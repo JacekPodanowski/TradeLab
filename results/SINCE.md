@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-20 01:13, 7c362c5)
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
@@ -40,7 +40,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm, index_event_day_ftse_uk100 …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Researcher: since its last run (2026-10-19 04:06, f6a6ab2)
+## Researcher: since its last run (2026-10-20 04:05, 0dbc979)
 - nothing new: answers to the Researcher's tests
 
 Decisions left for the Researcher:
