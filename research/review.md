@@ -1,7 +1,7 @@
 ---
-at: 2026-10-20 12:10 UTC
-lab: ok
-by: Executor
+at: 2026-10-20 14:40 UTC
+lab: not checked (the Keeper's)
+by: Developer (Opus 5.5)
 ---
-# A quiet run: the day plan is answered, the new pre-commit check is built
-The Lab brought nothing new since 07:17: **bets 2, 3 and 4 of the day plan are dead by their rules** (no strength gate keeps 100 trades on 3Y and 5Y; the Nikkei and big-day-close formations were rejected) and **tokyo_fix_gotobi v5 is already pinned**. The inbox is empty and **0 of 73 strategies and formations are due** on the 3-day list. I built **`tradelab check`** (TODO.md's shape, PLAN.md's limits, stale WORKING slots, the Day plan's built files), which the five role files now run before their commit. 3 of 12 tests sent; the next plan comes from the Inventor.
+# The Book has its exam: placebo, worst drawdown, the years the trend fell
+**results/BOOK.md now examines the demo book and the wide book**, each at equal swing and with the risk book's hrp weights (PLAN.md direction 11 part 5). **The placebo** sets the book's swing score against 1,000 books whose members' daily R got random signs: it passes only when it beats 95% of them. **The worst drawdown** is measured from its high to the day of a new high, in days, and **the years the trend fell** (2018, 2020-22) each get the book's own score. With these three lines side by side the Researcher can decide whether hrp replaces equal swing; the Keeper checks the Lab's first report (T-191).

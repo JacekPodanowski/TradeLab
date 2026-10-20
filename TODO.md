@@ -74,6 +74,9 @@ Sonnet. Small. Do it after T-174 in this slot. The owner (2026-10-18): the demo 
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
+#### Check the Book's exam on the Lab (T-191)
+Haiku. Small. Built by the Developer (direction 11 part 5, 2026-10-20). Due after the push deploys and the research worker's next daily pass (within a day). (1) results/BOOK.md on `main`, header `book v3`, dated after the deploy, has `## The book's exam (10Y)` with **The demo book** and **The wide book**, each with its three lines (Placebo, Worst drawdown, The years the trend fell) and both `equal_swing` and `hrp` on each line. (2) results/data/book.csv has `10Y,exam,` rows (demo equal_swing, demo hrp, wide equal_swing, wide hrp). (3) `tradelab ops ask logs service=research lines=300 --wait`: no `book:` warning or traceback. Passing: (1)-(3); History quotes the two Placebo lines as written. A fail → a task in a free Opus slot with the log line. **Files:** TODO.md. **Docs:** none.
+
 ### Opus 1
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -174,6 +177,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-20 · The Book's exam: placebo, drawdown, trend-fell years (direction 11 part 5) (Developer, Opus 5.5) · MEDIUM · DONE · research/book.py `exam`, `placebo`, `worst_drawdown`: the demo and wide books at equal swing and with the risk book's hrp weights; placebo = 1,000 books with each member's daily R given a random sign (seeded), pass when the real swing score beats 95%; worst drawdown in sd with its peak, trough, recovery and days; the score in 2018, 2020, 2021, 2022 and all four; BOOK.md → The book's exam (three lines a book), book.csv `exam` rows, book v3; 4 new tests; Keeper check T-191
 2026-10-20 · One check every routine runs before its commit (T-182) (Executor, Sonnet 5.5) · MEDIUM · DONE · src/tradelab/check.py + `tradelab check`: TODO.md's shape, PLAN.md's limits (200 / 45 / 3 lines), no slot WORKING over 6 h (git blame), the Day plan's built files exist; the five role files now say `tradelab check`; tests/unit/test_check.py (5); COMMANDS.md, CLAUDE.md Code map.
 2026-10-20 · Check the nightly test run's TESTS.md (T-171) · SMALL · DONE · written 03:00 UTC (9314e125); 2 red tests, both named in T-188 (Opus 1)
 2026-10-20 · Check the Book's marginal test on the Lab (T-189) · SMALL · DONE · book v2 with the marginal section, 25 members ranked; 0 of 18 candidates raise the demo book; no book: warning in the research log (Keeper (Haiku 5.5))
@@ -183,4 +187,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-20 · Show the day plan's state in one table (T-181) (Executor, Sonnet 5.5) · MEDIUM · DONE · src/tradelab/planstatus.py + `tradelab plan status`: per bet each named strategy / job / formation built and answered with its numbers, `Sent:` against the files git added since the plan's date; tests/unit/test_planstatus.py (7) and the 308 tests the cli reaches; COMMANDS.md, CLAUDE.md Code map, EXECUTOR.md, INVENTOR.md.
 2026-10-19 · Give the Researcher its own section in SINCE.md (T-180) (Executor, Sonnet 5.5) · SMALL · DONE · since.py: a third section `## Researcher` (baseline the `researcher:` commit): each test named by a rule with `**Owner:** Researcher` that answered since, one line with the file to open, then the rules whose every test has answered; the fallback baseline now reads `- Agent (Model) ·` lines; tests/unit/test_since.py; RESEARCHER.md, AI_TEAM.md
 2026-10-19 · The Book's marginal test (direction 11 part 3) (Developer, Opus 5.5) · MEDIUM · DONE · `decide.book_marginal` (evidence/methods/book.py): the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades; research/book.py ranks each candidate against the demo book and each demo member leave-one-out, BH at q 0.10 over the batch → BOOK.md section and members column, book.csv `marginal`; 4 new tests; Keeper check T-189
-2026-10-19 · Judge the Trader and cron lines at the snapshot's time (T-187) · SMALL · DONE · the doctor measured both against its own clock, so a VPS.md written every 15 min failed at the end of its cycle; now measured at the snapshot's time (Keeper, Haiku 5.5)

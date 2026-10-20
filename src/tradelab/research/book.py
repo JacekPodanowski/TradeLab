@@ -3,7 +3,7 @@
 
 The money comes from the book, not from one strategy: thin edges that do not lose together make a far stronger book
 than any of them alone (an equal-swing book of k independent members of equal score scores √k times one), and edges
-that lose together only double the drawdown. This module is the book's first three parts:
+that lose together only double the drawdown. This module is the book's parts 1-3 and 5:
 
     (1) the daily R streams: every trading version and candidate (research/risk.py `books`: the demo book and each
         other family's candidate), its 10Y backfill as one daily series (candidates.version_period, the swing score's
@@ -16,6 +16,12 @@ that lose together only double the drawdown. This module is the book's first thr
         demo member against the other demo members (leave one out): the book's swing score with and without it at
         equal swing over 10Y, the paired daily gain in standard errors, ranked; the ones that raise the book by the
         gate's z, and which of them survive Benjamini-Hochberg over everything tested together (one-sided p of z)
+    (5) the book's exam (10Y), of the demo book and the wide book, each at equal swing and with the risk book's hrp
+        weights (full sample, research/risk.py; the weights read only the covariance, never the mean): its placebo
+        (each member's daily R given a random sign day by day, EXAM_DRAWS books: is its swing score above the null's
+        EXAM_PASS quantile?), its worst drawdown (depth in the book's daily sd, from its high to its recovery in days)
+        and its score in the years the trend fell (TREND_FELL, the full 10Y's scaling). So the Researcher can decide
+        whether hrp replaces equal swing on the book's own exam, not on one window
 
 Over 10Y the clusters are the risk book's (weekly R correlated ≥ 0.30 or quarterly ≥ 0.40, average linkage). A bad
 window is too short for quarters, so there two members are one bet when their weekly R correlates ≥ 0.30 over at least
@@ -32,6 +38,7 @@ control/portfolio.yaml, results/BACKFILL.md). The periods end where the holdout 
     daily_csv(series) / read_daily(root)              results/data/daily_r.csv out and back in
     scaled(series) · drawdown(series) · summary(series)
     marginal(names, roles, series, trades) -> [dict]  the marginal test, ranked by its gain
+    placebo(members) · worst_drawdown(series) · exam(names, roles, series, rel) -> [dict]   the book's exam
     analyse(names, roles, series, trades) -> dict     the map of every window and the marginal test
     write(root, data, now, force) -> bool             the three files, once a day, when changed
 """
@@ -47,7 +54,7 @@ from ..evolver.score import EPOCH, combine, score, sd_day, to_date
 from . import risk
 
 UTC = timezone.utc
-BOOK_V = 2                              # + 1 when the method changes: today's report is redone at once
+BOOK_V = 3                              # + 1 when the method changes: today's report is redone at once
 MIN_WEEKS_WINDOW = 26                   # the common weeks a correlation inside a bad window needs
 WINDOWS = {"10Y": None,
            "gold fall 2020-08..2022-09": risk.STRESS["gold fall 2020-08..2022-09"],
@@ -57,6 +64,10 @@ CSV = Path("results") / "data" / "book.csv"
 MD = Path("results") / "BOOK.md"
 COLS = ("window", "kind", "name", "members", "value", "r", "dd", "dd_days", "days", "note", "marginal")
 GATE = "decide.book_marginal"
+EXAM_DRAWS = 1000                       # the placebo's random-sign books
+EXAM_SEED = 11                          # fixed: the same numbers give the same report (write() only on a change)
+EXAM_PASS = 0.95                        # the share of placebo books the real one must beat
+TREND_FELL = (2018, 2020, 2021, 2022)   # the years the trend fell (PLAN.md direction 11 part 5)
 
 
 # ---------------- (1) the daily R streams ----------------
@@ -240,6 +251,103 @@ def analyse(names: list[str], roles: dict[str, str], series: dict[str, dict[int,
             "members": {n: summary(r_w[n]) for n in live},
             "new_pairs": [] if span is None else sorted(
                 ((a, b) for (a, b), v in rel.items() if a < b and v >= 1.0 and rel10.get((a, b), 0.0) < 1.0))}
+    live = out["windows"]["10Y"]["names"]
+    out["exam"] = exam(live, roles, {n: raw[n] for n in live}, rel10)
+    return out
+
+
+# ---------------- (5) the book's exam ----------------
+def placebo(members: list[dict[int, float]], draws: int = EXAM_DRAWS, seed: int = EXAM_SEED) -> dict | None:
+    """The book (members summed day by day, as given: scale them first) against `draws` books whose members' daily R
+    each get a random sign, day by day and member by member (no edge, the same swing). {score, q95 (the null's
+    EXAM_PASS quantile), beat (the share of placebo books below the real score), p ((1 + ties or above) ÷ (draws + 1)),
+    draws, ok (beat ≥ EXAM_PASS)}; None without swing."""
+    import numpy as np
+    days = sorted({d for m in members for d in m})
+    if len(days) < 2:
+        return None
+    x = np.array([[m.get(d, 0.0) for d in days] for m in members], dtype=np.float64)
+    real = score(dict(zip(days, x.sum(axis=0).tolist())))
+    if real is None:
+        return None
+    rng = np.random.default_rng(seed)
+    null, n = [], len(days)
+    chunk = max(1, min(draws, 4_000_000 // max(x.size, 1)))
+    left = draws
+    while left > 0:
+        k = min(chunk, left)
+        b = ((rng.integers(0, 2, size=(k, *x.shape), dtype=np.int8) * 2 - 1) * x).sum(axis=1)
+        sd = b.std(axis=1, ddof=1)
+        null.append(np.where(sd > 0, b.sum(axis=1) / np.where(sd > 0, sd, 1.0) / np.sqrt(n), 0.0))
+        left -= k
+    z = np.concatenate(null)
+    beat = float((z < real).mean())
+    return {"score": real, "q95": float(np.quantile(z, EXAM_PASS)), "beat": beat,
+            "p": (1 + int((z >= real).sum())) / (draws + 1), "draws": draws, "ok": beat >= EXAM_PASS}
+
+
+def worst_drawdown(series: dict[int, float]) -> dict | None:
+    """The deepest fall from a high: {dd (in the series' daily sd), peak, trough, back (the day it made a new high;
+    None = still under water), days (peak → back, or → the last day)}; None with no fall at all."""
+    items = sorted(series.items())
+    sd = sd_day(series)
+    if not items or not sd:
+        return None
+    eq = peak = 0.0
+    peak_day, best, cur = items[0][0], None, None       # cur: the spell under water now
+    for d, r in items:
+        eq += r
+        if eq >= peak:
+            if cur is not None:
+                cur["back"] = d
+                if best is None or cur["fall"] > best["fall"]:
+                    best = cur
+                cur = None
+            peak, peak_day = eq, d
+        else:
+            if cur is None:
+                cur = {"peak": peak_day, "fall": 0.0, "trough": d, "back": None}
+            if peak - eq > cur["fall"]:
+                cur["fall"], cur["trough"] = peak - eq, d
+    if cur is not None and (best is None or cur["fall"] > best["fall"]):
+        best = cur
+    if best is None:
+        return None
+    end = best["back"] if best["back"] is not None else items[-1][0]
+    return {"dd": best["fall"] / sd, "peak": best["peak"], "trough": best["trough"], "back": best["back"],
+            "days": end - best["peak"]}
+
+
+def _years(series: dict[int, float]) -> dict:
+    """The book's score in each year of TREND_FELL and in all of them together ("all")."""
+    by = {y: {d: r for d, r in series.items() if to_date(d).year == y} for y in TREND_FELL}
+    out = {y: score(s) for y, s in by.items()}
+    out["all"] = score({d: r for s in by.values() for d, r in s.items()})
+    return out
+
+
+def exam(names: list[str], roles: dict[str, str], raw: dict[str, dict[int, float]],
+         rel: dict[tuple[str, str], float] | None = None) -> list[dict]:
+    """The exam of the demo book and the wide book, each at equal swing and with hrp's weights: [{book, scheme,
+    members, weights, score, placebo, worst, years}]. `rel` = the 10Y relation of every pair (risk.related), for
+    hrp's cluster cap; hrp needs two members."""
+    out = []
+    wk = {n: risk.weekly(raw[n]) for n in names}
+    for bk, ms in (("demo", [n for n in names if roles.get(n) == "demo"]), ("wide", list(names))):
+        if not ms:
+            continue
+        schemes = {"equal_swing": {n: 1.0 / sd_day(raw[n]) for n in ms}}
+        if len(ms) > 1:
+            lo = min(min(wk[n]) for n in ms)
+            hi = max(max(wk[n]) for n in ms)
+            groups = risk.link(ms, rel) if rel is not None else risk.clusters(ms, wk)
+            schemes["hrp"] = dict(zip(ms, risk.weights("hrp", ms, wk, groups, lo, hi)))
+        for sch, w in schemes.items():
+            members = [{d: r * w[n] for d, r in raw[n].items()} for n in ms if w[n]]
+            book = combine(members)
+            out.append({"book": bk, "scheme": sch, "members": ms, "weights": w, "score": score(book),
+                        "placebo": placebo(members), "worst": worst_drawdown(book), "under": drawdown(book)[1],
+                        "years": _years(book)})
     return out
 
 
@@ -256,7 +364,7 @@ def report(res: dict, now: datetime) -> tuple[str, str]:
     mg = {r["name"]: r for r in res.get("marginal") or []}
     k_demo = sum(1 for m in mem.values() if m["role"] == "demo")
     md = [f"# BOOK · {now:%Y-%m-%d %H:%M} UTC · book v{BOOK_V}", "",
-          "The book's map (PLAN.md direction 11 parts 1-3; research/book.py; managed by the Researcher): every trading "
+          "The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed by the Researcher): every trading "
           "version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together "
           "over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily "
           "sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' "
@@ -278,6 +386,16 @@ def report(res: dict, now: datetime) -> tuple[str, str]:
                      _mnote(x), _r(x.get("z"))))
     md.append("")
     md += _marginal_md(res.get("marginal") or [], res)
+    md += _exam_md(res.get("exam") or [])
+    for e in res.get("exam") or []:
+        pl, wd, yr = e["placebo"] or {}, e["worst"] or {}, e["years"]
+        wr.writerow(("10Y", "exam", f"{e['book']} {e['scheme']}", ";".join(e["members"]), _r(e["score"]), "",
+                     _r(wd.get("dd")), wd.get("days", ""), "",
+                     "; ".join([f"placebo q95 {pl['q95']:.4f} beat {pl['beat']:.3f} p {pl['p']:.4f} "
+                                f"{'pass' if pl['ok'] else 'fail'}" if pl else "placebo -",
+                                f"worst {_day(wd.get('peak'))}..{_day(wd.get('back'))}" if wd else "worst -",
+                                f"under water {e['under']}"]
+                               + [f"{y} {_r(v)}" for y, v in yr.items()]), ""))
     for label, w in res["windows"].items():
         md += [f"## {label}", ""]
         if not w["names"]:
@@ -372,6 +490,42 @@ def _marginal_md(rows: list[dict], res: dict) -> list[str]:
                   f"| {r['z']:+.2f} | {r['year_share']:.0%} | {'pass' if r['ok'] else 'fail'} "
                   f"| {'yes' if r['fdr'] else 'no'} |")
     return md + [""]
+
+
+def _day(d: int | None) -> str:
+    return "now" if d is None else to_date(d).isoformat()
+
+
+def _exam_md(rows: list[dict]) -> list[str]:
+    """The exam's section of BOOK.md: three lines a book (placebo, worst drawdown, the years the trend fell), each
+    sizing side by side."""
+    if not rows:
+        return []
+    md = ["## The book's exam (10Y)", "",
+          f"Each book at equal swing and with the risk book's **hrp** weights (full sample, research/risk.py). "
+          f"**Placebo**: every member's daily R given a random sign day by day, {EXAM_DRAWS} books: the real swing "
+          f"score must beat {EXAM_PASS:.0%} of them (q{EXAM_PASS * 100:.0f} = the placebo's line). **Worst drawdown**: "
+          "the deepest fall in the book's own daily sd, from its high to the day it made a new one (days). **The years "
+          "the trend fell** (" + ", ".join(map(str, TREND_FELL)) + "): the book's swing score in each and in all "
+          "together. The Researcher decides from it whether hrp replaces equal swing; nothing is sized here.", ""]
+    for bk in ("demo", "wide"):
+        es = [e for e in rows if e["book"] == bk]
+        if not es:
+            continue
+        pl, dd, yr = [], [], []
+        for e in es:
+            p, w = e["placebo"], e["worst"]
+            pl.append(f"{e['scheme']} {_f(e['score'])} vs q{EXAM_PASS * 100:.0f} {_f(p['q95'])}, beats {p['beat']:.1%},"
+                      f" p {p['p']:.3f}, **{'pass' if p['ok'] else 'fail'}**" if p else f"{e['scheme']} -")
+            dd.append(f"{e['scheme']} {w['dd']:.1f} sd, {_day(w['peak'])} → {_day(w['back'])}, **{w['days']} days**"
+                      f" (longest under water {e['under']})" if w else f"{e['scheme']} none")
+            yr.append(f"{e['scheme']} " + ", ".join(f"{y} {_f(e['years'][y])}" for y in TREND_FELL)
+                      + f", all **{_f(e['years']['all'])}**")
+        md += [f"**The {bk} book** ({len(es[0]['members'])} members):", "",
+               "- Placebo: " + "; ".join(pl) + ".",
+               "- Worst drawdown: " + "; ".join(dd) + ".",
+               "- The years the trend fell: " + "; ".join(yr) + ".", ""]
+    return md
 
 
 def _dd(x) -> str:

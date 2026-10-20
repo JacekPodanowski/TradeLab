@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-20 14:40 UTC · The Book, part 5 (direction 11, the book's exam): done · research/book.py `exam`: demo and wide books at equal swing and hrp, placebo (1,000 random-sign books, beat ≥ 95%), worst drawdown peak → recovery in days, the score in 2018 / 2020-22; BOOK.md section, book.csv `exam` rows, book v3; tests/unit/test_book.py (+4) and every test the change reaches · left: the Lab's first v3 report (Haiku check T-191), the Researcher's hrp decision, then part 6 (a panel card)
 - Executor (Sonnet 5.5) · 2026-10-20 12:10 UTC · Lab not checked (Keeper's) · day plan: nothing new to build or read (3 of 12 sent), inbox empty, 0 on the 3-day list; T-182 `tradelab check` done · waits on the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-20 07:10 UTC · Lab not checked (Keeper's) · day plan: bet 2 dead (no strength gate keeps ≥ 100 trades on 3Y / 5Y), bets 3 and 4 rejected by the formation tests (3 of 12 sent, nothing new to build) · waits on the Inventor's next plan
 - Researcher (Sonnet 5.5) · 2026-10-20 06:00 UTC · Tuesday: extreme fear (23) holds, crypto greed (55); K-mass-001/003/004/005/008 to failed.md (too few independent episodes), new K-mass-009 (job law-fear-trend-regime); Book part 5 handed to the Developer
@@ -108,7 +109,6 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Researcher 2026-10-20) The Book, part 5 (the book's exam): build it in research/book.py: the demo book's placebo (random-sign daily R of each member, 1,000 draws: is the book's swing score above 95% of them?), its worst drawdown in days, and its score in the years the trend fell (2018, 2020-22); done when results/BOOK.md shows these three lines for the demo book and the wide book. Then the exam decides whether hrp replaces equal swing.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -214,7 +214,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
    contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
    (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: **parts 1-2 done 2026-10-18** (research/book.py, `tradelab book`: results/data/daily_r.csv,
-   results/BOOK.md, daily; the Keeper checks the first one, T-184); **part 3 done 2026-10-19** (the marginal test `decide.book_marginal`: BOOK.md → The marginal test, each candidate against the demo book and each demo member leave-one-out, ranked by the gain in se with BH over the batch; the Keeper checks the first, T-189); **part 4 done 2026-10-20** (allocation: hierarchical risk parity in the risk book, `hrp`, each one-bet cluster capped at one strategy's swing; control/sizing.yaml applies it when the demo verdict says `hrp`; today's verdict stays equal_swing: hrp's drawdown on the unseen half is larger; the Keeper checks, T-190); next: part 5 (the book's own exam: its placebo, worst drawdown in days, the years the trend fell). The Researcher writes the next part into For the Developer each run.
+   results/BOOK.md, daily; the Keeper checks the first one, T-184); **part 3 done 2026-10-19** (the marginal test `decide.book_marginal`: BOOK.md → The marginal test, each candidate against the demo book and each demo member leave-one-out, ranked by the gain in se with BH over the batch; the Keeper checks the first, T-189); **part 4 done 2026-10-20** (allocation: hierarchical risk parity in the risk book, `hrp`, each one-bet cluster capped at one strategy's swing; control/sizing.yaml applies it when the demo verdict says `hrp`; today's verdict stays equal_swing: hrp's drawdown on the unseen half is larger; the Keeper checks, T-190); **part 5 done 2026-10-20** (the book's exam: BOOK.md → The book's exam, the demo and wide books at equal swing and hrp: placebo of 1,000 random-sign books, worst drawdown peak → recovery in days, the score in 2018 and 2020-22; the Keeper checks, T-191; the Researcher decides from it whether hrp replaces equal swing); next: part 6 (a panel card). The Researcher writes the next part into For the Developer each run.
 
 ## Knowledge rules and their tests
 
@@ -223,6 +223,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-20 14:40 · Built: the book's exam (direction 11 part 5): results/BOOK.md shows the demo and wide books' placebo, worst drawdown in days and score in the years the trend fell, at equal swing and hrp; the Researcher decides hrp from it.
 - 2026-10-20 07:10 · Dead: the strength gate on the coins' daily breaks (no gate keeps ≥ 100 trades on 3Y / 5Y), nikkei_tokyo_fix_dip and letf_big_day_close (both rejected).
 - 2026-10-20 02:30 · Built: the Book's allocation (direction 11 part 4): hierarchical risk parity with each one-bet cluster capped, in the risk book and control/sizing.yaml; the demo stays at equal swing until hrp wins out of sample.
 - 2026-10-19 23:10 · **Proven: xauusd_h4_donchian v8 (7 of 10).** Dead: strong_year_pdl_reclaim (rejected, excess -0.01 R on 3,979), supertrend v13's stop sweep (3 ATR stays), apex / concretum and their _wide (the strength gate didn't clear 10Y). Kept: gold breakout v4 (1.5R), keltner v13, index_orb v5, supertrend v13 on the demo.

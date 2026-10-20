@@ -1,4 +1,4 @@
-"""research/book.py: the book's daily R streams, its map and the marginal test (PLAN.md direction 11 parts 1-3)."""
+"""research/book.py: the book's daily R streams, its map, the marginal test and the exam (PLAN.md direction 11 parts 1-3, 5)."""
 import math
 import random
 from datetime import date, datetime, timezone
@@ -96,7 +96,7 @@ def test_write_once_a_day_and_only_when_changed(tmp_path, monkeypatch):
     now = datetime(2026, 10, 18, 3, tzinfo=timezone.utc)
     assert B.write(tmp_path, tmp_path, now) is True
     md = (tmp_path / B.MD).read_text(encoding="utf-8")
-    assert md.startswith("# BOOK · 2026-10-18 03:00 UTC · book v2") and "## bear 2022" in md and "| C1 | a@v1, b@v1 |" in md
+    assert md.startswith("# BOOK · 2026-10-18 03:00 UTC · book v3") and "## bear 2022" in md and "| C1 | a@v1, b@v1 |" in md
     assert B.read_daily(tmp_path)["a@v1"] == pytest.approx(s["a@v1"], abs=1e-4)
     rows = (tmp_path / B.CSV).read_text(encoding="utf-8").splitlines()
     assert rows[0] == ",".join(B.COLS) and any(r.startswith("10Y,cluster,C1,a@v1;b@v1,") for r in rows)
@@ -162,3 +162,55 @@ def test_the_report_ranks_the_marginal_test(tmp_path, monkeypatch):
     assert rows[0].endswith(",note,marginal")
     good = next(r for r in rows if r.startswith("10Y,member,good@v1,"))
     assert "pass; fdr" in good and float(good.rsplit(",", 1)[1]) >= 1.3
+
+
+def test_the_placebo_passes_an_edge_and_fails_noise_and_is_repeatable():
+    s = edges({"a@v1": 0.08, "b@v1": 0.08, "n1@v1": 0.0, "n2@v1": 0.0})
+    good = B.placebo([s["a@v1"], s["b@v1"]], draws=400)
+    assert good["ok"] and good["beat"] >= 0.95 and good["score"] > good["q95"] and good["p"] < 0.05
+    assert good["q95"] == pytest.approx(1.645, abs=0.35)                 # no edge: the null is about N(0, 1)
+    noise = B.placebo([s["n1@v1"], s["n2@v1"]], draws=400)
+    assert not noise["ok"] and noise["p"] > 0.05
+    assert B.placebo([s["a@v1"], s["b@v1"]], draws=400) == good          # the same seed, the same numbers
+    assert B.placebo([{D0: 0.0}]) is None and B.placebo([{D0: 1.0, D0 + 1: 1.0}]) is None
+
+
+def test_the_worst_drawdown_from_its_high_to_its_recovery():
+    s = {D0: 2.0, D0 + 1: -1.0, D0 + 2: 1.5, D0 + 3: -1.0, D0 + 4: -2.0, D0 + 7: -0.5, D0 + 9: 4.0, D0 + 10: -0.5}
+    w = B.worst_drawdown(s)
+    assert w["dd"] == pytest.approx(3.5 / sd_day(s))                     # 2.5 → -1.0 at day 7
+    assert (w["peak"], w["trough"], w["back"], w["days"]) == (D0 + 2, D0 + 7, D0 + 9, 7)
+    still = B.worst_drawdown({D0: 1.0, D0 + 1: -0.5, D0 + 3: -1.0})
+    assert still["back"] is None and still["days"] == 3                   # still under water: to the last day
+    assert B.worst_drawdown({D0: 1.0, D0 + 1: 2.0}) is None and B.worst_drawdown({}) is None
+
+
+def test_the_exam_of_both_books_at_equal_swing_and_hrp():
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "c@v1": 0.05})
+    bad = {d for d in weekdays() if B.to_date(d).year == 2018}
+    for n in s:                                                          # every member loses in 2018
+        s[n] = {d: (r - 0.4 if d in bad else r) for d, r in s[n].items()}
+    roles = {"a@v1": "demo", "b@v1": "candidate", "c@v1": "candidate"}
+    rows = {(e["book"], e["scheme"]): e for e in B.exam(sorted(s), roles, s)}
+    assert set(rows) == {("demo", "equal_swing"), ("wide", "equal_swing"), ("wide", "hrp")}   # hrp needs two
+    wide = rows["wide", "equal_swing"]
+    assert wide["members"] == sorted(s) and wide["placebo"]["draws"] == B.EXAM_DRAWS
+    assert wide["years"][2018] < -1
+    assert set(wide["years"]) == {*B.TREND_FELL, "all"} and wide["years"][2018] < wide["years"][2020]
+    assert sum(rows["wide", "hrp"]["weights"].values()) > 0 and wide["worst"]["days"] > 0
+
+
+def test_the_report_shows_the_exam_of_the_demo_and_the_wide_book(tmp_path, monkeypatch):
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "good@v1": 0.15})
+    roles = {"a@v1": "demo", "b@v1": "demo", "good@v1": "candidate"}
+    monkeypatch.setattr(B, "streams", lambda root, data: (sorted(s), roles, s, {n: 500 for n in s}))
+    assert B.write(tmp_path, tmp_path, datetime(2026, 10, 20, tzinfo=timezone.utc)) is True
+    md = (tmp_path / B.MD).read_text(encoding="utf-8")
+    exam = md.split("## The book's exam (10Y)")[1].split("\n## ")[0]
+    for bk in ("demo", "wide"):
+        part = exam.split(f"**The {bk} book**")[1].split("**The ")[0]
+        for line in ("- Placebo: equal_swing ", "; hrp ", "- Worst drawdown: equal_swing ", "- The years the trend fell: "):
+            assert line in part, (bk, line)
+        assert "**pass**" in part.split("- Placebo:")[1].split("\n")[0]
+    rows = (tmp_path / B.CSV).read_text(encoding="utf-8").splitlines()
+    assert any(r.startswith("10Y,exam,demo hrp,a@v1;b@v1,") and "placebo q95" in r and "2018 " in r for r in rows)
