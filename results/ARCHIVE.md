@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **bullion_horizon_confluence**: 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-20 · **xauusd_vwap_ema_regime** · 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -593,6 +593,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short_wide**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
+- strategy **gold_treasury_regime_momentum**: v1: 15 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -608,6 +609,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
+- **gold_treasury_regime_momentum**: 10Y done with 15 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-20)
 - **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
 - **index_tiny_gap_fade**: 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)

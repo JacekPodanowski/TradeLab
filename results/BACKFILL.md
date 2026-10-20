@@ -1,4 +1,4 @@
-# BACKFILL  2026-10-20 15:53 UTC
+# BACKFILL  2026-10-20 16:14 UTC
 cells 1752: done 1752
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
@@ -7,7 +7,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 |---|---|---|---|---|
 | bb_rsi_mean_reversion_h4@v1 | +4.6R 128tr (+0.04R/tr ±0.12) score +0.43 | +18.5R 371tr (+0.05R/tr ±0.07) score +0.97 | +20.3R 630tr (+0.03R/tr ±0.06) score +0.81 | +3.2R 1302tr (+0.00R/tr ±0.04) score +0.09 |
 | bb_rsi_mean_reversion_h4@v2 | +5.1R 128tr (+0.04R/tr ±0.12) score +0.47 | +20.4R 373tr (+0.05R/tr ±0.07) score +1.07 | +24.2R 633tr (+0.04R/tr ±0.06) score +0.97 | +16.6R 1319tr (+0.01R/tr ±0.04) score +0.48 |
-| bullion_horizon_confluence@v1 | -9.4R 248tr (-0.04R/tr ±0.10) score -0.61 | -41.2R 779tr (-0.05R/tr ±0.06) score -1.53 | -55.7R 1281tr (-0.04R/tr ±0.04) score -1.63 | -184.4R 2506tr (-0.07R/tr ±0.03) score -3.90 |
 | chandelier_exit_trend@v1 | +2.1R 19tr (+0.11R/tr ±0.56) score +0.32 n<100 | +13.8R 60tr (+0.23R/tr ±0.26) score +1.45 n<100 | +23.2R 97tr (+0.24R/tr ±0.21) score +1.87 n<100 | +17.5R 170tr (+0.10R/tr ±0.15) score +1.12 ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
@@ -33,6 +32,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_calendar_long@v1 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.8R 151tr (+0.08R/tr ±0.10) score +1.42 | +15.4R 254tr (+0.06R/tr ±0.07) score +1.34 | +29.5R 507tr (+0.06R/tr ±0.05) score +1.88 |
 | gold_friday_reversal@v1 | -4.3R 51tr (-0.08R/tr ±0.22) score -0.62 n<100 | +7.3R 153tr (+0.05R/tr ±0.17) score +0.47 | +6.7R 255tr (+0.03R/tr ±0.12) score +0.35 | +27.9R 510tr (+0.05R/tr ±0.08) score +1.11 |
 | gold_h4_donchian_2r@v1 | +19.0R 57tr (+0.33R/tr ±0.20) score +2.56 n<100 | +40.6R 154tr (+0.26R/tr ±0.13) score +3.42 | +25.5R 226tr (+0.11R/tr ±0.11) score +1.76 | +26.5R 405tr (+0.07R/tr ±0.08) score +1.34 |
+| gold_treasury_regime_momentum@v1 | +1.7R 4tr (+0.43R/tr ±0.99) score +0.76 n<100 | +5.5R 5tr (+1.10R/tr ±1.34) score +1.25 n<100 | +5.5R 5tr (+1.10R/tr ±1.34) score +1.25 n<100 | +1.2R 15tr (+0.08R/tr ±1.14) score +0.12 n<100 |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
 | golden_cross_h1_gold@v1 | +1.8R 18tr (+0.10R/tr ±0.35) score +0.48 n<100 | +9.4R 56tr (+0.17R/tr ±0.19) score +1.44 n<100 | +14.4R 88tr (+0.16R/tr ±0.15) score +1.75 n<100 | +6.0R 178tr (+0.03R/tr ±0.11) score +0.51 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |

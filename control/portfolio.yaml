@@ -69,6 +69,7 @@ families:
   m15_exhaustion_reversal_wide: {enabled: false}   # wider markets for m15_exhaustion_reversal@v1 (17 trades on 10Y; owner session, 2026-10-18)
   ftse_rebalance_auction_short_wide: {enabled: false}   # wider markets for ftse_rebalance_auction_short@v1 (40 trades on 10Y, 4 events a year; owner session, 2026-10-18)
   ict_nas_prebos_retest: {enabled: false}   # harvested tv-nas100-us500-h1-h4-published-rules-b#1 2026-10-20
+  gold_treasury_regime_momentum: {enabled: false}   # harvested quantconnect-d1-trend-and-carry-rules-after-costs#1 2026-10-20
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

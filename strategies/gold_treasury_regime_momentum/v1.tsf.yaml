@@ -1,0 +1,95 @@
+# Harvested from quantconnect-d1-trend-and-carry-rules-after-costs#1 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_treasury_regime_momentum
+  version: 1
+  name: Gold-Treasury joint 12-month momentum regime filter
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Monthly regime strategy from Dujava & Vojtko, "Cross-Asset Price-Based Regimes
+    for Gold" (Quantpedia, 4 Jan 2026; SSRN 6042135). At each month start, compute the trailing 12-month return of gold and
+    of long US Treasuries; if and only if both are strictly positive (joint State 1), hold 100% long gold until the next month-start
+    check; otherwise flat. States gold/IEF: +/+, +/-, -/+, -/-; only the jointly positive state has robust positive forward
+    gold returns over 1969-2025 monthly; the -/- state is worst. IEF is not on our symbol list: the Treasury leg is proxied
+    by short USDJPY momentum (roc(USDJPY,12m) < 0 = falling US-Japan yield differential = falling US yields = rising bond
+    prices). This is an adaptation, not the source''s instrument. Source: https://quantpedia.com/cross-asset-price-based-regimes-for-gold/
+    . Replication (net of costs, from 1970): Allocate Smartly, 20 Jan 2026, in-regime 77/405 months. Revisits the failed bare
+    tsmom_12m line: this is a cross-asset joint-state gate, long-only gold, monthly, not a bare sign.
+
+    '
+  tags:
+  - trend
+  - momentum
+  - regime
+  - gold
+  - monthly
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: quantconnect-d1-trend-and-carry-rules-after-costs#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 1825d
+params:
+  roc_len: 1512
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  roc_g:
+    fn: roc
+    length: $roc_len
+  roc_u:
+    fn: roc
+    length: $roc_len
+    symbol: USDJPY
+open:
+  long:
+    trigger: month_of_year() != month_of_year()[1] and roc_g > 0 and roc_u < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: month_of_year() != month_of_year()[1] and (roc_g <= 0 or roc_u >= 0)
+evolution:
+  tune:
+    roc_len:
+      role: entry
+      choices:
+      - 1260
+      - 1512
+      - 1764
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default
