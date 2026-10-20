@@ -4,15 +4,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-20 01:13, 7c362c5)
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - nikkei_tokyo_fix_dip: rejected (no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.04R after costs on 2572)
-  - letf_big_day_close: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 323)
-- job answers: 3 new → results/jobs/<name>.md: auto-regime-tokyo_fix_gotobi-v5, crypto-breaks-year-strength, law-fear-trend-regime
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323
-  - 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572
-- nothing new: backfill, evolver searches, imports, version switches, strategies from formations
+## Executor: since its last run (2026-10-20 07:17, 8c701c9)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (77 in all) → results/BACKFILL.md, results/jobs/
