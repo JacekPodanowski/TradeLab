@@ -615,7 +615,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xauusd_cme_reopen_drift**: 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **xauusd_h1_trend_follow_or**: 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
-- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18, iterating)
+- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - **cta_month_turn_strong_year_wide**: inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000
