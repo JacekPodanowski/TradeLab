@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `crypto-btc-eth-h4-d1-published-trend-rules` since 2026-10-20T16:38:05Z
+**Agent:** running `crypto-btc-eth-h4-d1-published-trend-rules-b` since 2026-10-20T17:02:21Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -11,7 +11,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `tv-nas100-us500-h1-h4-published-rules-b` | result in research/inbox/free/tv-nas100-us500-h1-h4-published-rules-b.md (2026-10-20) · 29 searches of about 10 |
 | `ctrader-cbots-gold-fx-h1-h4-scan-b` | result in research/inbox/free/ctrader-cbots-gold-fx-h1-h4-scan-b.md (2026-10-20) · 15 searches of about 10 |
 | `quantconnect-d1-trend-and-carry-rules-after-costs-b` | result in research/inbox/free/quantconnect-d1-trend-and-carry-rules-after-costs-b.md (2026-10-20) · 61 searches of about 10 |
-| `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
+| `crypto-btc-eth-h4-d1-published-trend-rules-b` | running |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `explore-20261018-2131` | queued |
@@ -26,6 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-20 | `strategies/crypto_donchian_sma_trail_h4/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#2 | testing |
+| 2026-10-20 | `strategies/crypto_multi_lookback_trend/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#1 | testing |
 | 2026-10-20 | `strategies/gold_btc_dual_mom/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs-b#1 | testing |
 | 2026-10-20 | `strategies/gold_treasury_regime_momentum/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs#1 | testing |
 | 2026-10-20 | `bullion_horizon_confluence` | ctrader-cbots-gold-fx-h1-h4-scan-b#1 | archived: 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on  |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `xtiusd_pre_eia_drift` | explore-20261017-0128#4 | archived: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0 |
 | 2026-10-17 | `xtiusd_intraday_momentum` | explore-20261017-0128#3 | archived: 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0 |
 | 2026-10-17 | `xngusd_intraday_dual_tod` | explore-20261017-0128#2 | archived: 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0 |
-| 2026-10-17 | `eia_ng_storage_short` | explore-20261017-0128#1 | archived: 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0 |
-| 2026-10-17 | `strategies/xtiusd_tue_thu_range_dip/v1.tsf.yaml` | explore-20261017-0111#1 | archived |

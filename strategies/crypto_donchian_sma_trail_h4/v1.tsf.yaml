@@ -1,0 +1,112 @@
+# Harvested from crypto-btc-eth-h4-d1-published-trend-rules#2 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_donchian_sma_trail_h4
+  version: 1
+  name: Crypto Donchian breakout with SMA200 slope and ATR trail (FXEA engine)
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long on a close above the prior N-bar Donchian high plus BreakMargin x
+    ATR(14), only when SMA(200) is rising (close of current bar above SMA(200) 14 bars ago); short symmetrically on the falling
+    slope. Exit by an ATR(14) x trail trailing stop from bar one, no fixed target. Source: fxea365.com ETHEREUM EA and BITCOIN
+    COMET EA pages (parameter tables "follow the EA source"). Evidence: ETHUSD H4 2019-01-2026-06 Dukascopy real ticks, 154
+    trades, PF 2.83, win rate 38.3%, equity maxDD 17.1%, Sharpe 2.72, costs unknown (MT5 tester); BTCUSD H4 2018-2025 every-tick,
+    775 trades across four bundled engines, PF 1.72 (first half 2.24 / second half 1.57), equity maxDD 31.2%. Vendor backtest,
+    forward test in progress, not independently replicated.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-btc-eth-h4-d1-published-trend-rules#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  sl_atr: 6.0
+  channel: 15
+  break_margin: 0.5
+  trail_atr: 6.0
+  atr_len: 14
+  sma_len: 200
+  slope_bars: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  dc:
+    fn: donchian
+    length: $channel
+  sma:
+    fn: sma
+    length: $sma_len
+open:
+  long:
+    trigger: close > dc.upper[1] + $break_margin * atr and sma > sma[14]
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1] - $break_margin * atr and sma < sma[14]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    channel:
+      role: entry
+      choices:
+      - 15
+      - 20
+      - 23
+    break_margin:
+      role: entry
+      min: 0.5
+      max: 1.5
+      step: 0.1
+    trail_atr:
+      role: exit
+      choices:
+      - 2.75
+      - 3.0
+      - 6.0
+  constraints:
+  - trail_atr >= break_margin
+risk:
+  size: default
