@@ -1,0 +1,4 @@
+kind: logs
+service: harvester
+lines: 200
+note: "Keeper: harvester topics failing; check for free-limit or timeout"
