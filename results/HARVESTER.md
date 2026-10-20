@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `tv-nas100-us500-h1-h4-published-rules` since 2026-10-20T14:40:28Z
+**Agent:** running `ctrader-cbots-gold-fx-h1-h4-scan-b` since 2026-10-20T15:27:44Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `tv-nas100-us500-h1-h4-published-rules-b` | queued |
-| `ctrader-cbots-gold-fx-h1-h4-scan-b` | queued |
+| `tv-nas100-us500-h1-h4-published-rules-b` | result in research/inbox/free/tv-nas100-us500-h1-h4-published-rules-b.md (2026-10-20) · 29 searches of about 10 |
+| `ctrader-cbots-gold-fx-h1-h4-scan-b` | running |
 | `quantconnect-d1-trend-and-carry-rules-after-costs-b` | queued |
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
@@ -26,6 +26,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-20 | `strategies/eurusd_h1_safe_bot/v1.tsf.yaml` | ctrader-cbots-gold-fx-h1-h4-scan#1 | testing |
+| 2026-10-20 | `nasdaq100_peak_hours` | tv-nas100-us500-h1-h4-published-rules-b#2 | archived: 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on |
+| 2026-10-20 | `strategies/ict_nas_prebos_retest/v1.tsf.yaml` | tv-nas100-us500-h1-h4-published-rules-b#1 | testing |
+| 2026-10-20 | `chande_kroll_trend` | tv-nas100-us500-h1-h4-published-rules#2 | archived: 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2 |
+| 2026-10-20 | `elder_ray_bull_bear` | tv-nas100-us500-h1-h4-published-rules#1 | archived: 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0 |
 | 2026-10-18 | `xagusd_h1_ema_cross_wide` | slow-fx-carry-trend-gold-swing-rules#2 | archived: 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0 |
 | 2026-10-17 | `silver_r12_last_half_hour_momentum` |  | archived: rejected; 2,450 events; excess +0.00 R; as a trade -0.47R after costs on 2,434 |
 | 2026-10-17 | `gold_r5_last_half_hour_momentum` |  | archived: rejected; 2,497 events; excess +0.02 R; as a trade -0.09R after costs on 2,496 |
@@ -41,8 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `gold_reversion_m1_costgate` | explore-20261016-2314#1 | archived: 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0 |
 | 2026-10-16 | `session_extreme_depth_fade` |  | archived: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459 |
 | 2026-10-16 | `strategies/index_tiny_gap_fade/v1.tsf.yaml` | explore-20261016-0321#1 | testing |
-| 2026-10-16 | `expiry_overnight_long` | explore-20261016-0234#2 | archived: 5Y -0.15R/tr ±0.12 on 118: loses now, the interval is below 0 |
-| 2026-10-16 | `index_expiry_morning_reversion` |  | archived: superseded by index_expiry_morning_reversion_wide (the same claim on more data:  |
-| 2026-10-16 | `fvg_midpoint_reaction` |  | archived: rejected; 102,382 events; excess +0.01 R; as a trade -0.34R after costs on 174,9 |
-| 2026-10-16 | `strategies/ftse_rebalance_auction_short/v1.tsf.yaml` | explore-20261016-0211#1 | testing |
-| 2026-10-16 | `xauusd_swing_level_hold` |  | archived: rejected; 49,203 events; excess -0.01 R; as a trade -0.59R after costs on 59,235 |

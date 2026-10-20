@@ -1,0 +1,93 @@
+# Harvested from tv-nas100-us500-h1-h4-published-rules#1 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: elder_ray_bull_bear
+  version: 1
+  name: Elder Ray Bull/Bear Power trend
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Elder Ray (Alexander Elder) trend rules as published by PineScriptForge
+    for NQ/ES on 1H and 4H. Bull Power = high - EMA13, Bear Power = low - EMA13. Long: EMA13 rising, Bear Power negative but
+    increasing. Short: EMA13 falling, Bull Power positive but decreasing. Exit at the 13-EMA trail: long exits when close
+    < EMA13, short when close > EMA13 (the source''s "divergence" exit is undefined; the EMA trail is the only well-defined
+    exit it gives). The engine requires a fixed stop the source does not have: sl_atr is a wide safety net behind the EMA
+    trail.
+
+    '
+  tags:
+  - trend
+  - elder_ray
+  - ema
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-nas100-us500-h1-h4-published-rules#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 5d
+params:
+  ema_len: 13
+  sl_atr: 6.0
+indicators:
+  ema13:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: rising(ema13, 1) and low - ema13 < 0 and low - ema13 > low[1] - ema13[1]
+    order:
+      type: market
+  short:
+    trigger: falling(ema13, 1) and high - ema13 > 0 and high - ema13 < high[1] - ema13[1]
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < ema13
+    short: close > ema13
+  time_exit_bars: 120
+evolution:
+  tune:
+    ema_len:
+      role: entry
+      choices:
+      - 8
+      - 13
+      - 21
+      - 34
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 9.0
+      step: 1.0
+risk:
+  size: default

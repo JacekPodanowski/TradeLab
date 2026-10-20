@@ -1,0 +1,149 @@
+# Harvested from ctrader-cbots-gold-fx-h1-h4-scan#1 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_h1_safe_bot
+  version: 1
+  name: EURUSD H1 Safe Bot — EMA21/55 trend with SMA200 filter and RSI21
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. H1 trend-following cBot from the cTrader Store. Trend filter: price on the correct
+    side of the SMA(200). Entry: EMA(21) / EMA(55) relationship/switch in the direction of the filter, with an RSI(21) momentum
+    check (long when RSI > 50, short when RSI < 50). One position at a time. Fixed management in pips: stop-loss 21 pips,
+    take-profit 83 pips, break-even at 15 pips, trailing 34 pips. Risk 0.5% per trade, maximum lot 1.5. The vendor''s own
+    backtest is EURUSD H1, 2020-01-01 to 2024-12-31, 10,000 starting balance, 150 trades, PF 2.01, 58.67% win rate, 3.31%
+    balance DD, costs included (commission -244.82, swap -27.59). NOTE: the exact EMA21/55 trigger is not spelled out on the
+    page; the standard reading coded here is a cross of EMA21 above/below EMA55 with the SMA200 filter and the RSI21 side.
+    Source: https://ctrader.com/products/5849
+
+    '
+  tags:
+  - trend
+  - intraday
+  - ema
+  - rsi
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ctrader-cbots-gold-fx-h1-h4-scan#1
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  ema_fast: 21
+  ema_slow: 55
+  sma_trend: 200
+  rsi_len: 21
+  rsi_mid: 50
+  sl_pips: 21
+  tp_pips: 83
+  be_pips: 15
+  trail_pips: 34
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  sma200:
+    fn: sma
+    length: $sma_trend
+  rsi:
+    fn: rsi
+    length: $rsi_len
+filters: []
+open:
+  long:
+    trigger: ema_fast > ema_slow and close > sma200 and rsi > $rsi_mid
+    order:
+      type: market
+  short:
+    trigger: ema_fast < ema_slow and close < sma200 and rsi < $rsi_mid
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  break_even:
+    pips: $be_pips
+  trailing:
+    type: pips
+    mult: $trail_pips
+    activate_r: 0.0
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 9
+      - 21
+      - 34
+      - 50
+    ema_slow:
+      role: entry
+      choices:
+      - 50
+      - 55
+      - 89
+      - 100
+    rsi_len:
+      role: filter
+      choices:
+      - 14
+      - 21
+    rsi_mid:
+      role: filter
+      min: 45
+      max: 55
+      step: 5
+    sl_pips:
+      role: stop
+      min: 15
+      max: 30
+      step: 3
+    tp_pips:
+      role: exit
+      min: 60
+      max: 100
+      step: 10
+    be_pips:
+      role: exit
+      min: 8
+      max: 25
+      step: 5
+    trail_pips:
+      role: exit
+      min: 20
+      max: 50
+      step: 5
+  constraints:
+  - tp_pips >= sl_pips
+  - ema_fast < ema_slow
+risk:
+  size: default

@@ -1,0 +1,111 @@
+# Harvested from tv-nas100-us500-h1-h4-published-rules#2 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: chande_kroll_trend
+  version: 1
+  name: Chande Kroll Stop trend (long-only)
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Chande Kroll trend rule from the open-source TradingView script by PineIndicators
+    (GoHLj2XP), tested there on SPX H1. Long when close crosses above the low stop (lowest low of stop_len bars + atr_mult
+    x ATR(atr_len)) while close is above SMA(sma_len); exit when close falls below the high stop (highest high of stop_len
+    bars - atr_mult x ATR(atr_len)). Long only, no fixed target: the opposite ATR-buffered channel stop is the exit. The engine
+    requires a fixed stop the source does not have: sl_atr (10 ATR) is a wide safety net behind the channel exit; the source''s
+    risk_mult 5 only sizes positions, which our risk engine does itself.
+
+    '
+  tags:
+  - trend
+  - channel
+  - chande_kroll
+  - atr_stop
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-nas100-us500-h1-h4-published-rules#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 10d
+params:
+  stop_len: 21
+  atr_len: 10
+  atr_mult: 3.0
+  sma_len: 21
+  sl_atr: 10.0
+indicators:
+  dc:
+    fn: donchian
+    length: $stop_len
+  atr_st:
+    fn: atr
+    length: $atr_len
+  sma21:
+    fn: sma
+    length: $sma_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(close, dc.lower + $atr_mult * atr_st) and close > sma21
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < dc.upper - $atr_mult * atr_st
+evolution:
+  tune:
+    stop_len:
+      role: entry
+      choices:
+      - 10
+      - 21
+      - 55
+    atr_mult:
+      role: stop
+      min: 1.5
+      max: 5.0
+      step: 0.5
+    sma_len:
+      role: filter
+      choices:
+      - 10
+      - 21
+      - 50
+    atr_len:
+      role: exit
+      choices:
+      - 5
+      - 10
+      - 14
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 15.0
+      step: 1.0
+risk:
+  size: default

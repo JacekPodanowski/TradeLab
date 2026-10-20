@@ -1,0 +1,135 @@
+# Harvested from tv-nas100-us500-h1-h4-published-rules-b#2 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nasdaq100_peak_hours
+  version: 1
+  name: NASDAQ 100 Peak Hours (NY open window, EMA/RSI/VWAP/ATR)
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Source by syncsd117 trades only the first two hours of the US cash session, 09:30-11:30
+    GMT-5 (= America/New_York), i.e. the NASDAQ peak-activity window. Entry: EMA9/EMA21 alignment + RSI(14) momentum + price
+    on the correct side of VWAP, gated by an ATR(14) volatility filter that only allows trades when volatility favors the
+    setup. Exit: ATR(14) dynamic/trailing stop, a predefined time exit, and a trend-reversal exit. The source states a backtest
+    with a sample of more than 100 trades, including slippage and commission, and advises risking no more than 5-10% of equity
+    per trade. The exact TIME timeframe is not stated on the page; the engine has no VWAP-anchored-to-session-close nuance
+    beyond `vwap.value`, so VWAP is used as an intraday mean. Source: syncsd117, "NASDAQ 100 Peak Hours Strategy", https://www.tradingview.com/script/6MS9wMJ9-NASDAQ-100-Peak-Hours-Strategy/
+
+    '
+  tags:
+  - session
+  - trend
+  - momentum
+  - open-window
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tv-nas100-us500-h1-h4-published-rules-b#2
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '11:30'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  ema_fast: 9
+  ema_slow: 21
+  rsi_len: 14
+  rsi_mid: 50
+  atr_len: 14
+  atr_vol_min: 1.0
+  sl_atr: 2.0
+  trail_atr: 2.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: $atr_len
+  vwap:
+    fn: vwap
+filters:
+- name: vol_ok
+  when: atr > $atr_vol_min
+open:
+  long:
+    trigger: ema_fast > ema_slow and rsi > $rsi_mid and close > vwap.value
+    order:
+      type: market
+  short:
+    trigger: ema_fast < ema_slow and rsi < $rsi_mid and close < vwap.value
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 1.0
+  exit_when: ema_fast < ema_slow
+  time_exit_bars: 12
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    trail_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    atr_vol_min:
+      role: filter
+      min: 0.5
+      max: 1.5
+      step: 0.25
+    rsi_mid:
+      role: filter
+      choices:
+      - 45
+      - 50
+      - 55
+    ema_fast:
+      role: entry
+      choices:
+      - 5
+      - 9
+      - 13
+    ema_slow:
+      role: entry
+      choices:
+      - 21
+      - 34
+      - 50
+  constraints:
+  - ema_fast < ema_slow
+risk:
+  size: default
