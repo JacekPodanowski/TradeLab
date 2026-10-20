@@ -212,7 +212,7 @@ Keeper's). Seen one undone → one line in PLAN.md → For the Executor.
    and what it showed, the decisions, tonight's bets and budget, what waits for whom>`.
 3. **The review: `research/review.md`**, overwritten, the shape in EXECUTOR.md (End of every run 2) with `by: Inventor`.
 4. **Commit and push to `main`**: one commit, `inventor: <the plan in a few words> (<UTC date> <hh>:07)`; docs and
-   PLAN.md need no tests (CLAUDE.md, Rules of work 10). Run `tradelab todo check` before the commit; fix what it names. A rejected push → `git pull --rebase origin main`, push again.
+   PLAN.md need no tests (CLAUDE.md, Rules of work 10). Run `tradelab check` before the commit; fix what it names. A rejected push → `git pull --rebase origin main`, push again.
 5. **The owner's phone (PushNotification) only when really needed** (owner, 2026-10-12): a **new big idea** the owner
    must steer or approve, or **really good news**: a really good strategy newly proven (the bar above), or the proven
    count reaching a milestone (5 of 10, 10 of 10). If the owner would lose nothing by reading it tomorrow, it does not

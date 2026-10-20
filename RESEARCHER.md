@@ -147,7 +147,7 @@ questions; the Developer builds its code, the Executor applies its verdicts.** E
    regime in a few words; laws added, changed, tested>`.
 2. `tradelab knowledge check` must list your rules without MISSING and none of yours left to move; tests only if you changed code (you
    normally don't).
-3. Run `tradelab todo check` before the commit; fix what it names. Commit only your own files by name (`researcher: <date> edition, <what changed>`), pull, push to `main`.
+3. Run `tradelab check` before the commit; fix what it names. Commit only your own files by name (`researcher: <date> edition, <what changed>`), pull, push to `main`.
 
 **You may write:** knowledge/compendium.md; knowledge/history/ (the past states); your rules (`**Owner:** Researcher`)
 in knowledge/under_test.md, and moving them to worked.md or failed.md by the table; new formations/ and control/jobs/

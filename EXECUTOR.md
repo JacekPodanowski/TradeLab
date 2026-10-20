@@ -471,7 +471,7 @@ newest first: `- <date and UTC time> · <1–3 short sentences: the decisions yo
    (vague rules). Next run reads their verdicts.
    ```
 3. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab validate` for strategy files.
-   Run `tradelab todo check` before the commit; fix what it names.
+   Run `tradelab check` before the commit; fix what it names.
    **Commit and push to `main`**: one commit per run, `executor: <what> (<UTC date> <hh>:07)`. A test that
    fails: fix it or leave that change out, and say so.
 4. The run note in `research/journal/<date>.md`: what you verified, what you couldn't, what's still open.

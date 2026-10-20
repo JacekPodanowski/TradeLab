@@ -1320,6 +1320,13 @@ def _todo(args) -> int:
     return todocheck.main(repo_root())
 
 
+def _check(args) -> int:
+    """`tradelab check` (check.py): TODO.md's shape, PLAN.md's limits, stale WORKING slots, the Day plan's built files."""
+    from . import check
+    from .paths import repo_root
+    return check.main(repo_root())
+
+
 def _plan(args) -> int:
     """`tradelab plan status` (planstatus.py): the Day plan's files built and answered, exit 0 parsed, 2 not."""
     from . import planstatus
@@ -1375,6 +1382,9 @@ def build_parser() -> argparse.ArgumentParser:
     pt = sub.add_parser("todo", help="TODO.md's shape: sections once and in order, no task id twice, slot headings, "
                                      "History at most 10 lines newest first").add_subparsers(dest="action", required=True)
     pt.add_parser("check", help="list each problem (exit 0 clean, 2 a problem)").set_defaults(fn=_todo)
+
+    sub.add_parser("check", help="the check before every commit: TODO.md's shape, PLAN.md's limits, stale WORKING slots, "
+                   "the Day plan's built files (exit 0 all pass, 2 any fail)").set_defaults(fn=_check)
 
     pp = sub.add_parser("plan", help="PLAN.md's Day plan: each bet's files built and answered, Sent against git"
                         ).add_subparsers(dest="action", required=True)

@@ -95,16 +95,6 @@ Opus. Small. The nightly run was red on 2026-10-18 (28d9a974) and 2026-10-19 (c7
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
 
-#### One check every routine runs before its commit (T-182)
-Sonnet. Medium. Do it after T-181 in this slot. Owner approved (2026-10-18; it extends I-027, whose line T-176 adds to the role files). Build `tradelab check` (src/tradelab/check.py, the command in cli.py) that runs, and prints pass / fail lines for:
-1. TODO.md's shape: call the existing `todocheck` (src/tradelab/todocheck.py) and pass its findings through.
-2. PLAN.md's limits: at most 200 lines without the Day plan; the Day plan at most 45 lines; every handoff in For the Inventor / For the Executor / For the Developer at most 3 lines (a bullet and its continuation lines).
-3. Stale locks: a TODO.md slot heading `· WORKING` whose last commit touching that heading (git blame on the line) is older than 6 hours → fail, naming the slot.
-4. The Day plan names a file a `build now` line says was built (its bet log says `built`) but the file doesn't exist (reuse T-181's parser).
-Exit 0 all pass, 2 any fail. Then change the role files' end-of-run line from `tradelab todo check` (T-176) to `tradelab check` (INVENTOR.md, DEVELOPER.md, EXECUTOR.md, KEEPER.md, RESEARCHER.md); if T-176 has not run yet, add the `tradelab check` line yourself and delete T-176 with a History line. `tradelab doctor`'s TODO line may call the same check.
-Passing: tests in tests/unit/test_check.py (each check's pass and fail on tmp files, the 6-hour lock with a fake clock); `python scripts/test_changed.py` clean.
-**Files:** src/tradelab/check.py, src/tradelab/cli.py, tests/unit/test_check.py, the five role files. **Docs:** docs/COMMANDS.md, CLAUDE.md (Commands you use most; Code map).
-
 ### Opus 2
 
 `You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -184,6 +174,7 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 
 ## History
 
+2026-10-20 · One check every routine runs before its commit (T-182) (Executor, Sonnet 5.5) · MEDIUM · DONE · src/tradelab/check.py + `tradelab check`: TODO.md's shape, PLAN.md's limits (200 / 45 / 3 lines), no slot WORKING over 6 h (git blame), the Day plan's built files exist; the five role files now say `tradelab check`; tests/unit/test_check.py (5); COMMANDS.md, CLAUDE.md Code map.
 2026-10-20 · Check the nightly test run's TESTS.md (T-171) · SMALL · DONE · written 03:00 UTC (9314e125); 2 red tests, both named in T-188 (Opus 1)
 2026-10-20 · Check the Book's marginal test on the Lab (T-189) · SMALL · DONE · book v2 with the marginal section, 25 members ranked; 0 of 18 candidates raise the demo book; no book: warning in the research log (Keeper (Haiku 5.5))
 2026-10-20 · Check the risk book's HRP weights and the sizing on the Lab (T-190) · SMALL · DONE · risk v3 with the hrp row and the demo weights table; the demo verdict equal_swing = sizing.yaml v4 equal_swing, enabled; no risk: or sizing: warning
@@ -193,4 +184,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-19 · Give the Researcher its own section in SINCE.md (T-180) (Executor, Sonnet 5.5) · SMALL · DONE · since.py: a third section `## Researcher` (baseline the `researcher:` commit): each test named by a rule with `**Owner:** Researcher` that answered since, one line with the file to open, then the rules whose every test has answered; the fallback baseline now reads `- Agent (Model) ·` lines; tests/unit/test_since.py; RESEARCHER.md, AI_TEAM.md
 2026-10-19 · The Book's marginal test (direction 11 part 3) (Developer, Opus 5.5) · MEDIUM · DONE · `decide.book_marginal` (evidence/methods/book.py): the book with and without a member at equal swing, paired daily gain ≥ 1.3 se on ≥ 100 trades; research/book.py ranks each candidate against the demo book and each demo member leave-one-out, BH at q 0.10 over the batch → BOOK.md section and members column, book.csv `marginal`; 4 new tests; Keeper check T-189
 2026-10-19 · Judge the Trader and cron lines at the snapshot's time (T-187) · SMALL · DONE · the doctor measured both against its own clock, so a VPS.md written every 15 min failed at the end of its cycle; now measured at the snapshot's time (Keeper, Haiku 5.5)
-2026-10-19 · Refuse a strategy version that already exists on main (T-183) (Executor, Sonnet 5.5) · SMALL · DONE · validate.py `E_VERSION_TAKEN` (a new vN file whose family + version origin/main holds; says take v<highest+1>), draftcheck refuses a formation or job path already on main; tests/unit/test_validate_version_taken.py.

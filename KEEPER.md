@@ -146,7 +146,7 @@ newest first: `- <date and UTC time> · ok` when the Lab is healthy and nothing 
    line: set it to `ok` or `broken: <what>` when that changed.
 3. **The run note** in `research/journal/<UTC date>.md`, starting `Keeper (Haiku 5.5)`: what you checked, fixed,
    asked, and left (≤ 10 lines).
-4. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab todo check` (fix what it names). **Commit and push to `main`**: one commit,
+4. Run the tests of what you changed (CLAUDE.md, Rules of work 10) and `tradelab check` (fix what it names). **Commit and push to `main`**: one commit,
    `keeper: <what> (<UTC date> <hh>:07)`; a rejected push → `git pull --rebase origin main`, push again; a network
    error → retry 4 times (2, 4, 8, 16 s).
 
