@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `news-20261020` since 2026-10-20T14:22:50Z
+**Agent:** running `tv-nas100-us500-h1-h4-published-rules` since 2026-10-20T14:40:28Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
