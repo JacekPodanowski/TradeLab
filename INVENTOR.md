@@ -126,7 +126,7 @@ sources`). Don't touch a TODO.md slot marked `· WORKING`. The Lab's health is t
 ### 1 · Read the day (only what changed)
 
 1. **results/SINCE.md → Inventor**: what the Lab produced since your last commit and the decisions left for you.
-2. **PLAN.md → Day plan**: the Executor's log under each bet (what it built, what came back, which rule it applied),
+2. **PLAN.md → Day plan** (`tradelab plan status` shows each bet's files built and answered): the Executor's log under each bet (what it built, what came back, which rule it applied),
    its `Sent:` count, and **PLAN.md → For the Inventor** (what the Executor handed back: answers the rules didn't
    foresee, tools that look wrong, questions about working strategies; and **the Researcher's proven laws**, `(Researcher)`
    lines: laws it tested and proved that could trade or filter our strategies).

@@ -1,0 +1,13 @@
+# Inventor 2026-10-20 (day plan bet 2; built by the Executor). The strength law (K-trends-011) paid on keltner, supertrend and gold. Does it make the coins' daily breaks pay?
+# Crypto moves > 10% every year, so only the move in units of the yearly vol means anything (0.5 or 1.0 of it).
+# A gate with >= 100 trades on 3Y, 5Y and 10Y and a score above the base on 5Y and 10Y -> a v2 with that gate as an entry filter.
+job: filter
+question: "Does a strong crypto year (12-month move > 0.5 or 1.0 of the yearly vol) make the coins' daily breaks pay?"
+strategies: [xrp_d1_bb_breakout_wide@v1, crypto_donchian_trend@v2]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  yfs_m12: {fn: roc, length: 252, tf: D1}
+  yfs_atr: {fn: atr, length: 63, tf: D1}
+filters:
+  strong05: {long: "yfs_m12 * close > 0.5 * 1587 * yfs_atr", short: "yfs_m12 * close < -0.5 * 1587 * yfs_atr"}
+  strong10: {long: "yfs_m12 * close > 1.0 * 1587 * yfs_atr", short: "yfs_m12 * close < -1.0 * 1587 * yfs_atr"}

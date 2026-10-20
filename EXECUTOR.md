@@ -125,7 +125,7 @@ work, right after the start, every run:
    `lineage.evidence.why`), `tradelab validate` clean, `{enabled: false}  # under test` in control/portfolio.yaml.
    Nothing to change in the idea; the plan is the spec. A file the validator refuses for a reason you can fix in the
    spec's spirit (a key name, a missing field) → fix it; a refusal that changes the idea → For the Inventor.
-2. **Read what came back** for every bet (results/SINCE.md, results/BACKFILL.md, results/data/backtests.csv,
+2. **Read what came back** for every bet (`tradelab plan status` first: each bet's files, built and answered) (results/SINCE.md, results/BACKFILL.md, results/data/backtests.csv,
    results/jobs/, results/formations/): numbers from the analyzer only, ≥ 100 trades to conclude.
 3. **Apply the plan's decision rule** to each answer: build the next step it names (step 1), or mark the bet dead with
    its numbers. A dead bet or a failed version: one line in knowledge/failed.md when the plan says so.

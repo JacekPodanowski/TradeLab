@@ -14,6 +14,13 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Executor writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### tokyo_fix_gotobi v5 over v1 · 2026-10-20
+- **What changed:** params.stop_pips: 20 → 30
+- **Before → after (R a trade, after costs):** 3Y +0.179 ±0.051 → +0.130 ±0.034; 5Y +0.166 ±0.036 → +0.116 ±0.024; 10Y +0.078 ±0.023 → +0.059 ±0.015 on 1,629 trades (R is in units of the stop, so a wider stop shows fewer R a trade). Direction placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +66.4R, 10Y +40.5R. The timing placebo is empty by design (p 1.000: the calendar and the fix time are the timing, v5 trades the same 1,629 moments as the anytime entry).
+- **The rule's numbers (swing score, T-120):** 3Y score 3.33→3.63, 5Y score 4.41→4.60, 10Y score 3.35→3.79 (the 10Y paired gain was not read here: the daily series stay on the VPS)
+- **Why it worked:** a 20-pip stop sat inside the noise of the fix's first minutes (the stop sweep, results/jobs/tokyo-fix-stop-sweep.md: 10Y +0.116 at 10 pips to +0.067 at 25, the stop catching spikes the price then reversed); 30 pips is still well under the 25-minute range, so the loser stays a loser but fewer winners are stopped, and the daily swing falls more than the total. **Lesson:** the edge is the first minutes of a flow trade; give it room to breathe before tuning anything else (the stop sweep ends here: wider stops add fewer trades' worth). Pinned by the Executor on the demo, 2026-10-20 (day plan bet 1), after the Lab had left it waiting since 10-16 on the empty timing test.
+- **Built by:** lab; pinned by the Executor, 2026-10-20.
+
 #### xauusd_h4_donchian v8 over v6 · 2026-10-19
 - **What changed:** params.target_r: 2.0 → 1.5
 - **Before → after (R a trade, after costs):** 3Y +0.51 ±0.24 → +0.51 ±0.19; 5Y +0.40 ±0.21 → +0.51 ±0.18; 10Y +0.19 ±0.16 on 215 trades → +0.34 ±0.15 on 189 (10Y total +41.8R → +64.7R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +58.2R, 10Y +62.7R.
@@ -97,6 +104,14 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Tested by:** strategy tokyo_fix_gotobi (results/BACKFILL.md; results/jobs/auto-placebo-tokyo_fix_gotobi-v1.md, auto-stress-…).
 **Result (strategy tokyo_fix_gotobi, 2026-10-16):** v1 1Y +0.259 ±0.090R/tr, 162 trades; 3Y +0.179 ±0.051R/tr, 492 trades; 5Y +0.166 ±0.036R/tr, 813 trades; 10Y +0.078 ±0.023R/tr, 1629 trades · v2 1Y +0.098 ±0.080R/tr, 213 trades; 3Y +0.132 ±0.045R/tr, 639 trades; 5Y +0.140 ±0.033R/tr, 1071 trades; 10Y +0.137 ±0.105R/tr, 2139 trades · v3 1Y +0.262 ±0.084R/tr, 174 trades; 3Y +0.177 ±0.048R/tr, 531 trades; 5Y +0.159 ±0.035R/tr, 873 trades; 10Y +0.077 ±0.022R/tr, 1755 trades · v4 1Y +0.127 ±0.090R/tr, 162 trades; 3Y +0.137 ±0.058R/tr, 492 trades; 5Y +0.127 ±0.042R/tr, 813 trades; 10Y +0.066 ±0.027R/tr, 1629 trades · v5 1Y +0.178 ±0.060R/tr, 162 trades; 3Y +0.130 ±0.034R/tr, 492 trades; 5Y +0.116 ±0.024R/tr, 813 trades; 10Y +0.059 ±0.015R/tr, 1629 trades → results/BACKFILL.md
 **Result (strategy tokyo_fix_gotobi v1, 2026-10-15, Manager):** 3Y +0.26 ±0.09R/tr on 162 trades; 5Y +0.17 ±0.04 on 813; 10Y +0.08 ±0.02 on 1,629 (every 90% interval above 0 after costs). Direction placebo p 0.001 (5Y, 10Y); flipped -0.29R/tr on 10Y; 3x slippage 5Y +0.112, 10Y +0.026: proven under knowledge/README.md.
+
+### K-trends-015 · A breakout needs a year that moved: the Keltner band break and the gold H4 breakouts
+**Rule:** Go long on a close above the upper Keltner band (out when price falls below its mid-line, a 1.5-ATR stop; keltner_breakout v3: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 on H1/H4); and long gold on an H4 close above the 20-bar high and the EMA 200, only in a year up more than 10% (xauusd_h4_breakout_ema v3, xauusd_h4_donchian v8 with a 1.5R target).
+**Applies to:** keltner_breakout, xauusd_h4_breakout_ema, xauusd_h4_donchian. **One bet:** the two gold breakouts move together, and the Book's marginal test says the second adds nothing (donchian v8 beside breakout_ema v4: -0.33 se); keltner's v9 with the 12-month gate is the strongest of the three.
+**Source:** harvested drafts (platform strategy databases) and our own year-strength jobs (K-trends-011); no external proof, the evidence is ours.
+**Evidence:** keltner v3: 3Y +0.11 ±0.07 on 1,748, 5Y +0.07 ±0.05, 10Y +0.05 ±0.04 on 5,209, direction and timing placebo p 0.001 / 0.001 (proven 2026-10-13; v9 with the gate 10Y +0.12 ±0.06 on 2,205). breakout_ema v3: 3Y +0.46 ±0.23 on 106, 5Y +0.42 ±0.22, 10Y +0.27 ±0.17 on 178, timing p 0.005 / 0.038 (proven 2026-10-18). donchian v8: 3Y +0.51 ±0.19 on 112, 5Y +0.51 ±0.18, 10Y +0.34 ±0.15 on 189, timing p 0.001 / 0.001 (proven 2026-10-19).
+**Use:** all three trade or may trade on the demo; the gold pair counts as one bet in the Book (results/BOOK.md). Thin: the gold gates (10%) were chosen on these data and the 3Y has about 110 trades.
+**Tested by:** strategy keltner_breakout, xauusd_h4_breakout_ema, xauusd_h4_donchian (results/BACKFILL.md; results/jobs/auto-placebo-*, auto-stress-*).
 
 ### K-trends-008 · A short-term trend signal gets better when the next timeframe up agrees
 **Rule:** A Supertrend flip on H1 is taken only when the close is on the same side of the EMA 200 and the H4 Supertrend points the same way (the trade is the flip's direction); on BTCUSD and XAUUSD.

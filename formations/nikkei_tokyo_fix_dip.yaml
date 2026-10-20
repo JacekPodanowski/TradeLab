@@ -1,0 +1,27 @@
+# Inventor 2026-10-20 (day plan bet 3), built by the Executor. Builds on K-fx-001 (tokyo_fix_gotobi).
+formation: '1'
+id: nikkei_tokyo_fix_dip
+name: Nikkei dips after the Tokyo 09:55 fix
+kind: timing
+source:
+  type: lead
+  ref: our K-fx-001 (tokyo_fix_gotobi)
+  summary: 'USD demand runs into the 09:55 JST fix and USDJPY gives it back after it (our proven tokyo_fix_gotobi). Nikkei futures are held FX-hedged by foreigners and arbitraged against the yen, so the post-fix yen bounce should push JP225 down in the next half hour.'
+description: 'Short JP225 at the 09:55 JST fix and hold 25 minutes, every weekday.'
+market:
+  symbols: [JP225]
+  timeframes: [M5]
+  context_timeframes: [D1]
+session:
+  timezone: Asia/Tokyo
+  windows:
+  - ['09:55', '09:55']
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+detect:
+  short: time_is("09:55")
+claim:
+  horizon: 25m
+  direction: with
+  move_atr: 0.15
+status: untested

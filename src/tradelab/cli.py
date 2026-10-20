@@ -1320,6 +1320,13 @@ def _todo(args) -> int:
     return todocheck.main(repo_root())
 
 
+def _plan(args) -> int:
+    """`tradelab plan status` (planstatus.py): the Day plan's files built and answered, exit 0 parsed, 2 not."""
+    from . import planstatus
+    from .paths import repo_root
+    return planstatus.main(repo_root())
+
+
 # ======================================================================
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tradelab")
@@ -1368,6 +1375,10 @@ def build_parser() -> argparse.ArgumentParser:
     pt = sub.add_parser("todo", help="TODO.md's shape: sections once and in order, no task id twice, slot headings, "
                                      "History at most 10 lines newest first").add_subparsers(dest="action", required=True)
     pt.add_parser("check", help="list each problem (exit 0 clean, 2 a problem)").set_defaults(fn=_todo)
+
+    pp = sub.add_parser("plan", help="PLAN.md's Day plan: each bet's files built and answered, Sent against git"
+                        ).add_subparsers(dest="action", required=True)
+    pp.add_parser("status", help="one table per bet (exit 0 the plan parses, 2 it doesn't)").set_defaults(fn=_plan)
 
     pa = sub.add_parser("partner", help="partner messages: a simple inbox (docs/COMMUNICATION.md)").add_subparsers(
         dest="action", required=True)

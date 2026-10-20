@@ -1,0 +1,31 @@
+# Inventor 2026-10-20 (day plan bet 4), built by the Executor. Only days already moved more than 1 daily ATR by 15:30 New York.
+# K-algo-003 (nas100_close_momentum) failed on every day; this asks whether the rebalance flow shows on the big days alone.
+# Cost note for any strategy made from it: NAS100's measured slippage is ~10x the model (results/COSTS.md).
+formation: '1'
+id: letf_big_day_close
+name: Leveraged-ETF rebalance into the close on big days
+kind: flow
+source:
+  type: paper
+  ref: Cheng & Madhavan (2009), The dynamics of leveraged and inverse ETFs
+  summary: 'Leveraged ETFs must buy (sell) into the close an amount proportional to the day''s return times the leverage; on a day that moved more than one daily ATR the rebalance dwarfs the ordinary flow.'
+description: 'Trade with the day''s direction at 15:30 New York when the index is more than one daily ATR from the 09:30 open.'
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M5]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  windows:
+  - ['15:30', '15:30']
+indicators:
+  atr: {fn: atr, length: 14, tf: D1}
+  o930: {fn: price_at, time: "09:30", field: open, timezone: America/New_York}
+detect:
+  long: time_is("15:30") and close - o930 > 1.0 * atr
+  short: time_is("15:30") and o930 - close > 1.0 * atr
+claim:
+  horizon: 25m
+  direction: with
+  move_atr: 0.15
+status: untested
