@@ -116,3 +116,36 @@ def test_a_new_version_or_first_10y_figure_redoes_the_file_mid_month(tmp_path):
     (tmp_path / "strategies" / "b" / "v2.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
     doc = S.update(tmp_path, date(2026, 11, 4))                        # b's trading version moves to v2
     assert doc["from"]["b"]["version"] == "v2" and doc["weights"] == {"a": 1.0, "b": 1.0}
+
+
+def hrp_csv(tmp_path, weights, verdict="hrp"):
+    rows = "".join(f"demo,weight,{n},hrp,{w},\n" for n, w in weights.items())
+    (tmp_path / "results" / "data" / "risk.csv").write_text(
+        f"book,kind,a,b,value,note\ndemo,verdict,{verdict},,,why\n{rows}wide,weight,a@v1,hrp,9.0,\n", encoding="utf-8")
+
+
+def test_auto_mode_applies_the_risk_books_hrp_weights(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    hrp_csv(tmp_path, {"a@v1": 0.2, "b@v1": 0.6})
+    doc = S.update(tmp_path, date(2026, 11, 1))
+    assert doc["enabled"] is True and doc["scheme"] == "hrp" and doc["cluster_budget"] is False
+    assert doc["weights"] == {"a": 0.5, "b": 1.5}                      # the book's shares, scaled to a mean of 1
+    assert S.update(tmp_path, date(2026, 11, 2)) is None               # same verdict: no redo mid-month
+    reread = yaml.safe_load((tmp_path / "control" / "sizing.yaml").read_text(encoding="utf-8"))
+    assert reread["scheme"] == "hrp" and reread["v"] == S.SIZING_V
+
+
+def test_hrp_waits_for_a_weight_of_every_trading_version(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    hrp_csv(tmp_path, {"a@v1": 0.2, "b@v0": 0.6})                      # b's weight is of an older version
+    doc = S.update(tmp_path, date(2026, 11, 1))
+    assert doc["enabled"] is True and doc["scheme"] == "equal_swing" and "b@v1" in doc["why"]
+    assert doc["weights"] == {"a": 1.5, "b": 0.5}
+
+
+def test_manual_mode_takes_the_scheme_from_the_file(tmp_path):
+    make(tmp_path, [("a@v1", 200, 1.0), ("b@v1", 300, 3.0)])
+    hrp_csv(tmp_path, {"a@v1": 0.2, "b@v1": 0.6}, verdict="")
+    (tmp_path / "control" / "sizing.yaml").write_text("mode: manual\nenabled: true\nscheme: hrp\n", encoding="utf-8")
+    doc = S.update(tmp_path, date(2026, 11, 1))
+    assert doc["mode"] == "manual" and doc["scheme"] == "hrp" and doc["weights"] == {"a": 0.5, "b": 1.5}

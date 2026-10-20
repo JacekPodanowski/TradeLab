@@ -117,3 +117,54 @@ def test_the_report_is_daily_but_redone_when_the_method_changes(tmp_path, monkey
     md = tmp_path / "results" / "RISK.md"
     md.write_text(md.read_text(encoding="utf-8").replace(f"risk v{R.RISK_V}", "risk v1"), encoding="utf-8")
     assert R.write(tmp_path, tmp_path, now)                             # an older method: redone at once
+
+
+def test_hrp_on_independent_strategies_is_inverse_variance():
+    w = R.hrp([[4.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]])
+    iv = [0.25, 1.0, 0.5]
+    assert sum(w) == pytest.approx(1.0)
+    assert w == pytest.approx([x / sum(iv) for x in iv])
+
+
+def test_hrp_gives_a_correlated_pair_about_one_strategys_share():
+    # a and b nearly one bet, c alone, all with the same variance: the tree pairs a with b, so c gets about half
+    cov = [[1.0, 0.9, 0.0], [0.9, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    w = R.hrp(cov)
+    assert R._tree([[0.0, 0.2, 0.7], [0.2, 0.0, 0.7], [0.7, 0.7, 0.0]]) == ((0, 1), 2)
+    assert w[0] == pytest.approx(w[1]) and w[2] == pytest.approx(0.95 / 1.95)   # the pair: variance 0.95 at 1/2 each
+    assert R.hrp([[1.0, 0.0], [0.0, 0.0]]) == [1.0, 0.0]                  # no variance: no weight
+    assert R.hrp([]) == []
+
+
+def test_hrp_caps_a_cluster_the_weekly_correlation_misses():
+    # a, b share only a slow quarterly drift (weekly corr low): HRP alone sees two edges, the cap sees one bet
+    s = book()
+    wk = {n: R.weekly(v) for n, v in s.items()}
+    names = sorted(s)
+    lo, hi = min(min(v) for v in wk.values()), max(max(v) for v in wk.values())
+    groups = R.clusters(names, wk)
+    rows, sds = R._matrix(names, wk, lo, hi), R._live_sd(names, wk, lo, hi)
+    raw = R.hrp(R._cov(rows))
+    capped = R._cap_groups(raw, names, rows, sds, groups)
+    pair = R._sd(R._book([[r[0], r[1]] for r in rows], capped[:2]))
+    assert pair == pytest.approx(sorted(x * s for x, s in zip(raw, sds))[1])   # the median member's own swing
+    assert capped[2] == raw[2] and capped[0] < raw[0]                    # only the group is scaled, never up
+    w = R.weights("hrp", names, wk, groups, lo, hi)
+    assert w[2] / w[0] > raw[2] / raw[0]
+
+
+def test_the_verdict_can_choose_hrp():
+    base = {"sharpe": 1.0, "max_dd": 10.0, "worst_year": 1.0}
+    assert R.verdict({"equal_r": base, "equal_swing": {"sharpe": 1.1, "max_dd": 9.6, "worst_year": 4.0},
+                      "hrp": {"sharpe": 1.2, "max_dd": 9.0, "worst_year": 4.0}})[0] == "hrp"
+
+
+def test_the_report_publishes_each_schemes_weights(tmp_path):
+    res = {"demo": R.analyse(sorted(book()), book())}
+    md, data = R.report(res, datetime(2026, 10, 20, tzinfo=timezone.utc))
+    assert "**The weights**" in md and "| strategy | cluster | equal_swing | hrp |" in md
+    (tmp_path / "results" / "data").mkdir(parents=True)
+    (tmp_path / "results" / "data" / "risk.csv").write_text(data, encoding="utf-8")
+    w = R.scheme_weights(tmp_path, "hrp")
+    assert set(w) == {"a@v1", "b@v1", "c@v1"} and w["c@v1"] > w["a@v1"]
+    assert R.scheme_weights(tmp_path, "nope") == {} and R.scheme_weights(tmp_path / "x", "hrp") == {}

@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-20 02:30 UTC · The Book, part 4 (direction 11, allocation): done · research/risk.py `hrp` (tree-split HRP + the cluster cap) beside equal R / equal swing / cluster / erc, applicable by the unchanged verdict; risk.csv weights, RISK.md weights table; research/sizing.py applies hrp when it wins (`scheme:`); tests/unit/test_risk.py, test_sizing.py (+8) and every test the change reaches; replay on daily_r.csv: demo stays equal_swing, wide → hrp · left: the Lab's first v3 report (Haiku check T-190), then part 5 (the book's exam)
 - Executor (Sonnet 5.5) · 2026-10-20 01:10 UTC · Lab not checked (Keeper's) · day plan: tokyo v5 pinned on the demo, K-trends-015 written, crypto strength job + 2 formations sent (3 of 12); `tradelab plan status` (T-181) · waits on the job and the two formation verdicts
 - Inventor (Opus 5.5) · 2026-10-19 23:10 UTC · the plan: 4 bets, budget 12 (tokyo v5's pin + the owed Proven rules; the strength gate on the coins' daily breaks; inventions: nikkei_tokyo_fix_dip, letf_big_day_close) · read: **donchian v8 proven (7 of 10)** but one bet with breakout_ema (Book -0.33 se); pdl reclaim rejected; the Book: diversify away from gold
 - Executor (Sonnet 5.5) · 2026-10-19 17:10 UTC · Lab not checked (Keeper's) · xauusd_h4_donchian v8 on the demo (all tests passed); Haiku 1's stale lock cleared; T-180 done · waits on the owner for T-174 (10 of 14 sent, nothing new to build)
@@ -208,7 +209,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk
    contribution inside the owner's caps, a cluster capped like one strategy, through control/sizing.yaml; (5) the book's own exam
    (its placebo, worst drawdown in days, the years the trend fell); (6) a panel card. State: **parts 1-2 done 2026-10-18** (research/book.py, `tradelab book`: results/data/daily_r.csv,
-   results/BOOK.md, daily; the Keeper checks the first one, T-184); **part 3 done 2026-10-19** (the marginal test `decide.book_marginal`: BOOK.md → The marginal test, each candidate against the demo book and each demo member leave-one-out, ranked by the gain in se with BH over the batch; the Keeper checks the first, T-189); next: part 4 (allocation); the risk book (results/RISK.md) already sizes the one-bet clusters. The Researcher writes the next part into For the Developer each run.
+   results/BOOK.md, daily; the Keeper checks the first one, T-184); **part 3 done 2026-10-19** (the marginal test `decide.book_marginal`: BOOK.md → The marginal test, each candidate against the demo book and each demo member leave-one-out, ranked by the gain in se with BH over the batch; the Keeper checks the first, T-189); **part 4 done 2026-10-20** (allocation: hierarchical risk parity in the risk book, `hrp`, each one-bet cluster capped at one strategy's swing; control/sizing.yaml applies it when the demo verdict says `hrp`; today's verdict stays equal_swing: hrp's drawdown on the unseen half is larger; the Keeper checks, T-190); next: part 5 (the book's own exam: its placebo, worst drawdown in days, the years the trend fell). The Researcher writes the next part into For the Developer each run.
 
 ## Knowledge rules and their tests
 
@@ -217,6 +218,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-20 02:30 · Built: the Book's allocation (direction 11 part 4): hierarchical risk parity with each one-bet cluster capped, in the risk book and control/sizing.yaml; the demo stays at equal swing until hrp wins out of sample.
 - 2026-10-19 23:10 · **Proven: xauusd_h4_donchian v8 (7 of 10).** Dead: strong_year_pdl_reclaim (rejected, excess -0.01 R on 3,979), supertrend v13's stop sweep (3 ATR stays), apex / concretum and their _wide (the strength gate didn't clear 10Y). Kept: gold breakout v4 (1.5R), keltner v13, index_orb v5, supertrend v13 on the demo.
 - 2026-10-19 14:40 · Built: the Book's marginal test (direction 11 part 3, `decide.book_marginal`): results/BOOK.md ranks who raises the demo book at equal swing; the Researcher reads it.
 - 2026-10-19 02:30 · Built: the mood-history statistic (K-mass-007), `tradelab mood` (research/mood.py): the Researcher reads it.

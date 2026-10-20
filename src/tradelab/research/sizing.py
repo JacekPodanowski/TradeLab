@@ -13,13 +13,16 @@ while `enabled: true` (execution/risk.py `Sizing`).
 Who switches it (owner, 2026-10-15: "the demo account is yours to manage, do it the best way you can"): `mode: auto`
 (the default) follows the risk book's verdict for the demo (research/risk.py, results/data/risk.csv): `equal_swing`
 → enabled; `cluster` → enabled with `cluster_budget` (each weight × its family's cluster factor, so strategies that lose
-together swing like one); no verdict (equal R is as good at the same swing, or no risk book yet) → off, every family
-at 1. The verdict is out of sample: the weights are fitted on the first half of 10Y and judged on the second. In auto
-mode the measured weights are scaled to a mean of 1 (a family without a 10Y figure stays at 1), so sizing moves risk
-between families and never adds to the total; the monthly step then applies to the scaled weight (same version
-only). The file is recomputed on the first run of a month, whenever the verdict's switches change, and whenever a
-family's trading version or its first 10Y figure changes. `mode: manual` keeps the
-file's own `enabled` and `cluster_budget`. Demo only: real money is the owner's (CLAUDE.md).
+together swing like one); `hrp` → enabled with the risk book's hierarchical-risk-parity weights of the demo book (PLAN.md
+direction 11 part 4, the Book's allocation: each cluster that loses together capped at one strategy's swing; used only
+when the risk book has a weight for every measured family's trading version, else equal swing until it has); no
+verdict (equal R is as good at the same swing, or no risk book yet) → off, every family at 1. The verdict is out of
+sample: the weights are fitted on the first half of 10Y and judged on the second. In auto mode the measured weights
+are scaled to a mean of 1 (a family without a 10Y figure stays at 1), so sizing moves risk between families and never
+adds to the total; the monthly step then applies to the scaled weight (same version only). The file is recomputed on the first run of a month, whenever the verdict's switches change, and whenever a
+family's trading version or its first 10Y figure changes. `mode: manual` keeps the file's own `enabled` and `scheme`
+(equal_swing, cluster or hrp; an older file's `cluster_budget: true` = cluster). Demo only: real money is the owner's
+(CLAUDE.md).
 
 The figures come from results/data/backtests.csv: the row of a family's trading version, period 10Y, whole-version
 (symbol empty or ALL), with the columns `sd_day` and `n` (research/backfill.py, T-119).
@@ -35,8 +38,10 @@ from pathlib import Path
 import yaml
 
 MIN_W, MAX_W, STEP, MIN_TRADES = 0.25, 3.0, 1.5, 100
-SIZING_V = 3                      # + 1 when the method changes: the file is redone at once, not next month
-                                  # (3: auto mode steps the scaled weight; a new version or 10Y figure redoes it, T-126)
+SIZING_V = 4                      # + 1 when the method changes: the file is redone at once, not next month
+                                  # (3: auto mode steps the scaled weight; a new version or 10Y figure redoes it, T-126;
+                                  # 4: the `scheme` key, hrp from the risk book)
+SCHEMES = ("equal_swing", "cluster", "hrp")
 FILE = Path("control") / "sizing.yaml"
 
 
@@ -97,25 +102,39 @@ def load(root: Path) -> dict:
         return {}
 
 
-def switches(root: Path, cur: dict) -> tuple[bool, bool, str]:
-    """(enabled, cluster_budget, why): `mode: auto` from the risk book's demo verdict, `manual` from the file."""
+def switches(root: Path, cur: dict) -> tuple[bool, str, str]:
+    """(enabled, scheme, why): `mode: auto` from the risk book's demo verdict, `manual` from the file."""
     if cur.get("mode", "auto") == "manual":
-        return bool(cur.get("enabled", False)), bool(cur.get("cluster_budget", False)), "manual"
+        sc = cur.get("scheme") or ("cluster" if cur.get("cluster_budget") else "equal_swing")
+        return bool(cur.get("enabled", False)), sc if sc in SCHEMES else "equal_swing", "manual"
     from .risk import demo_verdict
     v = demo_verdict(root)
     if v is None:
-        return False, False, "auto: no risk book yet (results/data/risk.csv)"
-    return v in ("equal_swing", "cluster"), v == "cluster", f"auto: the risk book's demo verdict is {v or 'equal R'}"
+        return False, "equal_swing", "auto: no risk book yet (results/data/risk.csv)"
+    on = v in SCHEMES
+    return on, v if on else "equal_swing", f"auto: the risk book's demo verdict is {v or 'equal R'}"
 
 
 def update(root: Path, today: date | None = None, force: bool = False) -> dict | None:
     """Recompute control/sizing.yaml on the first run of a month, or when the switches change; None = nothing to do."""
     root, today = Path(root), today or date.today()
     cur = load(root)
-    enabled, cluster_on, why = switches(root, cur)
+    enabled, scheme, why = switches(root, cur)
     figures, fams = family_sd_day(root), _families(root)
     sds = {f: figures.get(f"{f}@v{v}") for f, v in fams.items() if v is not None}
-    same = (bool(cur.get("enabled", False)), bool(cur.get("cluster_budget", False))) == (enabled, cluster_on)
+    hrp = {}
+    if scheme == "hrp":                                           # the risk book's weights, for these very versions
+        from .risk import scheme_weights
+        book = scheme_weights(root, "hrp")
+        need = [f for f, s in sds.items() if s and s["n"] >= MIN_TRADES and s["sd_day"] > 0]
+        missing = [f"{f}@v{fams[f]}" for f in need if not book.get(f"{f}@v{fams[f]}", 0) > 0]
+        if missing or not need:
+            scheme, why = "equal_swing", why + f"; equal swing until the risk book weighs {', '.join(missing) or 'them'}"
+        else:
+            hrp = {f: book[f"{f}@v{fams[f]}"] for f in need}
+    cluster_on = scheme == "cluster"
+    same = (bool(cur.get("enabled", False)), cur.get("scheme") or ("cluster" if cur.get("cluster_budget") else
+                                                                   "equal_swing")) == (enabled, scheme)
     # a new trading version or a family's first 10Y figure redoes the file at once (T-126: v9 of a demo family
     # traded at weight 1 for a month because its 10Y row landed a day after the monthly run)
     measured_now = {f: f"v{fams[f]}" for f, s in sds.items() if s}
@@ -141,6 +160,13 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
         # auto mode: the monthly step is taken on the scaled weight below, not on the raw target / sd_day (T-126:
         # a raw 0.88 against last month's scaled 0.484 was clipped to 0.726 before the scaling)
         weights[f] = weight(target, s and s["sd_day"], s["n"] if s else 0, None if auto else old.get(f))
+        if f in hrp:                                              # its share of the book; the scaling below sets the
+            weights[f] = hrp[f]                                   # mean to 1 (auto) and the limits
+            if not auto:
+                m = sum(hrp.values()) / len(hrp)
+                weights[f] = round(min(MAX_W, max(MIN_W, hrp[f] / m)), 3)
+                if old.get(f):
+                    weights[f] = round(min(old[f] * STEP, max(old[f] / STEP, weights[f])), 3)
         if cluster and f in cluster:
             weights[f] = round(min(MAX_W, max(MIN_W, weights[f] * cluster[f])), 3)
         if s:
@@ -154,10 +180,11 @@ def update(root: Path, today: date | None = None, force: bool = False) -> dict |
             if prev and src[f]["version"] == measured_was.get(f):  # the monthly step, for the same version only
                 w = min(prev * STEP, max(prev / STEP, w))
             weights[f] = round(w, 3)
-    doc = {"v": SIZING_V, "mode": "auto" if auto else "manual", "enabled": enabled, "cluster_budget": cluster_on, "why": why,
+    doc = {"v": SIZING_V, "mode": "auto" if auto else "manual", "enabled": enabled, "scheme": scheme,
+           "cluster_budget": cluster_on, "why": why,
            "target_sd_day": target, "weights": weights, "updated": today.isoformat(), "from": src}
     (root / FILE).write_text(
-        "# Equal-swing sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);\n"
-        "# manual = enabled / cluster_budget as written. enabled: false = every family at 1.\n"
+        "# The demo's sizing (research/sizing.py). mode: auto = the risk book's demo verdict switches it (results/RISK.md);\n"
+        "# manual = enabled / scheme (equal_swing, cluster, hrp) as written. enabled: false = every family at 1.\n"
         + yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
     return doc

@@ -8,6 +8,8 @@ bet. This module measures that on the strategies' own results and replays four w
     equal_swing   each scaled to the same weekly swing (research/sizing.py, I-024)
     cluster       equal swing, then each cluster of strategies that lose together shares ONE strategy's swing
     erc           equal risk contribution over the weekly covariance (risk parity)
+    hrp           hierarchical risk parity (Lopez de Prado 2016) over the weekly correlation, then each cluster that
+                  loses together capped at one strategy's swing (PLAN.md direction 11 part 4: the Book's allocation)
 
 The data: each version's daily R over its 10Y backfill cells (candidates.version_period, evolver/score.py), summed
 into weeks (days are mostly zero for slow strategies; weeks are the unit of the book). Two strategies are one bet when
@@ -35,9 +37,11 @@ the cluster factors, `equal_swing` → equal swing, none → off.
     weekly(series) -> {week: R}                 a daily series summed by week (week = (day + 3) // 7, Monday first)
     clusters(names, wk) -> [[name, ...], ...]   who loses together
     weights(scheme, names, wk, groups)          one scheme's weight per strategy (book swing 1 on `wk`)
+    hrp(cov) -> [w, ...]                        hierarchical risk parity on a covariance matrix (along its tree)
     analyse(names, series) -> dict              the whole study of one book
     write(root, data, now) -> bool              results/RISK.md and results/data/risk.csv when changed
     factors(root) -> {family: factor}           the cluster factors from results/data/risk.csv (demo book)
+    scheme_weights(root, scheme) -> {name: w}   one scheme's full-sample weights of the demo book (risk.csv)
 """
 from __future__ import annotations
 
@@ -52,13 +56,13 @@ PERIOD = "10Y"
 RHO_WEEK, RHO_QUARTER = 0.30, 0.40      # one bet: weekly or quarterly R this correlated
 MIN_WEEKS, MIN_QUARTERS = 104, 12       # the common history a correlation needs
 QUARTER = 13                            # weeks in a quarter
-SCHEMES = ("equal_r", "equal_swing", "cluster", "erc")
-APPLIED = ("cluster", "equal_swing")    # what control/sizing.yaml can apply (erc is shown, for comparison)
+SCHEMES = ("equal_r", "equal_swing", "cluster", "erc", "hrp")
+APPLIED = ("cluster", "equal_swing", "hrp")  # what control/sizing.yaml can apply (erc is shown, for comparison)
 VERDICT_DD, VERDICT_SHARPE = 0.10, 0.05
 STRESS = {"gold fall 2020-08..2022-09": (date(2020, 8, 7), date(2022, 9, 30)),
           "bear 2022": (date(2022, 1, 3), date(2022, 12, 30)),
           "covid crash 2020-02..04": (date(2020, 2, 19), date(2020, 4, 30))}
-RISK_V = 2                              # + 1 when the method changes: today's report is redone at once
+RISK_V = 3                              # + 1 when the method changes: today's report is redone at once
 CSV = Path("results") / "data" / "risk.csv"
 MD = Path("results") / "RISK.md"
 COLS = ("book", "kind", "a", "b", "value", "note")
@@ -193,6 +197,79 @@ def _erc(cov: list[list[float]], iters: int = 500) -> list[float]:
     return w
 
 
+def _tree(dist: list[list[float]]):
+    """The single-linkage tree on `dist`: a leaf is an index, a branch a (left, right) pair; None when empty."""
+    nodes = [(i, [i]) for i in range(len(dist))]
+    while len(nodes) > 1:
+        best, bi, bj = math.inf, -1, -1
+        for i in range(len(nodes)):
+            for j in range(i + 1, len(nodes)):
+                d = min(dist[a][b] for a in nodes[i][1] for b in nodes[j][1])
+                if d < best:
+                    best, bi, bj = d, i, j
+        right = nodes.pop(bj)
+        nodes[bi] = ((nodes[bi][0], right[0]), nodes[bi][1] + right[1])
+    return nodes[0][0] if nodes else None
+
+
+def _leaves(t) -> list[int]:
+    return [t] if isinstance(t, int) else _leaves(t[0]) + _leaves(t[1])
+
+
+def _ivp_var(cov: list[list[float]], ii: list[int]) -> float:
+    """The variance of a group held at inverse-variance weights."""
+    w = [1.0 / cov[i][i] for i in ii]
+    s = sum(w)
+    w = [x / s for x in w]
+    return sum(w[a] * cov[i][j] * w[b] for a, i in enumerate(ii) for b, j in enumerate(ii))
+
+
+def hrp(cov: list[list[float]]) -> list[float]:
+    """Hierarchical risk parity (Lopez de Prado 2016): the single-linkage tree on the correlation distance
+    sqrt((1 - rho) / 2), then from the top each branch's weight is split between its two sub-branches inversely to
+    their variance at inverse-variance weights. The split follows the tree's own branches, not the halves of its leaf
+    order (the textbook halving can cut a pair that is one bet in two). A strategy with no variance gets 0; the
+    weights sum to 1."""
+    k = len(cov)
+    live = [i for i in range(k) if cov[i][i] > 0]
+    w = [0.0] * k
+    if not live:
+        return w
+    sd = {i: math.sqrt(cov[i][i]) for i in live}
+    dist = [[math.sqrt(max(0.0, 0.5 * (1 - min(1.0, cov[i][j] / (sd[i] * sd[j]))))) for j in live] for i in live]
+    stack = [(_tree(dist), 1.0)]
+    while stack:
+        t, share = stack.pop()
+        if isinstance(t, int):
+            w[live[t]] = share
+            continue
+        vl, vr = (_ivp_var(cov, [live[i] for i in _leaves(x)]) for x in t)
+        a = 1 - vl / (vl + vr) if vl + vr > 0 else 0.5
+        stack += [(t[0], share * a), (t[1], share * (1 - a))]
+    return w
+
+
+def _cap_groups(w: list[float], names: list[str], rows: list[list[float]], sds: list[float],
+                groups: list[list[str]]) -> list[float]:
+    """Each group that loses together swings at most like one strategy: like the median member's own swing
+    (w x its sd); a group above it is scaled down, never up (a cluster capped like one strategy)."""
+    own = sorted(x * s for x, s in zip(w, sds) if x > 0 and s > 0)
+    if not own:
+        return w
+    cap = own[len(own) // 2] if len(own) % 2 else (own[len(own) // 2 - 1] + own[len(own) // 2]) / 2
+    idx = {n: i for i, n in enumerate(names)}
+    w = list(w)
+    for g in groups:
+        if len(g) < 2:
+            continue
+        ii = [idx[n] for n in g]
+        one = _sd(_book([[r[i] for i in ii] for r in rows], [w[i] for i in ii]))
+        if one > cap:
+            for i in ii:
+                w[i] *= cap / one
+    return w
+
+
 def weights(scheme: str, names: list[str], wk: dict[str, dict[int, float]], groups: list[list[str]],
             lo: int, hi: int) -> list[float]:
     """One scheme's weight per strategy, fitted on weeks lo..hi, scaled so the book's weekly sd there is 1."""
@@ -202,6 +279,8 @@ def weights(scheme: str, names: list[str], wk: dict[str, dict[int, float]], grou
         w = [1.0] * len(names)
     elif scheme == "erc":
         w = _erc(_cov(rows))
+    elif scheme == "hrp":
+        w = _cap_groups(hrp(_cov(rows)), names, rows, sds, groups)
     else:
         w = [1.0 / s if s > 0 else 0.0 for s in sds]
         if scheme == "cluster":
@@ -247,7 +326,8 @@ def analyse(names: list[str], series: dict[str, dict[int, float]]) -> dict:
     wk = {n: weekly(series[n]) for n in names if series.get(n)}
     names = [n for n in names if wk.get(n)]
     if len(names) < 2:
-        return {"names": names, "pairs": [], "clusters": [[n] for n in names], "oos": {}, "stress": {}, "factors": {}}
+        return {"names": names, "pairs": [], "clusters": [[n] for n in names], "oos": {}, "stress": {}, "factors": {},
+                "weights": {}}
     lo = min(_span(wk[n])[0] for n in names)
     hi = max(_span(wk[n])[1] for n in names)
     mid = (lo + hi) // 2
@@ -276,7 +356,8 @@ def analyse(names: list[str], series: dict[str, dict[int, float]]) -> dict:
     eqs, cl = wfull["equal_swing"], wfull["cluster"]
     factors = {n: round(c / e, 3) for n, e, c in zip(names, eqs, cl) if e > 0}
     return {"names": names, "pairs": pairs, "clusters": full, "first_clusters": first, "oos": oos, "stress": stress,
-            "factors": factors, "split": (lo, mid, hi)}
+            "factors": factors, "split": (lo, mid, hi),
+            "weights": {sc: {n: round(x, 4) for n, x in zip(names, wfull[sc])} for sc in SCHEMES}}
 
 
 def verdict(oos: dict) -> tuple[str | None, str]:
@@ -337,7 +418,7 @@ def report(res: dict[str, dict], now: datetime) -> tuple[str, str]:
           "the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's "
           "weekly sd). No strategy is removed for its risk (owner, 2026-10-15); the demo book's verdict sets the demo's "
           "sizing by itself (control/sizing.yaml `mode: auto`): equal swing, with the cluster factors when `cluster` wins, "
-          "or off.", ""]
+          "with hierarchical risk parity when `hrp` wins (each cluster capped at one strategy's swing), or off.", ""]
     out = io.StringIO()
     wr = csv.writer(out, lineterminator="\n")
     wr.writerow(COLS)
@@ -384,6 +465,20 @@ def report(res: dict[str, dict], now: datetime) -> tuple[str, str]:
                    + ", ".join(f"{n} {f:.2f}" for n, f in sorted(r["factors"].items()) if abs(f - 1) > 1e-3), ""]
         for n, f in sorted(r["factors"].items()):
             wr.writerow((bk, "factor", n, "", f, ""))
+        ws = r.get("weights") or {}
+        if bk == "demo" and ws:
+            shown = [sc for sc in APPLIED if ws.get(sc)]
+            md += ["", "**The weights** (full sample, weekly swing, each scheme scaled to a mean of 1; control/sizing.yaml "
+                   "takes the hrp column when hrp wins, before its monthly step and limits, and sets equal swing and cluster "
+                   "from each family's 10Y sd_day):", "", "| strategy | " + " | ".join(shown) + " |",
+                   "|---|" + "---|" * len(shown)]
+            mean = {sc: sum(ws[sc].values()) / len(ws[sc]) for sc in shown}
+            for n in r["names"]:
+                md.append(f"| {n} | " + " | ".join(f"{ws[sc][n] / mean[sc]:.2f}" if mean[sc] > 0 else "-"
+                                                   for sc in shown) + " |")
+        for sc, wn in ws.items():
+            for n, x in sorted(wn.items()):
+                wr.writerow((bk, "weight", n, sc, x, ""))
         md.append("")
     return "\n".join(md).rstrip() + "\n", out.getvalue()
 
@@ -434,6 +529,19 @@ def factors(root: Path) -> dict[str, float]:
             for r in csv.DictReader(f):
                 if r["book"] == "demo" and r["kind"] == "factor":
                     out[r["a"].split("@")[0]] = float(r["value"])
+    except (OSError, KeyError, ValueError):
+        return {}
+    return out
+
+
+def scheme_weights(root: Path, scheme: str) -> dict[str, float]:
+    """{"family@vN": weight} of one scheme in the demo book, full sample, from results/data/risk.csv (empty when none)."""
+    out = {}
+    try:
+        with (Path(root) / CSV).open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["book"] == "demo" and r["kind"] == "weight" and r["b"] == scheme:
+                    out[r["a"]] = float(r["value"])
     except (OSError, KeyError, ValueError):
         return {}
     return out
