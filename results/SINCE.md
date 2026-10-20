@@ -6,13 +6,13 @@ Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-20 12:14, cd74bd8)
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eurusd_h1_safe_bot@v1 (new): 3Y -0.07R/tr ±0.08 on 1011 · 5Y -0.12R/tr ±0.06 on 1899 · 10Y -0.09R/tr ±0.04 on 3676
+  - bullion_horizon_confluence@v1 (new): 3Y -0.05R/tr ±0.06 on 779 · 5Y -0.04R/tr ±0.04 on 1281 · 10Y -0.07R/tr ±0.03 on 2506
   - ict_nas_prebos_retest@v1 (new): 3Y running · 5Y running · 10Y running
-- drafts from the free agents → research/intake.jsonl: 4 archived, 5 imported
-- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported
+- archived: 5 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none 
   - 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
-  - … 2 more
+  - … 3 more
 - nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -24,17 +24,17 @@ Decisions left for the Executor:
 
 ## Inventor: since its last run (2026-10-19 23:08, dcfdda3)
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eurusd_h1_safe_bot@v1 (new): 3Y -0.07R/tr ±0.08 on 1011 · 5Y -0.12R/tr ±0.06 on 1899 · 10Y -0.09R/tr ±0.04 on 3676
+  - bullion_horizon_confluence@v1 (new): 3Y -0.05R/tr ±0.06 on 779 · 5Y -0.04R/tr ±0.04 on 1281 · 10Y -0.07R/tr ±0.03 on 2506
   - ict_nas_prebos_retest@v1 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - nikkei_tokyo_fix_dip: rejected (no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.04R after costs on 2572)
   - letf_big_day_close: rejected (no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.02R after costs on 323)
 - job answers: 3 new → results/jobs/<name>.md: auto-regime-tokyo_fix_gotobi-v5, crypto-breaks-year-strength, law-fear-trend-regime
-- drafts from the free agents → research/intake.jsonl: 10 archived, 5 imported
-- archived: 12 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 11 archived, 6 imported
+- archived: 13 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7
   - 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or 
-  - … 10 more
+  - … 11 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - tokyo_fix_gotobi: pin ['v5'], prune ['v1'] (was ['v1'], -)
   - worked.md entry tokyo_fix_gotobi v5 over v1 · 2026-10-20
@@ -50,7 +50,8 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 4 file(s) waiting → research/inbox/free/<name>.md
+- ctrader-cbots-gold-fx-h1-h4-scan-b: testable 1 (1 strategy), files imported 1
 - ctrader-cbots-gold-fx-h1-h4-scan: testable 1 (1 strategy), files imported 1
 - tv-nas100-us500-h1-h4-published-rules-b: testable 2 (2 strategy), files imported 2
 - tv-nas100-us500-h1-h4-published-rules: testable 3 (2 strategy, 1 rule), files imported 2

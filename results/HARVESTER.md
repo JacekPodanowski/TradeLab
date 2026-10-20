@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `ctrader-cbots-gold-fx-h1-h4-scan-b` since 2026-10-20T15:27:44Z
+**Agent:** running `quantconnect-d1-trend-and-carry-rules-after-costs` since 2026-10-20T15:50:53Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `tv-nas100-us500-h1-h4-published-rules-b` | result in research/inbox/free/tv-nas100-us500-h1-h4-published-rules-b.md (2026-10-20) · 29 searches of about 10 |
-| `ctrader-cbots-gold-fx-h1-h4-scan-b` | running |
+| `ctrader-cbots-gold-fx-h1-h4-scan-b` | result in research/inbox/free/ctrader-cbots-gold-fx-h1-h4-scan-b.md (2026-10-20) · 15 searches of about 10 |
 | `quantconnect-d1-trend-and-carry-rules-after-costs-b` | queued |
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | queued |
 | `why-intraday-index-edges-vanish-after-costs-b` | queued |
@@ -26,6 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-20 | `bullion_horizon_confluence` | ctrader-cbots-gold-fx-h1-h4-scan-b#1 | archived: 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on  |
 | 2026-10-20 | `eurusd_h1_safe_bot` | ctrader-cbots-gold-fx-h1-h4-scan#1 | archived: 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on |
 | 2026-10-20 | `nasdaq100_peak_hours` | tv-nas100-us500-h1-h4-published-rules-b#2 | archived: 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on |
 | 2026-10-20 | `strategies/ict_nas_prebos_retest/v1.tsf.yaml` | tv-nas100-us500-h1-h4-published-rules-b#1 | testing |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `strategies/xtiusd_tue_thu_range_dip/v1.tsf.yaml` | explore-20261017-0111#1 | archived |
 | 2026-10-17 | `gold_reversion_m1_costgate` | explore-20261016-2314#1 | archived: 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0 |
 | 2026-10-16 | `session_extreme_depth_fade` |  | archived: rejected; 421 events; excess +0.00 R; as a trade -0.12R after costs on 459 |
-| 2026-10-16 | `strategies/index_tiny_gap_fade/v1.tsf.yaml` | explore-20261016-0321#1 | testing |

@@ -1,0 +1,146 @@
+# Harvested from ctrader-cbots-gold-fx-h1-h4-scan-b#1 by the free research agents (2026-10-20); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bullion_horizon_confluence
+  version: 1
+  name: Bullion Horizon four-reading confluence, single ticket
+  author: webharvester
+  created: '2026-10-20'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Translation of the cTrader cBot "Bullion Horizon", the single-ticket (Low Risk
+    / Prop Firm No Grid) preset only; the shipped grid mode is deliberately not coded. On every closed H1 bar four readings
+    are scored -1/0/+1: trend (close above the 20-bar average above the 50-bar average, mirror for sells), RSI (below 35 for
+    buys, above 65 for sells), cycle (close against the close 20 bars back), price action (higher highs with higher lows versus
+    the previous bar - the source does not state the comparison; mirror for sells); enter when the signed sum reaches the
+    Minimum Confluence Score (3 in the single-ticket presets, 2 in the grid). Filters: ATR(14) floor (skip quiet bars; default
+    ours) and the shipped 08:00-22:00 Mon-Fri window in UTC (the vendor lets you pick the clock; Friday ends at 20:00, which
+    entry windows cannot express). One ticket at a time, hard ATR stop and target sized from Risk Percent in the vendor build
+    - the vendor''s stop/target values are not published, so ours start at 1.5/2.0 ATR. Not expressible here, left out: the
+    spread cap, the news filter (economic calendar), the 23:50 timed daily close (approximated by max_hold 24h), and the recovery
+    ladder. RSI length assumed 14 (not stated by the source). Grid mode (adds tickets every 500 points, basket close) is rejected
+    by our rules and not coded. Source: https://ctrader.com/products/5534
+
+    '
+  tags:
+  - trend
+  - confluence
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: ctrader-cbots-gold-fx-h1-h4-scan-b#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '22:00'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  sma_fast: 20
+  sma_slow: 50
+  rsi_len: 14
+  rsi_buy: 35
+  rsi_sell: 65
+  cycle_len: 20
+  min_score: 3
+  atr_floor: 1.0
+  sl_atr: 1.5
+  rr_tp: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sma_f:
+    fn: sma
+    length: $sma_fast
+  sma_s:
+    fn: sma
+    length: $sma_slow
+  rsi:
+    fn: rsi
+    length: $rsi_len
+filters:
+- name: not_quiet
+  when: atr >= $atr_floor
+open:
+  long:
+    trigger: ((close > sma_f and sma_f > sma_s) - (close < sma_f and sma_f < sma_s) + (rsi < $rsi_buy) - (rsi > $rsi_sell)
+      + (close > close[$cycle_len]) - (close < close[$cycle_len]) + (high > high[1] and low > low[1]) - (high < high[1] and
+      low < low[1])) >= $min_score
+    order:
+      type: market
+  short:
+    trigger: ((close < sma_f and sma_f < sma_s) - (close > sma_f and sma_f > sma_s) + (rsi > $rsi_sell) - (rsi < $rsi_buy)
+      + (close < close[$cycle_len]) - (close > close[$cycle_len]) + (high < high[1] and low < low[1]) - (high > high[1] and
+      low > low[1])) >= $min_score
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    rr_tp:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+    min_score:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 4
+    rsi_buy:
+      role: filter
+      choices:
+      - 30
+      - 35
+      - 40
+    rsi_sell:
+      role: filter
+      choices:
+      - 60
+      - 65
+      - 70
+    cycle_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    atr_floor:
+      role: filter
+      min: 0.0
+      max: 3.0
+      step: 0.5
+  constraints:
+  - rsi_buy <= 40
+  - rsi_sell >= 60
+risk:
+  size: default
