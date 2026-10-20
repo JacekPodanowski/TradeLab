@@ -40,6 +40,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-20 10:30 UTC · broken: harvester's OpenCode key expired (owner's; no restart), two nightly reds (T-188 for Opus 1), the Trader on its older image until idle; T-171, T-189, T-190 checked and closed, T-170 still open; a formation gave up on memory (For the Executor)
 - 2026-10-19 10:25 UTC · broken: harvester's free key still expired (owner's); doctor's Trader and cron checks measured against its own clock, now at the snapshot's time (T-187); the two nightly reds pass alone, a flake task to Opus 1 (T-188); Haiku 1's WORKING lock is stale (left for the Executor)
 - 2026-10-18 10:30 UTC · broken: free research stalled (OpenCode key expired; owner notified by phone); T-176 and T-168 done, T-167, T-170, T-171 moved to Haiku 1; the two red nightly tests pass on main (left for the next nightly)
 - 2026-10-17 10:20 UTC · the Lab ok (doctor's 4 fails checked: Trader trading, nightly reds fixed on main); T-166 closed (NAS100 slippage job); harvester still timing out, not restarted again (the owner's choice of free model, For the Manager)
