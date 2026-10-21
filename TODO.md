@@ -85,6 +85,9 @@ Haiku. Small. Due 2026-10-23 or later, once T-195 passed and a full day of sampl
 
 **Suggested model:** Opus: design, statistics and foundation code.
 
+#### Fix two red tests in the nightly run (T-197)
+Opus. Small. Found by the Keeper (2026-10-21 22:xx UTC, results/TESTS.md, nightly run of 2026-10-21 03:00 UTC on commit cbe0950c: 2 failed). (1) `tests/dashboard/test_research_trader_pages.py::test_the_webharvester_page_shows_the_agent_the_topics_and_recent_work`, last changed by 10bfdf9c (T-102, the panel's Sleep and zzz on the PC helper only). (2) `tests/unit/test_vps_pull.py::test_the_pc_command_prints_what_the_vps_did`, last changed by 5d08c5e8 (tradelab vps pull through the lab-api). Run each on its own first (`python -m pytest -q <file>::<test>`), read the assertion, then decide: a test that expects the old behaviour → fix the test to the newer rule; a real regression in the code → fix the code. Passing: both green locally, `python scripts/test_changed.py` clean for the changed files, and the Lab's `tradelab ops ask pytest path=<file> --wait` green on the next nightly run or now. **Files:** the two test files (and their code only if it is a regression), TODO.md. **Docs:** none.
+
 ### Sonnet 2
 
 `You are Sonnet 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
