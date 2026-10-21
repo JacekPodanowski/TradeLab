@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-21 | `strategies/second_candle_trend_us/v1.tsf.yaml` | explore-20261013-1306#1 | testing |
+| 2026-10-21 | `second_candle_trend_us` | explore-20261013-1306#1 | archived: 3Y -0.039R/tr on 1393 (not above +0.02: no edge now), 10Y -497.0R (-0.11R/tr) on |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_2w2w/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#2 | testing |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_top_30d_7d/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#1 | testing |
 | 2026-10-21 | `xauusd_m1_momentum` | explore-20261012-1954#1 | archived: 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0 |
