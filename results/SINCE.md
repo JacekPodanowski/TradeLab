@@ -14,24 +14,8 @@ Decisions left for the Executor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
-- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - stoch_oversold_gold_h4@v1 (new): 3Y +0.50R/tr ±0.37 on 60 · 5Y +0.26R/tr ±0.26 on 106 · 10Y +0.12R/tr ±0.17 on 209
-  - band_ibs_daily_reversion@v1 (new): 3Y +0.06R/tr ±0.07 on 82 · 5Y +0.06R/tr ±0.04 on 159 · 10Y +0.04R/tr ±0.03 on 289
-  - three_red_vol_reversion@v1 (new): 3Y +0.33R/tr ±0.24 on 39 · 5Y +0.25R/tr ±0.19 on 68 · 10Y +0.09R/tr ±0.15 on 114
-  - … 5 more
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - eod_losers_only_bounce: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.18R after costs on 2227)
-- job answers: 2 new → results/jobs/<name>.md: law-fear-trend-regime-2, xrp-wide-band-width
-- evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
-  - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
-  - btc_asia_drift_us_open: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 10 archived, 15 imported, 1 invalid
-- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
-  - 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none o
-  - … 9 more
-- nothing new: version switches, strategies from formations
+## Inventor: since its last run (2026-10-21 23:08, 186f7de)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
