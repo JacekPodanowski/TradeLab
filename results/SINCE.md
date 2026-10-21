@@ -13,9 +13,9 @@ Research queue: empty: the cores are free.
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - eod_losers_only_bounce: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.18R after costs on 2227)
 - job answers: 2 new → results/jobs/<name>.md: law-fear-trend-regime-2, xrp-wide-band-width
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
+- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
-  - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
+  - btc_asia_drift_us_open: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 7 archived, 12 imported
 - archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
@@ -39,9 +39,9 @@ Decisions left for the Executor:
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - eod_losers_only_bounce: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.18R after costs on 2227)
 - job answers: 2 new → results/jobs/<name>.md: law-fear-trend-regime-2, xrp-wide-band-width
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
+- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
-  - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
+  - btc_asia_drift_us_open: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 9 archived, 13 imported, 1 invalid
 - archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l

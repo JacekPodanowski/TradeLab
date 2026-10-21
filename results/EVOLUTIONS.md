@@ -2,6 +2,20 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## btc_asia_drift_us_open: C-0321 from btc_asia_drift_us_open@v1 · 2026-10-21 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +8.7R on 199, 5Y +7.2R on 285; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 113 backtests (2 from backfill cells), 0.03 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_min [invented: range100 >= 0.848] | -14.5R (-0.051R/tr, 282, score -1.22) | +13.1R (+0.116R/tr, 113, score 1.59) | 25 (invented: range100 >= 0.848, trend_d1 >= 5.492, trend_h4 >= 4.057; 48 cuts made) | 1 | losers at +1R first 0%, winners' MFE 0.71R, TP 15%, stops back +1R 11% | yes |
+| 2 | e2 | - | +13.1R (+0.116R/tr, 113, score 1.59) | - | 23 (invented: none; 0 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.83R, TP 22%, stops back +1R 13% | no |
+| 3 (½ step) | e2 | - | +13.1R (+0.116R/tr, 113, score 1.59) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.83R, TP 22%, stops back +1R 13% | no |
+
+Check (base: +8.7R (+0.044R/tr, 199, score 0.88)):
+
+- e1 (+inv_range100_min [invented: range100 >= 0.848]): train +13.1R (+0.116R/tr, 113, score 1.59), check +10.4R (+0.133R/tr, 78): 78 trades < 100
+
 ## stoch_oversold_gold_h4: C-0320 from stoch_oversold_gold_h4@v1 · 2026-10-21 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 10Y +25.4R on 209; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 51 backtests (0 from backfill cells), 0.02 h.

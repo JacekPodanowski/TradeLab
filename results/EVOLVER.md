@@ -12,6 +12,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | apex_180d_breakout_wide | apex_180d_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:38 | nothing | 0.91 | 556 | 24 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | band_ibs_daily_reversion | band_ibs_daily_reversion@v1 · costs_v3 · climb4 | 2026-10-21T02:46 | nothing | 0.04 | 88 | 2 | no evolution: no step better on train, at full and half steps |
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
+| btc_asia_drift_us_open | btc_asia_drift_us_open@v1 · costs_v3 · climb4 | 2026-10-21T05:17 | too_few | 0.03 | 113 | 2 | too few trades to check (each evolution under 100 on check) |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
 | concretum_donchian_trend_wide | concretum_donchian_trend_wide@v1 · costs_v3 · climb4 | 2026-10-18T10:44 | nothing | 0.08 | 218 | 7 | no evolution: no step better on train, at full and half steps |
 | crypto_donchian_sma_trail_h4 | crypto_donchian_sma_trail_h4@v1 · costs_v3 · climb4 | 2026-10-20T17:17 | nothing | 0.02 | 76 | 0 | no evolution: no step better on train, at full and half steps |
@@ -133,8 +134,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100
 - 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
 - 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
@@ -163,3 +162,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T02:46 REFUSED band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: no evolution: no step better on train, at full and half steps
 - 2026-10-21T03:09 SEARCH stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps
+- 2026-10-21T05:15 SEARCH btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: climb (3Y +8.7R on 199, 5Y +7.2R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)

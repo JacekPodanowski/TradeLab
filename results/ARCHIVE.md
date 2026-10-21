@@ -576,6 +576,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
+- **btc_asia_drift_us_open**: 3Y +0.044R/tr on 199 works now, but 10Y -5.8R (-0.01R/tr) on 481: a new regime, or luck? (with the Inventor since 2026-10-21)
 - **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
 - **crypto_xsec_momentum_2w2w**: 10Y done with 94 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-21)
