@@ -1,0 +1,125 @@
+# Harvested from explore-20261014-0822#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_asia_drift_us_open
+  version: 1
+  name: BTC Asia-drift US-open continuation (CacheCarti survivor)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. H1 translation of the 5-minute Binance survivor AsiaDriftUsContinuation: measure
+    the first eight UTC hours'' drift ((close of 08:00 bar - open of 00:00 bar) / open); go long on the 13:00 bar when drift
+    >= +asia_drift_min, EMA(fast) >= EMA(slow), close > EMA(fast) and RSI(14) inside [rsi_lo, rsi_hi]; one attempt per day;
+    stop sl_atr ATR(14), target sl_atr * rr_tp ATR, hard 8h time exit (the source''s 22:00 UTC flatten lands after the 8h
+    horizon from a 13:00 entry, so the horizon binds first). Revisits the session-edge family (btc_night_drift, xauusd_asia_drift,
+    FX session cycle - all dead) with new evidence: a 7-stage validation pipeline (7 of 9 family variants survived; fees ~7
+    bp/side, ~3x our BTC round trip; this variant is the weakest survivor, card validation_score 12). Source: github.com/CacheCarti/Crypto-Strategies
+    (passed/asia_drift_btc_v2.py, cards/asia_drift_btc_v2.json, FINDINGS.md).
+
+    '
+  tags:
+  - session
+  - continuation
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0822#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - '13:00'
+    - '13:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  asia_drift_min: 0.0025
+  ema_fast: 12
+  ema_slow: 26
+  rsi_lo: 45
+  rsi_hi: 72
+  sl_atr: 3.0
+  rr_tp: 2.0
+indicators:
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  rsi:
+    fn: rsi
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: trend_aligned
+  when: ema_f >= ema_s and close > ema_f
+- name: rsi_band
+  when: rsi >= $rsi_lo and rsi <= $rsi_hi
+open:
+  long:
+    trigger: (close[5] - open[13]) / open[13] >= $asia_drift_min
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+  time_exit: 8h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    rr_tp:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    asia_drift_min:
+      role: filter
+      min: 0.0015
+      max: 0.004
+      step: 0.0005
+    rsi_lo:
+      role: filter
+      choices:
+      - 40
+      - 45
+      - 50
+    rsi_hi:
+      role: filter
+      choices:
+      - 68
+      - 72
+      - 75
+  constraints:
+  - rr_tp >= 1.0
+risk:
+  size: default

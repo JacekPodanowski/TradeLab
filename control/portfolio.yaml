@@ -76,6 +76,7 @@ families:
   crypto_xsec_momentum_2w2w: {enabled: false}   # harvested crypto-cross-sectional-momentum-holding-period-after-costs#2 2026-10-21
   band_ibs_daily_reversion: {enabled: false}   # harvested explore-20261013-1506#1 2026-10-21
   stoch_oversold_gold_h4: {enabled: false}   # harvested explore-20261013-1708#3 2026-10-21
+  btc_asia_drift_us_open: {enabled: false}   # harvested explore-20261014-0822#1 2026-10-21
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
