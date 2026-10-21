@@ -346,7 +346,7 @@ class ResearchWorker:
             return
         if topup.due(self.data, now):
             self.checked_at = now
-            self.topup_thread = threading.Thread(target=self._run_topup, name="topup", daemon=True)
+            self.topup_thread = threading.Thread(target=self._run_topup, args=(now,), name="topup", daemon=True)
             self.topup_thread.start()
         elif self.checked_at is None or now - self.checked_at >= CHECK_EVERY:
             self.checked_at = now
@@ -355,13 +355,14 @@ class ResearchWorker:
             except Exception as e:                       # noqa: BLE001
                 log.warning("stale-data check: %s", e)
 
-    def _run_topup(self) -> None:
+    def _run_topup(self, now: datetime | None = None) -> None:
+        """The top-up up to the tick's `now` (the real clock in the Lab; a test's fixed one), then the stale check."""
         try:
             cache = self.backfill.cache_factory() if self.backfill.cache_factory else None
             if cache is None:
                 log.warning("top-up: no bar source (no Trader configured)")
             else:
-                res = topup.run(self.root, self.data, cache)
+                res = topup.run(self.root, self.data, cache, now)
                 log.info("top-up: %s", ", ".join(f"{s} +{r['added']}" + (" !" if r["error"] else "")
                                                  for s, r in res.items()))
         except topup.Busy as e:                          # a shell's `tradelab research topup` is at it
@@ -369,7 +370,7 @@ class ResearchWorker:
         except Exception as e:                           # the next hour tries again
             log.exception("top-up: %s", e)
         try:
-            topup.check(self.root, self.data)
+            topup.check(self.root, self.data, now)
         except Exception as e:                           # noqa: BLE001
             log.warning("stale-data check: %s", e)
 

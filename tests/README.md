@@ -21,6 +21,8 @@ docker compose exec lab-sync pytest tests/unit
 docker compose exec lab-sync pytest tests/dashboard
 ```
 
+**Every test sees a plain machine** (tests/conftest.py `_not_the_lab`): LAB_MODE, LAB_URL, LAB_VPS_HOST, LAB_API_PORT and LAB_TOKEN are cleared and TRADELAB_HARVESTER points at an empty path, so the nightly run inside a Lab container reads none of the Lab's own state; a test that needs one sets it with monkeypatch.
+
 # Check the Trader and the Lab together (real HTTP, fake cTrader broker)
 
 ```

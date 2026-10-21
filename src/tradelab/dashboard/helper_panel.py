@@ -138,11 +138,13 @@ def register(app: FastAPI, render, data: Path, call=None) -> None:
         return card(request)
 
     @app.post("/p/helper/sleep", response_class=HTMLResponse)
-    def p_helper_sleep(request: Request, hours: float = Form(0), on: bool = Form(True)):
-        """This PC's Sleep for `hours` (0: until woken), or Wake (on=false). The VPS keeps researching."""
+    def p_helper_sleep(request: Request, hours: float = Form(0), on: str | None = Form(None)):
+        """This PC's Sleep for `hours` (0: until woken), or Wake (on=false). The VPS keeps researching.
+        `on` is read by hand: newer FastAPI reads a missing bool form field as False (an unchecked box), so the Sleep
+        buttons, which send only `hours`, woke the PC instead."""
         if denied := hx(request):
             return denied
-        helper.set_sleep(data, hours or None, on=on)
+        helper.set_sleep(data, hours or None, on=(on or "true").strip().lower() not in ("false", "0", "off", "no"))
         return card(request)
 
     @app.get("/api/helper")

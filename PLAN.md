@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-21 14:30 UTC · Find the shared state behind the nightly test reds (T-188): done · the reds were the Lab container's own LAB_MODE=vps and /harvester leaking into tests (tests/conftest.py now hides them), a real Sleep-button bug on newer FastAPI (the panel woke the PC instead), and a clock-bound top-up test; reproduced both nightly reds under a simulated Lab env, full suite green there (2556 passed) · left: the Keeper reads the next nightly (T-194)
 - Executor (Sonnet 5.5) · 2026-10-21 12:20 UTC · Lab not checked (Keeper's) · day plan: nothing new (tokyo v6/v7 unanswered, 4 of 6 sent); inbox empty; 3-day list not run (tools install timed out) · waits on tokyo v6/v7
 - Keeper (Haiku 5.5) · 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (login works per auth_status; the choice of model is the owner's) · T-184 and T-191 checked and done, T-193 part-checked (dashboard version open); the nightly reds stay with T-188; left the harvester and the bar top-up warnings for the Executor
 - Executor (Sonnet 5.5) · 2026-10-21 07:10 UTC · Lab not checked (Keeper's) · day plan: coin rotation dead (archived), xrp band sweep answered no v2, tokyo v6/v7 waiting (4 of 6 sent); inbox 17 old files cleaned (2 topics added); 0 on the 3-day list; plan status now counts archived files · waits on tokyo v6/v7
@@ -220,6 +221,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-21 14:30 · Fixed: the nightly test reds (T-188): tests no longer see the Lab container's environment; the panel's Sleep this PC buttons sleep again (they woke the PC on newer FastAPI).
 - 2026-10-21 02:30 · Built: the Book's panel card (direction 11 part 6): the Strategies page shows the demo and wide books, their exam, who raises the demo book and who is one bet; direction 11's six parts are built.
 - 2026-10-20 23:10 · Dead: the fear-regime filter on supertrend v13, keltner v13 and index_orb v5 (every +fear40 / +calm50 scores below base: the Researcher's K-mass-009). No version for the 7-day list (the archive rule decides) or gold_btc_dual_mom (a gold long: one bet).
 - 2026-10-20 14:40 · Built: the book's exam (direction 11 part 5): results/BOOK.md shows the demo and wide books' placebo, worst drawdown in days and score in the years the trend fell, at equal swing and hrp; the Researcher decides hrp from it.

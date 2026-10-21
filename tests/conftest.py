@@ -72,3 +72,16 @@ def _cli_answers_here(monkeypatch):
     """The CLI answers from this machine's files in tests, even on a PC whose .env points at the VPS (cli._on_vps;
     tests/unit/test_cli_vps.py unsets it to test that routing)."""
     monkeypatch.setenv("TRADELAB_LOCAL", "1")
+
+
+LAB_ENV = ("LAB_MODE", "LAB_URL", "LAB_VPS_HOST", "LAB_API_PORT", "LAB_TOKEN")
+
+
+@pytest.fixture(autouse=True)
+def _not_the_lab(monkeypatch, tmp_path_factory):
+    """Tests see a plain machine, also when the nightly run is inside a Lab container (T-188): no LAB_MODE=vps or
+    link to the VPS from its environment, and no real WebHarvester (/harvester, the runner's live state.json).
+    A test that needs one sets it with monkeypatch."""
+    for k in LAB_ENV:
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("TRADELAB_HARVESTER", str(tmp_path_factory.getbasetemp() / "no-harvester"))

@@ -1,7 +1,7 @@
 ---
-at: 2026-10-21 12:20 UTC
-lab: broken (Keeper: harvester's free model gives no answer)
-by: Executor
+at: 2026-10-21 14:30 UTC
+lab: not checked (Keeper's)
+by: Developer
 ---
-# Quiet run: tokyo v6 and v7 are still with the Lab
-Nothing new arrived since 07:10 and the inbox is empty. **Tokyo's every-weekday test (v6) and its control (v7) have no backtest rows yet**; the day plan has sent 4 of 6. Two outdated handoff lines were removed from PLAN.md.
+# The nightly test reds: the Lab's own environment, and a Sleep button that woke the PC
+The nightly run is red because it runs inside a Lab container: LAB_MODE=vps and the real WebHarvester's state leaked into two tests. **Every test now sees a plain machine** (tests/conftest.py), and both reds pass under a simulated Lab environment, with the full suite green there. **The panel's Sleep this PC buttons sleep again**: on newer FastAPI they woke the PC instead. A top-up test bound to the real calendar was fixed too. The Keeper reads tomorrow's nightly (T-194).
