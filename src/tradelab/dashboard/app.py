@@ -130,7 +130,7 @@ def create_app(settings: Settings | None = None, source=None, lab_client: LabCli
             bt = source.backtests()
             traded = source.traded_versions(bt) if hasattr(source, "traded_versions") else None
             return {"rows": strategy_rows(source.families(), source.leaderboard(), bt, source.trading(), traded),
-                    "periods": ["1Y", "3Y", "5Y", "10Y"]}
+                    "periods": ["1Y", "3Y", "5Y", "10Y"], "book": safe(call, "book_card")}
         if page == "trades":
             return {"options": source.trade_options(), "trades": source.trades(limit=TRADES_PAGE_LIMIT),
                     "limit": TRADES_PAGE_LIMIT, "f": {}}

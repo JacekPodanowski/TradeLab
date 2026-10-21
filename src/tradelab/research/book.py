@@ -41,11 +41,13 @@ control/portfolio.yaml, results/BACKFILL.md). The periods end where the holdout 
     placebo(members) · worst_drawdown(series) · exam(names, roles, series, rel) -> [dict]   the book's exam
     analyse(names, roles, series, trades) -> dict     the map of every window and the marginal test
     write(root, data, now, force) -> bool             the three files, once a day, when changed
+    card(root) -> dict | None                         the panel's Book card (part 6), read back from book.csv
 """
 from __future__ import annotations
 
 import csv
 import io
+import re
 from datetime import date, datetime, timezone
 from pathlib import Path
 from statistics import NormalDist
@@ -569,3 +571,89 @@ def write(root: Path, data: Path, now: datetime | None = None, force: bool = Fal
     (root / CSV).write_text(data_csv, encoding="utf-8", newline="\n")
     (root / MD).write_text(md, encoding="utf-8", newline="\n")
     return True
+
+
+# ---------------- (6) the panel's card ----------------
+_EXAM = re.compile(r"placebo q95 (?P<q95>[-\d.]+) beat (?P<beat>[\d.]+) p (?P<p>[\d.]+) (?P<ok>pass|fail)")
+_WORST = re.compile(r"worst (?P<peak>[\d-]+|now)\.\.(?P<back>[\d-]+|now)")
+_UNDER = re.compile(r"under water (?P<under>\d+)")
+_YEAR = re.compile(r"(?:^|; )(?P<y>\d{4}) (?P<v>[-\d.]+)")
+_MEAN = re.compile(r"mean (?P<mean>[-\d.]+); gain (?P<gain>[-\d.]+)")
+_ALL = re.compile(r"; all (?P<v>[-\d.]+)")
+
+
+def _fl(x: str) -> float | None:
+    try:
+        return float(x) if x not in ("", None) else None
+    except ValueError:
+        return None
+
+
+def _int(x: str) -> int | None:
+    f = _fl(x)
+    return None if f is None else int(f)
+
+
+def card(root: Path) -> dict | None:
+    """The panel's Book card (PLAN.md direction 11 part 6): results/data/book.csv as the Strategies page shows it,
+    read back, never recomputed (the same numbers as results/BOOK.md). None while the Lab has written no book.
+
+    {at, v, z, books: [{name, k, score, mean, gain, dd, under}], exam: [{book, scheme, score, q95, beat, p, ok, dd,
+    days, peak, back, under, fell, years: [[year, score]]}], members: [{name, role, score, r, z, ok, fdr, bet}], up,
+    drag, bets: [[names]]}:
+    `bet` = the other members of its 10Y cluster (one bet with it), `up` = the candidates that raise the demo book by
+    the gate's z, `drag` = the demo members the book does better without, `bets` = the 10Y clusters holding a demo
+    member and something else."""
+    p = Path(root) / CSV
+    try:
+        with p.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+    except (OSError, csv.Error):
+        return None
+    if not rows or set(COLS) - set(rows[0]):
+        return None
+    at, v = None, None
+    try:
+        head = (Path(root) / MD).read_text(encoding="utf-8").split("\n", 1)[0]
+        if m := re.match(r"# BOOK · (.+ UTC) · book v(\d+)", head):
+            at, v = m.group(1), int(m.group(2))
+    except OSError:
+        pass
+    z = float(rule(root)["z"])
+    ten = [r for r in rows if r["window"] == "10Y"]
+    clusters = [r["members"].split(";") for r in ten if r["kind"] == "cluster" and ";" in r["members"]]
+    bet_of = {n: [o for o in c if o != n] for c in clusters for n in c}
+    members = []
+    for r in ten:
+        if r["kind"] != "member":
+            continue
+        note = r["note"]
+        members.append({"name": r["name"], "role": r["members"], "score": _fl(r["value"]), "r": _fl(r["r"]),
+                        "z": _fl(r["marginal"]), "ok": "; pass;" in note, "fdr": "fdr yes" in note,
+                        "bet": bet_of.get(r["name"], [])})
+    books = []
+    for r in ten:
+        if r["kind"] == "book":
+            g = _MEAN.search(r["note"])
+            books.append({"name": r["name"], "k": len(r["members"].split(";")), "score": _fl(r["value"]),
+                          "mean": _fl(g["mean"]) if g else None, "gain": _fl(g["gain"]) if g else None,
+                          "dd": _fl(r["dd"]), "under": _int(r["dd_days"])})
+    exam = []
+    for r in ten:
+        if r["kind"] != "exam":
+            continue
+        book_, _, scheme = r["name"].partition(" ")
+        pl, wd, un, al = (_EXAM.search(r["note"]), _WORST.search(r["note"]), _UNDER.search(r["note"]),
+                          _ALL.search(r["note"]))
+        exam.append({"book": book_, "scheme": scheme, "score": _fl(r["value"]),
+                     "q95": _fl(pl["q95"]) if pl else None, "beat": _fl(pl["beat"]) if pl else None,
+                     "p": _fl(pl["p"]) if pl else None, "ok": bool(pl) and pl["ok"] == "pass",
+                     "dd": _fl(r["dd"]), "days": _int(r["dd_days"]),
+                     "peak": wd["peak"] if wd else None, "back": wd["back"] if wd else None,
+                     "under": int(un["under"]) if un else None, "fell": _fl(al["v"]) if al else None,
+                     "years": [[int(m["y"]), float(m["v"])] for m in _YEAR.finditer(r["note"])]})
+    up = [m for m in members if m["role"] != "demo" and m["ok"]]
+    drag = [m for m in members if m["role"] == "demo" and m["z"] is not None and m["z"] <= -z]
+    demo = {m["name"] for m in members if m["role"] == "demo"}
+    return {"at": at, "v": v, "z": z, "books": books, "exam": exam, "members": members, "up": up, "drag": drag,
+            "bets": [c for c in clusters if demo & set(c)]}

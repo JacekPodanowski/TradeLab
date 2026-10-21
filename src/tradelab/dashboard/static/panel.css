@@ -441,3 +441,11 @@ footer{max-width:1480px;margin:0 auto;padding-inline:24px;padding-block:0 32px;c
 @media (prefers-reduced-motion:reduce){.meter.hv-run i{animation:none;width:100%;opacity:.5}}
 @media (max-width:1180px){.hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-tiles .hero{grid-column:1/-1}}
 @media (max-width:760px){.hv-tiles{grid-template-columns:minmax(0,1fr)}}
+
+/* the Book card (Strategies page; PLAN.md direction 11 part 6) */
+.card.book{margin-bottom:16px}
+.book .gain{color:var(--gain)} .book .loss{color:var(--loss)}
+.book-lines{margin:12px 0 4px;display:grid;gap:6px}
+.book-lines p{margin:0;font-size:13px;color:var(--text-2);line-height:1.5}
+.book-lines .k,.book-members summary{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:8px}
+.book-members{margin-top:10px} .book-members summary{cursor:pointer;margin:0}

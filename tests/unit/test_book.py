@@ -1,4 +1,5 @@
-"""research/book.py: the book's daily R streams, its map, the marginal test and the exam (PLAN.md direction 11 parts 1-3, 5)."""
+"""research/book.py: the book's daily R streams, its map, the marginal test, the exam and the panel's card (PLAN.md direction 11
+parts 1-3, 5, 6)."""
 import math
 import random
 from datetime import date, datetime, timezone
@@ -214,3 +215,35 @@ def test_the_report_shows_the_exam_of_the_demo_and_the_wide_book(tmp_path, monke
         assert "**pass**" in part.split("- Placebo:")[1].split("\n")[0]
     rows = (tmp_path / B.CSV).read_text(encoding="utf-8").splitlines()
     assert any(r.startswith("10Y,exam,demo hrp,a@v1;b@v1,") and "placebo q95" in r and "2018 " in r for r in rows)
+
+
+def test_the_card_reads_back_the_report_it_was_written_from(tmp_path, monkeypatch):
+    s = edges({"a@v1": 0.05, "b@v1": 0.05, "good@v1": 0.15})
+    s["copy@v1"] = {d: r + random.Random(d).gauss(0, 0.1) for d, r in s["a@v1"].items()}   # one bet with a
+    roles = {"a@v1": "demo", "b@v1": "demo", "good@v1": "candidate", "copy@v1": "candidate"}
+    monkeypatch.setattr(B, "streams", lambda root, data: (sorted(s), roles, s, {n: 500 for n in s}))
+    assert B.write(tmp_path, tmp_path, datetime(2026, 10, 21, 0, 9, tzinfo=timezone.utc)) is True
+    c = B.card(tmp_path)
+    assert (c["at"], c["v"], c["z"]) == ("2026-10-21 00:09 UTC", B.BOOK_V, 1.3)
+    books = {b["name"]: b for b in c["books"]}
+    assert books["demo"]["k"] == 2 and books["wide"]["k"] == 4 and books["demo"]["gain"] > 1
+    res = B.analyse(sorted(s), roles, s, {n: 500 for n in s})                 # the same numbers as BOOK.md
+    assert books["wide"]["score"] == pytest.approx(res["windows"]["10Y"]["books"]["wide"]["score"], abs=1e-4)
+    exam = {(e["book"], e["scheme"]): e for e in c["exam"]}
+    assert set(exam) == {(e["book"], e["scheme"]) for e in res["exam"]}
+    es = exam["demo", "equal_swing"]
+    assert es["ok"] and es["beat"] >= 0.95 and es["days"] > 0 and es["fell"] is not None
+    assert [y for y, _ in es["years"]] == list(B.TREND_FELL) and (es["peak"], es["back"]) != (None, None)
+    m = {x["name"]: x for x in c["members"]}
+    assert m["good@v1"]["ok"] and m["good@v1"]["z"] >= 1.3 and [x["name"] for x in c["up"]] == ["good@v1"]
+    assert m["copy@v1"]["bet"] == ["a@v1"] and m["a@v1"]["bet"] == ["copy@v1"] and m["b@v1"]["bet"] == []
+    assert c["bets"] == [["a@v1", "copy@v1"]] and c["drag"] == []
+
+
+def test_the_card_is_none_without_a_book_or_with_a_file_it_cannot_read(tmp_path):
+    assert B.card(tmp_path) is None
+    (tmp_path / B.CSV).parent.mkdir(parents=True)
+    (tmp_path / B.CSV).write_text("window,kind\n10Y,member\n", encoding="utf-8")       # an older or broken shape
+    assert B.card(tmp_path) is None
+    (tmp_path / B.CSV).write_text(",".join(B.COLS) + "\n", encoding="utf-8")         # a header, no rows
+    assert B.card(tmp_path) is None

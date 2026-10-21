@@ -88,3 +88,25 @@ def test_a_live_refresh_gets_204_while_the_page_is_unchanged(client):
     again = client.get("/p/overview", headers={"X-Live-Hash": h})
     assert again.status_code == 204 and again.text == ""
     assert client.get("/p/overview", headers={"X-Live-Hash": "something-else"}).status_code == 200
+
+
+def test_the_strategies_page_shows_the_book_card(make_client, tmp_path):
+    """The Book (PLAN.md direction 11 part 6): an empty Lab says so; a written book shows its books, exam and bets."""
+    assert "No book yet" in make_client().get("/p/strategies").text
+    from tradelab.research import book
+    (tmp_path / book.CSV).parent.mkdir(parents=True)
+    (tmp_path / book.MD).write_text("# BOOK · 2026-10-21 00:09 UTC · book v3\n", encoding="utf-8")
+    (tmp_path / book.CSV).write_text(
+        ",".join(book.COLS) + "\n"
+        "10Y,member,a@v1,demo,3.9,220.5,24.0,347,3229,book +7.24→+8.09; years 64%; pass; fdr no,2.55\n"
+        "10Y,member,x@v2,candidate,1.3,26.5,77.4,2953,3107,book +8.09→+7.49; years 27%; fail; fdr no,-2.19\n"
+        "10Y,exam,demo equal_swing,a@v1,8.09,,22.37,179,,placebo q95 1.9603 beat 1.000 p 0.0010 pass; "
+        "worst 2019-08-25..2020-02-20; under water 288; 2018 1.0303; 2020 2.8069; 2021 2.0226; 2022 1.2253; all 3.7219,\n"
+        "10Y,book,demo,a@v1,8.09,1126.6,22.37,288,3232,mean 3.5627; gain 2.271,\n"
+        "10Y,cluster,C1,a@v1;x@v2,3.5,237.7,50.6,600,3230,mean 2.5525; gain 1.378,\n", encoding="utf-8")
+    html = make_client().get("/p/strategies").text
+    card = html.split('id="book"')[1].split('<div class="card srows">')[0]
+    for needle in ("2026-10-21 00:09 UTC · book v3", "<b>demo</b>", "+8.09", "×2.27", ">pass<", "22.4 sd · 179 d",
+                   "+3.72", "no candidate by ≥ 1.3 se", "One bet</span> a<span", "The members: 2 (1 on the demo)",
+                   "2018 +1.03 · 2020 +2.81"):
+        assert needle in card, needle

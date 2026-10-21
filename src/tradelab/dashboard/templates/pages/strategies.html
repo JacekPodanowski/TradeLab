@@ -5,6 +5,7 @@
 {% macro bt_cell(p) %}{% if p and p.trades %}{{ total(p.r) }}<small class="num">{{ per_trade(p.mean_r if p.mean_r is not none else p.r / p.trades, p.ci_r) }} · {{ p.trades }} tr</small>{% elif p and p.state %}<span class="muted">{{ p.state }}</span>{% else %}<span class="muted">—</span>{% endif %}{% endmacro %}
 <section data-view="strategies">
   <div class="page-h"><div><h1>Strategies</h1><p>One row each: live results on the Trader, backtests after costs (total R; under it the R a trade and the trades; the newest version), versions. A filled version trades; the one with the thick border is shown (at first the one that trades); click another version to show its status and results. Hover R a trade for its 90% interval. Click a row for its description.</p></div></div>
+  {% include "partials/book_card.html" %}
   <div class="card srows">
     <div class="srow-grid srow-head">
       <span>Strategy</span><span>Status</span><span>Versions</span><span class="r">Live</span>

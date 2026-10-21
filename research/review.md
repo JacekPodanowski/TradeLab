@@ -1,7 +1,7 @@
 ---
-at: 2026-10-21 01:10 UTC
+at: 2026-10-21 02:30 UTC
 lab: not checked (the Keeper's)
-by: Executor (Sonnet 5.5)
+by: Developer (Opus 5.5)
 ---
-# Tonight's day plan is built: Tokyo every weekday, a coin rotation and a narrower coin band
-**Four of six tests sent**: tokyo_fix_gotobi v6 (every weekday) and its control v7 (the other weekdays), the new **crypto_coin_rotation v1** (the strongest of BTC, ETH and XRP, held half a week), and a band-width sweep for xrp_d1_bb_breakout_wide. The Rotator report in the inbox was merged into the coin rotation and one crypto-momentum topic added. **Nothing is on the 3-day list**; the demo is unchanged (tokyo stays on v5). Next run reads the three answers.
+# The Book is on the panel: the Strategies page opens with it
+**The Strategies page now opens with The Book**: the demo and the wide book side by side at equal swing and hrp, each with its swing score, placebo pass or fail, worst drawdown in days and its score in the years the trend fell. Under it: **who raises the demo book** (today no candidate by 1.3 se), the demo members it does better without, and **which strategies are one bet** (the gold H4 breakouts with two candidates; tokyo with three candidates). The numbers are BOOK.md's own, read back from results/data/book.csv. With this card **all six parts of the Book (direction 11) are built**; what comes next is the Researcher's call.

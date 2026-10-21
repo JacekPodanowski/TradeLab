@@ -5,6 +5,7 @@ Research: control/research.yaml (every write commits only that file), data/resea
 research worker, and the backfill grid. Meditation (the top bar's button) is a 2-hour research pause in that file.
 Formations: formations/*.yaml (the Formationer writes each verdict into its file); archived ones are not shown.
 Trader: data/lab/traders.json written by lab-sync, plus buttons that call the Trader through the Lab.
+The Book (the Strategies page's card): results/data/book.csv, the research worker's daily map of the book.
 
 Every function the pages need is in CALLS, by name, as `fn(root, data, *args, **kwargs)`: the panel runs them here,
 or (the PC's panel, LAB_URL set) on the VPS through the `lab-api`, which runs the same functions on the Lab's files.
@@ -281,6 +282,17 @@ def formations_ctx(root: Path) -> dict:
             "broken": broken}
 
 
+# ---------------- the Book (PLAN.md direction 11 part 6) ----------------
+def book_card(root: Path) -> dict | None:
+    """The Strategies page's Book card: results/data/book.csv read back by research/book.py `card` (None: no book yet,
+    or a file it can't read; the page never fails on it)."""
+    from ..research.book import card
+    try:
+        return card(root)
+    except Exception:                              # noqa: BLE001  the page never fails on it
+        return None
+
+
 def _apply(root: Path, change, message: str) -> str:
     cfg = change(rc.load(root))
     commit = rc.save(root, cfg, f"{message} (owner, web panel)")
@@ -485,6 +497,7 @@ CALLS = {
     "research_data": lambda root, data: research_data(root, data),
     "harvester_ctx": lambda root, data: harvester_ctx(root, data),
     "formations_ctx": lambda root, data: formations_ctx(root),
+    "book_card": lambda root, data: book_card(root),
     "trader_ctx": trader_ctx,
     "trader_summary": trader_summary,
     "trader_action": trader_action,

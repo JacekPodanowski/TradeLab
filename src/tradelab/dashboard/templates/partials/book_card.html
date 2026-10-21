@@ -1,0 +1,50 @@
+{# The Book (PLAN.md direction 11 part 6): results/data/book.csv as research/book.py `card` reads it back; information only. #}
+{% macro sg(x, d=2) %}{% if x is none %}<span class="muted">—</span>{% else %}<span class="num {{ 'gain' if x > 0 else 'loss' if x < 0 else '' }}">{{ x | signed(d) }}</span>{% endif %}{% endmacro %}
+{% macro short(n) %}{{ n.split('@')[0] }}<span class="muted">@{{ n.split('@')[1] }}</span>{% endmacro %}
+<div class="card book" id="book">
+  <div class="card-h">
+    <div><h2>The Book</h2><div class="hint">Every demo and candidate version as one portfolio over 10Y: its score at equal swing, its exam, who raises it and who is one bet. Information only: the Researcher decides.</div></div>
+    <span class="hint num">{% if book %}{{ book.at or '' }}{% if book.v %} · book v{{ book.v }}{% endif %} · results/BOOK.md{% endif %}</span>
+  </div>
+  {% if not book %}
+  <div class="empty-state">No book yet: the research worker writes results/BOOK.md once a day</div>
+  {% else %}
+  <div class="tbl-wrap"><table class="btable">
+    <thead><tr><th>Book</th><th>Sizing</th><th class="r">Members</th><th class="r" title="the swing score of the book (evolver/score.py)">Score</th><th class="r" title="score ÷ its members' mean score: about √k for k independent members, 1 for one bet">Gain</th><th title="every member's daily R given a random sign, 1,000 books: the real score must beat 95%">Placebo</th><th class="r" title="the deepest fall in the book's own daily sd, from its high to a new high">Worst drawdown</th><th class="r" title="the book's swing score in 2018, 2020, 2021 and 2022 together">Trend fell</th></tr></thead>
+    <tbody>
+    {% for b in book.books %}{% for e in book.exam if e.book == b.name %}
+      <tr><td>{% if loop.first %}<b>{{ b.name }}</b>{% endif %}</td><td class="num">{{ e.scheme | replace('_', ' ') }}</td>
+        <td class="r num">{% if loop.first %}{{ b.k }}{% endif %}</td>
+        <td class="r">{{ sg(e.score) }}</td>
+        <td class="r num">{% if loop.first and b.gain is not none %}×{{ '%.2f' | format(b.gain) }}{% endif %}</td>
+        <td>{% if e.beat is not none %}<span class="chip {{ 'acc' if e.ok else 'off' }}" title="beats {{ '%.1f' | format(e.beat * 100) }}% · q95 {{ e.q95 }} · p {{ e.p }}">{{ 'pass' if e.ok else 'fail' }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="r num">{% if e.dd is not none %}<span title="{{ e.peak }} → {{ e.back }} · longest under water {{ e.under }} days">{{ '%.1f' | format(e.dd) }} sd · {{ e.days }} d</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        <td class="r"><span title="{% for y, v in e.years %}{{ y }} {{ v | signed(2) }}{{ ' · ' if not loop.last }}{% endfor %}">{{ sg(e.fell) }}</span></td></tr>
+    {% else %}
+      <tr><td><b>{{ b.name }}</b></td><td class="num">equal swing</td><td class="r num">{{ b.k }}</td><td class="r">{{ sg(b.score) }}</td>
+        <td class="r num">{% if b.gain is not none %}×{{ '%.2f' | format(b.gain) }}{% endif %}</td><td><span class="muted">—</span></td>
+        <td class="r num">{% if b.dd is not none %}{{ '%.1f' | format(b.dd) }} sd{% endif %}</td><td class="r"><span class="muted">—</span></td></tr>
+    {% endfor %}{% endfor %}
+    </tbody>
+  </table></div>
+  <div class="book-lines">
+    <p><span class="k">Raises the demo book</span> {% for m in book.up %}{{ short(m.name) }} <span class="num gain">{{ m.z | signed(2) }} se{{ ' · BH' if m.fdr }}</span>{{ ', ' if not loop.last }}{% else %}<span class="muted">no candidate by ≥ {{ book.z }} se</span>{% endfor %}</p>
+    {% if book.drag %}<p><span class="k">Better without</span> {% for m in book.drag %}{{ short(m.name) }} <span class="num loss">{{ m.z | signed(2) }} se</span>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    {% for c in book.bets %}<p><span class="k">One bet</span> {% for n in c %}{{ short(n) }}{{ ' + ' if not loop.last }}{% endfor %}</p>{% endfor %}
+  </div>
+  <details class="book-members">
+    <summary>The members: {{ book.members | length }} ({{ book.members | selectattr('role', 'equalto', 'demo') | list | length }} on the demo)</summary>
+    <div class="tbl-wrap"><table class="btable">
+      <thead><tr><th>Version</th><th>Role</th><th class="r">Score</th><th class="r">10Y R</th><th class="r" title="the marginal test: the paired daily gain of the demo book with it, in standard errors (a demo member: leave one out)">Marginal</th><th>One bet with</th></tr></thead>
+      <tbody>
+      {% for m in book.members %}
+        <tr><td>{{ short(m.name) }}</td><td>{% if m.role == 'demo' %}<span class="chip acc">demo</span>{% else %}<span class="chip">candidate</span>{% endif %}</td>
+          <td class="r">{{ sg(m.score) }}</td><td class="r">{{ sg(m.r, 1) }}</td>
+          <td class="r">{{ sg(m.z) }}{% if m.ok %} <span class="gain" title="passes decide.book_marginal{{ ' and Benjamini-Hochberg' if m.fdr }}">{{ '✓✓' if m.fdr else '✓' }}</span>{% endif %}</td>
+          <td class="muted">{% for n in m.bet %}{{ n }}{{ ', ' if not loop.last }}{% else %}—{% endfor %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </details>
+  {% endif %}
+</div>

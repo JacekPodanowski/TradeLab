@@ -155,7 +155,7 @@ def test_every_listed_call_survives_the_wire_on_an_empty_lab(vps):
         except DataUnavailable:
             pass
     for name in ("research_ctx", "cores_ctx", "research_data", "harvester_ctx", "formations_ctx", "trader_ctx",
-                 "trader_summary", "meditation_state", "backfill_grid"):
+                 "trader_summary", "meditation_state", "backfill_grid", "book_card"):
         assert name in lab_pages.CALLS
         client.call(name)
     assert isinstance(client.source("traded_versions"), dict)
