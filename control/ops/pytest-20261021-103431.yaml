@@ -1,0 +1,2 @@
+kind: pytest
+path: tests/unit/test_book.py
