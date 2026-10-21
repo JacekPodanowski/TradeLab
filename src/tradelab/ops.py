@@ -21,6 +21,7 @@ list built from validated values, run without a shell.
     kind: bundle                                              the Trader's loaded settings hash vs the Lab's
     kind: broker_symbols                                      the symbol names the broker offers, asked of the Trader
                                                               (its /symbols; never a token or account)
+    kind: spreads_on | spreads_off                            the spread logger's switch on the Trader (POST /quotes; no restart)
     kind: auth_status                                         does each outside login of the VPS work (never a value)
     kind: harvester_rerun topic: <id> (optional)              the failed harvester topics (or that one) run again, the free-limit wait ends
     kind: harvester_ping                                      a hello to the harvester's free model: does it answer pong?
@@ -32,7 +33,7 @@ list built from validated values, run without a shell.
     note: free text for whoever reads the answer (optional)
 
 Two runners share this module, each with its own state file so they never write the same one:
-- `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle, broker_symbols) run in the
+- `container` kinds (pytest, research_status, trader_status, du, research_sleep, research_wake, bundle, broker_symbols, spreads_on, spreads_off) run in the
   research service (research/worker.py), in a thread; `pytest` waits while research is asleep.
 - `host` kinds (logs, compose_ps, stats, restart, git_status, env_keys, auth_status, harvester_ping, harvester_rerun, rebuild, deployed) need Docker, git or
   the host's .env, so `scripts/lab_ops.py` runs them from the VPS's cron (every minute).
@@ -66,10 +67,11 @@ MAX_BYTES = 40_000
 MAX_LOG_LINES = 500
 TIMEOUT_S = {"pytest": 1800, "research_status": 120, "trader_status": 120, "logs": 120, "du": 600, "compose_ps": 120,
              "stats": 120, "restart": 300, "research_sleep": 120, "research_wake": 120, "git_status": 120,
-             "env_keys": 30, "bundle": 300, "broker_symbols": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120,
+             "env_keys": 30, "bundle": 300, "broker_symbols": 120, "spreads_on": 120, "spreads_off": 120, "auth_status": 180, "rebuild": 1800, "deployed": 120,
              "harvester_ping": 180, "harvester_rerun": 60}
 WHERE = {"pytest": "container", "research_status": "container", "trader_status": "container", "du": "container",
          "research_sleep": "container", "research_wake": "container", "bundle": "container", "broker_symbols": "container",
+         "spreads_on": "container", "spreads_off": "container",
          "logs": "host", "compose_ps": "host", "stats": "host", "restart": "host", "git_status": "host",
          "env_keys": "host", "auth_status": "host", "rebuild": "host", "deployed": "host", "harvester_ping": "host",
          "harvester_rerun": "host"}
@@ -205,7 +207,7 @@ def validate(spec: dict[str, str], root: Path) -> tuple[str, list[str]]:
         if not COMMIT_RE.match(spec["commit"].lower()):
             raise OpsError("commit must be a commit hash (4-40 hex characters)")
         return kind, []
-    if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status", "broker_symbols"):
+    if kind in ("research_wake", "git_status", "env_keys", "bundle", "auth_status", "broker_symbols", "spreads_on", "spreads_off"):
         return kind, []
     return kind, ["docker", "compose", "ps", "-a"]
 
@@ -368,6 +370,24 @@ def broker_symbols(root: Path, data: Path, env=None) -> tuple[bool, str]:
         return False, f"could not ask the Trader: {e}"
     names = sorted(str(n) for n in names or [])
     return bool(names), "\n".join([f"{len(names)} symbols offered by the broker", *names])
+
+
+def spreads_switch(root: Path, data: Path, on: bool, env=None) -> tuple[bool, str]:
+    """`tradelab spreads on|off` from the VPS: the Trader's quote switch, then what it reports back."""
+    from .sync.client import TraderError, TraderUnreachable
+    from .sync.lab import Lab, SyncError
+    lab = Lab(root, data, os.environ if env is None else env)
+    try:
+        client = lab.client("primary")
+        got = client._json("POST", "/quotes", {"on": on})
+        snap = client._json("GET", "/quotes")
+    except (SyncError, TraderError, TraderUnreachable) as e:
+        return False, f"could not ask the Trader (an older build has no /quotes until its next idle deploy): {e}"
+    state = "ON" if got.get("on") else "OFF"
+    left = [f"quotes on the Trader: {state}" + (" (changed)" if got.get("changed") else " (already)")]
+    if isinstance(snap, dict):
+        left += [f"{k}: {str(v)[:200]}" for k, v in snap.items() if k != "quotes" and not isinstance(v, (dict, list))]
+    return bool(got.get("on")) == on, "\n".join(left)
 
 
 def _dt(text) -> datetime | None:
@@ -798,6 +818,8 @@ def execute(root: Path, oid: str, text: str, waited_s: float = 0) -> dict:
             return done(*bundle_check(root, data))
         if kind == "broker_symbols":
             return done(*broker_symbols(root, data))
+        if kind in ("spreads_on", "spreads_off"):
+            return done(*spreads_switch(root, data, kind == "spreads_on"))
         code, out = run(cmd)
         return done(code == 0, out, f"exit {code}")
     except OpsError as e:

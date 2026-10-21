@@ -361,6 +361,7 @@ breaks a rule gets a `refused` answer saying why.
 | `research_wake` | `reason: …` (optional) | ends it: research follows its schedule again |
 | `git_status` | none | the VPS checkout: branch, ahead / behind `origin/main` (as of the last fetch), the last fetch, the newest commits, changed tracked files, lock files and their age (a lock over 5 min = problem) |
 | `broker_symbols` | none | the symbol names the broker offers (count + names), asked of the Trader's `/symbols` with the token the Lab holds; never a token or account |
+| `spreads_on` · `spreads_off` | none | the spread logger's switch on the Trader (`POST /quotes`, saved there, no restart): `tradelab ops ask spreads_on --wait` is `tradelab spreads on` from anywhere |
 | `env_keys` | none | the key names in `.env` and `.env.vps`, each `set` or `empty`: never a value |
 | `bundle` | none | the Lab's settings bundle hash against the one the Trader applied (and any pending) |
 | `auth_status` | none | one line per outside login, `works` / `NOT working` / `unknown` and when it runs out, never a value, a length or a first character: the Trader's broker connection (lab-sync's status and the cTrader key's expiry), OpenCode for the harvester (`OPENCODE_AUTH` set, no login failure in its last 300 log lines, its last finished topic), the git push key (one read-only GitHub call: accepted, push access, the expiry GitHub reports), Tailscale (`tailscale status`: running, node-key expiry) |

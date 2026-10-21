@@ -207,3 +207,30 @@ def test_broker_symbols_is_a_container_kind_without_arguments(repo):
     put(repo, "s1", "kind: broker_symbols\n")
     assert ops.kind_of("kind: broker_symbols\n") == "broker_symbols"
     assert ops.WHERE["broker_symbols"] == "container"
+
+
+def test_spreads_switch_posts_the_switch_and_reports_the_state(repo, monkeypatch):
+    from tradelab.sync import client
+    sent = []
+    def fake(self, method, path, body=None):
+        sent.append((method, path, body))
+        return {"on": True, "changed": True} if method == "POST" else {"on": True, "symbols": 3}
+    monkeypatch.setattr(client.TraderClient, "_json", fake)
+    ok, out = ops.spreads_switch(repo, repo / "data", True, {"TRADER_URL": "http://t:1", "TRADER_TOKEN": "s3cret-token"})
+    assert ok and out.startswith("quotes on the Trader: ON (changed)") and "s3cret-token" not in out
+    assert sent[0] == ("POST", "/quotes", {"on": True})
+
+
+def test_spreads_switch_says_when_the_trader_has_no_quotes_yet(repo, monkeypatch):
+    from tradelab.sync import client
+    def refuse(self, *a, **k):
+        raise client.TraderError(404, "not found")
+    monkeypatch.setattr(client.TraderClient, "_json", refuse)
+    ok, out = ops.spreads_switch(repo, repo / "data", True, {"TRADER_URL": "http://t:1", "TRADER_TOKEN": "x"})
+    assert not ok and "/quotes" in out
+
+
+def test_spreads_kinds_are_container_kinds_without_arguments(repo):
+    for k in ("spreads_on", "spreads_off"):
+        put(repo, k, f"kind: {k}\n")
+        assert ops.kind_of(f"kind: {k}\n") == k and ops.WHERE[k] == "container"
