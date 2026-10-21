@@ -1,0 +1,105 @@
+# Harvested from explore-20261013-1909#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: sr_touch_breakout_h4
+  version: 1
+  name: Multi-touch S/R zone breakout (H4, 3+ touches)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GBPUSD, GBPJPY. Breakout of a support/resistance zone price has turned at least $min_touches
+    times, on H4. Long when the just-closed bar closes above the bar-before''s resistance level while the bar before it closed
+    at or below that level; short mirrors on support. Stop $sl_atr x ATR(14) beyond entry; target $rr_tp x the stop; one trade
+    at a time; no session gate. Source: BacktestingMax, Support and Resistance Breakout, 30 backtests 2014-2025 with spread
+    costs (tested 12 Oct 2026): the basic (2-touch) version lost on all 10 markets on H1; the 3-touch version made money in
+    7 of 20 H1+H4 tests (vs 5 basic), and in both 2014-2021 and 2022-2025 for 7 tests (vs 5; the page does not name which).
+    Pooled over 36,962 basic trades: 2-touch zones -5.9R per 100 trades, 3-touch -1.2R, 4+ touches +0.4R (their costs). Waiting
+    for a retest made things worse (2 both-period tests vs 5), so this enters on the breakout. GBP/USD H4 (+22.3%) and GBP/JPY
+    H4 (+92.9%) were both-period winners; we trade the two H4 FX markets because the other both-period winners (USD/JPY, gold,
+    NAS100) were daily-only and D1 is context, not a tradeable timeframe, for us. Revisits the failed levels lines flip_retest_close_break
+    (retest; -0.24R as trade) and sr_trend_bounce (-0.21R bounce) with a touch-count filter and fresh both-halves evidence;
+    the source''s own data says retest and bounce-style waits are what hurt. Engine approximations: engine sr_levels replaces
+    their pivot/0.5-ATR-merge zone drawing (100-bar lookback, 3-candle pivots); stop is entry-relative ATR (theirs: 1 ATR
+    beyond the zone top); target is 2x the ATR stop (theirs: 2R from close to a zone-edge stop); fill is our bar mechanics
+    (theirs: next candle''s open). Source: https://www.backtestingmax.com/backtests/support-and-resistance-breakout
+
+    '
+  tags:
+  - breakout
+  - levels
+  - multi-touch
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1909#1
+market:
+  symbols:
+  - GBPUSD
+  - GBPJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240h
+params:
+  min_touches: 3
+  sl_atr: 1.0
+  rr_tp: 2.0
+  atr_len: 14
+indicators:
+  sr:
+    fn: sr_levels
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: close > sr.resistance[1] and close[1] <= sr.resistance[1] and sr.resistance_touches[1] >= $min_touches
+    order:
+      type: market
+  short:
+    trigger: close < sr.support[1] and close[1] >= sr.support[1] and sr.support_touches[1] >= $min_touches
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+evolution:
+  tune:
+    min_touches:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 4
+    sl_atr:
+      role: stop
+    rr_tp:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints:
+  - rr_tp >= 1.5
+risk:
+  size: default
