@@ -1,0 +1,103 @@
+# Harvested from explore-20261013-2110#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: swing_bos_continuation
+  version: 1
+  name: Swing Breakout Continuation (1-10h Time Stop)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, XTIUSD, GER40 (proxies for the study''s GC, NQ, CL, FDAX). Continuation
+    after price breaks a volatility-sized swing pivot (source: swing leg >= ~1x daily ATR, roughly one per day or less per
+    market). Enter long on a break of the swing high, short on a break of the swing low, each swing traded once; exit at the
+    close of the 1st or 10th H1 bar after entry (the study''s two best variants; its 2-day control falls to Sharpe 0.21, so
+    the edge is the first hours only). No fixed target, no trailing in the source. Source: CrackingMarkets, "Do Breakouts
+    of Strong Swings Work? I Tested 40 Futures Markets and the Data Is Clear", https://crackingmarkets.com/do-breakouts-of-strong-swings-work-i-tested-40-futures-markets-and-the-data-is-clear/.
+    Engine translation: the source''s resting stop order at the broken level becomes a market order on the structure-BOS bar
+    (only market orders are known to work here); the source used no stop, so sl_atr is a wide risk rail only; the swing-size
+    gate (leg >= swing_atr_d1 x D1 ATR) approximates their >=1 daily ATR volatility pivot, with leg = st.last_high - st.last_low.
+
+    '
+  tags:
+  - breakout
+  - continuation
+  - swing
+  - time-stop
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-2110#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 16h
+params:
+  sl_atr: 4.0
+  hold_bars: 10
+  swing_atr_d1: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d1:
+    fn: atr
+    length: 14
+    tf: D1
+  st:
+    fn: structure
+filters:
+- name: swing_size
+  when: st.last_high - st.last_low >= $swing_atr_d1 * atr_d1
+open:
+  long:
+    trigger: st.bos == 1
+    order:
+      type: market
+  short:
+    trigger: st.bos == -1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    hold_bars:
+      role: exit
+      choices:
+      - 1
+      - 10
+    sl_atr:
+      role: stop
+    swing_atr_d1:
+      role: filter
+      min: 0.8
+      max: 1.5
+      step: 0.1
+risk:
+  size: default

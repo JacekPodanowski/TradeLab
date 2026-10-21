@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-21 01:10, 1051017)
 - backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -14,7 +14,7 @@ Research queue: empty: the cores are free.
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
   - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 4 archived, 8 imported
+- drafts from the free agents → research/intake.jsonl: 4 archived, 9 imported
 - archived: 5 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
   - 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
@@ -38,7 +38,7 @@ Decisions left for the Executor:
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
   - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 6 archived, 9 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 6 archived, 10 imported, 1 invalid
 - archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
   - 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none o
@@ -49,13 +49,13 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Researcher: since its last run (2026-10-20 04:05, 0dbc979)
-- K-mass-009: job law-fear-trend-regime answered → results/jobs/law-fear-trend-regime.md: JOB law-fear-trend-regime | filter | supertrend_ema200_trend@v13, keltner_breakout@v13, in
+## Researcher: since its last run (2026-10-21 04:07, 9927c08)
+- nothing new: answers to the Researcher's tests
 
 Decisions left for the Researcher:
-- rules whose every test has answered (RESEARCHER.md 3): K-mass-009
+- rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 11 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 12 file(s) waiting → research/inbox/free/<name>.md
 - crypto-cross-sectional-momentum-holding-period-after-costs: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261012-1552: testable 1 (1 rule), files imported 0
 - explore-20261012-1752: testable 1 (1 strategy), files imported 0
@@ -65,5 +65,6 @@ Decisions left for the Researcher:
 - explore-20261013-1506: testable 2 (2 strategy), files imported 2
 - explore-20261013-1708: testable 4 (4 strategy), files imported 1
 - explore-20261013-1909: testable 2 (1 strategy, 1 rule), files imported 1
+- explore-20261013-2110: testable 1 (1 strategy), files imported 1
 - why-intraday-index-edges-vanish-after-costs-b: testable 1 (1 rule), files imported 0
 - why-intraday-index-edges-vanish-after-costs: testable 2 (1 formation, 1 rule), files imported 1
