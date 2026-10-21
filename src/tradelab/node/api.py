@@ -9,6 +9,7 @@ PUT  /bundle                      trading settings from the Lab; applied at the 
 GET  /bundle                      applied + pending bundle
 POST /standby, POST /resume       stop opening trades / start again ({"reason": "..."} optional)
 GET  /bars?symbol&tf&start&end    closed bars from the broker (the Lab's backfill can use these)
+GET  /quotes, POST /quotes {"on": bool}   live prices for the spread logger; off by default, switched without a restart
 """
 from __future__ import annotations
 
@@ -141,6 +142,18 @@ def build(settings: TraderSettings, broker_factory=None, run_loop: bool = True):
         except BrokerError as e:
             return JSONResponse({"detail": str(e), "code": e.code}, status_code=503)
         return [[int(b.time.timestamp()), b.open, b.high, b.low, b.close, b.volume] for b in got]
+
+    @app.get("/quotes")
+    async def quotes():
+        """Live bid / ask of every symbol both brokers offer (the spread logger); `on: false` when switched off."""
+        return runtime.quotes.snapshot()
+
+    @app.post("/quotes")
+    async def quotes_switch(body: dict = Body(...)):
+        if not isinstance(body.get("on"), bool):
+            return JSONResponse({"detail": "send {\"on\": true} or {\"on\": false}"}, status_code=422)
+        changed = await runtime.quotes.set(body["on"])
+        return {"on": runtime.quotes.on, "changed": changed}
 
     @app.get("/symbols")
     async def symbols():

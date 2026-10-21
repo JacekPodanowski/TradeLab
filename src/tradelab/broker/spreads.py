@@ -6,10 +6,11 @@ mapped in both config/brokers/ profiles) from their live spot streams, and once 
 **Read only: it never places, changes or cancels an order** (it only calls watch_spots, last_quote and
 symbol_detail on the adapter).
 
-Its own token pair (one pair per Open API app: a refresh makes the old pair invalid, so sharing the
-Trader's would log the Trader out): SPREADS_CTRADER_* in .env (or SPREADS_<PREFIX>_CTRADER_* for a broker
-under another cTrader ID); the Trader's CTRADER_* pair is never used, and a copy of it is refused. Its
-tokens live in data/brokers/ctrader/tokens-spreads_ctrader.json. The accounts are <PREFIX>_ACCOUNT_ID.
+It never logs in (cTrader gives one token pair per app and a renewal kills the old one: docs/BROKER.md): the
+prices come from the Trader's own connections through GET /quotes (node/quotes.py), which is OFF until
+`tradelab spreads on` and costs nothing when `tradelab spreads off`. `run_logger` polls it every minute. The
+older own-pair route (`open_logger_broker`, SPREADS_CTRADER_*, a second Open API app) stays for a machine
+that has such a pair; swaps are read on that route only.
 
 Files: data/brokers/spreads/<UTC date>.csv (every sample: time, broker, symbol, bid, ask, spread, age_s)
 and swaps.csv (one row per broker, symbol and day) on the machine that runs it; every hour the summary
@@ -362,4 +363,82 @@ def run_logger(minutes: int | None = None, root: Path | None = None, env: Mappin
     root = root or repo_root()
     brokers = {b: open_logger_broker(b, root, env, data, url) for b in BROKERS}
     logger = SpreadLogger(brokers, common_symbols(root), data, root)
+    return asyncio.run(logger.run(minutes, results))
+
+
+# ---------------- through the Trader ----------------
+class _FeedClient:
+    def __init__(self, feed): self.feed = feed
+    @property
+    def connected(self) -> bool: return self.feed.ok
+
+
+class FeedBroker:
+    """One broker's view of the Trader's /quotes answer, with the few adapter calls SpreadLogger makes."""
+
+    def __init__(self, feed, name: str):
+        self.feed, self.name = feed, name
+        self.client = _FeedClient(feed)
+
+    async def close(self) -> None: pass
+
+    async def connect(self) -> None:
+        await self.feed.refresh()
+        if not self.feed.ok:
+            raise NotConfigured(self.feed.error)
+
+    async def watch_spots(self, logicals) -> dict[str, str]:
+        return dict(((self.feed.snap.get("brokers") or {}).get(self.name) or {}).get("not_watched") or {})
+
+    def last_quote(self, logical: str):
+        q = (((self.feed.snap.get("brokers") or {}).get(self.name) or {}).get("quotes") or {}).get(logical)
+        if not q:
+            return None
+        from .base import Quote
+        return Quote(logical, q["bid"], q["ask"], datetime.fromtimestamp(self.feed.snap["at"] - q["age_s"], UTC))
+
+    async def symbol_detail(self, logical: str, fresh: bool = False) -> dict:
+        raise NotConfigured("swaps are not served by the Trader")
+
+
+class TraderFeed:
+    """GET /quotes of the Trader (TRADER_URL, TRADER_TOKEN); `client` is anything with `_json(method, path, body)`."""
+
+    def __init__(self, client):
+        self.client, self.snap, self.ok, self.error = client, {}, False, "not asked yet"
+
+    async def refresh(self) -> None:
+        try:
+            self.snap = await asyncio.to_thread(self.client._json, "GET", "/quotes")
+        except Exception as e:                      # noqa: BLE001 - the Trader unreachable is a status line
+            self.ok, self.error = False, f"the Trader: {e}"
+            return
+        self.ok = bool(self.snap.get("on"))
+        self.error = "" if self.ok else "quotes are switched off on the Trader (tradelab spreads on)"
+
+
+class TraderSpreadLogger(SpreadLogger):
+    async def sample(self) -> list[dict]:
+        await self.brokers[BROKERS[0]].feed.refresh()
+        return await super().sample()
+
+    async def _swaps(self, name: str, b, day: str) -> None:
+        return None
+
+
+def trader_client(env: Mapping[str, str] | None = None):
+    from ..sync.lab import Lab
+    return Lab(env=os.environ if env is None else env).client("primary")
+
+
+def switch(on: bool, env: Mapping[str, str] | None = None, client=None) -> dict:
+    """`tradelab spreads on|off`: the Trader's quote switch (saved there, no restart)."""
+    return (client or trader_client(env))._json("POST", "/quotes", {"on": on})
+
+
+def run_via_trader(minutes: int | None = None, root: Path | None = None, data: Path | None = None,
+                   results: Path | None = None, client=None, env: Mapping[str, str] | None = None) -> int:
+    root = root or repo_root()
+    feed = TraderFeed(client or trader_client(env))
+    logger = TraderSpreadLogger({b: FeedBroker(feed, b) for b in BROKERS}, common_symbols(root), data, root)
     return asyncio.run(logger.run(minutes, results))

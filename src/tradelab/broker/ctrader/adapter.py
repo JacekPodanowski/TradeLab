@@ -64,6 +64,7 @@ class CTraderBroker(Broker):
         self.unrealized: dict[str, float] = {}   # positionId -> net unrealised P/L, from the last account()  # NOTE T-10
         self._spots: dict[int, dict] = {}         # symbolId -> {"bid": float, "ask": float, "time": datetime}
         self.last_latency_ms: float | None = None
+        self.can_refresh = True                   # False: a second connection on the Trader's token file (node/quotes.py)
 
     # ---------------- session ----------------
     async def connect(self) -> None:
@@ -78,7 +79,7 @@ class CTraderBroker(Broker):
             creds = self.profile.credentials
             await c.request(M.APPLICATION_AUTH_REQ, {"clientId": creds.client_id, "clientSecret": creds.client_secret})
             self.tokens = self.store.load()
-            if self.tokens.due():
+            if self.tokens.due() and self.can_refresh:
                 await self._refresh(c)
             if self.account_id is not None:
                 await self._with_token(c, lambda: c.request(M.ACCOUNT_AUTH_REQ, {
@@ -89,6 +90,9 @@ class CTraderBroker(Broker):
         self.client = c
 
     async def _refresh(self, c: CTraderClient) -> None:
+        if not self.can_refresh:                  # only the Trader renews the pair: take the newest from its file
+            self.tokens = self.store.load()
+            return
         res = await c.request(M.REFRESH_TOKEN_REQ, {"refreshToken": self.tokens.refresh})
         p = res["payload"]
         self.tokens = self.store.save(p["accessToken"], p["refreshToken"], p.get("expiresIn"))
@@ -303,6 +307,15 @@ class CTraderBroker(Broker):
                 if e.code != "ALREADY_SUBSCRIBED":
                     raise
         return bad
+
+    async def unwatch_spots(self, logicals) -> None:
+        """Drop the subscriptions watch_spots made (the quote switch turned off)."""
+        for logical in logicals:
+            try:
+                sid = int((await self.symbol(logical)).symbol_id)
+                await self._req(M.UNSUBSCRIBE_SPOTS_REQ, {"symbolId": [sid]})
+            except (BrokerError, SymbolUnavailable):
+                pass
 
     def last_quote(self, logical: str) -> Quote | None:
         """The last price a watched symbol's spot events gave (its `time`: when it last changed), None before one."""

@@ -8,7 +8,7 @@ TradeLab talks to the brokers through the **cTrader Open API** (JSON over WebSoc
 
 The **Lab never logs in to the broker.** All its history (the bar cache, the hourly top-up, the backfill, `scripts/history_download.py`) comes through the Trader's `GET /bars`. That uses the Trader's request budget (5 history requests a second per connection), which is why the top-up is a few requests an hour and the bulk download runs one symbol at a time with a 1-second pause. When the Trader is down, the Lab gets no new bars: the stale-data alert fires after 2 h, and the next top-up fills the gap.
 
-The values in `.env` are only where the Trader starts. After its first renewal it uses its own saved pair, so an old pair in `.env` is harmless until you reset the Trader's storage. A fully independent Lab connection would need a second Open API application.
+The values in `.env` are only where the Trader starts. After its first renewal it uses its own saved pair, so an old pair in `.env` is harmless until you reset the Trader's storage. A second Open API application is not needed (cTrader refused one, 2026-10-21: any approved app supports several connections): anything else that needs prices (the spread logger) reads them through the Trader's login, below.
 
 ## Get a new token pair (5 minutes)
 
@@ -43,7 +43,7 @@ Never let two programs log in with the pair at the same time (for example the PC
 
 ## The spread logger (T-136)
 
-`tradelab spreads log` measures both brokers side by side (read only, never an order): every minute the bid and ask of every symbol both profiles map (control/symbols.yaml's active list), once a day the swaps; every hour `results/brokers/spreads.csv` (broker, symbol, New York hour: median and p90 spread, swaps) and `results/brokers/SPREADS.md` (both against config/costs.yaml). It needs **its own token pair** (a second Open API app, authorised for both accounts): `SPREADS_CTRADER_CLIENT_ID`, `_CLIENT_SECRET`, `_ACCESS_TOKEN`, `_REFRESH_TOKEN` (or `SPREADS_<PREFIX>_CTRADER_*` per broker); the Trader's `CTRADER_*` pair is refused, since a refresh by one program logs the other out. `tradelab spreads summary` rewrites the summary now. On the VPS it waits for its compose service (IDEAS.md I-025).
+`tradelab spreads log` measures both brokers side by side (read only, never an order): every minute the bid and ask of every symbol both profiles map (control/symbols.yaml's active list), once a day the swaps; every hour `results/brokers/spreads.csv` (broker, symbol, New York hour: median and p90 spread, swaps) and `results/brokers/SPREADS.md` (both against config/costs.yaml). **It never logs in** (2026-10-21, owner): the prices come from the Trader's own connections through `GET /quotes` (`node/quotes.py`). Switch: `tradelab spreads on` / `off` (the Trader saves it, no restart; **off by default**). On, the Trader watches the symbols on its own broker and opens a second connection to the other one (Pepperstone) on the **same token file**, which never renews the pair (only the Trader does). Off, it unsubscribes and closes that connection: nothing is held. `tradelab spreads log` polls `/quotes` every minute (`TRADER_URL`, `TRADER_TOKEN`); it logs nothing while the Trader has it off. Swaps are read only on the older own-pair route (`tradelab spreads log --own-pair`, `SPREADS_CTRADER_*`, a second Open API app). `tradelab spreads summary` rewrites the summary now. On the VPS it waits for its compose service (IDEAS.md I-025).
 
 ## Keep in mind
 

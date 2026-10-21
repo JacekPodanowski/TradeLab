@@ -223,7 +223,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | A panel page | `dashboard/app.py`, `dashboard/templates/`, `lab_pages.py` | FRONTEND.md, API.md |
 | The Trader's loop, its API, the bundle | `node/runtime.py`, `node/api.py`, `node/bundle.py` (deployed by `scripts/trader_autodeploy.py`) | ARCHITECTURE.md, API.md |
 | Broker connection, tokens, symbols | `broker/ctrader/` (`adapter.py`, `client.py`, `auth.py`; tests use `fake_server.py`), `config/brokers/` | BROKER.md |
-| The spread logger (IC Markets against Pepperstone EU, measured) | `broker/spreads.py` (`tradelab spreads log`, results/brokers/) | BROKER.md → The spread logger |
+| The spread logger (IC Markets against Pepperstone EU, measured) | `broker/spreads.py` (`tradelab spreads on|off|log`, results/brokers/), the Trader's switchable `node/quotes.py` (`GET /quotes`) | BROKER.md → The spread logger |
 | The 3-day rule's list (every strategy and formation not trading: its state, next action, last action), the small-sample route | `research/waiting.py` (`tradelab waiting`, research/waiting.yaml; a doctor line), numbers in control/evidence.yaml → small_sample; the Trader's `size:` in `execution/trading.py` | EVIDENCE.md §10, EXECUTOR.md |
 | Archiving, the knowledge check | `archive.py` (`tradelab archive …`, `archive.auto`), `knowledge.py` (`tradelab knowledge check`) | knowledge/README.md |
 | Candidates' placebo and stress, the better-version switch | `research/candidates.py`, `evolver/portfolio.py` | RESEARCH.md → Research jobs, task F above |

@@ -29,6 +29,7 @@ from ..broker.profiles import load_profile
 from ..broker.registry import create_broker
 from ..execution.trading import Trading
 from .bundle import BundleStore
+from .quotes import QuoteService
 from .settings import TraderSettings
 from .store import TraderStore, now_iso
 
@@ -73,6 +74,7 @@ class TraderRuntime:
         self._stop = asyncio.Event()
         self._lost_at: float | None = None
         self.trading = Trading(self)
+        self.quotes = QuoteService(self)
         if hb := store.get("last_heartbeat"):                 # the time the Trader was down is a gap too
             self.trading.note_gap(datetime.fromisoformat(hb).timestamp(), time.time())
         if not store.get("mode"):
@@ -157,6 +159,7 @@ class TraderRuntime:
             await self._broker_step()
             if self.broker is not None:
                 await self.trading.step()
+            await self.quotes.step()
         except BrokerError as e:
             if e.code in LOST:
                 await self._lost(e)
@@ -329,5 +332,5 @@ class TraderRuntime:
                           for p in self.positions],
             "orders": len(self.orders),
             "bundle": {"applied": self.bundles.current(), "pending": pending["sha256"] if pending else None},
-            "trading": self.trading.status(), "journal": journal, "disk": disk, "flags": flags,
+            "trading": self.trading.status(), "quotes": self.quotes.status(), "journal": journal, "disk": disk, "flags": flags,
         }

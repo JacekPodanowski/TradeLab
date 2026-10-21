@@ -213,10 +213,17 @@ def _broker_fake(args) -> int:
 
 
 def _spreads_log(args) -> int:
-    from .broker.spreads import run_logger
+    from .broker.spreads import run_logger, run_via_trader
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    n = run_logger(args.minutes)
+    n = run_logger(args.minutes) if args.own_pair else run_via_trader(args.minutes)
     print(f"{n} samples; results/brokers/SPREADS.md")
+    return 0
+
+
+def _spreads_switch(args) -> int:
+    from .broker.spreads import switch
+    got = switch(args.action == "on")
+    print(f"quotes on the Trader: {'ON' if got['on'] else 'OFF'}" + (" (changed)" if got["changed"] else " (already)"))
     return 0
 
 
@@ -1480,9 +1487,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("spreads", help="the spread logger: IC Markets and Pepperstone EU measured (read only)"
                         ).add_subparsers(dest="action", required=True)
-    p = sp.add_parser("log", help="sample both brokers' prices every minute (its own token pair: SPREADS_CTRADER_*)")
+    p = sp.add_parser("log", help="sample both brokers' prices every minute, read through the Trader's login")
+    p.add_argument("--own-pair", action="store_true", help="log in with SPREADS_CTRADER_* instead (a second Open API app)")
     p.add_argument("--minutes", type=int, help="stop after this many samples (default: run until stopped)")
     p.set_defaults(fn=_spreads_log)
+    for act, txt in (("on", "switch the Trader's live quotes on (the logger reads them)"),
+                     ("off", "switch them off: the Trader drops the subscriptions and the second connection")):
+        sp.add_parser(act, help=txt).set_defaults(fn=_spreads_switch)
     p = sp.add_parser("summary", help="rewrite results/brokers/spreads.csv and SPREADS.md from the samples now")
     p.add_argument("--days", type=int, default=14)
     p.set_defaults(fn=_spreads_summary)

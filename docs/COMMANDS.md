@@ -27,7 +27,7 @@ The `tradelab` CLI. In the Lab's containers prefix `docker compose exec lab-sync
 | `tradelab broker login [name]` | OAuth helper: prints the link, saves the tokens |
 | `tradelab broker use <name> [--yes]` | Switch the main broker (`BROKER` in `.env`) |
 | `tradelab broker fake-server` | A fake cTrader server for trying things without keys |
-| `tradelab spreads log [--minutes N]` | IC Markets and Pepperstone EU spreads every minute, swaps daily, read only, its own token pair (BROKER.md → The spread logger) |
+| `tradelab spreads on \| off` · `log [--minutes N]` | the Trader's live quotes switch (off by default) · IC Markets and Pepperstone EU spreads every minute through the Trader's login, read only (BROKER.md → The spread logger) |
 | `tradelab spreads summary [--days 14]` | Rewrite results/brokers/spreads.csv and SPREADS.md from the samples now |
 
 ## The Trader
