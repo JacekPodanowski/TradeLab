@@ -1469,9 +1469,20 @@
    "backtest_s": 130.1,
    "backtests": 76,
    "from_cells": 0
+  },
+  "band_ibs_daily_reversion": {
+   "key": "band_ibs_daily_reversion@v1|costs_v3|climb4",
+   "at": "2026-10-21T02:46:10+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0319",
+   "duration_s": 160.2,
+   "backtest_s": 139.3,
+   "backtests": 88,
+   "from_cells": 2
   }
  },
- "seq": 318,
+ "seq": 319,
  "lifecycle_day": "2026-10-21",
  "noise_done": [
   "C-0141"

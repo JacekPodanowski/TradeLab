@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-20
+# EVOLVER · 2026-10-21
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -10,6 +10,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
 | apex_180d_breakout_wide | apex_180d_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:38 | nothing | 0.91 | 556 | 24 | no evolution holds on check: at least the base's score there, on a total above 0 |
+| band_ibs_daily_reversion | band_ibs_daily_reversion@v1 · costs_v3 · climb4 | 2026-10-21T02:46 | nothing | 0.04 | 88 | 2 | no evolution: no step better on train, at full and half steps |
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | chandelier_exit_trend | chandelier_exit_trend@v1 · costs_v3 · climb4 | 2026-10-15T04:06 | too_few | 0.05 | 148 | 2 | too few trades to check (each evolution under 100 on check) |
 | concretum_donchian_trend_wide | concretum_donchian_trend_wide@v1 · costs_v3 · climb4 | 2026-10-18T10:44 | nothing | 0.08 | 218 | 7 | no evolution: no step better on train, at full and half steps |
@@ -131,8 +132,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T00:27 SEARCH nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: climb (10Y +31.3R on 337): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-18T00:41 REFUSED nas100_macd_session variant=nas100_macd_session@v3 search=C-0304: no evolution: no step better on train, at full and half steps
 - 2026-10-18T00:41 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: climb (10Y +49.9R on 160): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T00:41 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: the base on train: 65 trades < 100
 - 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -161,3 +160,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-20T17:15 REFUSED crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: too few trades to check (each evolution under 100 on check)
 - 2026-10-20T17:15 SEARCH crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-20T17:17 REFUSED crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: no evolution: no step better on train, at full and half steps
+- 2026-10-21T02:43 SEARCH band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-21T02:46 REFUSED band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: no evolution: no step better on train, at full and half steps

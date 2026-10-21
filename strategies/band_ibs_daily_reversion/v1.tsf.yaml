@@ -1,0 +1,115 @@
+# Harvested from explore-20261013-1506#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: band_ibs_daily_reversion
+  version: 1
+  name: Daily lower-band + IBS dip reversion
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500 (QQQ/SPY proxies). Revisits the failed intraday ibs_reversion line, but
+    on daily bars: the trigger needs a close under the lower band (10-day high - band_mult x 25-day avg range) AND IBS below
+    ibs_max; exit is a close above the previous day''s high. Source: quantitativo, "A Mean Reversion Strategy with 2.11 Sharpe",
+    Elite Trader thread 379590 (2024): 25y QQQ, 414 trades, WR 69%, PF 1.98, +0.79%/trade, Sharpe 2.11 with a dynamic-stop
+    exit. No stop in the source; sl_atr here is a wide safety cap only. Signal uses the completed previous day (prev_day);
+    entry lands on the second H4 bar after the daily close (source: next open).
+
+    '
+  tags:
+  - reversion
+  - daily
+  - ibs
+  - band
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1506#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 20d
+params:
+  rng_len: 25
+  high_len: 10
+  band_mult: 2.5
+  ibs_max: 0.3
+  sl_atr: 8.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+  avg_rng:
+    fn: atr
+    length: $rng_len
+    tf: D1
+  hh10:
+    fn: highest
+    source: high
+    length: $high_len
+    tf: D1
+filters:
+- name: ibs_low
+  when: ((pd.close - pd.low) / (pd.high - pd.low)) < $ibs_max
+open:
+  long:
+    trigger: pd.close < hh10 - $band_mult * avg_rng
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > pd.high
+evolution:
+  tune:
+    band_mult:
+      role: entry
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    ibs_max:
+      role: filter
+      min: 0.2
+      max: 0.5
+      step: 0.05
+    sl_atr:
+      role: stop
+    rng_len:
+      role: entry
+      choices:
+      - 15
+      - 25
+      - 40
+    high_len:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 15
+  constraints:
+  - band_mult >= 1.0
+risk:
+  size: default

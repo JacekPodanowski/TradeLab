@@ -1,6 +1,15 @@
-# EVOLUTIONS · 2026-10-20
+# EVOLUTIONS · 2026-10-21
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## band_ibs_daily_reversion: C-0319 from band_ibs_daily_reversion@v1 · 2026-10-21 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +10.8R on 289; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 88 backtests (2 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +5.7R (+0.027R/tr, 207, score 1.02) | - | 23 (invented: trend <= -2.424, trend_d1 <= -2.676, trend_h4 <= -2.198; 33 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.22R, TP 0%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +5.7R (+0.027R/tr, 207, score 1.02) | - | 6 | 0 | losers at +1R first 0%, winners' MFE 0.22R, TP 0%, stops back +1R 18% | no |
 
 ## crypto_donchian_sma_trail_h4: C-0318 from crypto_donchian_sma_trail_h4@v1 · 2026-10-20 · **nothing**
 

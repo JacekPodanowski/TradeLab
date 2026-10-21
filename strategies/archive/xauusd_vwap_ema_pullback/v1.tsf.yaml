@@ -1,0 +1,101 @@
+# Harvested from explore-20261013-1506#2 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_vwap_ema_pullback
+  version: 1
+  name: Gold EMA50 pullback at VWAP in EMA200 regime
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD (M15). Paper claim (SSRN 6650958): 247 trades, XAUUSD M15, Jan-Dec 2024, WR 45.3%,
+    +0.414R, PF 1.76, Sharpe 3.99, MaxDD 5.1% at 1% risk; costs unknown, single year, no OOS. Regime: close above EMA200 and
+    session VWAP = longs only (below both = shorts only). Entry bar closes back beyond its EMA50 after the prior bar touched
+    it. Hard stop 1.5 ATR; trail the EMA50 on bar closes (wicks ignored). Repo transcribes entry at the signal bar''s close;
+    our fill is the next bar''s open. The paper''s daily -3R loss cap is not in the vocabulary and is omitted.
+
+    '
+  tags:
+  - pullback
+  - vwap
+  - regime
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1506#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  ema_fast: 50
+  ema_regime: 200
+  atr_len: 14
+  sl_atr: 1.5
+indicators:
+  emaf:
+    fn: ema
+    length: $ema_fast
+  emas:
+    fn: ema
+    length: $ema_regime
+  v:
+    fn: vwap
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: close > emas and close > v.value and low[1] <= emaf[1] and close > emaf and close > open
+    order:
+      type: market
+  short:
+    trigger: close < emas and close < v.value and high[1] >= emaf[1] and close < emaf and close < open
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close < emaf
+    short: close > emaf
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    ema_fast:
+      role: entry
+      choices:
+      - 34
+      - 50
+      - 63
+    ema_regime:
+      role: filter
+      choices:
+      - 150
+      - 200
+      - 250
+  constraints:
+  - ema_regime > ema_fast
+risk:
+  size: default
