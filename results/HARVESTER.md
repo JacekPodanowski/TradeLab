@@ -11,9 +11,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `book-diversifiers-fx-rates-commodity-trend-after-costs` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `why-intraday-index-edges-vanish-after-costs-b` | result in research/inbox/free/why-intraday-index-edges-vanish-after-costs-b.md (2026-10-21) · 12 searches of about 10 |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `crypto-cross-sectional-momentum-holding-period-after-costs` | result in research/inbox/free/crypto-cross-sectional-momentum-holding-period-after-costs.md (2026-10-21) · 5 searches of about 10 |
+| `tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi` | queued |
+| `crypto-daily-bollinger-breakout-regime-evidence` | queued |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
 | `explore-20261018-2333` | queued |

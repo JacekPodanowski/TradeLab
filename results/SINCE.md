@@ -15,11 +15,11 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
-- backfill: 9 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - stoch_oversold_gold_h4@v1 (new): 3Y +0.50R/tr ±0.37 on 60 · 5Y +0.26R/tr ±0.26 on 106 · 10Y +0.12R/tr ±0.17 on 209
   - band_ibs_daily_reversion@v1 (new): 3Y +0.06R/tr ±0.07 on 82 · 5Y +0.06R/tr ±0.04 on 159 · 10Y +0.04R/tr ±0.03 on 289
   - three_red_vol_reversion@v1 (new): 3Y +0.33R/tr ±0.24 on 39 · 5Y +0.25R/tr ±0.19 on 68 · 10Y +0.09R/tr ±0.15 on 114
-  - … 6 more
+  - … 5 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - eod_losers_only_bounce: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.18R after costs on 2227)
 - job answers: 2 new → results/jobs/<name>.md: law-fear-trend-regime-2, xrp-wide-band-width
