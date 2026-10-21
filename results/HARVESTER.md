@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261014-0621` since 2026-10-21T04:26:55Z
+**Agent:** running `explore-20261014-0822` since 2026-10-21T04:41:43Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,7 +26,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-21 | `strategies/swing_bos_continuation/v1.tsf.yaml` | explore-20261013-2110#1 | testing |
+| 2026-10-21 | `silver_rsi4_recovery` | explore-20261014-0420#2 | archived: 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 1 |
+| 2026-10-21 | `eod_losers_only_bounce` |  | archived: rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227 |
+| 2026-10-21 | `swing_bos_continuation` | explore-20261013-2110#1 | archived: 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1 |
 | 2026-10-21 | `sr_touch_breakout_h4` | explore-20261013-1909#1 | archived: 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0 |
 | 2026-10-21 | `strategies/stoch_oversold_gold_h4/v1.tsf.yaml` | explore-20261013-1708#3 | testing |
 | 2026-10-21 | `xauusd_vwap_ema_pullback` | explore-20261013-1506#2 | archived: 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-20 | `bullion_horizon_confluence` | ctrader-cbots-gold-fx-h1-h4-scan-b#1 | archived: 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on  |
 | 2026-10-20 | `eurusd_h1_safe_bot` | ctrader-cbots-gold-fx-h1-h4-scan#1 | archived: 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on |
 | 2026-10-20 | `nasdaq100_peak_hours` | tv-nas100-us500-h1-h4-published-rules-b#2 | archived: 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on |
-| 2026-10-20 | `strategies/ict_nas_prebos_retest/v1.tsf.yaml` | tv-nas100-us500-h1-h4-published-rules-b#1 | testing |
-| 2026-10-20 | `chande_kroll_trend` | tv-nas100-us500-h1-h4-published-rules#2 | archived: 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2 |

@@ -1,0 +1,112 @@
+# Harvested from explore-20261014-0420#2 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: silver_rsi4_recovery
+  version: 1
+  name: Silver RSI(4) recovery long above EMA(100)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAGUSD. Long-only mean reversion in an uptrend on H1. Enter when RSI(4) crosses back above
+    15 while the bar low is above the EMA(100). Exit when RSI(4) crosses above 85 or the low drops below the EMA(100); a 10%
+    trailing stop follows the trade. The source tested 13 market/timeframe pairs and reports its best run on silver H1; costs
+    were spread only (2 points), no commission, no overnight financing. Revisits the failed rsi2_reversion / gold_rsi_extreme_ema_reversion
+    line, with new evidence: a different market (silver), a very short RSI(4) with a low 15 trigger, a 100-EMA uptrend filter
+    and a trailing exit instead of a fixed target. Source: https://strategies.prorealalgos.com/rsi-recovery-with-trend-filter/
+
+    '
+  tags:
+  - mean-reversion
+  - silver
+  - rsi
+  - trend-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-0420#2
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  rsi_len: 4
+  entry_level: 15
+  exit_level: 85
+  ema_len: 100
+  trail_pct: 10
+indicators:
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  ema:
+    fn: ema
+    length: $ema_len
+filters: []
+open:
+  long:
+    trigger: cross_above(rsi, $entry_level) and low > ema
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    pct: $trail_pct
+  exit_when: cross_above(rsi, $exit_level) or low < ema
+  trailing:
+    type: pct
+    mult: $trail_pct
+    activate_r: 0
+evolution:
+  tune:
+    rsi_len:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 4
+      - 5
+    entry_level:
+      role: entry
+      min: 10
+      max: 25
+      step: 5
+    exit_level:
+      role: exit
+      min: 75
+      max: 90
+      step: 5
+    ema_len:
+      role: filter
+      choices:
+      - 50
+      - 100
+      - 200
+    trail_pct:
+      role: exit
+      min: 5
+      max: 15
+      step: 2.5
+  constraints:
+  - exit_level > entry_level
+risk:
+  size: default

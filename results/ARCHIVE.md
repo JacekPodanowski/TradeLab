@@ -3,12 +3,16 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **silver_rsi4_recovery**: 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 143: none overall
+- strategy **swing_bos_continuation**: 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
+- formation **eod_losers_only_bounce**: rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-21 · **xauusd_vwap_ema_pullback** · 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on 9700: none overall
 - strategy: 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
+- strategy: 2026-10-21 · **swing_bos_continuation** · 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
 - strategy: 2026-10-21 · **sr_touch_breakout_h4** · 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0
+- strategy: 2026-10-21 · **silver_rsi4_recovery** · 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 143: none overall
 - strategy: 2026-10-21 · **second_candle_trend_us** · 3Y -0.039R/tr on 1393 (not above +0.02: no edge now), 10Y -497.0R (-0.11R/tr) on 4562: none overall
 - strategy: 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none overall
 - strategy: 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -148,6 +152,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-09 · **elder_impulse** · 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1017: none overall
 - strategy: 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none overall
 - strategy: 2026-10-09 · **atcandle_breakout_trail** · 3Y -0.003R/tr on 1229 (not above +0.02: no edge now), 10Y -88.6R (-0.02R/tr) on 4047: none overall
+- formation: 2026-10-21 · **eod_losers_only_bounce** · rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227
 - formation: 2026-10-20 · **quarter_hour_boundary_reversal** · worker died 3 times at ~5 GB on 10Y of M1 crypto (96 time_is terms); a one-minute reversal is below the crypto round-trip cost and the paper (arXiv 2607.09426) has no net-of-cost test; not tested, archived by the Executor 2026-10-20
 - formation: 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572
 - formation: 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323

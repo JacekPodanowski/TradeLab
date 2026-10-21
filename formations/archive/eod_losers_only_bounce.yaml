@@ -1,0 +1,69 @@
+# Harvested from explore-20261014-0420#1 by the free research agents (2026-10-21); imported untested (T-64).
+formation: '1'
+id: eod_losers_only_bounce
+name: Losers-only end-of-day bounce
+kind: reversal
+source:
+  type: paper
+  ref: ProRealAlgos Stats, 'Only the losers revert into the close' (US stocks, Jan 1993-Dec 2019)
+  link: https://stats.prorealalgos.com/end-of-day-reversal.html
+  summary: 'Stocks that fall through the trading day bounce in the last thirty minutes, worth about 3.78 bp a day (t = 10.69);
+    stocks that rise do not give it back. The effect is one-sided and none of it survives past the close.
+
+    '
+  harvest: explore-20261014-0420#1
+description: 'At 15:30 New York, if the index is still below its 09:30-16:00 session open (a down day), expect a bounce into
+  the 16:00 close. No short side: up days do not reverse, so the formation is long-only.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  rth:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: time_is('15:30') and close < rth.open
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-21'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2230
+  excess_r: 0.003
+  ci: [-0.029, 0.034]
+  p: 0.88309
+  q: 1.0
+  hit: 0.664
+  baseline_hit: 0.658
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 2227
+    e_r: -0.177
+    ci: [-0.206, -0.149]
+    pf: 0.51
+    total_r: -395.3
+    cost_atr: 0.229
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.18R after costs on 2227'
+  report: results/formations/eod_losers_only_bounce.md
