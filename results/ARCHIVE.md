@@ -555,6 +555,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-09 · **bb_stretch_fade** · rejected; 1,007 events; excess -0.03 R; as a trade -0.16R after costs on 1,043
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
+- strategy **crypto_xsec_momentum_2w2w**: v1: 94 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short_wide**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **gold_treasury_regime_momentum**: v1: 15 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -571,6 +572,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
 - **crypto_weekend_monday_continuation_f**: 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck? (with the Inventor since 2026-10-16)
+- **crypto_xsec_momentum_2w2w**: 10Y done with 94 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-21)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-16)
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)

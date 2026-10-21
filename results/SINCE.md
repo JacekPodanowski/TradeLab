@@ -2,13 +2,13 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-21 01:10, 1051017)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - crypto_xsec_momentum_2w2w@v1 (new): 3Y -0.04R/tr ±0.21 on 94 · 5Y -0.04R/tr ±0.21 on 94 · 10Y -0.04R/tr ±0.21 on 94
   - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y -0.01R/tr ±0.01 on 3888 · 10Y -0.02R/tr ±0.01 on 7770
   - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
-  - crypto_xsec_momentum_2w2w@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
 - drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
@@ -20,15 +20,15 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
-- 'looks broken' items: 9 → results/ARCHIVE.md: strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un; strategy gold_treasury_regime_momentum: v1: 15 trades over 10Y (under  …
-- with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
+- 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
+- with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - crypto_xsec_momentum_2w2w@v1 (new): 3Y -0.04R/tr ±0.21 on 94 · 5Y -0.04R/tr ±0.21 on 94 · 10Y -0.04R/tr ±0.21 on 94
   - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y -0.01R/tr ±0.01 on 3888 · 10Y -0.02R/tr ±0.01 on 7770
   - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
-  - crypto_xsec_momentum_2w2w@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
 - drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
@@ -39,7 +39,7 @@ Decisions left for the Executor:
 - nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
+- with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Researcher: since its last run (2026-10-20 04:05, 0dbc979)
