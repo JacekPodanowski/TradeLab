@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `crypto-daily-bollinger-breakout-regime-evidence` since 2026-10-21T10:23:15Z
+**Agent:** running `crypto-daily-bollinger-breakout-regime-evidence` since 2026-10-21T11:23:18Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
