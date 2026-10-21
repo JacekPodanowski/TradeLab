@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261013-1306` since 2026-10-21T01:37:27Z
+**Agent:** running `explore-20261013-1506` since 2026-10-21T02:08:04Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-21 | `strategies/second_candle_trend_us/v1.tsf.yaml` | explore-20261013-1306#1 | testing |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_2w2w/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#2 | testing |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_top_30d_7d/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#1 | testing |
 | 2026-10-21 | `xauusd_m1_momentum` | explore-20261012-1954#1 | archived: 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0 |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `silver_r12_last_half_hour_momentum` |  | archived: rejected; 2,450 events; excess +0.00 R; as a trade -0.47R after costs on 2,434 |
 | 2026-10-17 | `gold_r5_last_half_hour_momentum` |  | archived: rejected; 2,497 events; excess +0.02 R; as a trade -0.09R after costs on 2,496 |
 | 2026-10-17 | `macd_v_70_77` | explore-20261017-0226#2 | archived: 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 1 |
-| 2026-10-17 | `macd_v_regime_extreme` |  | archived: rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110 |

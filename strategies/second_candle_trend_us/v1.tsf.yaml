@@ -1,0 +1,102 @@
+# Harvested from explore-20261013-1306#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: second_candle_trend_us
+  version: 1
+  name: 2nd opening-candle trend-day breakout, gap-up fade short (US indices)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. KruegerAlgorithms'' trend-day setup on US indices (their NQ/Dow cell; US500
+    stands in for the Dow, which was in the study and SPX was not). The 2nd 15-minute candle after the 09:30 NY cash open
+    (09:45-10:00) defines a range: a break above its high buys, a break below its low sells. The stop sits at the opposite
+    edge - about 1R, R = that candle''s range, encoded here as ATR(14) on M15 - and there is no fixed target: the position
+    is held toward the 16:00 cash close, because the expectancy lives in the fat tail (14-19% of days reach >=3R, 5-7% reach
+    >=5R; the source''s fixed-TP-1R variant showed PF only ~1.0 even at zero spread). Short entries are taken only on gap-up
+    days (the cash-open bar''s open above the prior day''s close), the source''s strongest and only 4-of-4-index consistent
+    cell (+0.21 net R cross-asset, NQ/Dow +0.31); longs take any day. An entry offset beyond the candle edge (0.5R/1.0R) raises
+    the source''s hit rate from ~51% to ~53-59% (confirmation helps this trend setup, unlike their impulse setup), so it is
+    a param. Breaks are tested on every M15 bar of the entry window with time_is terms because the candle''s level is fixed
+    at 10:00 NY; entries are capped at 11:00 so exits land near the cash close. Revisits the failed reference-candle-breakout
+    / ORB lines with new evidence: 2018-2026 M1/M5, ~2,090 days per index, net of 1 pt spread, trend-following exit, cross-index
+    consistency of the gap-fade short. Source: https://kruegeralgorithms.com/en/research/second-candle-trend-day
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - trend-day
+  - indices
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1306#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '11:00'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  offset_atr: 0.0
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: (time_is("10:00") and high >= high[1] + $offset_atr * atr) or (time_is("10:15") and high >= high[2] + $offset_atr
+      * atr) or (time_is("10:30") and high >= high[3] + $offset_atr * atr) or (time_is("10:45") and high >= high[4] + $offset_atr
+      * atr) or (time_is("11:00") and high >= high[5] + $offset_atr * atr)
+    order:
+      type: market
+  short:
+    trigger: (time_is("10:00") and open[2] > pd.close and low <= low[1] - $offset_atr * atr) or (time_is("10:15") and open[3]
+      > pd.close and low <= low[2] - $offset_atr * atr) or (time_is("10:30") and open[4] > pd.close and low <= low[3] - $offset_atr
+      * atr) or (time_is("10:45") and open[5] > pd.close and low <= low[4] - $offset_atr * atr) or (time_is("11:00") and open[6]
+      > pd.close and low <= low[5] - $offset_atr * atr)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.75
+      max: 2.0
+      step: 0.25
+    offset_atr:
+      role: entry
+      choices:
+      - 0.0
+      - 0.5
+      - 1.0
+  constraints: []
+risk:
+  size: default

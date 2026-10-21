@@ -11,7 +11,7 @@ Research queue: empty: the cores are free.
   - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
+- drafts from the free agents → research/intake.jsonl: 1 archived, 4 imported
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
   - 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
@@ -31,7 +31,7 @@ Decisions left for the Executor:
   - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
+- drafts from the free agents → research/intake.jsonl: 3 archived, 5 imported, 1 invalid
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
   - 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none o
@@ -48,11 +48,12 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 7 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
 - crypto-cross-sectional-momentum-holding-period-after-costs: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261012-1552: testable 1 (1 rule), files imported 0
 - explore-20261012-1752: testable 1 (1 strategy), files imported 0
 - explore-20261012-1954: testable 1 (1 strategy), files imported 1
 - explore-20261012-2155: nothing testable → read for: leads
+- explore-20261013-1306: testable 2 (1 strategy, 1 rule), files imported 1
 - why-intraday-index-edges-vanish-after-costs-b: testable 1 (1 rule), files imported 0
 - why-intraday-index-edges-vanish-after-costs: testable 2 (1 formation, 1 rule), files imported 1
