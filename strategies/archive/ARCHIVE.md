@@ -164,3 +164,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-20 · **nasdaq100_peak_hours** · 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on 9086: none overall
 - 2026-10-20 · **eurusd_h1_safe_bot** · 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on 3676: none overall
 - 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
+- 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none overall

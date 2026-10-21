@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-20 17:06 UTC
-cells 1776: done 1776
+# BACKFILL  2026-10-21 00:12 UTC
+cells 1780: done 1780
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -86,7 +86,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_macd_session@v2 | -2.4R 75tr (-0.03R/tr ±0.19) score -0.27 n<100 | +14.7R 225tr (+0.07R/tr ±0.11) score +0.97 | +33.6R 360tr (+0.09R/tr ±0.09) score +1.76 | +20.6R 648tr (+0.03R/tr ±0.06) score +0.82 |
 | nas100_macd_session@v3 | +2.4R 4tr (+0.60R/tr ±0.89) score +1.08 n<100 | +14.6R 113tr (+0.13R/tr ±0.15) score +1.38 | +26.1R 187tr (+0.14R/tr ±0.12) score +1.93 | +31.3R 337tr (+0.09R/tr ±0.09) score +1.75 |
 | nas100_macd_session@v4 | -1.8R 52tr (-0.03R/tr ±0.23) score -0.24 n<100 | +12.9R 185tr (+0.07R/tr ±0.12) score +0.93 | +29.7R 269tr (+0.11R/tr ±0.10) score +1.81 | +39.6R 485tr (+0.08R/tr ±0.07) score +1.83 |
-| nas100_macd_us_session@v1 | -10.2R 125tr (-0.08R/tr ±0.14) score -0.99 | +13.5R 371tr (+0.04R/tr ±0.08) score +0.77 | +35.5R 613tr (+0.06R/tr ±0.06) score +1.57 | -40.8R 1207tr (-0.03R/tr ±0.04) score -1.28 |
+| nas100_torb_t1@v1 | -2.0R 963tr (-0.00R/tr ±0.17) score -0.02 | -239.6R 2922tr (-0.08R/tr ±0.10) score -1.07 | -401.3R 4890tr (-0.08R/tr ±0.08) score -1.39 | -2025.1R 9805tr (-0.21R/tr ±0.05) score -5.05 |
 | pension_rebalance_month_end@v1 | +2.6R 45tr (+0.06R/tr ±0.12) score +0.61 n<100 | -4.9R 130tr (-0.04R/tr ±0.09) score -0.54 | -15.3R 219tr (-0.07R/tr ±0.06) score -1.28 | +0.3R 425tr (+0.00R/tr ±0.05) score +0.02 |
 | pgo_breakout_f@v1 | -24.5R 93tr (-0.26R/tr ±0.22) score -1.88 n<100 | +11.9R 275tr (+0.04R/tr ±0.14) score +0.51 | +50.4R 459tr (+0.11R/tr ±0.11) score +1.63 | +80.7R 831tr (+0.10R/tr ±0.08) score +1.93 ! |
 | rsi2_index_cfd_dip@v1 | +8.3R 24tr (+0.34R/tr ±0.23) score +1.97 n<100 | +11.6R 89tr (+0.13R/tr ±0.13) score +1.38 n<100 | +10.6R 117tr (+0.09R/tr ±0.12) score +1.06 | +8.0R 212tr (+0.04R/tr ±0.09) score +0.54 |

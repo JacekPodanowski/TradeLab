@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `why-intraday-index-edges-vanish-after-costs` since 2026-10-20T23:22:14Z
+**Agent:** running `explore-20261012-1552` since 2026-10-21T00:23:35Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -12,7 +12,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `crypto-btc-eth-h4-d1-published-trend-rules-b` | result in research/inbox/free/crypto-btc-eth-h4-d1-published-trend-rules-b.md (2026-10-20) · 16 searches of about 10 |
-| `why-intraday-index-edges-vanish-after-costs-b` | queued |
+| `why-intraday-index-edges-vanish-after-costs-b` | result in research/inbox/free/why-intraday-index-edges-vanish-after-costs-b.md (2026-10-21) · 12 searches of about 10 |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
@@ -26,6 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-21 | `open_range_break_continuation` | why-intraday-index-edges-vanish-after-costs#3 | invalid: dry run: a state, not a one-bar event: 98% of its 45965 true NAS100 M1 bars in t |
+| 2026-10-21 | `nas100_torb_t1` | why-intraday-index-edges-vanish-after-costs#3 | archived: 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) o |
 | 2026-10-20 | `strategies/crypto_donchian_sma_trail_h4/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#2 | testing |
 | 2026-10-20 | `strategies/crypto_multi_lookback_trend/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#1 | testing |
 | 2026-10-20 | `strategies/gold_btc_dual_mom/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs-b#1 | testing |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
 | 2026-10-17 | `strategies/h_ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261017-0203#1 | testing |
 | 2026-10-17 | `xtiusd_pre_eia_drift` | explore-20261017-0128#4 | archived: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0 |
-| 2026-10-17 | `xtiusd_intraday_momentum` | explore-20261017-0128#3 | archived: 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0 |
-| 2026-10-17 | `xngusd_intraday_dual_tod` | explore-20261017-0128#2 | archived: 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0 |

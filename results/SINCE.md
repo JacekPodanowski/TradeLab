@@ -5,13 +5,17 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-20 17:13, 617e86a)
-- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - crypto_multi_lookback_trend@v1 (new): 3Y +0.14R/tr ±0.24 on 65 · 5Y +0.02R/tr ±0.15 on 106 · 10Y +0.07R/tr ±0.14 on 171
   - crypto_donchian_sma_trail_h4@v1 (new): 3Y -0.00R/tr ±0.21 on 98 · 5Y +0.06R/tr ±0.17 on 152 · 10Y +0.05R/tr ±0.15 on 244
+  - nas100_torb_t1@v1 (new): 3Y -0.08R/tr ±0.10 on 2922 · 5Y -0.08R/tr ±0.08 on 4890 · 10Y -0.21R/tr ±0.05 on 9805
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - crypto_donchian_sma_trail_h4: nothing (no evolution: no step better on train, at full and half steps)
   - crypto_multi_lookback_trend: too_few (too few trades to check (each evolution under 100 on check))
-- nothing new: formation verdicts, job answers, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported, 1 invalid
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
+- nothing new: formation verdicts, job answers, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
@@ -22,7 +26,12 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - nas100_torb_t1@v1 (new): 3Y -0.08R/tr ±0.10 on 2922 · 5Y -0.08R/tr ±0.08 on 4890 · 10Y -0.21R/tr ±0.05 on 9805
+- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported, 1 invalid
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
+- nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
@@ -34,5 +43,6 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
 - crypto-btc-eth-h4-d1-published-trend-rules-b: nothing testable → read for: costs
+- why-intraday-index-edges-vanish-after-costs: testable 2 (1 formation, 1 rule), files imported 1

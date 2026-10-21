@@ -1,0 +1,89 @@
+# Harvested from why-intraday-index-edges-vanish-after-costs#3 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_torb_t1
+  version: 1
+  name: Timely Opening Range Breakout, 1-minute probe (US index)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Tsai et al. (IEEE Access 2019) "timely open range breakout": take the high/low
+    of the FIRST probe_min minutes after the cash open, then buy a break of that high / sell a break of that low, entry on
+    stop. Position is flattened at the cash close. Their headline best US results use probe = 1 minute on E-mini NASDAQ and
+    E-mini S&P 500 (probe = 4 min on E-mini DJIA). Reported >8%/yr with transaction costs, p<0.03. Source: https://doi.org/10.1109/ACCESS.2019.2899177
+    (open access).
+
+    '
+  tags:
+  - breakout
+  - opening-range
+  - intraday
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: why-intraday-index-edges-vanish-after-costs#3
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '16:00'
+  flatten:
+    before_weekend: false
+  max_hold: 7h
+params:
+  probe_min: 1
+  buffer_atr: 0.0
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  or_range:
+    fn: session_range
+    start: 09:30
+    minutes: $probe_min
+open:
+  long:
+    trigger: close > or_range.high and time_in("09:30", "15:55")
+    order:
+      type: market
+  short:
+    trigger: close < or_range.low and time_in("09:30", "15:55")
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 390m
+evolution:
+  tune:
+    probe_min:
+      role: entry
+      choices:
+      - 1
+      - 2
+      - 4
+      - 5
+      - 15
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
