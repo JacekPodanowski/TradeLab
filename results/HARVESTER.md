@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261012-1752` since 2026-10-21T00:36:08Z
+**Agent:** running `explore-20261012-2155` since 2026-10-21T01:07:40Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-21 | `strategies/xauusd_m1_momentum/v1.tsf.yaml` | explore-20261012-1954#1 | testing |
 | 2026-10-21 | `open_range_break_continuation` | why-intraday-index-edges-vanish-after-costs#3 | invalid: dry run: a state, not a one-bar event: 98% of its 45965 true NAS100 M1 bars in t |
 | 2026-10-21 | `nas100_torb_t1` | why-intraday-index-edges-vanish-after-costs#3 | archived: 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) o |
 | 2026-10-20 | `strategies/crypto_donchian_sma_trail_h4/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#2 | testing |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `macd_v_regime_extreme` |  | archived: rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110 |
 | 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
 | 2026-10-17 | `strategies/h_ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261017-0203#1 | testing |
-| 2026-10-17 | `xtiusd_pre_eia_drift` | explore-20261017-0128#4 | archived: 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0 |

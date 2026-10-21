@@ -73,6 +73,7 @@ families:
   crypto_coin_rotation: {enabled: false}   # under test (Inventor day plan 2026-10-21, bet 2; Executor built it)
   crypto_multi_lookback_trend: {enabled: false}   # harvested crypto-btc-eth-h4-d1-published-trend-rules#1 2026-10-20
   crypto_donchian_sma_trail_h4: {enabled: false}   # harvested crypto-btc-eth-h4-d1-published-trend-rules#2 2026-10-20
+  xauusd_m1_momentum: {enabled: false}   # harvested explore-20261012-1954#1 2026-10-21
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

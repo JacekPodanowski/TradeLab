@@ -1,0 +1,84 @@
+# Harvested from explore-20261012-1954#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_m1_momentum
+  version: 1
+  name: XAUUSD M1 Momentum Scalping
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. M1 momentum scalping: buy when price makes small upward move with positive short-term
+    momentum, sell on small downward move with negative momentum.
+
+    '
+  tags:
+  - scalp
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261012-1954#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  context_timeframes:
+  - M5
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 30m
+params:
+  sl_pips: 2.0
+  tp_pips: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: (close - close[1]) > 0.0001 and (close - close[2]) > close[3]
+    order:
+      type: market
+  short:
+    trigger: (close - close[1]) < -0.0001 and (close - close[2]) < close[3]
+    order:
+      type: market
+  max_per_day: 100
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  time_exit_bars: 30
+evolution:
+  tune:
+    sl_pips:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    tp_pips:
+      role: exit
+      min: 2.0
+      max: 5.0
+      step: 0.5
+  constraints:
+  - tp_pips >= sl_pips * 1.0
+risk:
+  size: default
