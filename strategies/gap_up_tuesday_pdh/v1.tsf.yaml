@@ -1,0 +1,98 @@
+# Harvested from explore-20261016-0340#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gap_up_tuesday_pdh
+  version: 1
+  name: Gap-up Tuesday tests yesterday's high
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. TradingStats homepage claim: "A gap up on Tuesday in NQ has a 97% chance
+    of testing yesterday''s high." Long at the 09:30 America/New_York bar on Tuesdays when the session opens above the previous
+    day''s last close by more than $gap_atr of D1 ATR(14) and still below the previous day''s high; exit when a bar''s high
+    reaches the previous day''s high; stop $sl_atr of M15 ATR(14); time exit after $exit_bars bars (about 20:15 ET). Long
+    only, one trade a day. On our near-24h CFD series the "gap" is open vs the previous calendar day''s last close (no true
+    futures gap). Source: TradingStats homepage, https://tradingstats.net/ - no sample, period or excess was published for
+    the claim.
+
+    '
+  tags:
+  - intraday
+  - gap
+  - index
+  - level-test
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0340#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:45
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  gap_atr: 0.15
+  sl_atr: 1.5
+  exit_bars: 44
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d1:
+    fn: atr
+    length: 14
+    tf: D1
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: time_is("09:30") and weekday_in(tue) and open - pd.close > $gap_atr * atr_d1 and open < pd.high
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: high >= pd.high
+  time_exit_bars: $exit_bars
+evolution:
+  tune:
+    gap_atr:
+      role: entry
+      min: 0.05
+      max: 0.4
+      step: 0.05
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    exit_bars:
+      role: exit
+      min: 20
+      max: 46
+      step: 2
+  constraints:
+  - exit_bars >= 20
+risk:
+  size: default
