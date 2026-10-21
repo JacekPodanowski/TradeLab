@@ -1,0 +1,117 @@
+# Harvested from explore-20261014-1023#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: three_red_vol_reversion
+  version: 1
+  name: Three-red-day mean reversion with volatility check (AlgoTradeKit)
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Long-only daily mean reversion, written on H4 with D1 context (source:
+    daily bars). Entry: when the last 3 completed daily candles are red (close < open), buy at the first H4 bar of the new
+    day (the source fills at the next daily open). Daily candles are read through prev_day shifted by 6 H4 bars per trading
+    day (00/04/08/12/16/20 UTC grid), and the entry fires only on the day-boundary bar (prev_day.open changes), so the trigger
+    is a one-bar event; a DST session shift that adds or drops one H4 bar can misread one boundary by a day. Filter: daily
+    ATR(12) > mean of its last ~30 daily values (the source''s "ATR > its 30-day SMA"; on H4 mean(atr_d1, 180 bars) = 30 days
+    x 6 bars, with a small error while the current daily bar is still forming). Exit: 3 completed green daily candles, or
+    528h (22 days; the source''s Maximum Trade Duration on daily bars could also mean 22 trading days ~744h). The source has
+    no stop and no target; stop_loss/take_profit are wide safety rails for risk sizing and TradeLab may widen them. No session
+    filter, long only, no pyramiding. The source''s public page shows no backtest numbers (evidence: unknown). Adjacent to
+    the failed eod_losers_only_bounce (buying day losers at the close): this buys a 3-day losing streak with a volatility
+    filter instead. Source: AlgoTradeKit, "3 Red / 3 Green Strategy with Volatility Check", https://www.tradingview.com/script/1v0u3Weg-3-Red-3-Green-Strategy-with-Volatility-Check/
+
+    '
+  tags:
+  - mean-reversion
+  - daily-streak
+  - long-only
+  - volatility-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261014-1023#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 528h
+params:
+  vol_atr_len: 12
+  vol_mean_bars: 180
+  sl_atr: 3.0
+  tp_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d1:
+    fn: atr
+    length: $vol_atr_len
+    tf: D1
+  pd:
+    fn: prev_day
+filters:
+- name: vol_ok
+  when: atr_d1 > mean(atr_d1, $vol_mean_bars)
+open:
+  long:
+    trigger: pd.open != pd.open[1] and pd.close < pd.open and pd.close[6] < pd.open[6] and pd.close[12] < pd.open[12]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: pd.open != pd.open[1] and pd.close > pd.open and pd.close[6] > pd.open[6] and pd.close[12] > pd.open[12]
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 6.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 4.0
+      max: 12.0
+      step: 1.0
+    vol_mean_bars:
+      role: filter
+      choices:
+      - 120
+      - 180
+      - 240
+    vol_atr_len:
+      role: filter
+      choices:
+      - 10
+      - 12
+      - 14
+  constraints:
+  - tp_atr >= 2.0*sl_atr
+risk:
+  size: default

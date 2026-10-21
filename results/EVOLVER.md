@@ -110,6 +110,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | supertrend_ema200_trend>XAUUSD | supertrend_ema200_trend@v2>XAUUSD · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:16 | refused | 0.00 | 30 | 0 | no finding: best st_mult 3.0→5.0: d +0.04R < 0.10 p=0.361 (58 tried in the family) |
 | supertrend_h1_siblings | supertrend_h1_siblings@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:35 | error | 0.01 | 1 | 1 | TraderError: HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited |
 | three_down_close_50sma | three_down_close_50sma@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | refused | 0.00 | 2 | 0 | the base on train: 95 trades < 100 |
+| three_red_vol_reversion | three_red_vol_reversion@v1 · costs_v3 · climb4 | 2026-10-21T05:57 | refused | 0.00 | 2 | 2 | the base on train: 75 trades < 100 |
 | tokyo_fix_gotobi | tokyo_fix_gotobi@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 93 | 0 | no evolution: no step better on train, at full and half steps |
 | tsmom_12m | tsmom_12m@v1 · costs_v3 · climb4 | 2026-10-15T06:43 | too_few | 0.08 | 492 | 7 | too few trades to check (each evolution under 100 on check) |
 | tsmom_sign_12m_monthly | tsmom_sign_12m_monthly@v1 · costs_v3 · climb4 | 2026-10-15T11:07 | nothing | 0.10 | 176 | 0 | no evolution: no step better on train, at full and half steps |
@@ -134,8 +135,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-18T08:57 REFUSED nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02
 - 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
 - 2026-10-18T09:54 REFUSED cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
@@ -164,3 +163,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps
 - 2026-10-21T05:15 SEARCH btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: climb (3Y +8.7R on 199, 5Y +7.2R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)
+- 2026-10-21T05:57 SEARCH three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100

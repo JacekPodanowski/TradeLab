@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261014-1023` since 2026-10-21T05:07:40Z
+**Agent:** running `explore-20261016-0340` since 2026-10-21T05:49:25Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-21 | `strategies/three_red_vol_reversion/v1.tsf.yaml` | explore-20261014-1023#1 | testing |
 | 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | testing |
 | 2026-10-21 | `silver_rsi4_recovery` | explore-20261014-0420#2 | archived: 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 1 |
 | 2026-10-21 | `eod_losers_only_bounce` |  | archived: rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227 |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-20 | `strategies/gold_btc_dual_mom/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs-b#1 | testing |
 | 2026-10-20 | `strategies/gold_treasury_regime_momentum/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs#1 | testing |
 | 2026-10-20 | `bullion_horizon_confluence` | ctrader-cbots-gold-fx-h1-h4-scan-b#1 | archived: 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on  |
-| 2026-10-20 | `eurusd_h1_safe_bot` | ctrader-cbots-gold-fx-h1-h4-scan#1 | archived: 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on |

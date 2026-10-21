@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-21 05:12 UTC
-cells 1852: done 1852
+# BACKFILL  2026-10-21 05:52 UTC
+cells 1860: done 1860
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -110,6 +110,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v8 | +54.7R 169tr (+0.32R/tr ±0.26) score +2.09 | +113.8R 471tr (+0.24R/tr ±0.16) score +2.56 | +120.0R 755tr (+0.16R/tr ±0.13) score +2.09 | +238.8R 1312tr (+0.18R/tr ±0.11) score +2.65 ! |
 | supertrend_ema200_trend@v9 | +73.7R 276tr (+0.27R/tr ±0.14) score +2.97 | +133.1R 765tr (+0.17R/tr ±0.09) score +3.07 | +148.0R 1202tr (+0.12R/tr ±0.07) score +3.00 | +234.9R 2135tr (+0.11R/tr ±0.05) score +3.15 ! |
 | three_down_close_50sma@v1 | +0.8R 11tr (+0.07R/tr ±0.44) score +0.26 n<100 | +10.7R 41tr (+0.26R/tr ±0.22) score +1.69 n<100 | +16.7R 70tr (+0.24R/tr ±0.20) score +1.55 n<100 | +5.9R 136tr (+0.04R/tr ±0.14) score +0.43 |
+| three_red_vol_reversion@v1 | -0.4R 10tr (-0.04R/tr ±0.54) score -0.10 n<100 | +12.8R 39tr (+0.33R/tr ±0.24) score +1.73 n<100 | +17.3R 68tr (+0.25R/tr ±0.19) score +1.81 n<100 | +10.4R 114tr (+0.09R/tr ±0.15) score +0.87 |
 | tokyo_fix_gotobi@v1 | +42.0R 162tr (+0.26R/tr ±0.09) score +2.69 | +87.9R 492tr (+0.18R/tr ±0.05) score +3.33 | +134.9R 813tr (+0.17R/tr ±0.04) score +4.41 | +126.4R 1629tr (+0.08R/tr ±0.02) score +3.35 |
 | tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | +150.3R 1071tr (+0.14R/tr ±0.03) score +4.19 | +293.9R 2139tr (+0.14R/tr ±0.10) score +1.79 |
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |

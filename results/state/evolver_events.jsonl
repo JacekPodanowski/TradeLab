@@ -646,3 +646,5 @@
 {"at":"2026-10-21T03:10:47+00:00","event":"REFUSED","family":"stoch_oversold_gold_h4","search":"C-0320","why":"no evolution: no step better on train, at full and half steps","variant":"stoch_oversold_gold_h4@v1"}
 {"at":"2026-10-21T05:15:57+00:00","event":"SEARCH","family":"btc_asia_drift_us_open","variant":"btc_asia_drift_us_open@v1","search":"C-0321","why":"climb (3Y +8.7R on 199, 5Y +7.2R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks"}
 {"at":"2026-10-21T05:17:51+00:00","event":"REFUSED","family":"btc_asia_drift_us_open","search":"C-0321","why":"too few trades to check (each evolution under 100 on check)","variant":"btc_asia_drift_us_open@v1"}
+{"at":"2026-10-21T05:57:26+00:00","event":"SEARCH","family":"three_red_vol_reversion","variant":"three_red_vol_reversion@v1","search":"C-0322","why":"climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
+{"at":"2026-10-21T05:57:26+00:00","event":"REFUSED","family":"three_red_vol_reversion","search":"C-0322","why":"the base on train: 75 trades < 100","variant":"three_red_vol_reversion@v1"}

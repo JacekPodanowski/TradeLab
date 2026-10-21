@@ -2,6 +2,13 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## three_red_vol_reversion: C-0322 from three_red_vol_reversion@v1 · 2026-10-21 · **refused**
+
+the base on train: 75 trades < 100. Qualified by 10Y +10.4R on 114; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: -; 2 backtests (2 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
 ## btc_asia_drift_us_open: C-0321 from btc_asia_drift_us_open@v1 · 2026-10-21 · **too_few**
 
 too few trades to check (each evolution under 100 on check). Qualified by 3Y +8.7R on 199, 5Y +7.2R on 285; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 113 backtests (2 from backfill cells), 0.03 h.

@@ -1502,9 +1502,20 @@
    "backtest_s": 128.4,
    "backtests": 113,
    "from_cells": 2
+  },
+  "three_red_vol_reversion": {
+   "key": "three_red_vol_reversion@v1|costs_v3|climb4",
+   "at": "2026-10-21T05:57:26+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 75 trades < 100",
+   "search": "C-0322",
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 2,
+   "from_cells": 2
   }
  },
- "seq": 321,
+ "seq": 322,
  "lifecycle_day": "2026-10-21",
  "noise_done": [
   "C-0141"
