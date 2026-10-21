@@ -1480,9 +1480,20 @@
    "backtest_s": 139.3,
    "backtests": 88,
    "from_cells": 2
+  },
+  "stoch_oversold_gold_h4": {
+   "key": "stoch_oversold_gold_h4@v1|costs_v3|climb4",
+   "at": "2026-10-21T03:10:47+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0320",
+   "duration_s": 59.3,
+   "backtest_s": 66.4,
+   "backtests": 51,
+   "from_cells": 0
   }
  },
- "seq": 319,
+ "seq": 320,
  "lifecycle_day": "2026-10-21",
  "noise_done": [
   "C-0141"

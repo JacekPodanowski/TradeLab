@@ -11,8 +11,9 @@ Research queue: empty: the cores are free.
   - crypto_xsec_momentum_2w2w@v1 (new): 3Y -0.04R/tr ±0.21 on 94 · 5Y -0.04R/tr ±0.21 on 94 · 10Y -0.04R/tr ±0.21 on 94
   - … 3 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
+  - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived, 7 imported
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
@@ -34,8 +35,9 @@ Decisions left for the Executor:
   - crypto_xsec_momentum_2w2w@v1 (new): 3Y -0.04R/tr ±0.21 on 94 · 5Y -0.04R/tr ±0.21 on 94 · 10Y -0.04R/tr ±0.21 on 94
   - … 3 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
+  - stoch_oversold_gold_h4: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 5 archived, 8 imported, 1 invalid
 - archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l

@@ -98,6 +98,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | squeeze_breakout>XAUUSD | squeeze_breakout@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:48 | refused | 0.15 | 48 | 0 | no finding: best kc_mult 1.5→1.25: trades 132 of 305 < 60% (128 tried in the family) |
 | squeeze_breakout>XTIUSD | squeeze_breakout@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:38 | refused | 0.17 | 49 | 0 | no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family) |
 | stoch_daily_breakout_xauusd_h1 | stoch_daily_breakout_xauusd_h1@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
+| stoch_oversold_gold_h4 | stoch_oversold_gold_h4@v1 · costs_v3 · climb4 | 2026-10-21T03:10 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
 | supertrend_adx | supertrend_adx@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:32 | refused | 0.59 | 235 | 0 | no finding: best +adx_rising: trades 251 of 3610 < 60% (84 tried in the family) |
 | supertrend_adx>BTCUSD | supertrend_adx@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:06 | refused | 0.13 | 47 | 0 | no finding: best +adx_rising: d +0.09R < 0.10 p=0.225 (105 tried in the family) |
 | supertrend_adx>NAS100 | supertrend_adx@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T20:25 | refused | 0.14 | 42 | 0 | no finding: best +h4_trend_l: d +0.03R < 0.10 p=0.0134 (124 tried in the family) |
@@ -132,8 +133,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T00:41 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: climb (10Y +49.9R on 160): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-18T00:41 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v7 search=C-0305: the base on train: 65 trades < 100
 - 2026-10-18T00:41 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: climb (10Y +47.5R on 178): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-18T00:41 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v3 search=C-0306: the base on train: 72 trades < 100
 - 2026-10-18T06:39 SEARCH nas100_macd_session variant=nas100_macd_session@v4 search=C-0307: climb (10Y +39.6R on 485): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -162,3 +161,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-20T17:17 REFUSED crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: no evolution: no step better on train, at full and half steps
 - 2026-10-21T02:43 SEARCH band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T02:46 REFUSED band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: no evolution: no step better on train, at full and half steps
+- 2026-10-21T03:09 SEARCH stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps

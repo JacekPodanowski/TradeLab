@@ -642,3 +642,5 @@
 {"at":"2026-10-20T17:17:20+00:00","event":"REFUSED","family":"crypto_donchian_sma_trail_h4","search":"C-0318","why":"no evolution: no step better on train, at full and half steps","variant":"crypto_donchian_sma_trail_h4@v1"}
 {"at":"2026-10-21T02:43:27+00:00","event":"SEARCH","family":"band_ibs_daily_reversion","variant":"band_ibs_daily_reversion@v1","search":"C-0319","why":"climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
 {"at":"2026-10-21T02:46:10+00:00","event":"REFUSED","family":"band_ibs_daily_reversion","search":"C-0319","why":"no evolution: no step better on train, at full and half steps","variant":"band_ibs_daily_reversion@v1"}
+{"at":"2026-10-21T03:09:44+00:00","event":"SEARCH","family":"stoch_oversold_gold_h4","variant":"stoch_oversold_gold_h4@v1","search":"C-0320","why":"climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks"}
+{"at":"2026-10-21T03:10:47+00:00","event":"REFUSED","family":"stoch_oversold_gold_h4","search":"C-0320","why":"no evolution: no step better on train, at full and half steps","variant":"stoch_oversold_gold_h4@v1"}
