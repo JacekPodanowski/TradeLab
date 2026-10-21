@@ -1,0 +1,14 @@
+# Researcher (Sonnet 5.5), 2026-10-21, K-mass-009 retest (the one allowed). The first job (supertrend v13, keltner v13, index_orb v5)
+# gave fear entries +0.455 / +0.288 (supertrend) and +0.284 / +0.263 (keltner) against +0.248 / +0.236 and +0.189 / +0.161 when not
+# afraid, every interval overlapping, and the NAS100 open the other way (-0.006 / +0.113 in fear against +0.212 / +0.230).
+# Same question on the other trend families, to see whether the sign repeats and the trades pass 100 in fear.
+# Read: pooled `+fear40` above `-fear40` by more than both intervals on 3Y and 5Y with >= 100 trades = supported; else failed.md.
+job: filter
+question: "Do the other trend and breakout rules (gold's two H4 breakouts, the daily keltner, the coins' Donchian, the DAX uptrend) earn more on entries taken while CNN's Fear & Greed Index is under 40 than when it is 50 or higher?"
+strategies: [keltner_d1_trend@v4, crypto_donchian_trend@v4, xauusd_h4_donchian@v8, xauusd_h4_breakout_ema@v4, ger40_h1_dual_ma_long_trend@v6]
+periods: [3Y, 5Y]
+indicators:
+  mood: {fn: sentiment, field: fear_greed, lag: 1, max_age: 5}
+filters:
+  fear40: {long: "mood < 40", short: "mood < 40"}
+  calm50: {long: "mood >= 50", short: "mood >= 50"}
