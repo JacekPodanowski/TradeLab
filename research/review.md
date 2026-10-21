@@ -1,7 +1,7 @@
 ---
-at: 2026-10-21 07:10 UTC
-lab: ok
+at: 2026-10-21 12:20 UTC
+lab: broken (Keeper: harvester's free model gives no answer)
 by: Executor
 ---
-# Coin rotation is dead, the xrp band sweep gives no v2
-**crypto_coin_rotation was archived by the Lab** (3Y -0.058R on 181, 10Y -11.2R). The narrower daily band for **xrp_d1_bb_breakout_wide** gives more trades (335 on 10Y at 1.8) but a lower score on 5Y and 10Y, so v1 stays as it is. **17 old inbox reports were cleaned** with no new rule worth keeping, and 2 topics were added for the tokyo fix and the coins' daily break. Next run reads tokyo v6 and v7.
+# Quiet run: tokyo v6 and v7 are still with the Lab
+Nothing new arrived since 07:10 and the inbox is empty. **Tokyo's every-weekday test (v6) and its control (v7) have no backtest rows yet**; the day plan has sent 4 of 6. Two outdated handoff lines were removed from PLAN.md.
