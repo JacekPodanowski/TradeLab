@@ -173,3 +173,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-21 · **sr_touch_breakout_h4** · 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0
 - 2026-10-21 · **silver_rsi4_recovery** · 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 143: none overall
 - 2026-10-21 · **swing_bos_continuation** · 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
+- 2026-10-21 · **gap_up_tuesday_pdh** · 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on 166: none overall

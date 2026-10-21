@@ -16,18 +16,17 @@ Research queue: empty: the cores are free.
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
   - btc_asia_drift_us_open: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 7 archived, 14 imported
-- archived: 8 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 8 archived, 14 imported
+- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
   - 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
-  - … 6 more
+  - … 7 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
-- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
@@ -43,11 +42,11 @@ Decisions left for the Executor:
 - evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - band_ibs_daily_reversion: nothing (no evolution: no step better on train, at full and half steps)
   - btc_asia_drift_us_open: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 9 archived, 15 imported, 1 invalid
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 10 archived, 15 imported, 1 invalid
+- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
   - 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none o
-  - … 8 more
+  - … 9 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
@@ -76,4 +75,5 @@ Decisions left for the Researcher:
 - explore-20261014-0822: testable 2 (2 strategy), files imported 1
 - explore-20261014-1023: testable 2 (2 strategy), files imported 1
 - explore-20261016-0340: testable 1 (1 strategy), files imported 1
-- … 2 more files: the Executor's task 4 lists them
+- why-intraday-index-edges-vanish-after-costs-b: testable 1 (1 rule), files imported 0
+- … 1 more files: the Executor's task 4 lists them
