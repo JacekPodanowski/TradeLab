@@ -44,7 +44,8 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 4 file(s) waiting → research/inbox/free/<name>.md
 - crypto-btc-eth-h4-d1-published-trend-rules-b: nothing testable → read for: costs
+- explore-20261012-1552: testable 1 (1 rule), files imported 0
 - why-intraday-index-edges-vanish-after-costs-b: testable 1 (1 rule), files imported 0
 - why-intraday-index-edges-vanish-after-costs: testable 2 (1 formation, 1 rule), files imported 1
