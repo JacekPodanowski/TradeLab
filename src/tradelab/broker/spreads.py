@@ -442,3 +442,41 @@ def run_via_trader(minutes: int | None = None, root: Path | None = None, data: P
     feed = TraderFeed(client or trader_client(env))
     logger = TraderSpreadLogger({b: FeedBroker(feed, b) for b in BROKERS}, common_symbols(root), data, root)
     return asyncio.run(logger.run(minutes, results))
+
+
+class AutoCollector:
+    """The Trader's quote switch is the only on/off: lab-sync calls `tick()` every minute; switched on, it samples the
+    Trader's /quotes into data/brokers/spreads/ and rewrites the summary every hour (and once when it goes off), off or
+    unreachable, it costs one GET and writes nothing. No service of its own."""
+
+    def __init__(self, data: Path | None = None, results: Path | None = None, root: Path | None = None,
+                 client=None, env: Mapping[str, str] | None = None):
+        self.data, self.results, self.root = data, results, root or repo_root()
+        self.client, self.env = client, env
+        self.feed: TraderFeed | None = None
+        self.logger: TraderSpreadLogger | None = None
+        self.collecting = False
+        self.samples = 0
+
+    def _setup(self) -> None:
+        if self.feed is None:
+            self.feed = TraderFeed(self.client or trader_client(self.env))
+            self.logger = TraderSpreadLogger({b: FeedBroker(self.feed, b) for b in BROKERS},
+                                             common_symbols(self.root), self.data, self.root)
+
+    def tick(self) -> int:
+        """Rows written this minute (0 while off)."""
+        self._setup()
+        asyncio.run(self.feed.refresh())
+        if not self.feed.ok:
+            if self.collecting:                        # it was switched off: the summary of what was collected
+                self.collecting = False
+                write_summary(self.logger.dir, self.results, self.root, status=self.logger.status())
+            self.logger.retry_at.clear()               # switched on again: connect at once, not after RETRY_S
+            return 0
+        self.collecting = True
+        rows = asyncio.run(self.logger.sample())
+        self.samples += 1
+        if self.samples % SUMMARY_EVERY == 0:
+            write_summary(self.logger.dir, self.results, self.root, status=self.logger.status())
+        return len(rows)

@@ -112,3 +112,24 @@ def test_the_logger_through_the_trader_writes_a_sample(tmp_path):
     day = datetime.now(UTC).date().isoformat()
     text = (tmp_path / "brokers" / "spreads" / f"{day}.csv").read_text()
     assert n == 1 and "icmarkets,EURUSD" in text and "pepperstone,EURUSD" in text
+
+
+def test_the_collector_samples_only_while_the_trader_has_quotes_on(tmp_path):
+    snap = {"on": False}
+    client = SimpleNamespace(_json=lambda m, p, b=None: dict(snap, at=datetime.now(UTC).timestamp(), brokers={
+        b: {"quotes": {"EURUSD": {"bid": 1.0, "ask": 1.0002, "age_s": 1}}, "not_watched": {}} for b in S.BROKERS}))
+    col = S.AutoCollector(data=tmp_path, results=tmp_path / "res", client=client)
+    day = datetime.now(UTC).date().isoformat()
+    file = tmp_path / "brokers" / "spreads" / f"{day}.csv"
+    assert col.tick() == 0 and not file.exists()                       # off: nothing written
+    snap["on"] = True
+    assert col.tick() >= 2 and "icmarkets,EURUSD" in file.read_text()  # on: collected at once, no retry wait
+    snap["on"] = False
+    assert col.tick() == 0 and (tmp_path / "res" / "SPREADS.md").exists()   # off: the summary of what it got
+
+
+def test_the_collector_survives_a_trader_without_quotes(tmp_path):
+    def refuse(m, p, b=None):
+        raise RuntimeError("404")
+    col = S.AutoCollector(data=tmp_path, client=SimpleNamespace(_json=refuse))
+    assert col.tick() == 0 and col.tick() == 0

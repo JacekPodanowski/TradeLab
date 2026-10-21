@@ -362,6 +362,7 @@ def _sync_worker(args) -> int:
     watch = CodeWatch(root, data_dir(), "lab-sync")
     lab.state["next_pull"] = {}                  # collect once as soon as the Lab starts, then every 4 h
     since_at = 0.0
+    spreads = None                               # the spread collector (VPS only; idle while the Trader's quotes are off)
     stop = threading.Event()
     for sig in (signal.SIGTERM, signal.SIGINT):
         signal.signal(sig, lambda *_: stop.set())
@@ -379,6 +380,13 @@ def _sync_worker(args) -> int:
                 since_at = time.monotonic()
                 from .research.since import write_since_md
                 write_since_md(root)
+            if vps and lab.clients():                    # spread samples from the Trader's /quotes, only while it is switched on
+                try:
+                    from .broker.spreads import AutoCollector
+                    spreads = spreads or AutoCollector()
+                    spreads.tick()
+                except Exception as e:                   # noqa: BLE001 - never stops the sync loop
+                    logging.getLogger("tradelab.lab").debug("spreads: %s", e)
             for k, v in gitlink.tick().items():
                 if k == "git:error":
                     lab.alert("GIT_FAILED", v)
