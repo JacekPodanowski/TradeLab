@@ -1,5 +1,5 @@
-# FAMILY tokyo_fix_gotobi | GENERAL | versions 4/10
-[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On gotobi days (5th/10th/15th/20th/25th, rolled back to the previous business day when they fall on a weekend) and the last business day of the month, sell at the 09:55 JST Tokyo fix and exit 25 minutes later (the 10:20 JST open). 30-pip protective stop (v
+# FAMILY tokyo_fix_gotobi | GENERAL | versions 6/10
+[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. On the weekdays that are not gotobi days and not the last business day of the month, sell at the 09:55 JST Tokyo fix and exit 25 minutes later (the 10:20 JST open). 30-pip protective stop (v1: 20), no take-profit. Source: 1kpips/kurosawa-trading-systems, T
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
@@ -58,4 +58,4 @@
 |tokyo_fix_gotobi@v5|GBPJPY@M5|1Y|54|+0.17|+0.05..+0.28|2.4|n<100|
 |tokyo_fix_gotobi@v3|EURJPY@M5|5Y|291|+0.16|+0.10..+0.22|2.1|FAV|
 |tokyo_fix_gotobi@v2|USDJPY@M5|3Y|213|+0.16|+0.08..+0.24|1.8|FAV|
-(+40 more → data/backtests.csv)
+(+64 more → data/backtests.csv)
