@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261012-2155` since 2026-10-21T01:07:40Z
+**Agent:** running `crypto-cross-sectional-momentum-holding-period-after-costs` since 2026-10-21T01:23:24Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -11,9 +11,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `book-diversifiers-fx-rates-commodity-trend-after-costs` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `crypto-btc-eth-h4-d1-published-trend-rules-b` | result in research/inbox/free/crypto-btc-eth-h4-d1-published-trend-rules-b.md (2026-10-20) · 16 searches of about 10 |
 | `why-intraday-index-edges-vanish-after-costs-b` | result in research/inbox/free/why-intraday-index-edges-vanish-after-costs-b.md (2026-10-21) · 12 searches of about 10 |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
+| `crypto-cross-sectional-momentum-holding-period-after-costs` | running |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
 | `explore-20261018-2333` | queued |
