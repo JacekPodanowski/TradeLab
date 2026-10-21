@@ -6,8 +6,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
 - strategy: 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none overall
 - strategy: 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none overall
 - strategy: 2026-10-20 · **xauusd_vwap_ema_regime** · 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-20 · **turtle_fixed_bracket** · 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-20 · **nasdaq100_peak_hours** · 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on 9086: none overall

@@ -1,0 +1,116 @@
+# Harvested from crypto-cross-sectional-momentum-holding-period-after-costs#2 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_xsec_momentum_2w2w
+  version: 1
+  name: Crypto cross-sectional momentum - 2-week lookback, 2-week hold, long top / short bottom
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD. Cross-sectional momentum from Dobrynskaya (2023),
+    whose best J/K cell is 2-week formation / 2-week holding (70% p.a. gross, t=2.26, 2014-2020, value-weighted top/bottom
+    30%). Every Thursday 00:00 UTC rank the five coins by trailing 14-calendar-day return; go long the top-ranked coin and
+    short the bottom-ranked coin, each for 14 days. Weekly re-entry lets successive weekly cohorts overlap, approximating
+    the paper''s 1/K overlap; the same coin is not doubled because one_position is on. No stop in the paper; a wide 4-ATR
+    stop is added only to give the engine a risk unit.
+
+    '
+  tags:
+  - crypto
+  - cross-sectional
+  - momentum
+  - long-short
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-cross-sectional-momentum-holding-period-after-costs#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XRPUSD
+  - SOLUSD
+  - XMRUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - thu
+  entry_windows:
+  - - 00:00
+    - 04:00
+  flatten:
+    before_weekend: false
+  max_hold: 336h
+params:
+  lookback: 14
+  sl_atr: 4.0
+indicators:
+  roc:
+    fn: roc
+    length: $lookback
+    tf: D1
+  roc_btc:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: BTCUSD
+  roc_eth:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: ETHUSD
+  roc_xrp:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: XRPUSD
+  roc_sol:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: SOLUSD
+  roc_xmr:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: XMRUSD
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: roc >= roc_btc and roc >= roc_eth and roc >= roc_xrp and roc >= roc_sol and roc >= roc_xmr
+    order:
+      type: market
+  short:
+    trigger: roc <= roc_btc and roc <= roc_eth and roc <= roc_xrp and roc <= roc_sol and roc <= roc_xmr
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 336h
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 7
+      - 14
+      - 21
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

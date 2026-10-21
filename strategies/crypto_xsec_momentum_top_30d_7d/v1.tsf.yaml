@@ -1,0 +1,138 @@
+# Harvested from crypto-cross-sectional-momentum-holding-period-after-costs#1 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_xsec_momentum_top_30d_7d
+  version: 1
+  name: Crypto cross-sectional momentum - top coin, 30-day lookback, 7-day hold, BTC 5/50 EMA overlay
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD. Long-only cross-sectional momentum from Starkiller
+    Capital (Drogen, Hoffstein & Otte): every Thursday 00:00 UTC rank the coins by trailing 30-calendar-day return and hold
+    the top-ranked coin for 7 days, then re-rank. Only while Bitcoin''s 5-day EMA is above its 50-day EMA; on a 5/50 bearish
+    cross exit to cash. The source ranks a broad, liquidity-screened universe into quintiles, so on our five coins the top
+    quintile is the single best coin. No stop in the source; a wide 4-ATR stop is added only to give the engine a risk unit.
+
+    '
+  tags:
+  - crypto
+  - cross-sectional
+  - momentum
+  - rotation
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-cross-sectional-momentum-holding-period-after-costs#1
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XRPUSD
+  - SOLUSD
+  - XMRUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - thu
+  entry_windows:
+  - - 00:00
+    - 04:00
+  flatten:
+    before_weekend: false
+  max_hold: 168h
+params:
+  lookback: 30
+  sl_atr: 4.0
+  ema_fast: 5
+  ema_slow: 50
+indicators:
+  roc:
+    fn: roc
+    length: $lookback
+    tf: D1
+  roc_btc:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: BTCUSD
+  roc_eth:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: ETHUSD
+  roc_xrp:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: XRPUSD
+  roc_sol:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: SOLUSD
+  roc_xmr:
+    fn: roc
+    length: $lookback
+    tf: D1
+    symbol: XMRUSD
+  atr:
+    fn: atr
+    length: 14
+  ema_f:
+    fn: ema
+    length: $ema_fast
+    tf: D1
+    symbol: BTCUSD
+  ema_s:
+    fn: ema
+    length: $ema_slow
+    tf: D1
+    symbol: BTCUSD
+filters:
+- name: btc_uptrend
+  when: ema_f > ema_s
+open:
+  long:
+    trigger: roc >= roc_btc and roc >= roc_eth and roc >= roc_xrp and roc >= roc_sol and roc >= roc_xmr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 168h
+  exit_when: ema_f < ema_s
+evolution:
+  tune:
+    lookback:
+      role: entry
+      choices:
+      - 21
+      - 30
+      - 35
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 0.5
+    ema_fast:
+      role: filter
+      choices:
+      - 5
+      - 10
+    ema_slow:
+      role: filter
+      choices:
+      - 50
+      - 100
+  constraints:
+  - ema_slow > ema_fast
+risk:
+  size: default

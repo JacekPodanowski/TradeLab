@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `crypto-cross-sectional-momentum-holding-period-after-costs` since 2026-10-21T01:23:24Z
+**Agent:** running `explore-20261013-1306` since 2026-10-21T01:37:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,7 +13,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `why-intraday-index-edges-vanish-after-costs-b` | result in research/inbox/free/why-intraday-index-edges-vanish-after-costs-b.md (2026-10-21) · 12 searches of about 10 |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `crypto-cross-sectional-momentum-holding-period-after-costs` | running |
+| `crypto-cross-sectional-momentum-holding-period-after-costs` | result in research/inbox/free/crypto-cross-sectional-momentum-holding-period-after-costs.md (2026-10-21) · 5 searches of about 10 |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
 | `explore-20261018-2333` | queued |
@@ -26,7 +26,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-21 | `strategies/xauusd_m1_momentum/v1.tsf.yaml` | explore-20261012-1954#1 | testing |
+| 2026-10-21 | `strategies/crypto_xsec_momentum_2w2w/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#2 | testing |
+| 2026-10-21 | `strategies/crypto_xsec_momentum_top_30d_7d/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#1 | testing |
+| 2026-10-21 | `xauusd_m1_momentum` | explore-20261012-1954#1 | archived: 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0 |
 | 2026-10-21 | `open_range_break_continuation` | why-intraday-index-edges-vanish-after-costs#3 | invalid: dry run: a state, not a one-bar event: 98% of its 45965 true NAS100 M1 bars in t |
 | 2026-10-21 | `nas100_torb_t1` | why-intraday-index-edges-vanish-after-costs#3 | archived: 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) o |
 | 2026-10-20 | `strategies/crypto_donchian_sma_trail_h4/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#2 | testing |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-17 | `gold_r5_last_half_hour_momentum` |  | archived: rejected; 2,497 events; excess +0.02 R; as a trade -0.09R after costs on 2,496 |
 | 2026-10-17 | `macd_v_70_77` | explore-20261017-0226#2 | archived: 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 1 |
 | 2026-10-17 | `macd_v_regime_extreme` |  | archived: rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110 |
-| 2026-10-17 | `ichimoku_kumo_break` |  | archived: rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099 |
-| 2026-10-17 | `strategies/h_ichimoku_tk_cloud/v1.tsf.yaml` | explore-20261017-0203#1 | testing |

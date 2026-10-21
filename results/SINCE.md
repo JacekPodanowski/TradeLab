@@ -6,33 +6,36 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 
 ## Executor: since its last run (2026-10-21 01:10, 1051017)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - crypto_coin_rotation@v1 (new): 3Y -0.06R/tr ±0.07 on 181 · 5Y -0.04R/tr ±0.06 on 286 · 10Y -0.03R/tr ±0.05 on 339
-  - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y running · 10Y running
-  - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y running · 10Y running
+  - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y -0.01R/tr ±0.01 on 3888 · 10Y -0.02R/tr ±0.01 on 7770
+  - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
+  - crypto_xsec_momentum_2w2w@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- drafts from the free agents → research/intake.jsonl: 1 imported
-- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none
+  - 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
+- nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 9 → results/ARCHIVE.md: strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un; strategy gold_treasury_regime_momentum: v1: 15 trades over 10Y (under  …
-- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide, fx_carry_calm …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-20 23:09, 290a0d7)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - crypto_coin_rotation@v1 (new): 3Y -0.06R/tr ±0.07 on 181 · 5Y -0.04R/tr ±0.06 on 286 · 10Y -0.03R/tr ±0.05 on 339
-  - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y running · 10Y running
-  - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y running · 10Y running
+  - tokyo_fix_gotobi@v6 (new): 3Y -0.02R/tr ±0.02 on 2325 · 5Y -0.01R/tr ±0.01 on 3888 · 10Y -0.02R/tr ±0.01 on 7770
+  - tokyo_fix_gotobi@v7 (new): 3Y -0.06R/tr ±0.02 on 1833 · 5Y -0.04R/tr ±0.01 on 3075 · 10Y -0.04R/tr ±0.01 on 6141
+  - crypto_xsec_momentum_2w2w@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - job answers: 1 new → results/jobs/<name>.md: xrp-wide-band-width
-- drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported, 1 invalid
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or l
   - 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none o
+  - … 2 more
 - nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
@@ -45,9 +48,11 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 5 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 7 file(s) waiting → research/inbox/free/<name>.md
+- crypto-cross-sectional-momentum-holding-period-after-costs: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261012-1552: testable 1 (1 rule), files imported 0
 - explore-20261012-1752: testable 1 (1 strategy), files imported 0
 - explore-20261012-1954: testable 1 (1 strategy), files imported 1
+- explore-20261012-2155: nothing testable → read for: leads
 - why-intraday-index-edges-vanish-after-costs-b: testable 1 (1 rule), files imported 0
 - why-intraday-index-edges-vanish-after-costs: testable 2 (1 formation, 1 rule), files imported 1
