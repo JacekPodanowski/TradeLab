@@ -1,7 +1,7 @@
 ---
-at: 2026-10-21 02:30 UTC
-lab: not checked (the Keeper's)
-by: Developer (Opus 5.5)
+at: 2026-10-21 07:10 UTC
+lab: ok
+by: Executor
 ---
-# The Book is on the panel: the Strategies page opens with it
-**The Strategies page now opens with The Book**: the demo and the wide book side by side at equal swing and hrp, each with its swing score, placebo pass or fail, worst drawdown in days and its score in the years the trend fell. Under it: **who raises the demo book** (today no candidate by 1.3 se), the demo members it does better without, and **which strategies are one bet** (the gold H4 breakouts with two candidates; tokyo with three candidates). The numbers are BOOK.md's own, read back from results/data/book.csv. With this card **all six parts of the Book (direction 11) are built**; what comes next is the Researcher's call.
+# Coin rotation is dead, the xrp band sweep gives no v2
+**crypto_coin_rotation was archived by the Lab** (3Y -0.058R on 181, 10Y -11.2R). The narrower daily band for **xrp_d1_bb_breakout_wide** gives more trades (335 on 10Y at 1.8) but a lower score on 5Y and 10Y, so v1 stays as it is. **17 old inbox reports were cleaned** with no new rule worth keeping, and 2 topics were added for the tokyo fix and the coins' daily break. Next run reads tokyo v6 and v7.

@@ -77,12 +77,20 @@ def _num(r: dict, key: str, fmt: str) -> str:
         return "-"
 
 
+def archived_path(path: str) -> str | None:
+    """Where the Lab moves a strategy file it archives (`strategies/archive/<family>/…`)."""
+    parts = path.split("/")
+    return "/".join([parts[0], "archive"] + parts[1:]) if parts[0] == "strategies" and len(parts) == 3 else None
+
+
 def status(root: Path, path: str, cells: dict) -> tuple[bool, bool, str]:
     """(built, answered, the key numbers) of one named file."""
     p = root / path
     built = p.exists()
     if path.startswith("strategies/"):
         fam, ver = path.split("/")[1], path.split("/")[2].split(".")[0]
+        arch = archived_path(path)
+        built = built or (arch is not None and (root / arch).exists())
         rows = cells.get(f"{fam}@{ver}", {})
         have = [r for per in PERIODS if (r := rows.get(per))]
         return built, bool(have), " · ".join(
@@ -126,7 +134,7 @@ def render(root: Path, plan: Plan) -> tuple[str, list[str]]:
             out.append(f"  {path:<58} {'built' if built else 'NOT built':<9} {'answered' if answered else 'waiting':<9} {nums}".rstrip())
         out.append("")
     warns: list[str] = []
-    added = added_since(root, plan.date, sorted(set(named)))
+    added = added_since(root, plan.date, sorted(set(named) | {a for n in named if (a := archived_path(n))}))
     if added is not None and len(added) != plan.sent:
         warns.append(f"warning: {len(added)} named file(s) added to git since {plan.date}, but `Sent:` says {plan.sent}")
     if plan.sent > plan.budget:

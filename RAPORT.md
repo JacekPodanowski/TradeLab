@@ -61,6 +61,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-21 07:10 UTC · Day plan: coin rotation is dead (the Lab archived it), the xrp band sweep gave no v2, tokyo v6/v7 wait for the Lab; cleaned the 17 old inbox files (all dropped, survivors coded as written) and added 2 topics. Fixed `tradelab plan status` to count archived files. Waiting on tokyo v6/v7.
+
 The Manager's section until 2026-10-18, when the Manager became the Executor (the entries below that date are the Manager's).
 
 - 2026-10-21 01:10 UTC · Built the new day plan: tokyo v6 (every weekday) and v7 (control), crypto_coin_rotation v1 and the xrp band-width sweep (4 of 6 sent); the Rotator report merged into the coin rotation, one new crypto topic. Wait on the Lab's backfills.

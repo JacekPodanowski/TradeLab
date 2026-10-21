@@ -93,3 +93,14 @@ def test_main_exits_2_when_the_plan_does_not_parse(tmp_path, capsys):
     (tmp_path / "PLAN.md").write_text("# nothing\n", encoding="utf-8")
     assert ps.main(tmp_path) == 2
     assert ps.main(tmp_path / "none") == 2
+
+
+def test_a_strategy_the_lab_archived_still_counts_as_built(repo):
+    (repo / "strategies/fam/v2.tsf.yaml").rename(repo / "strategies/fam/moved")
+    arch = repo / "strategies/archive/fam"
+    arch.mkdir(parents=True)
+    (arch / "v2.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
+    built, _, _ = ps.status(repo, "strategies/fam/v2.tsf.yaml", ps._cells(repo))
+    assert built
+    assert ps.archived_path("strategies/fam/v2.tsf.yaml") == "strategies/archive/fam/v2.tsf.yaml"
+    assert ps.archived_path("control/jobs/jobx.yaml") is None

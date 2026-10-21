@@ -35,9 +35,6 @@ topics:
     topic: "GitHub repos with code for controlling overfitting in automated trading strategy search (deflated Sharpe, probability of backtest overfitting, combinatorial purged cross-validation, reality check, white noise or shuffled-path tests): licence, the method in steps, tests, what it found."
     focus: "the code link, licence, the method in steps"
     searches: 10
-  - id: why-intraday-index-edges-vanish-after-costs-b
-    topic: "Economics and market-structure papers on why retail-sized intraday edges in index CFDs (opening range, momentum, mean reversion) shrink or vanish after spread, slippage and financing, and which known edges survive (e.g. NAS100 opening range)."
-    searches: 10
 
 # Keeper 2026-10-15: direction 6 (the evolver's robustness test, T-82): a method for the app
 # Keeper 2026-10-15: direction 8 (formation discovery: which of the many scan lines are luck): a method for the app
@@ -51,8 +48,16 @@ topics:
   # Owner 2026-10-15: more indicators, and the best API to get them and the non-broker series (VIX, sentiment, macro)
 
 # Executor 2026-10-21: bet 2 (crypto_coin_rotation): evidence on the strongest-coin rule and its holding period
-  - id: crypto-cross-sectional-momentum-holding-period-after-costs
-    topic: "Cross-sectional momentum among large crypto coins (BTC, ETH, XRP and similar): which lookback (1-4 weeks) and holding period (days) pay after realistic spreads and financing, with year-by-year results; papers, GitHub repos, published backtests."
-    focus: "exact rules (lookback, holding period, rebalance day), trade counts, years covered, costs used, the Sharpe and the worst year, a code link"
-    where: "SSRN, arXiv q-fin, GitHub, QuantPedia"
+
+# Executor 2026-10-21: bet 1 (tokyo_fix_gotobi v6 / v7): does the 09:55 JST fix pay on ordinary weekdays too
+  - id: tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi
+    topic: "Evidence on USDJPY (and EURJPY, GBPJPY) behaviour around the 09:55 Tokyo fix on ordinary business days, not only gotobi days: dollar-buying by Japanese importers, dealers' fix risk, the post-fix unwind; exact windows, trade counts, years, costs, whether the effect is stronger on gotobi days."
+    focus: "exact entry and exit times, direction, sample size, years, spread assumptions, the gotobi against non-gotobi split"
+    where: "SSRN, BIS and BoJ working papers, FX microstructure papers, GitHub"
+    searches: 10
+  # Executor 2026-10-21: bet 3 (the coins' daily band break): a method for sharpening it
+  - id: crypto-daily-bollinger-breakout-regime-evidence
+    topic: "Published tests of daily Bollinger or volatility-band breakout rules on large crypto coins (XRP, ETH, SOL, BTC): band width, holding rule, years including the 2018 and 2022 bear markets, costs, trade counts, whether the edge holds out of sample."
+    focus: "exact band length and multiple, exits, trade count, years, costs, a code link"
+    where: "SSRN, arXiv q-fin, GitHub, QuantPedia, TradingView"
     searches: 10
