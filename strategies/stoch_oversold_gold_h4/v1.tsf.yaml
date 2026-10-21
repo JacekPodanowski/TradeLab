@@ -1,0 +1,88 @@
+# Harvested from explore-20261013-1708#3 by the free research agents (2026-10-21); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: stoch_oversold_gold_h4
+  version: 1
+  name: Stochastic oversold cross-above-20 long on gold H4
+  author: webharvester
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Backtrex replication of the classic stochastic-oversold rule, long only: buy when
+    Stochastic %K (platform defaults 14,3,3) crosses back above 20 on H4 gold; fixed stop 2% below entry, fixed target 7%
+    above (1:3.5), both % of entry. Source: backtrex.com/en/backtests/stochastic-oversold-gold (10y, 130 trades, +104.5%,
+    PF 1.58, win 32.3%, max DD 11.4%, commission 0.02% per side, closed candles only).
+
+    '
+  tags:
+  - reversion
+  - stoch
+  - gold
+  - h4
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261013-1708#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 20d
+params:
+  os_level: 20
+  sl_pct: 2.0
+  tp_pct: 7.0
+indicators:
+  stoch:
+    fn: stoch
+open:
+  long:
+    trigger: cross_above(stoch.k, $os_level)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    pct: $tp_pct
+evolution:
+  tune:
+    os_level:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 30
+    sl_pct:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    tp_pct:
+      role: exit
+      min: 4.0
+      max: 10.0
+      step: 0.5
+  constraints:
+  - tp_pct >= 2.0*sl_pct
+risk:
+  size: default
