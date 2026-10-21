@@ -1,0 +1,92 @@
+# Executor from the Inventor's day plan 2026-10-21 (bet 1). One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi
+  version: 6
+  name: Tokyo 09:55 fix unwind short, every weekday, a 30-pip stop
+  author: inventor
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. Every weekday, sell at the 09:55 JST Tokyo fix and
+    exit 25 minutes later (the 10:20 JST open). 30-pip protective stop (v1: 20), no take-profit. Source: 1kpips/kurosawa-trading-systems,
+    TokyoFix.mqh + Tokyo_Fix_USDJPY_M5.set; fix-time study 2026-09-10 on OANDA M5 2019-2026. Japan has no DST; JST = broker
+    server +6h (summer) / +7h (winter).
+
+    '
+  tags:
+  - session
+  - mean-reversion
+  - fix
+  - day-of-month
+  - invented
+  lineage:
+    parent: tokyo_fix_gotobi@v5
+    origin: lab
+    changes:
+    - path: filters.gotobi_or_monthend
+      from: "gotobi days and the month's last business day"
+      to: "removed: every weekday"
+    evidence:
+      why: >
+        Day plan 2026-10-21 bet 1. The 09:55 JST fix is set every business day; importers settle mostly on gotobi days,
+        but dealers' fix risk and the post-fix unwind exist daily. tokyo-fix-each-day showed every gotobi day pays but the
+        10th; the other ~15 days a month were never tested. About 5x the trades at a smaller edge can raise the swing score
+        (root n). Proves: swing score above v5 on 3Y and 5Y with at least 100 trades each; kills: a lower score (the
+        gotobi settlement is the edge).
+  source: explore-20261013-1210#1
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:55
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25m
+params:
+  stop_pips: 30
+  hold_bars: 5
+  tick_size: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  short:
+    trigger: time_is('09:55')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $stop_pips
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    stop_pips:
+      role: stop
+      min: 10
+      max: 60
+      step: 5
+    hold_bars:
+      role: exit
+      min: 3
+      max: 8
+      step: 1
+  constraints: []
+risk:
+  size: default

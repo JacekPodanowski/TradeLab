@@ -36,7 +36,7 @@ families:
   gold_friday_reversal: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#3 2026-10-13
   index_tom_quarter_end: {enabled: false}   # harvested index-calendar-effects-nas100-us500-ger40#2 2026-10-13
   crypto_ma_momentum_d1: {enabled: false}   # harvested crypto-btc-eth-d1-trend-rules-with-fees#2 2026-10-13
-  tokyo_fix_gotobi: {enabled: true, pin: [v5], prune: [v1]}   # harvested explore-20261013-1210#1 2026-10-13; on the demo (Manager, 2026-10-15: proven, 3Y +0.26 on 162, 5Y +0.17 on 813, 10Y +0.08 on 1629, every interval above 0; placebo p 0.001; 3x slippage 10Y +0.026, 5Y +0.112) # Executor 2026-10-20: v5 (30-pip stop) over v1 by the swing score 3.63/4.60/3.79 vs 3.35/4.41/3.35, placebo p 0.001, 3x stress 10Y +0.025 (timing p 1.000 = not measurable, a fixed-time entry; day plan bet 1) # Manager 2026-10-15: v2 (swing 0.97/0.91/2.93) and v3 not pinned: timing p 1.000, v2 1Y negative
+  tokyo_fix_gotobi: {enabled: true, pin: [v5], prune: [v1]}   # harvested explore-20261013-1210#1 2026-10-13; on the demo (Manager, 2026-10-15: proven, 3Y +0.26 on 162, 5Y +0.17 on 813, 10Y +0.08 on 1629, every interval above 0; placebo p 0.001; 3x slippage 10Y +0.026, 5Y +0.112) # Executor 2026-10-20: v5 (30-pip stop) over v1 by the swing score 3.63/4.60/3.79 vs 3.35/4.41/3.35, placebo p 0.001, 3x stress 10Y +0.025 (timing p 1.000 = not measurable, a fixed-time entry; day plan bet 1) # Executor 2026-10-21: v6 (every weekday) and v7 (the other weekdays, control, never the demo) under test, day plan bet 1; pin stays v5 # Manager 2026-10-15: v2 (swing 0.97/0.91/2.93) and v3 not pinned: timing p 1.000, v2 1Y negative
   index_sma200_timing: {enabled: false}   # harvested low-turnover-index-trend-rules-after-costs#1 2026-10-14
   gold_h4_donchian_2r: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#1 2026-10-14
   stoch_daily_breakout_xauusd_h1: {enabled: false}   # harvested mql5-codebase-gold-index-h1-h4-scan#2 2026-10-14
@@ -70,6 +70,7 @@ families:
   ict_nas_prebos_retest: {enabled: false}   # harvested tv-nas100-us500-h1-h4-published-rules-b#1 2026-10-20
   gold_treasury_regime_momentum: {enabled: false}   # harvested quantconnect-d1-trend-and-carry-rules-after-costs#1 2026-10-20
   gold_btc_dual_mom: {enabled: false}   # harvested quantconnect-d1-trend-and-carry-rules-after-costs-b#1 2026-10-20
+  crypto_coin_rotation: {enabled: false}   # under test (Inventor day plan 2026-10-21, bet 2; Executor built it)
   crypto_multi_lookback_trend: {enabled: false}   # harvested crypto-btc-eth-h4-d1-published-trend-rules#1 2026-10-20
   crypto_donchian_sma_trail_h4: {enabled: false}   # harvested crypto-btc-eth-h4-d1-published-trend-rules#2 2026-10-20
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}

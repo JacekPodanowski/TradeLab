@@ -35,9 +35,6 @@ topics:
     topic: "GitHub repos with code for controlling overfitting in automated trading strategy search (deflated Sharpe, probability of backtest overfitting, combinatorial purged cross-validation, reality check, white noise or shuffled-path tests): licence, the method in steps, tests, what it found."
     focus: "the code link, licence, the method in steps"
     searches: 10
-  - id: crypto-btc-eth-h4-d1-published-trend-rules-b
-    topic: "BTC and ETH H4/D1 trend or breakout rules with published out-of-sample results after costs (papers, GitHub repos, TradingView): exact rules, trade counts, the years covered."
-    searches: 10
   - id: why-intraday-index-edges-vanish-after-costs-b
     topic: "Economics and market-structure papers on why retail-sized intraday edges in index CFDs (opening range, momentum, mean reversion) shrink or vanish after spread, slippage and financing, and which known edges survive (e.g. NAS100 opening range)."
     searches: 10
@@ -52,3 +49,10 @@ topics:
     searches: 10
   # Owner 2026-10-15: the VIX as a signal (the broker has no VIX symbol) and sources for indicators we can test
   # Owner 2026-10-15: more indicators, and the best API to get them and the non-broker series (VIX, sentiment, macro)
+
+# Executor 2026-10-21: bet 2 (crypto_coin_rotation): evidence on the strongest-coin rule and its holding period
+  - id: crypto-cross-sectional-momentum-holding-period-after-costs
+    topic: "Cross-sectional momentum among large crypto coins (BTC, ETH, XRP and similar): which lookback (1-4 weeks) and holding period (days) pay after realistic spreads and financing, with year-by-year results; papers, GitHub repos, published backtests."
+    focus: "exact rules (lookback, holding period, rebalance day), trade counts, years covered, costs used, the Sharpe and the worst year, a code link"
+    where: "SSRN, arXiv q-fin, GitHub, QuantPedia"
+    searches: 10

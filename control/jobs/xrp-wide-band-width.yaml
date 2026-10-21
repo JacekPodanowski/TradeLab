@@ -1,0 +1,8 @@
+# Inventor 2026-10-21 (day plan bet 3; built by the Executor). xrp_d1_bb_breakout_wide is the Book's best candidate (10Y +0.245 on 235)
+# but its 3Y and 5Y intervals touch 0 on 111 / 154 trades. A narrower band breaks more often (more trades); the source's 2.2 is inside the tune range.
+# A value with a score above 2.2's on 3Y, 5Y and 10Y and >= 100 trades on 3Y -> xrp_d1_bb_breakout_wide/v2 = v1 + that bb_mult.
+job: sweep
+question: "Does a narrower daily Bollinger band (1.8 / 2.0) give the coins' breakout the trades its 3Y and 5Y intervals need?"
+strategies: [xrp_d1_bb_breakout_wide@v1]
+periods: [3Y, 5Y, 10Y]
+params: {bb_mult: [1.8, 2.0, 2.2]}

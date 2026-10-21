@@ -1,0 +1,105 @@
+# Executor from the Inventor's day plan 2026-10-21 (bet 2). The form of strategies/gold_btc_dual_mom/v1.
+tsf: '1.2'
+meta:
+  id: crypto_coin_rotation
+  version: 1
+  name: The strongest coin, held half a week (BTC, ETH, XRP)
+  author: inventor
+  created: '2026-10-21'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD. Twice a week (Monday and Thursday, the first H4 bar of the day)
+    go long the coin whose own momentum over $mom_bars H4 bars is positive and the highest of the three; hold to
+    the next rebalance (Wednesday or Sunday 20:00), re-entered when it is still the top. Stop: $sl_atr x ATR(14) on
+    H4. Source: Liu, Tsyvinski & Wu (2022), Journal of Finance, Common risk factors in cryptocurrency (1-4 week winners
+    keep winning). SOL and XMR are left out: their histories start in 2021 and 2024.
+
+    '
+  tags:
+  - invented
+  - momentum
+  - rotation
+  - crypto
+  lineage:
+    parent: null
+    origin: lab
+    changes: []
+    evidence:
+      why: >
+        Day plan 2026-10-21 bet 2. Coin returns have short-horizon cross-sectional momentum (1-4 week winners keep
+        winning): retail attention herds into the coin that just ran, and shorting coins is costly, so it is not
+        arbitraged away. A crypto edge that does not move with the gold longs. Proves: 3Y, 5Y and 10Y intervals
+        above 0 on at least 100 trades and a timing placebo p of 0.05 or less on 5Y and 10Y; kills: a 10Y total at or
+        below 0.
+  source: Liu, Tsyvinski & Wu (2022), Journal of Finance
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XRPUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 100h
+params:
+  mom_bars: 84
+  sl_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mom_self:
+    fn: roc
+    length: $mom_bars
+  mom_btc:
+    fn: roc
+    length: $mom_bars
+    symbol: BTCUSD
+  mom_eth:
+    fn: roc
+    length: $mom_bars
+    symbol: ETHUSD
+  mom_xrp:
+    fn: roc
+    length: $mom_bars
+    symbol: XRPUSD
+open:
+  long:
+    trigger: weekday_in(mon, thu) and hour_of_day() == 0 and mom_self > 0 and mom_self >= max(mom_btc, mom_eth, mom_xrp)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: weekday_in(sun, wed) and hour_of_day() == 20
+evolution:
+  tune:
+    mom_bars:
+      role: entry
+      choices:
+      - 42
+      - 84
+      - 168
+    sl_atr:
+      role: stop
+risk:
+  size: default
