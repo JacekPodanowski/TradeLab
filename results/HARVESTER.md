@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-21 | `strategies/sr_touch_breakout_h4/v1.tsf.yaml` | explore-20261013-1909#1 | testing |
+| 2026-10-21 | `sr_touch_breakout_h4` | explore-20261013-1909#1 | archived: 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0 |
 | 2026-10-21 | `strategies/stoch_oversold_gold_h4/v1.tsf.yaml` | explore-20261013-1708#3 | testing |
 | 2026-10-21 | `xauusd_vwap_ema_pullback` | explore-20261013-1506#2 | archived: 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on |
 | 2026-10-21 | `strategies/band_ibs_daily_reversion/v1.tsf.yaml` | explore-20261013-1506#1 | testing |
