@@ -6,6 +6,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded?; 7 days with the Inventor, no new version
+- strategy: 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-21 · **xauusd_vwap_ema_pullback** · 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on 9700: none overall
 - strategy: 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
 - strategy: 2026-10-21 · **swing_bos_continuation** · 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
@@ -585,16 +589,12 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **fx_carry_calm**: 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded? (with the Inventor since 2026-10-16)
 - **gold_treasury_regime_momentum**: 10Y done with 15 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-20)
-- **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
+- **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
 - **index_tiny_gap_fade**: 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck? (with the Inventor since 2026-10-16)
-- **keltner_first_pullback**: 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck? (with the Inventor since 2026-10-15)
-- **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
-- **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-15)
-- **pension_rebalance_month_end**: 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded? (with the Inventor since 2026-10-15)
-- **tsmom_sign_12m_monthly**: 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck? (with the Inventor since 2026-10-15)
+- **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
+- **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-17)
 - **xauusd_cme_reopen_drift**: 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck? (with the Inventor since 2026-10-16)
-- **xauusd_h1_trend_follow_or**: 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck? (with the Inventor since 2026-10-15)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-18)
 

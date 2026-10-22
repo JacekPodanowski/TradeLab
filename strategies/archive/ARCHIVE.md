@@ -174,3 +174,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-21 · **silver_rsi4_recovery** · 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 143: none overall
 - 2026-10-21 · **swing_bos_continuation** · 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
 - 2026-10-21 · **gap_up_tuesday_pdh** · 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on 166: none overall
+- 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded?; 7 days with the Inventor, no new version
+- 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
