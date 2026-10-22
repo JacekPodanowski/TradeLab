@@ -53,11 +53,11 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Researcher: since its last run (2026-10-21 04:07, 9927c08)
-- K-mass-009: job law-fear-trend-regime-2 answered → results/jobs/law-fear-trend-regime-2.md: JOB law-fear-trend-regime-2 | filter | keltner_d1_trend@v4, crypto_donchian_trend@v4, xauu
+## Researcher: since its last run (2026-10-22 04:05, b3fdeb5)
+- nothing new: answers to the Researcher's tests
 
 Decisions left for the Researcher:
-- rules whose every test has answered (RESEARCHER.md 3): K-mass-009
+- rules whose every test has answered (RESEARCHER.md 3): none
 
 ## Inbox: 6 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-2018: testable 2 (1 strategy, 1 rule), files imported 1
