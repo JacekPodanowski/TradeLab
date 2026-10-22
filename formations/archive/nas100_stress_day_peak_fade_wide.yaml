@@ -1,0 +1,60 @@
+# Written by the Formationer (formations/widen.py): nas100_stress_day_peak_fade on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: nas100_stress_day_peak_fade_wide
+name: NAS100 stress-day afternoon peak fade (widened)
+kind: reversal
+source: {type: widened, ref: nas100_stress_day_peak_fade, summary: 'nas100_stress_day_peak_fade on more data: +
+    AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, US500, USDCAD,
+    USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10
+    years: inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120). Written by the Formationer
+    2026-10-22, tested like any formation.'}
+description: 'Detect bar: the 15:30 ET bar of a stress day. A stress day is one whose absolute overnight gap (session
+  open vs the previous close) and whose absolute move from the session open to the detect bar are both above their
+  parameters. The peak must still be in place: the detect bar''s close is within $near_peak of the session high
+  so far, so the pattern completes on the bar that holds the day''s peak, not on every bar after it. Claim: from
+  that peak price gives back into the close, traded with a 1-ATR stop and a 2-ATR target over the next 5 bars (15:35
+  to 16:00 ET); the claim schema takes the horizon and the target as fixed numbers, so only the three filters are
+  tunable here. Deviation from the source: the source measures the early move over the first 30 minutes only and
+  also requires a first-bar volume z-score (not available to us), so $move_frac here is a day-to-detect-bar move.
+
+  '
+market:
+  symbols: [NAS100, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100,
+    US500, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [M5]
+session:
+  timezone: America/New_York
+  windows:
+  - ['09:30', '16:00']
+params: {gap_frac: 0.006, move_frac: 0.007, near_peak: 0.002, atr_len: 14}
+indicators:
+  atr: {fn: atr, length: $atr_len}
+  sr: {fn: session_range, start: '09:30', end: '16:00'}
+  pd: {fn: prev_day}
+detect: {long: 'time_is("15:30") and close >= sr.high * (1 - $near_peak) and abs(sr.open / pd.close - 1) > $gap_frac
+    and abs(close / sr.open - 1) > $move_frac'}
+claim: {horizon: 25m, direction: against, move_atr: 2.0}
+status: rejected
+results:
+  tested: '2026-10-22'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1153
+  excess_r: 0.095
+  ci: [0.022, 0.168]
+  p: 0.03291
+  q: 0.2391
+  hit: 0.185
+  baseline_hit: 0.134
+  backtest:
+    trades: 928
+    e_r: -0.339
+    ci: [-0.416, -0.262]
+    pf: 0.51
+    total_r: -314.3
+    cost_atr: 0.478
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.09 R (q 0.239), but as a trade -0.34R after costs, 90% CI top -0.26 < 0 on 928'
+  report: results/formations/nas100_stress_day_peak_fade_wide.md

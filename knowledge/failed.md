@@ -328,6 +328,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A reclaimed prior-day extreme in a strong year (the trend books buy the dip)** · formation strong_year_pdl_reclaim → archived: rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978 (2026-10-19)
 - **Leveraged-ETF rebalance into the close on big days** · formation letf_big_day_close → archived: rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323 (2026-10-20)
 - **Nikkei dips after the Tokyo 09:55 fix** · formation nikkei_tokyo_fix_dip → archived: rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572 (2026-10-20)
+- **NAS100 stress-day afternoon peak fade (widened)** · formation nas100_stress_day_peak_fade_wide → archived: rejected; 1,153 events; excess +0.10 R; as a trade -0.34R after costs on 928 (2026-10-22)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

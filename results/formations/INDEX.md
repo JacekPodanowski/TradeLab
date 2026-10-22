@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 18
+needs_more_data 18 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -24,3 +24,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
+| [nas100_stress_day_peak_fade_wide](nas100_stress_day_peak_fade_wide.md) | rejected | 1153 | +0.095 R | [+0.022, +0.168] | 0.2391 | -0.339R | doesn't pay: excess +0.09 R (q 0.239), but as a trade -0.34R after costs, 90% CI top -0.26 < 0 on 928 |

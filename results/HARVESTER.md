@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-22 | `formations/nas100_stress_day_peak_fade.yaml` | explore-20261017-1130#1 | testing |
+| 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
 | 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | testing |
 | 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | testing |
 | 2026-10-22 | `xauusd_orb_m15ny` | explore-20261017-0929 | archived: 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0 |
