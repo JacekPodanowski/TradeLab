@@ -26,6 +26,20 @@ def test_it_restarts_only_on_new_code_and_an_idle_trader():
     assert D.decide("a,c", None, True, "idle")[0] == "deploy"        # an image built by hand: no label
 
 
+def test_force_deploys_past_open_positions_and_plain_now_does_not(monkeypatch, tmp_path):
+    monkeypatch.setattr(D, "lab_mode", lambda *a, **k: "vps")
+    monkeypatch.setattr(D, "LOG", tmp_path / "log.txt")
+    monkeypatch.setattr(D, "run", lambda cmd, **k: "c" * 12)
+    monkeypatch.setattr(D, "fingerprint", lambda *a: "new")
+    monkeypatch.setattr(D, "running_code", lambda: "old")
+    monkeypatch.setattr(D, "idle", lambda: (False, "busy: 6 position(s), 0 pending order(s)"))
+    deployed = []
+    monkeypatch.setattr(D, "deploy", lambda fp, sha: deployed.append(fp))
+    assert D.main(["--now"]) == 0 and deployed == []
+    assert D.main(["--force"]) == 0 and deployed == ["new"]
+    assert "FORCED" in (tmp_path / "log.txt").read_text()
+
+
 def test_the_fingerprint_covers_the_traders_code_only():
     assert D.CODE_PATHS == ("src", "config", "Dockerfile", "pyproject.toml")   # config: in the image
     fp = D.fingerprint("HEAD")

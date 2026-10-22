@@ -142,6 +142,7 @@ Each run is a line in `data/trader_autodeploy.log`.
 ```
 python3 scripts/trader_autodeploy.py --dry-run     (on the VPS) what it would do now
 python3 scripts/trader_autodeploy.py --now         (on the VPS) check and deploy now (still only when idle)
+python3 scripts/trader_autodeploy.py --force       (on the VPS) the hard way: deploy now even with open positions (owner only, demo)
 ```
 
 # A crashed Lab service starts again

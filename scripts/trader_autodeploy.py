@@ -8,6 +8,8 @@ the Developer 02:00, the Keeper 22:00 and 10:00, the Executor 01:00, 07:00, 12:0
     .venv\\Scripts\\python scripts/trader_autodeploy.py            the scheduled run (does nothing outside its hours)
     .venv\\Scripts\\python scripts/trader_autodeploy.py --now      check and deploy now, whatever the hour
     .venv\\Scripts\\python scripts/trader_autodeploy.py --dry-run  say what it would do
+    python3 scripts/trader_autodeploy.py --force                   the hard way (owner only, demo): deploy now even with open
+                                                                   positions; never from a routine or an ops file
 
 Each run: `git fetch origin main`; the Trader's code fingerprint on origin/main (the git trees of src/, Dockerfile,
 pyproject.toml) against the `tradelab.code` label of the image the Trader runs. The same → nothing.
@@ -156,19 +158,23 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Rebuild and restart the Trader when main changed its code.")
     ap.add_argument("--now", action="store_true", help="check now, whatever the hour")
     ap.add_argument("--dry-run", action="store_true", help="say what it would do, change nothing")
-    ap.add_argument("--pc", action="store_true", help="run on a machine that isn't the VPS (the PC's emergency Trader)")
+    ap.add_argument("--force", action="store_true",
+                    help="the hard way (owner only, demo): deploy now even with open positions or orders; implies --now")
+    ap.add_argument("--pc",action="store_true", help="run on a machine that isn't the VPS (the PC's emergency Trader)")
     a = ap.parse_args(argv)
     if lab_mode() != "vps" and not a.pc:
         print("trader_autodeploy runs on the VPS (LAB_MODE=vps), where the Trader lives; here it would start a second "
               "Trader. --pc only for the PC's emergency Trader (docs/DOCKER.md).")
         return 2
-    if not (a.now or a.dry_run or due(datetime.now(timezone.utc))):
+    if not (a.now or a.force or a.dry_run or due(datetime.now(timezone.utc))):
         return 0
     try:
         run(["git", "fetch", "-q", "origin", "main"], timeout=300)
         sha = run(["git", "rev-parse", "origin/main"])[:12]
         new, current = fingerprint(), running_code()
         may, why = idle() if new != current else (True, "")
+        if a.force and not may:                                 # the owner's hard way: positions stay at the broker
+            may, why = True, f"FORCED by the owner ({why})"
         action, reason = decide(new, current, may, why)
         if action == "deploy" and not a.dry_run:
             deploy(new, sha)
