@@ -46,7 +46,7 @@ def _fake_opencode(monkeypatch, answer_on=("m2",)):
             (cwd / "results" / f"{tid}.md").write_text("# result\n" + "x" * 300)
         return subprocess.CompletedProcess(cmd, 0, '◈ Exa Web Search "gold asia"\n% WebFetch https://example.org\ndone\n', "")
     monkeypatch.setattr(hv.subprocess, "run", run)
-    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s: run(cmd, cwd=work).stdout)
+    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s, info=None: run(cmd, cwd=work).stdout)
     return calls
 
 
@@ -104,7 +104,7 @@ KEY_EXPIRED = ("\x1b[0mThis API key has expired. Create a new API key in OpenCod
 def test_a_limit_named_by_opencode_waits_at_once_without_counting_the_topic(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
-    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s: KEY_EXPIRED)
+    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s, info=None: KEY_EXPIRED)
     assert hv.step(work, models=["m1", "m2"], now=NOW) == "limited"      # the first failure, no reset, no second try
     st = hv.read_state(work)
     assert st["limited_until"] == "2026-10-03T12:10:00Z" and "API key has expired" in st["limited_message"]
@@ -167,7 +167,7 @@ def test_asleep_no_agent_runs_and_a_running_one_stops_without_counting(tmp_path,
     calls = _fake_opencode(monkeypatch)
     assert hv.step(work, models=["m1"], now=NOW) == "paused" and calls == []          # no agent starts
 
-    def stopped(cmd, work, timeout_s):                                               # asleep while it ran
+    def stopped(cmd, work, timeout_s, info=None):                                               # asleep while it ran
         raise hv.Paused()
     monkeypatch.setattr(hv, "_agent", stopped)
     hv.sync(root, work, root / "data")                                               # awake: the flag goes
@@ -310,7 +310,7 @@ def test_a_topic_gets_at_most_its_attempts_minutes_over_all_the_models(tmp_path,
     monkeypatch.setattr(hv.time, "monotonic", lambda: clock[0])
     asked = []
 
-    def slow(cmd, work, timeout_s):                       # every model runs its full time and brings nothing
+    def slow(cmd, work, timeout_s, info=None):                       # every model runs its full time and brings nothing
         asked.append((cmd[3], timeout_s))
         clock[0] += timeout_s
         return ""
@@ -436,3 +436,37 @@ def test_rerun_names_and_refuses_bad_ids(tmp_path):
     (work / "queue").mkdir()
     (work / "failed" / "a-topic.md").write_text("x", encoding="utf-8")
     assert hv.apply_rerun(work, st) == ["a-topic"] and st["topics"] == {} and (work / "queue" / "a-topic.md").exists()
+
+
+def test_a_timeout_is_kept_with_its_reason_and_shown_in_harvester_md(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+
+    def timed_out(cmd, work, timeout_s, info=None):
+        raise hv.subprocess.TimeoutExpired(cmd, timeout_s)
+    monkeypatch.setattr(hv, "_agent", timed_out)
+    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    st = hv.read_state(work)
+    a = st["topics"]["gold-asia"]["attempts"]
+    assert len(a) == 1 and a[0]["reason"] == "timeout" and a[0]["model"] == "m1" and a[0]["searches"] == 0
+    line = hv.report([{"id": "gold-asia"}], {}, st)
+    assert "↳" in line and "timeout on `m1`" in line
+
+
+def test_a_free_limit_failure_is_kept_with_its_reason_and_the_last_five_stay(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+
+    def limited(cmd, work, timeout_s, info=None):
+        info["exit"] = 1
+        return KEY_EXPIRED
+    monkeypatch.setattr(hv, "_agent", limited)
+    for _ in range(7):
+        assert hv.step(work, models=["m1"], now=NOW) in ("limited", "idle")
+        st = hv.read_state(work)
+        st["limited_until"] = None                       # the wait is over: the next try
+        hv._write_state(work, st)
+    a = st["topics"]["gold-asia"]["attempts"]
+    assert len(a) == hv.ATTEMPTS_KEPT and a[-1]["reason"] == "free_limit" and a[-1]["exit"] == 1
+    assert "API key has expired" in a[-1]["tail"]
+    assert "free_limit on `m1`" in hv.report([{"id": "gold-asia"}], {}, st)

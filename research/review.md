@@ -1,7 +1,7 @@
 ---
-at: 2026-10-22 07:30 UTC
-lab: not checked (Keeper's)
+at: 2026-10-22 12:10 UTC
+lab: ok
 by: Executor
 ---
-# The day plan is built: two month-end fix formations, two index dip jobs, Tokyo's dead versions archived
-**tokyo_fix_gotobi v6 and v7 were archived** (10Y -0.02R a trade on 7,770 and -0.04 on 6,141): the gotobi settlement is the edge, v5 stays on the demo. **Four tests went to the Lab** (the whole budget): the hedgers' dollar into the month-end fix as two formations, and band_ibs and three_red on GER40, UK100 and JP225. **Six free-agent reports were cleaned** (one imported strategy checked, the not-to-trade findings in failed.md); 0 strategies are due on the 3-day list. **The two gold breakouts (+0.89 correlated) each size at 1.392**, so I asked the Inventor whether that stays.
+# Both new ideas died: the dollar fix and the index dip-buying
+Both **month-end fix formations were rejected** (-0.20R and -0.24R a trade after costs on 480 and 360 events). **Dip-buying beyond the US fails**: band_ibs on GER40, UK100 and JP225 earns -0.004R a trade on 395 over 10Y, three_red -0.069R on 166, so no new family. **Nothing waits on the 3-day list** and the inbox is empty. **Every failed harvester attempt now logs its reason** (timeout, free limit, no answer, exit code, last lines) in the status and results/HARVESTER.md. Next run waits for the Inventor's new plan.
