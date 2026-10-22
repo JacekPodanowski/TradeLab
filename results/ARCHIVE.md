@@ -156,6 +156,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-09 · **elder_impulse** · 3Y -0.103R/tr on 344 (not above +0.02: no edge now), 10Y -84.1R (-0.08R/tr) on 1017: none overall
 - strategy: 2026-10-09 · **d1_breakout_55_h4** · 3Y -0.008R/tr on 211 (not above +0.02: no edge now), 10Y -18.7R (-0.03R/tr) on 625: none overall
 - strategy: 2026-10-09 · **atcandle_breakout_trail** · 3Y -0.003R/tr on 1229 (not above +0.02: no edge now), 10Y -88.6R (-0.02R/tr) on 4047: none overall
+- formation: 2026-10-22 · **xauusd_round20_approach_rejection** · rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907
 - formation: 2026-10-21 · **eod_losers_only_bounce** · rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227
 - formation: 2026-10-20 · **quarter_hour_boundary_reversal** · worker died 3 times at ~5 GB on 10Y of M1 crypto (96 time_is terms); a one-minute reversal is below the crypto round-trip cost and the paper (arXiv 2607.09426) has no net-of-cost test; not tested, archived by the Executor 2026-10-20
 - formation: 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572

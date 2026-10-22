@@ -649,3 +649,4 @@
 {"at":"2026-10-21T05:57:26+00:00","event":"SEARCH","family":"three_red_vol_reversion","variant":"three_red_vol_reversion@v1","search":"C-0322","why":"climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
 {"at":"2026-10-21T05:57:26+00:00","event":"REFUSED","family":"three_red_vol_reversion","search":"C-0322","why":"the base on train: 75 trades < 100","variant":"three_red_vol_reversion@v1"}
 {"at":"2026-10-22T00:59:39+00:00","event":"SEARCH","family":"eu_close_selloff_continuation_f","variant":"eu_close_selloff_continuation_f@v1","search":"C-0323","why":"climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
+{"at":"2026-10-22T01:04:58+00:00","event":"REFUSED","family":"eu_close_selloff_continuation_f","search":"C-0323","why":"too few trades to check (each evolution under 100 on check)","variant":"eu_close_selloff_continuation_f@v1"}

@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0323 eu_close_selloff_continuation_f@v1, stage variants, e2, round 3, since 2026-10-22T00:59, 162 backtests (2 from backfill cells), 38 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -35,6 +35,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 116 | 0 | no evolution: no step better on train, at full and half steps |
+| eu_close_selloff_continuation_f | eu_close_selloff_continuation_f@v1 · costs_v3 · climb4 | 2026-10-22T01:04 | too_few | 0.09 | 212 | 4 | too few trades to check (each evolution under 100 on check) |
 | fx_carry_calm | fx_carry_calm@v1 · costs_v3 · climb4 | 2026-10-16T07:30 | too_few | 0.16 | 252 | 8 | too few trades to check (each evolution under 100 on check) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.15 | 223 | 2 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.02 | 115 | 0 | no evolution: no step better on train, at full and half steps |
@@ -135,7 +136,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T09:54 REFUSED cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
 - 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
@@ -165,3 +165,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T05:57 SEARCH three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
 - 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)

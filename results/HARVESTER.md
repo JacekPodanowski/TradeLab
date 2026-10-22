@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-22 | `formations/xauusd_round20_approach_rejection.yaml` | explore-20261017-0527#1 | testing |
+| 2026-10-22 | `xauusd_round20_approach_rejection` |  | archived: rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907 |
 | 2026-10-22 | `formations/eu_close_selloff_continuation.yaml` | explore-20261017-0325#1 | testing |
 | 2026-10-22 | `wvf_fear_regime` | explore-20261016-2018#1 | archived: 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0 |
 | 2026-10-21 | `gap_up_tuesday_pdh` | explore-20261016-0340#1 | archived: 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on  |

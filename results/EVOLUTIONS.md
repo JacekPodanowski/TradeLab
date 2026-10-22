@@ -2,7 +2,21 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0323 eu_close_selloff_continuation_f@v1 (10Y +64.5R on 313), stage variants, e2 after 3 round(s); each round's numbers below once it ends.
+## eu_close_selloff_continuation_f: C-0323 from eu_close_selloff_continuation_f@v1 · 2026-10-22 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +64.5R on 313; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 212 backtests (4 from backfill cells), 0.09 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | sl_atr 2.0→2.5 | +50.0R (+0.219R/tr, 228, score 2.23) | +49.6R (+0.218R/tr, 228, score 2.65) | 18 (invented: trend_h4 >= -10.334, trend <= -3.524, trend_d1 >= -13.411; 31 cuts made) | 1 | losers at +1R first 19%, winners' MFE 1.96R, TP 25%, stops back +1R 24% | yes |
+| 2 | e2 | sl_atr 2.5→3.0 | +49.6R (+0.218R/tr, 228, score 2.65) | +47.5R (+0.208R/tr, 228, score 3.00) | 18 (invented: trend_h4 >= -10.334, trend <= -3.524, trend_d1 >= -13.411; 31 cuts made) | 1 | losers at +1R first 15%, winners' MFE 1.51R, TP 25%, stops back +1R 20% | yes |
+| 3 | e3 | - | +47.5R (+0.208R/tr, 228, score 3.00) | - | 17 (invented: trend <= -3.524, trend_h4 >= -10.334, trend_d1 >= -13.411; 31 cuts made) | 0 | losers at +1R first 9%, winners' MFE 1.26R, TP 26%, stops back +1R 14% | no |
+| 4 (½ step) | e3 | - | +47.5R (+0.208R/tr, 228, score 3.00) | - | 3 | 0 | losers at +1R first 9%, winners' MFE 1.26R, TP 26%, stops back +1R 14% | no |
+
+Check (base: +14.4R (+0.170R/tr, 85, score 1.11)):
+
+- e1 (sl_atr 2.0→2.5): train +49.6R (+0.218R/tr, 228, score 2.65), check +9.5R (+0.112R/tr, 85): 85 trades < 100
+- e2 (sl_atr 2.0→3.0): train +47.5R (+0.208R/tr, 228, score 3.00), check +4.0R (+0.046R/tr, 85): 85 trades < 100
 
 ## three_red_vol_reversion: C-0322 from three_red_vol_reversion@v1 · 2026-10-21 · **refused**
 
