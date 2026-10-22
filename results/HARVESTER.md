@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-0325` since 2026-10-22T00:21:13Z
+**Agent:** running `explore-20261017-0527` since 2026-10-22T00:45:20Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,7 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-22 | `strategies/wvf_fear_regime/v1.tsf.yaml` | explore-20261016-2018#1 | testing |
+| 2026-10-22 | `formations/eu_close_selloff_continuation.yaml` | explore-20261017-0325#1 | testing |
+| 2026-10-22 | `wvf_fear_regime` | explore-20261016-2018#1 | archived: 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0 |
 | 2026-10-21 | `gap_up_tuesday_pdh` | explore-20261016-0340#1 | archived: 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on  |
 | 2026-10-21 | `strategies/three_red_vol_reversion/v1.tsf.yaml` | explore-20261014-1023#1 | testing |
 | 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | testing |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `nas100_torb_t1` | why-intraday-index-edges-vanish-after-costs#3 | archived: 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) o |
 | 2026-10-20 | `strategies/crypto_donchian_sma_trail_h4/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#2 | testing |
 | 2026-10-20 | `strategies/crypto_multi_lookback_trend/v1.tsf.yaml` | crypto-btc-eth-h4-d1-published-trend-rules#1 | testing |
-| 2026-10-20 | `strategies/gold_btc_dual_mom/v1.tsf.yaml` | quantconnect-d1-trend-and-carry-rules-after-costs-b#1 | testing |

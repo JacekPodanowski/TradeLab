@@ -1,0 +1,57 @@
+# Harvested from explore-20261017-0325#1 by the free research agents (2026-10-22); imported untested (T-64).
+formation: '1'
+id: eu_close_selloff_continuation
+name: European-close sell-off continues into the US afternoon
+kind: continuation
+source:
+  type: practitioner
+  ref: 'KruegerAlgorithms, ''After the EU Close: How Often Does a US Sell-Off Actually Turn Around?'' (2026)'
+  link: https://kruegeralgorithms.com/en/research/after-the-eu-close
+  summary: 'Practitioner claim on NQ, SPX and DOW M1 data (05 Jan 2015 - 05 Jun 2026, 2,944 days per index): when the index
+    is down 1-2% from the 09:30 New York open by the European cash close (17:30 Berlin = 11:30 New York), the US afternoon
+    does not give the fall back. A full V back to the open happens on only 7.8% of such days (NQ) and 9.4% / 7.7% (SPX / DOW);
+    the index closes above the 11:30 level on 45.3% of them, below the 56.2% all-days base rate. Continuation is the base
+    case.
+
+    '
+  harvest: explore-20261017-0325#1
+description: 'The US index opened at 09:30 New York and by 11:30 New York - the European cash close - it is between 1% and
+  2% below that open. The claim: from 11:30 New York the fall continues instead of being retraced. Inputs: sr.open is the
+  09:30 New York open (session_range 09:30-16:00 New York) and close is the running price of the detection bar. Only the decline
+  side is claimed: the source did not measure a 1-2% rise at the European close, and its reversal base rates are distorted
+  on up days. The source converts the European close per day because Berlin and New York switch summer time on different dates;
+  a fixed 11:30 New York window is one hour off for about two weeks a year.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  decline_low: 1.0
+  decline_high: 2.0
+  detect_at: '11:30'
+  detect_until: '11:45'
+indicators:
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open * (1 - $decline_high
+    / 100)
+claim:
+  horizon_bars: 18
+  direction: with
+  move_atr: 1.0
+status: untested
