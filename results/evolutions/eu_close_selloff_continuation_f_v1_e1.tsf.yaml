@@ -1,0 +1,62 @@
+# Evolution e1 of eu_close_selloff_continuation_f@v1 (C-0323): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/eu_close_selloff_continuation_f/; results/EVOLUTIONS.md.
+tsf: '1.1'
+meta:
+  id: eu_close_selloff_continuation_f
+  version: 1e1
+  name: European-close sell-off continues into the US afternoon (as a strategy)
+  author: lab
+  created: 2026-10-22
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500.
+
+    From formation eu_close_selloff_continuation, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: eu_close_selloff_continuation_f@v1
+    origin: evolver
+    created: 2026-10-22T01:01Z
+    changes:
+    - {path: params.sl_atr, from: 2.0, to: 2.5}
+    evidence:
+      chain: C-0323
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: [sl_atr 2.0→2.5]
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 228, total_r: 50.03, r_per_trade: 0.219, score: 2.233}
+        new: {n: 228, total_r: 49.64, r_per_trade: 0.218, score: 2.647}
+      check: {base: null, new: null}
+  source: formation eu_close_selloff_continuation
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M15]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['09:30', '16:00']
+  max_hold_bars: 18
+params: {decline_low: 1.0, decline_high: 2.0, detect_at: '11:30', detect_until: '11:45', sl_atr: 2.5, tp_atr: 4.0}
+indicators:
+  sr: {fn: session_range, start: '09:30', end: '16:00'}
+  atr: {fn: atr, length: 14}
+open:
+  short:
+    trigger: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open
+      * (1 - $decline_high / 100)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 18
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

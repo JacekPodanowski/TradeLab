@@ -54,4 +54,25 @@ claim:
   horizon_bars: 18
   direction: with
   move_atr: 1.0
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-22'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 312
+  excess_r: 0.199
+  ci: [0.093, 0.306]
+  p: 0.00221
+  q: 0.0399
+  hit: 0.577
+  baseline_hit: 0.476
+  backtest:
+    trades: 396
+    e_r: 0.051
+    ci: [-0.046, 0.148]
+    pf: 1.11
+    total_r: 20.2
+    cost_atr: 0.077
+    bracket: not needed
+  why: edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0
+  report: results/formations/eu_close_selloff_continuation.md

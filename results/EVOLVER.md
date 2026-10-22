@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-21
+# EVOLVER · 2026-10-22
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0323 eu_close_selloff_continuation_f@v1, stage variants, e2, round 3, since 2026-10-22T00:59, 162 backtests (2 from backfill cells), 38 queued
 
 ## Last search per family
 
@@ -135,7 +135,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T09:17 SEARCH cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: climb (10Y +12.0R on 635): train 2016-04-01..2023-04-01, check ..2026-04-01, 15 tracks
 - 2026-10-18T09:54 REFUSED cta_month_turn_strong_year_f variant=cta_month_turn_strong_year_f@v1 search=C-0308: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
@@ -165,3 +164,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)
 - 2026-10-21T05:57 SEARCH three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
+- 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks

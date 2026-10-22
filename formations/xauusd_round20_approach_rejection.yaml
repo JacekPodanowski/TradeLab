@@ -1,0 +1,78 @@
+# Harvested from explore-20261017-0527#1 by the free research agents (2026-10-22); imported untested (T-64).
+formation: '1'
+id: xauusd_round20_approach_rejection
+name: Gold $20 round-number rejection, conditioned on approach direction
+kind: reversal
+source:
+  type: practitioner
+  ref: 'Mitchell Dean Ede, ''XAUUSD and the $20 levels: gold does respect them, and the zone is one dollar wide'', MQL5 blog
+    post 775454'
+  link: https://www.mql5.com/en/blogs/post/775454
+  summary: 'On 8.5 years of XAUUSD H1 bars (50,000 bars, 2018-03 to 2026-09), price that arrives with momentum within ~$1
+    of a multiple of $20 turns back more often than it carries through, in both directions. Rising into the level (resistance):
+    n=1,183, mean next-hour move -$0.331, carried through 49.2%. Falling into the level (support): n=1,075, mean -$0.383,
+    carried through 45.2%. Control levels (the $5/$15 quarters): +$0.008 / -$0.069, carried 49.7% / 47.0%. Against a phase-rotation
+    null (2,000 rotations of the grid on the same real series) the combined rejection is -0.3570 vs -0.0161 +/- 0.1292 (z
+    -2.64, p 0.0010). The effect is gold''s alone: the same test on GBPUSD/EURUSD/USDJPY/AUDUSD finds nothing. Revisits the
+    failed Krueger ''round numbers as gold support'' line (first-touch bounce rate, approach directions averaged together
+    -> null) - NEW evidence here is (a) conditioning on approach direction, without which support and resistance cancel exactly,
+    (b) a $20 gold-specific grid, and (c) a phase-rotation null rather than a level-offset control.
+
+    '
+  harvest: explore-20261017-0527#1
+description: 'Gold trades with momentum into the $1 band around a multiple of $20 and closes there, having been outside that
+  band on the previous bar. The bar of first arrival is the detection bar. The source''s own instrument is the next-hour return
+  (H1), so the horizon is one bar.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  grid: 20
+  band: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < round(close / $grid) * $grid + $band and close[1] > round(close[1] / $grid) * $grid + $band and close[1] >
+    close
+  short: close > round(close / $grid) * $grid - $band and close[1] < round(close[1] / $grid) * $grid - $band and close[1]
+    < close
+claim:
+  horizon_bars: 1
+  direction: against
+  move_atr: 0.1
+status: rejected
+results:
+  tested: '2026-10-22'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 5953
+  excess_r: -0.005
+  ci: [-0.011, 0.001]
+  p: 0.16694
+  q: null
+  hit: 0.835
+  baseline_hit: 0.841
+  warnings: ['random bars reach the 0.1-ATR target first 84% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 5907
+    e_r: -0.064
+    ci: [-0.07, -0.057]
+    pf: 0.45
+    total_r: -375.2
+    cost_atr: 0.075
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907'
+  report: results/formations/xauusd_round20_approach_rejection.md

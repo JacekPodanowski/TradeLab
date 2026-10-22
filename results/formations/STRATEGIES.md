@@ -8,6 +8,7 @@ The Lab writes a strategy from a formation's verdict by EXECUTOR.md task 4's rec
 | cta_month_turn_strong_year | more_data | cta_month_turn_strong_year_f |
 | disc_nas100_h1_252699_up06 | edge | disc_nas100_h1_252699_up06_f |
 | disc_usdjpy_h1_252699_up06 | more_data | disc_usdjpy_h1_252699_up06_f |
+| eu_close_selloff_continuation | edge | eu_close_selloff_continuation_f |
 | lw_vol_breakout | more_data | lw_vol_breakout_f |
 | pgo_breakout | edge | pgo_breakout_f |
 | pwh_pwl_sweep_reversal_eurusd_wide | more_data | pwh_pwl_sweep_reversal_eurusd_wide_f |
