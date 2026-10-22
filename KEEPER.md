@@ -113,7 +113,15 @@ For the Executor).
    none, see Task 1); either fails → one line in the Lab digest. Never switch it on.
 5. **PLAN.md → Waiting for the Lab:** remove each line whose answer arrived (named in the digest).
 6. **TODO.md tidy:** History keeps the 10 newest lines; a task or For you line that is plainly done or no longer
-   true is corrected (CLAUDE.md, Rules of work 8), never a `· WORKING` slot.
+   true is corrected (CLAUDE.md, Rules of work 8), never a `· WORKING` slot. Then:
+   - **Empty slots:** a `### <Model> N` slot with no `####` task under it (its prompt and its suggested-model line
+     don't count) is deleted with those lines. Never a `· WORKING` slot.
+   - **Stopped tasks that can be done now:** for each `· STOPPED` task, check its `Stopped:` reason against the code,
+     `results/` on `main` and TODO.md's History. If the reason is gone (a date passed, the file or result is there, the
+     task it waited on is in History, the owner's "end fast" was for that run only), remove the `· STOPPED` mark and
+     its `Stopped:` line, and move the task to the slot of its model with the least work (TODO.md's rules); a Progress
+     line stays. A stop caused by a refused permission check or by a statistics rule the owner must loosen stays
+     stopped, and you say so in one line in PLAN.md → For the Executor.
 7. **Old branches** (owner, 2026-10-14): `git fetch --prune origin`, then for every remote branch but `main`:
    merged into `main` (`git branch -r --merged origin/main`) and no commit in the last 24 h → delete it
    (`git push origin --delete <branch>`); not merged and no commit for 14 days → one For you line in TODO.md
