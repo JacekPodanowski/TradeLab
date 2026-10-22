@@ -138,17 +138,3 @@ comes in only with its test (knowledge/README.md).
 **Result (formation law_fear_recovery_confirmed, 2026-10-19):** needs_more_data (archived): inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174 → results/formations/law_fear_recovery_confirmed.md
 **Result (tradelab mood, 2026-10-19):** supported on 18 episodes (< 100, describes only): 16 of 17 finished episodes stayed under 40 for 5+ closes (94%), plain fear 40%, random days 26%, p < 0.001; crypto 27 of 37 (73%) against 36% and 34%.
 **Use:** decides whether a mood strategy buys the first extreme-fear close or waits for the index to recover.
-
-### K-mass-009 · Our trend entries earn more when the crowd is afraid
-**Rule:** Entries of supertrend_ema200_trend v13, keltner_breakout v13 and index_orb v5 taken while CNN's Fear & Greed Index is under 40 earn more R a trade than entries taken while it is 50 or above (3Y and 5Y, ≥ 100 trades each).
-**Applies to:** the demo's trend and open-breakout strategies on their symbols; the index since 2021, so 3Y and 5Y only.
-**Source:** fear is high volatility, and high volatility is where trend rules earn (Moskowitz, Ooi & Pedersen 2012; Brown & Cliff 2004); the Book's need for edges that move with the mood, not with gold.
-**Evidence:** none yet.
-**Owner:** Researcher
-**Tested by:** job law-fear-trend-regime, job law-fear-trend-regime-2
-**Result (job law-fear-trend-regime-2, 2026-10-21):** keltner_d1_trend@v4 base 3Y: +0.264 ±0.237R/tr, 138 trades screen ✓; keltner_d1_trend@v4 base 5Y: +0.151 ±0.176R/tr, 221 trades screen ✓; keltner_d1_trend@v4 +fear40 3Y: +0.360 ±0.478R/tr, 45 trades n<100 screen ✓; keltner_d1_trend@v4 +fear40 5Y: +0.210 ±0.297R/tr, 97 trades n<100 screen ✓; keltner_d1_trend@v4 -fear40 3Y: +0.207 ±0.238R/tr, 117 trades screen ✓; keltner_d1_trend@v4 -fear40 5Y: +0.078 ±0.171R/tr, 174 trades; … 44 more → results/jobs/law-fear-trend-regime-2.md
-**Result (job law-fear-trend-regime, 2026-10-20):** supertrend_ema200_trend@v13 base 3Y: +0.298 ±0.127R/tr, 436 trades screen ✓; supertrend_ema200_trend@v13 base 5Y: +0.251 ±0.108R/tr, 555 trades screen ✓; supertrend_ema200_trend@v13 +fear40 3Y: +0.455 ±0.290R/tr, 106 trades screen ✓; supertrend_ema200_trend@v13 +fear40 5Y: +0.288 ±0.210R/tr, 157 trades screen ✓; supertrend_ema200_trend@v13 -fear40 3Y: +0.248 ±0.140R/tr, 330 trades screen ✓; supertrend_ema200_trend@v13 -fear40 5Y: +0.236 ±0.126R/tr, 398 trades screen ✓; … 24 more → results/jobs/law-fear-trend-regime.md
-**Retest (Researcher, 2026-10-21):** the first job was undecided: fear entries beat the rest for supertrend v13 (+0.455 / +0.288 against +0.248 / +0.236) and keltner v13 (+0.284 / +0.263 against +0.189 / +0.161) but not for index_orb v5 (-0.006 / +0.113 against +0.212 / +0.230); all intervals overlap. One retest, on gold's two H4 breakouts, keltner_d1_trend v4, crypto_donchian_trend v4 and the DAX uptrend: supported only if the fear entries beat the rest by more than the intervals on 3Y and 5Y with ≥ 100 trades; otherwise failed.md.
-**Use:** if fear entries earn clearly more, a sizing step-up in fear for the trend families (the Inventor's plan); if equal, mood is not a trend filter and the mood laws stay descriptive.
-
-
