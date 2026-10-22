@@ -28,6 +28,8 @@
 
 <!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Executor takes these first. -->
 
+- The spread logger WORKS (owner session, Sonnet 5.5, 2026-10-22 10:25 UTC): the Trader was force-deployed twice (`scripts/trader_autodeploy.py --force`, the owner's hard way, demo only), `spreads_on` answered ON, and `data/brokers/spreads/2026-10-22.csv` on the VPS holds IC Markets and Pepperstone quotes (110 and 100 rows in the first minutes). Nothing to do for T-195's switch-on or its Trader-behind case; only the check of `results/brokers/SPREADS.md` after the next hour and, from 2026-10-23, T-196.
+
 
 
 ## For you
@@ -73,9 +75,11 @@ Sonnet. Medium. Owner approved the Inventor's idea and the loosening of this sta
 #### Switch the spread logger on and check its first samples (T-195)
 Haiku. Small. Built by an owner session (2026-10-21): `spreads_on` / `spreads_off` ops kinds and lab-sync's `AutoCollector` (commit b296461), the Trader's `GET /quotes`. The owner wanted it launched at night: a scheduled task asks `spreads_on` at 03:25 UTC on 2026-10-22, after the Trader's 00:07 and 03:07 deploy slots. (1) `tradelab ops ask deployed commit=b296461 --wait`: every Lab service and the Trader run it or newer. If the Trader is still behind (busy with positions at every slot), do not wait: write one bullet under Owner's findings ("the Trader never got flat, so /quotes is not deployed; redeploy with positions open? see the owner session of 2026-10-21") and stop. (2) `tradelab ops ask spreads_on --wait`: passing = `quotes on the Trader: ON` (`(already)` is fine, the scheduled task did it). (3) ten minutes later `tradelab ops ask logs service=lab-sync lines=200 --wait`: no spreads error; `tradelab ops ask du --wait` shows `data/brokers/spreads` growing, or read `results/brokers/SPREADS.md` after the next hour: both IC Markets and Pepperstone lines say `connected`. Passing: (1)-(3); Pepperstone `NOT connected` → a task in a free Sonnet slot with the status line. **Files:** TODO.md. **Docs:** none.
 
+Progress (owner session 2026-10-22 10:25 UTC): steps (1) and (2) are DONE by hand: the Trader was force-deployed (`trader_autodeploy.py --force`) and `spreads_on` answered ON; the VPS csv already holds both brokers (IC Markets 110, Pepperstone 100 rows). A bug found on the way (the Trader image has no control/symbols.yaml; cf78e5d3) is fixed. Left: step (3), `results/brokers/SPREADS.md` after the next hourly write says both brokers `connected`, and lab-sync's log has no spreads error.
 #### Check a day of spread samples and the choice they decide (T-196)
 Haiku. Small. Due 2026-10-23 or later, once T-195 passed and a full day of samples is in `data/brokers/spreads/`. (1) `results/brokers/SPREADS.md` on `main` (written hourly by lab-sync): samples for both brokers for most New York hours, no broker stuck on `NOT connected`; `tradelab ops ask du --wait`: the folder is a few MB a day, not more. (2) the Trader still healthy: `tradelab doctor` passes its Trader lines, `tradelab ops ask stats --wait` shows the Trader's memory under its cap (the second Pepperstone connection must not push it over). Fail → `tradelab ops ask spreads_off --wait` and a task in a free Opus slot with the numbers. (3) Passing: write one line in TODO.md → For you ("spread log running, N days collected, read results/brokers/SPREADS.md for IC Markets against Pepperstone"), and leave it on for the 14 days the summary uses. **Files:** TODO.md. **Docs:** none.
 
+Note (owner session 2026-10-22 10:25 UTC): the logger has been collecting since about 10:22 UTC on 2026-10-22 (both brokers), so a full day is complete from about 10:30 UTC on 2026-10-23.
 ### Opus 2
 
 `You are Opus 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
