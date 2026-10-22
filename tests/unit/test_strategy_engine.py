@@ -107,6 +107,29 @@ def test_indicator_reference_values():
     assert w[2] == pytest.approx((1 + 4 + 9) / 6)
 
 
+def test_chop_pgo_and_aroon_worked_examples():
+    h, l, c = np.array([2.0, 3, 3]), np.array([1.0, 2, 1]), np.array([1.5, 2.5, 2])
+    s = BarSeries.from_arrays("H1", np.arange(3) * 3600, c, h, l, c)                  # true ranges 1, 1.5, 2
+    ch = I.chop(s, length=2)["value"]
+    assert np.isnan(ch[0])
+    assert ch[1] == pytest.approx(100 * np.log10(2.5 / 2) / np.log10(2))             # sum TR 2.5, range 3 - 1
+    assert ch[2] == pytest.approx(100 * np.log10(3.5 / 2) / np.log10(2))
+    ar = I.aroon(s, length=2)
+    assert ar["up"][2] == 100.0 and ar["down"][2] == 100.0 and ar["osc"][2] == 0.0      # ties: the latest bar
+    assert np.isnan(ar["up"][:2]).all()
+    x = np.arange(10, dtype=np.float64)                                               # up 1 a bar, every bar 2 tall
+    s = BarSeries.from_arrays("H1", np.arange(10) * 3600, x, x + 1, x - 1, x)
+    p = I.pgo(s, length=3)["value"]
+    assert np.isnan(p[:4]).all() and np.allclose(p[4:], 0.5)                         # (n - 1) / 2 above its SMA, ATR 2
+    assert np.allclose(I.kama(s, length=3)["er"][3:], 1.0)                           # a straight line: fully efficient
+    assert np.allclose(I.willr(s, length=3)["value"][2:], -100 / 4)                  # 1 below a 4-wide range's top
+    flat = BarSeries.from_arrays("H1", np.arange(5) * 3600, *[np.ones(5)] * 4)
+    assert np.isnan(I.chop(flat, length=2)["value"]).all()                            # no range: unknown
+    assert np.all(I.willr(flat, length=2)["value"][1:] == -50.0)
+    with pytest.raises(ValueError):
+        I.chop(flat, length=1)
+
+
 @pytest.mark.parametrize("fn", sorted(I.LIBRARY))
 def test_no_indicator_looks_ahead(fn):
     s = bars(900)

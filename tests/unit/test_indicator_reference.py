@@ -41,7 +41,15 @@ CASES = {
     "lowest": (lambda: I.lowest(S, length=20)["value"], lambda: talib.MIN(L, 20)),
     "keltner.upper": (lambda: I.keltner(S, length=20, mult=1.5)["upper"],
                       lambda: talib.EMA(C, 20) + 1.5 * talib.ATR(H, L, C, 20)),
+    "aroon.up": (lambda: I.aroon(S, length=25)["up"], lambda: talib.AROON(H, L, 25)[1]),
+    "aroon.down": (lambda: I.aroon(S, length=25)["down"], lambda: talib.AROON(H, L, 25)[0]),
+    "willr": (lambda: I.willr(S, length=14)["value"], lambda: talib.WILLR(H, L, C, 14)),
+    "kama": (lambda: I.kama(S, length=30)["value"], lambda: talib.KAMA(C, 30)),
+    "kama.er": (lambda: I.kama(S, length=10)["er"], lambda: talib.ER(C, 10)),
 }
+if hasattr(talib, "VORTEX"):                                        # TA-Lib 0.6 and later
+    CASES["vortex.plus"] = (lambda: I.vortex(S, length=14)["plus"], lambda: talib.VORTEX(H, L, C, 14)[0])
+    CASES["vortex.minus"] = (lambda: I.vortex(S, length=14)["minus"], lambda: talib.VORTEX(H, L, C, 14)[1])
 
 
 @pytest.mark.parametrize("name", sorted(CASES))
@@ -50,3 +58,10 @@ def test_indicator_matches_talib_after_warmup(name):
     assert not np.isnan(ours[WARM:]).any() and not np.isnan(ref[WARM:]).any()
     scale = np.nanmax(np.abs(ref))
     assert np.max(np.abs(ours[WARM:] - ref[WARM:])) <= 1e-8 * scale, name
+
+
+@pytest.mark.parametrize("name", ["aroon.up", "aroon.down", "willr", "kama", "kama.er"])
+def test_the_free_agents_indicators_agree_with_talib_from_their_first_value(name):
+    ours, ref = (np.asarray(f(), dtype=np.float64) for f in CASES[name])
+    np.testing.assert_array_equal(np.isnan(ours), np.isnan(ref))                  # the same first bar
+    assert np.nanmax(np.abs(ours - ref)) <= 1e-8 * np.nanmax(np.abs(ref)), name

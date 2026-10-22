@@ -239,6 +239,12 @@ indicators:
 | `sentiment` | `field=fear_greed` (CNN's Fear & Greed Index 0–100, below 25 extreme fear; or one of its indicators' raw values: `sp500`, `sp500_ma125`, `strength`, `breadth`, `put_call`, `vix`, `vix_ma50`, `safe_haven`, `junk_spread`; or `crypto`, the crypto Fear & Greed Index), `lag=1`, `max_age=5` (days) | value: the crowd's mood as of this bar's close, from results/data/sentiment.csv (below) |
 | `stdev`, `zscore`, `roc` | `source=close`, `length` | value |
 | `highest`, `lowest` | `source`, `length` | value (also available as functions) |
+| `aroon` | `length=25` | `up`, `down` (0–100: 100 × (length − bars since the highest high / lowest low of the last length + 1 bars) / length), `osc` (up − down) |
+| `willr` | `length=14` | value: Williams %R, 0 at the top of the last length bars' range, −100 at its bottom (−50 when flat) |
+| `vortex` | `length=14` | `plus`, `minus` (+VI / −VI: the sum of \|high − the previous low\| (\|low − the previous high\|) over the sum of true ranges) |
+| `chop` | `length=14` (≥ 2) | value: the Choppiness Index, 100 × log10(sum true range / (highest high − lowest low)) / log10(length): near 100 a range, near 0 a trend (the usual lines 61.8 / 38.2); unknown when flat |
+| `kama` | `source=close`, `length=10`, `fast=2`, `slow=30` | `value` (Kaufman's adaptive moving average), `er` (its efficiency ratio 0–1: the net move over the path walked) |
+| `pgo` | `length=14` | value: the Pretty Good Oscillator, (close − SMA) / EMA(ATR), both over length (the published rule: long above +3, short below −3) |
 | `sr_levels` | `left=5`, `right=5` (swing pivot bars each side), `lookback=300`, `tol_atr=0.25`, `min_touches=1`, `atr_length=14` | `support`, `resistance` (the nearest level below / above the close), `support_touches`, `resistance_touches`, `support_age`, `resistance_age` (bars since the level's first pivot), `count` |
 | `structure` | `swing=5` (swing pivot bars each side) | `dir` (+1/−1: the direction of the last break of structure), `bos` (+1/−1 on the bar that breaks, else 0), `bars` (since `dir` turned), `swing` (+1 higher highs and lows, −1 lower, 0 mixed), `last_high`, `last_low` |
 | `shape` | `centroid` (a list: the last N closes as (close − the current close) / ATR, oldest first, the last one 0), `atr_length=14`, `clip=8.0` | value: the distance of the last N closes, measured the same way and clipped to ±clip, from `centroid` (Euclidean, over the points before the current close). A discovered formation's detection is `shape <= $radius` (formations/discover.py writes both; the scan's own numbers) |
@@ -256,6 +262,7 @@ Time-based indicators (`session_range`, `vwap`, `prev_day`, `price_at`) read the
 - Standard deviation (`stdev`, `bbands`, `zscore`) is the population one (ddof 0), as Bollinger and TA-Lib use it.
 - Keltner = EMA(close) ± mult × Wilder ATR (the TradingView convention); supertrend follows TradingView's band rules.
 - `highest` / `lowest` include the current bar: compare with `highest(high, 20)[1]` for a breakout.
+- `aroon`, `willr`, `vortex` and `kama` (with `kama.er`) equal TA-Lib's from their first value, no warm-up difference (2026-10-22, T-153); `chop` and `pgo` (not in TA-Lib) are tested on worked examples in `tests/unit/test_strategy_engine.py`.
 
 ### 3.6 Expressions and conditions
 

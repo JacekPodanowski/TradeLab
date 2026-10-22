@@ -444,6 +444,97 @@ def lowest(s, source="low", length=20):
     return {"value": lowest_(globals()["source"](s, source), _int(length, "length"))}
 
 
+# ---------------- the free agents' indicators (T-153, 2026-10-22; formulas as TA-Lib's, BSD-3) ----------------
+def _sum_(x, n):
+    return _window(x, n, np.sum)
+
+
+def _prev(x: np.ndarray) -> np.ndarray:
+    return np.concatenate(([NAN], x[:-1]))
+
+
+def aroon(s, length=25):
+    """Chande's Aroon over the last length + 1 bars (TA-Lib's window): up = 100 * (length - bars since the highest
+    high) / length, down the same from the lowest low (a tie counts the latest bar); osc = up - down."""
+    n = _int(length, "length")
+    up, down = np.full(len(s.close), NAN), np.full(len(s.close), NAN)
+    if n < len(s.close):
+        since_h = np.argmax(sliding_window_view(s.high, n + 1)[:, ::-1], axis=1)
+        since_l = np.argmin(sliding_window_view(s.low, n + 1)[:, ::-1], axis=1)
+        up[n:] = 100.0 * (n - since_h) / n
+        down[n:] = 100.0 * (n - since_l) / n
+    return {"up": up, "down": down, "osc": up - down}
+
+
+def willr(s, length=14):
+    """Williams %R: 0 at the top of the last `length` bars' range, -100 at its bottom (-50 when the range is flat)."""
+    n = _int(length, "length")
+    hh, ll = highest_(s.high, n), lowest_(s.low, n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        r = np.where(hh > ll, -100.0 * (hh - s.close) / (hh - ll), -50.0)
+    r[np.isnan(hh)] = NAN
+    return {"value": r}
+
+
+def vortex(s, length=14):
+    """Botes & Siepman's Vortex: plus = sum |high - the previous low| / sum true range over `length` bars, minus
+    the same from |low - the previous high|; the first value at bar `length` (it needs a previous bar)."""
+    n = _int(length, "length")
+    tr = true_range(s)
+    tr[:1] = NAN
+    vmp, vmm = np.abs(s.high - _prev(s.low)), np.abs(s.low - _prev(s.high))
+    st = _sum_(tr, n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        plus = np.where(st > 0, _sum_(vmp, n) / st, NAN)
+        minus = np.where(st > 0, _sum_(vmm, n) / st, NAN)
+    return {"plus": plus, "minus": minus}
+
+
+def chop(s, length=14):
+    """Dreiss's Choppiness Index: 100 * log10(sum true range / (highest high - lowest low)) / log10(length) over the
+    last `length` bars; near 100 a range, near 0 a trend (the usual lines 61.8 and 38.2); unknown when flat."""
+    n = _int(length, "length")
+    if n < 2:
+        raise ValueError(f"length must be >= 2 for chop, not {length!r}")
+    rng = highest_(s.high, n) - lowest_(s.low, n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return {"value": np.where(rng > 0, 100.0 * np.log10(_sum_(true_range(s), n) / rng) / math.log10(n), NAN)}
+
+
+def kama(s, source="close", length=10, fast=2, slow=30):
+    """Kaufman's adaptive moving average. er = |x - x `length` bars back| / the sum of the `length` bar-to-bar moves
+    (1 when there were none, as TA-Lib); each bar moves (er * (2/(fast+1) - 2/(slow+1)) + 2/(slow+1))^2 of the way
+    to x, from x at bar length - 1 (TA-Lib's seed, so its values agree from the first one)."""
+    n, f, sl = _int(length, "length"), _int(fast, "fast"), _int(slow, "slow")
+    x = globals()["source"](s, source)
+    out, er = np.full(len(x), NAN), np.full(len(x), NAN)
+    if n >= len(x):
+        return {"value": out, "er": er}
+    move = _sum_(np.abs(np.diff(x, prepend=NAN)), n)
+    change = np.abs(x - np.concatenate((np.full(n, NAN), x[:-n])))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        er[n:] = np.where(move[n:] > 0, np.minimum(change[n:] / move[n:], 1.0), 1.0)
+    fs, ss = 2.0 / (f + 1), 2.0 / (sl + 1)
+    sc = ((er * (fs - ss) + ss) ** 2).tolist()
+    o, xs = out.tolist(), x.tolist()
+    v = xs[n - 1]
+    for i in range(n, len(xs)):
+        v = v + sc[i] * (xs[i] - v)
+        o[i] = v
+    return {"value": np.array(o, dtype=np.float64), "er": er}
+
+
+def pgo(s, length=14):
+    """Mark Johnson's Pretty Good Oscillator: (close - SMA(close, length)) / EMA(ATR(length), length), the close's
+    distance from its mean in smoothed ATRs (the published rule: long above +3, short below -3)."""
+    n = _int(length, "length")
+    a = ema_(rma_(true_range(s), n), n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        v = np.where(a > 0, (s.close - sma_(s.close, n)) / a, 0.0)
+    v[np.isnan(a)] = NAN
+    return {"value": v}
+
+
 # ---------------- levels and market structure (PLAN direction 1 and 3, 2026-10-06) ----------------
 def pivots(s: BarSeries, left: int, right: int) -> tuple[np.ndarray, np.ndarray]:
     """Swing highs and lows at the bar they happen (NaN elsewhere): a high above the `left` bars before it and
@@ -744,6 +835,9 @@ LIBRARY = {
     "price_at": (price_at, ["value"], True), "tod_mean": (tod_mean, ["value"], True),
     "stdev": (stdev, ["value"], False), "zscore": (zscore, ["value"], False), "roc": (roc, ["value"], False),
     "highest": (highest, ["value"], False), "lowest": (lowest, ["value"], False),
+    "aroon": (aroon, ["up", "down", "osc"], False), "willr": (willr, ["value"], False),
+    "vortex": (vortex, ["plus", "minus"], False), "chop": (chop, ["value"], False),
+    "kama": (kama, ["value", "er"], False), "pgo": (pgo, ["value"], False),
     "sr_levels": (sr_levels, ["support", "resistance", "support_touches", "resistance_touches", "support_age",
                               "resistance_age", "count"], False),
     "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
