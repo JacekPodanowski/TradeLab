@@ -4,15 +4,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-22 07:14, a0d3db2)
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - fix_hedge_usd_base: rejected (no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360)
-  - fix_hedge_usd_quote: rejected (no edge: excess -0.04 R, 90% CI top +0.04 < 0.1; as a trade -0.20R after costs on 480)
-- job answers: 2 new → results/jobs/<name>.md: band-ibs-more-indices, three-red-more-indices
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
-  - 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
-- nothing new: backfill, evolver searches, imports, version switches, strategies from formations
+## Executor: since its last run (2026-10-22 12:14, 85912dc)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
