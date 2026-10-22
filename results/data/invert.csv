@@ -3,6 +3,7 @@ bb_rsi_mean_reversion_h4@v2,10Y,as_is,1319,0.0126,0.0561,0.0207,-0.0975,0,"E +0.
 btc_asia_drift_us_open@v1,10Y,as_is,481,-0.0120,0.0412,0.0819,-0.2050,0,"E -0.01, 90% high +0.04 ≥ 0"
 crypto_weekend_monday_continuation_f@v1,10Y,as_is,574,-0.0650,0.0120,0.1661,-0.3441,0,"E -0.06, 90% high +0.01 ≥ 0"
 disc_nas100_h1_252699_up06_f@v1,10Y,as_is,840,0.0108,0.0598,0.0751,-0.2100,0,"E +0.01, 90% high +0.06 ≥ 0"
+eu_close_selloff_continuation_f@v1,10Y,as_is,313,0.2060,0.3401,0.0462,-0.4324,0,"E +0.21, 90% high +0.34 ≥ 0"
 ger40_four_ema_long@v1,10Y,as_is,2910,0.0001,0.0003,0.0002,-0.0007,0,"E +0.00, 90% high +0.00 ≥ 0"
 ger40_four_ema_long@v2,10Y,as_is,2910,0.0084,0.0164,0.0083,-0.0329,0,"E +0.01, 90% high +0.02 ≥ 0"
 ger40_h1_dual_ma_long_trend@v1,10Y,as_is,950,0.1076,0.1716,0.0488,-0.2692,0,"E +0.11, 90% high +0.17 ≥ 0"
@@ -32,7 +33,6 @@ index_orb@v2,10Y,as_is,1676,0.1551,0.2458,0.0954,-0.4366,0,"E +0.16, 90% high +0
 index_orb@v3,10Y,as_is,1675,0.1422,0.2301,0.0919,-0.4139,0,"E +0.14, 90% high +0.23 ≥ 0"
 index_orb@v4,10Y,drop_management,1676,0.1551,0.2458,0.0954,-0.4366,0,"E +0.16, 90% high +0.25 ≥ 0"
 index_orb@v5,10Y,as_is,1116,0.2218,0.3353,0.0835,-0.5023,0,"E +0.22, 90% high +0.34 ≥ 0"
-keltner_first_pullback@v1,10Y,drop_management,1281,-0.0662,0.0062,0.0757,-0.1577,0,"E -0.07, 90% high +0.01 ≥ 0"
 liquidity_sweep_mtf_xauusd@v1,10Y,as_is,35,,,1.3057,,0,35 trades < 100
 m15_exhaustion_reversal@v1,10Y,as_is,17,,,0.1656,,0,17 trades < 100
 m15_exhaustion_reversal_wide@v1,10Y,as_is,369,-0.3069,-0.2243,0.4162,-0.6080,0,"flip ≥ -0.61R after costs (+0.42R a trade, twice) < 0.05"
@@ -45,7 +45,6 @@ stoch_daily_breakout_xauusd_h1@v1,10Y,as_is,659,0.0153,0.0614,0.0109,-0.0832,0,"
 stoch_oversold_gold_h4@v1,10Y,as_is,209,0.1217,0.2970,0.0138,-0.3246,0,"E +0.12, 90% high +0.30 ≥ 0"
 three_red_vol_reversion@v1,10Y,as_is,114,0.0911,0.2654,0.0160,-0.2974,0,"E +0.09, 90% high +0.27 ≥ 0"
 volatility_regime_momentum@v1,10Y,as_is,689,0.0056,0.0365,0.0104,-0.0573,0,"E +0.01, 90% high +0.04 ≥ 0"
-xauusd_h1_trend_follow_or@v1,10Y,as_is,2242,-0.0467,-0.0128,0.0745,-0.1362,0,"flip ≥ -0.14R after costs (+0.07R a trade, twice) < 0.05"
 xauusd_h4_breakout_ema@v1,10Y,as_is,325,0.1002,0.2248,0.0272,-0.2792,0,"E +0.10, 90% high +0.22 ≥ 0"
 xauusd_h4_breakout_ema@v2,10Y,as_is,241,0.1699,0.3155,0.0251,-0.3657,0,"E +0.17, 90% high +0.32 ≥ 0"
 xauusd_h4_breakout_ema@v3,10Y,as_is,178,0.2666,0.4393,0.0223,-0.4839,0,"E +0.27, 90% high +0.44 ≥ 0"
