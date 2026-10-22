@@ -1,0 +1,60 @@
+# Harvested from explore-20261017-1130#1 by the free research agents (2026-10-22); imported untested (T-64).
+formation: '1'
+id: nas100_stress_day_peak_fade
+name: NAS100 stress-day afternoon peak fade
+kind: reversal
+source:
+  type: paper
+  ref: Mathias Mesfin, A Validated Volatility-Volume-Gap Classifier for Regime Identification in MNQ Intraday Data, arXiv:2605.11423
+  link: https://arxiv.org/pdf/2605.11423
+  summary: 'On "stress days" the MNQ intraday path drifts through the morning, peaks between 14:00 and 15:30 ET and then gives
+    back into the close: 77.6% of classifier-positive days reverse from their intraday peak before the close, mean peak-to-close
+    giveback 11.73 points. A day counts as a stress day when the absolute overnight gap and the absolute early-session move
+    are both unusually large (the source adds a first-bar volume condition; we have no volume data, so it is dropped). We
+    trade the giveback from the peak, not the source''s full-day directional rules.
+
+    '
+  harvest: explore-20261017-1130#1
+description: 'Detect bar: the 15:30 ET bar of a stress day. A stress day is one whose absolute overnight gap (session open
+  vs the previous close) and whose absolute move from the session open to the detect bar are both above their parameters.
+  The peak must still be in place: the detect bar''s close is within $near_peak of the session high so far, so the pattern
+  completes on the bar that holds the day''s peak, not on every bar after it. Claim: from that peak price gives back into
+  the close, traded with a 1-ATR stop and a 2-ATR target over the next 5 bars (15:35 to 16:00 ET); the claim schema takes
+  the horizon and the target as fixed numbers, so only the three filters are tunable here. Deviation from the source: the
+  source measures the early move over the first 30 minutes only and also requires a first-bar volume z-score (not available
+  to us), so $move_frac here is a day-to-detect-bar move.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  gap_frac: 0.006
+  move_frac: 0.007
+  near_peak: 0.002
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+  pd:
+    fn: prev_day
+detect:
+  long: time_is("15:30") and close >= sr.high * (1 - $near_peak) and abs(sr.open / pd.close - 1) > $gap_frac and abs(close
+    / sr.open - 1) > $move_frac
+claim:
+  horizon_bars: 5
+  direction: against
+  move_atr: 2.0
+status: untested

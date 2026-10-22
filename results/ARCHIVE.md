@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-22 · **xauusd_orb_m15ny** · 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0
 - strategy: 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-22 · **wvf_fear_regime** · 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0
 - strategy: 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version

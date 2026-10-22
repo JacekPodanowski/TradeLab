@@ -2,24 +2,24 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-21 17:11, b133c90)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - eu_close_selloff_continuation_f@v1 (new): 3Y +0.17R/tr ±0.21 on 85 · 5Y +0.13R/tr ±0.15 on 183 · 10Y +0.21R/tr ±0.11 on 313
+  - xauusd_orb_m15ny@v1 (new): 3Y -0.27R/tr ±0.07 on 1238 · 5Y -0.34R/tr ±0.05 on 2068 · 10Y -0.44R/tr ±0.03 on 4134
   - vwap_mean_reversion@v1 (new): 3Y running · 5Y running · 10Y running
-  - xauusd_orb_m15ny@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
   - xauusd_round20_approach_rejection: rejected (no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907)
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 4 archived, 6 imported
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported
+- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
   - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
-  - … 4 more
+  - … 5 more
 - strategies made from formations: eu_close_selloff_continuation_f → strategies/
 - nothing new: job answers, version switches
 
@@ -33,19 +33,19 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-21 23:08, 186f7de)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - eu_close_selloff_continuation_f@v1 (new): 3Y +0.17R/tr ±0.21 on 85 · 5Y +0.13R/tr ±0.15 on 183 · 10Y +0.21R/tr ±0.11 on 313
+  - xauusd_orb_m15ny@v1 (new): 3Y -0.27R/tr ±0.07 on 1238 · 5Y -0.34R/tr ±0.05 on 2068 · 10Y -0.44R/tr ±0.03 on 4134
   - vwap_mean_reversion@v1 (new): 3Y running · 5Y running · 10Y running
-  - xauusd_orb_m15ny@v1 (new): 3Y running · 5Y running · 10Y running
   - … 1 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
   - xauusd_round20_approach_rejection: rejected (no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907)
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 4 archived, 6 imported
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported
+- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
   - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
-  - … 4 more
+  - … 5 more
 - strategies made from formations: eu_close_selloff_continuation_f → strategies/
 - nothing new: job answers, version switches
 

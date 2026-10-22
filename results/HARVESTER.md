@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1130` since 2026-10-22T01:45:17Z
+**Agent:** running `explore-20261017-1331` since 2026-10-22T02:02:56Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,9 +26,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-22 | `formations/nas100_stress_day_peak_fade.yaml` | explore-20261017-1130#1 | testing |
 | 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | testing |
 | 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | testing |
-| 2026-10-22 | `strategies/xauusd_orb_m15ny/v1.tsf.yaml` | explore-20261017-0929 | testing |
+| 2026-10-22 | `xauusd_orb_m15ny` | explore-20261017-0929 | archived: 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0 |
 | 2026-10-22 | `xauusd_round20_approach_rejection` |  | archived: rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907 |
 | 2026-10-22 | `formations/eu_close_selloff_continuation.yaml` | explore-20261017-0325#1 | testing |
 | 2026-10-22 | `wvf_fear_regime` | explore-20261016-2018#1 | archived: 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0 |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `second_candle_trend_us` | explore-20261013-1306#1 | archived: 3Y -0.039R/tr on 1393 (not above +0.02: no edge now), 10Y -497.0R (-0.11R/tr) on |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_2w2w/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#2 | testing |
 | 2026-10-21 | `strategies/crypto_xsec_momentum_top_30d_7d/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#1 | testing |
-| 2026-10-21 | `xauusd_m1_momentum` | explore-20261012-1954#1 | archived: 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0 |
