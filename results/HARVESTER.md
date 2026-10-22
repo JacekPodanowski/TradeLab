@@ -12,8 +12,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `month-end-fix-equity-hedge-flow-evidence` | queued |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
 | `explore-20261018-2333` | queued |

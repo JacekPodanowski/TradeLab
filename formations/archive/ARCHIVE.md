@@ -464,3 +464,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-22 · **xauusd_round20_approach_rejection** · rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907
 - 2026-10-22 · **nas100_stress_day_peak_fade** · superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rejected); 120 events; excess +0.19 R; as a trade +0.07R after costs on 120
 - 2026-10-22 · **nas100_stress_day_peak_fade_wide** · rejected; 1,153 events; excess +0.10 R; as a trade -0.34R after costs on 928
+- 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
+- 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480

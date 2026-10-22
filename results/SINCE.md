@@ -4,24 +4,15 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-21 17:11, b133c90)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eu_close_selloff_continuation_f@v1 (new): 3Y +0.17R/tr ±0.21 on 85 · 5Y +0.13R/tr ±0.15 on 183 · 10Y +0.21R/tr ±0.11 on 313
-  - vwap_mean_reversion@v1 (new): 3Y running · 5Y running · 10Y running
-  - xauusd_rsi_mr_scalp@v1 (new): 3Y running · 5Y running · 10Y running
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
-  - nas100_stress_day_peak_fade: needs_more_data (inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120)
-  - … 1 more
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 6 archived, 7 imported
-- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
-  - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
-  - … 7 more
-- strategies made from formations: eu_close_selloff_continuation_f → strategies/
-- nothing new: job answers, version switches
+## Executor: since its last run (2026-10-22 07:14, a0d3db2)
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
+  - fix_hedge_usd_base: rejected (no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360)
+  - fix_hedge_usd_quote: rejected (no edge: excess -0.04 R, 90% CI top +0.04 < 0.1; as a trade -0.20R after costs on 480)
+- job answers: 2 new → results/jobs/<name>.md: band-ibs-more-indices, three-red-more-indices
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
+  - 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
+- nothing new: backfill, evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
@@ -37,17 +28,19 @@ Decisions left for the Executor:
   - xauusd_rsi_mr_scalp@v1 (new): 3Y running · 5Y running · 10Y running
 - formation verdicts: 3 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
-  - nas100_stress_day_peak_fade: needs_more_data (inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120)
+  - fix_hedge_usd_base: rejected (no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360)
   - … 1 more
+- job answers: 2 new → results/jobs/<name>.md: band-ibs-more-indices, three-red-more-indices
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
 - drafts from the free agents → research/intake.jsonl: 6 archived, 7 imported
-- archived: 9 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
   - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
-  - … 7 more
+  - … 9 more
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
+  - tokyo_fix_gotobi: pin ['v5'], prune ['v1', 'v6', 'v7'] (was ['v5'], ['v1'])
 - strategies made from formations: eu_close_selloff_continuation_f → strategies/
-- nothing new: job answers, version switches
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
@@ -59,10 +52,4 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 6 file(s) waiting → research/inbox/free/<name>.md
-- explore-20261016-2018: testable 2 (1 strategy, 1 rule), files imported 1
-- explore-20261017-0325: testable 3 (1 formation, 2 rule), files imported 1
-- explore-20261017-0527: testable 2 (1 formation, 1 rule), files imported 1
-- explore-20261017-0728: testable 2 (2 rule), files imported 0
-- explore-20261017-0929: nothing testable → read for: leads
-- explore-20261017-1130: testable 2 (1 formation, 1 rule), files imported 1
+## Inbox: nothing waiting

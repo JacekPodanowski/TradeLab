@@ -1,6 +1,6 @@
 formation: "1"
-id: fix_hedge_usd_quote
-name: "Month-end hedge flow into the London fix: the dollar sold when US stocks rose (EURUSD, GBPUSD, AUDUSD, NZDUSD)"
+id: fix_hedge_usd_base
+name: "Month-end hedge flow into the London fix: the dollar sold when US stocks rose (USDJPY, USDCAD, USDCHF)"
 kind: flow
 source:
   type: paper
@@ -13,13 +13,37 @@ source:
 description: >
   On the month's last trading day at 14:00 London: the US500 20-day move decides the side: US stocks up means the dollar is sold, down means bought, into the
   16:00 fix.
-market: {symbols: [EURUSD, GBPUSD, AUDUSD, NZDUSD], timeframes: [M15], context_timeframes: [D1]}
+market: {symbols: [USDJPY, USDCAD, USDCHF], timeframes: [M15], context_timeframes: [D1]}
 session: {timezone: Europe/London, windows: [["14:00", "14:00"]]}
 indicators:
   atr:    {fn: atr, length: 14}
   us_mom: {fn: roc, length: 20, tf: D1, symbol: US500}
 detect:
-  long:  "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom > 0"
-  short: "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom < 0"
+  long:  "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom < 0"
+  short: "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom > 0"
 claim: {horizon: "2h", direction: with, move_atr: 0.5}
-status: untested
+status: rejected
+results:
+  tested: '2026-10-22'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 360
+  excess_r: -0.072
+  ci: [-0.146, 0.002]
+  p: 0.10937
+  q: null
+  hit: 0.617
+  baseline_hit: 0.666
+  warnings: ['random bars reach the 0.5-ATR target first 67% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 360
+    e_r: -0.241
+    ci: [-0.318, -0.165]
+    pf: 0.46
+    total_r: -86.9
+    cost_atr: 0.215
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360'
+  report: results/formations/fix_hedge_usd_base.md
