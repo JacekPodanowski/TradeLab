@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **fix_hedge_usd_base**: rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
-- formation **fix_hedge_usd_quote**: rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-22 · **xauusd_orb_m15ny** · 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0
