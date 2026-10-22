@@ -1,0 +1,3 @@
+kind: logs
+service: trader
+lines: 80
