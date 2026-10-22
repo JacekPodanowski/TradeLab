@@ -73,12 +73,6 @@ it needs the owner's PC (`ssh vps1`, a rebuild), a **PC only** task in a Haiku s
 
 **Free research that times out** (owner, 2026-10-13): when the free agents' topics time out ("timed out" or "free limit" in the harvester's log, `ops ask logs service=harvester lines=200`), or a topic in results/HARVESTER.md has been running for over 2 hours with no answer, **restart the harvester container**: `tradelab ops ask restart service=harvester --wait` (one restart an hour at most; nothing else is restarted for this). Write the restart and the log lines that showed the timeouts in the run note. At the next run, check the log: topics finishing again → done; still timing out after the restart → one line in PLAN.md → For the Executor (the choice of the free model is the owner's). Never open the WebHarvester's folder: it stays a black box (CLAUDE.md, B); the container restart is the only step.
 
-**The phone (owner, 2026-10-12): the Keeper sends no notification at all, except when the VPS is down or other
-urgent VPS action is needed**: the Lab or the Trader unreachable (no `results/VPS.md` update for over an hour, or
-`doctor` failing on the Lab's services) and this run's fix did not bring it back; or a VPS problem that needs the
-owner's hand now (a `PC only` task you can't do yourself, a disk or login failure the owner must fix). Then one
-short PushNotification: what is wrong, what was tried, what the owner must do. Every other finding, good news
-included, goes to TODO.md, the digest or the run note, never the phone.
 
 ## Task 2 · Haiku tasks from TODO.md
 
@@ -122,6 +116,8 @@ For the Executor).
      its `Stopped:` line, and move the task to the slot of its model with the least work (TODO.md's rules); a Progress
      line stays. A stop caused by a refused permission check or by a statistics rule the owner must loosen stays
      stopped, and you say so in one line in PLAN.md → For the Executor.
+   - **Tasks for later that can be done now:** for each `· LATER` task, check its `Blocked by:` reason against the code,
+     `results/` on `main` and TODO.md's History. If the reason is gone move the task to the slot of its model with the least work (TODO.md's rules); **If its a fast check task do it instantly !**
 7. **Old branches** (owner, 2026-10-14): `git fetch --prune origin`, then for every remote branch but `main`:
    merged into `main` (`git branch -r --merged origin/main`) and no commit in the last 24 h → delete it
    (`git push origin --delete <branch>`); not merged and no commit for 14 days → one For you line in TODO.md

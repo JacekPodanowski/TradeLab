@@ -177,7 +177,7 @@ Why: <hypothesis and mechanism, the evidence, one or two lines>
 - **Decision rules in advance** for every answer you expect, two or three steps deep, from the analyzer's numbers
   (the swing score, the interval, the placebo's p, ≥ 100 trades). Anything else the Executor hands back.
 - **The test budget for the day** (owner, 2026-10-18: speed without data mining): the number of new versions, jobs and
-  formations all the Executor's runs may send together; **15 by default, never above 25**. Lower it when the Lab's
+  formations all the Executor's runs may send together; **15 by default, never above 25, never below 5**. Lower it when the Lab's
   queue (results/LAB.md) is over 12 hours or the ledger's luck bar (results/COMPARE.md) is rising.
 - A bet that needs code first: its build line points to the For the Developer item, and the bet waits.
 
