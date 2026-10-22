@@ -45,6 +45,13 @@ def test_common_symbols_are_active_and_mapped_at_both():
     assert "XMRUSD" not in got                      # unavailable at Pepperstone
 
 
+def test_common_symbols_work_in_the_traders_image_without_control(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / "config", tmp_path / "config")          # no control/symbols.yaml, as in the Trader image
+    got = S.common_symbols(tmp_path)
+    assert "XAUUSD" in got and "XMRUSD" not in got
+
+
 def test_the_trader_pair_is_never_used():
     with pytest.raises(NotConfigured, match="own token pair"):
         S.logger_credentials("ICMARKETS", {"CTRADER_CLIENT_ID": "x", "CTRADER_REFRESH_TOKEN": "r"})

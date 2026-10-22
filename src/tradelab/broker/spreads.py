@@ -65,8 +65,12 @@ def store_dir(data: Path | None = None) -> Path:
 def common_symbols(root: Path | None = None, brokers=BROKERS) -> list[str]:
     """The active symbols every one of these brokers maps (and doesn't mark unavailable), in symbols.yaml order."""
     root = root or repo_root()
-    active = (yaml.safe_load((root / "control" / "symbols.yaml").read_text(encoding="utf-8")) or {}).get("active") or []
     docs = [yaml.safe_load((root / "config" / "brokers" / f"{b}.yaml").read_text(encoding="utf-8")) or {} for b in brokers]
+    sym_file = root / "control" / "symbols.yaml"
+    if sym_file.exists():
+        active = (yaml.safe_load(sym_file.read_text(encoding="utf-8")) or {}).get("active") or []
+    else:                                   # the Trader's image has config/ but not control/: the first broker's own list
+        active = list((docs[0].get("symbols") or {}) if docs else [])
     return [s for s in active if all(s in (d.get("symbols") or {}) and s not in (d.get("unavailable") or {}) for d in docs)]
 
 
