@@ -37,7 +37,7 @@ DATA_FULL = 0.80                                   # data/ against LAB_DISK_GB
 DISK_FULL = 0.90
 CRASH_LOOP = (3, timedelta(minutes=5))              # restarts and an uptime shorter than this (a planned exit for new code restarts once and then runs for minutes)
 ERROR_BURST = (10, timedelta(hours=1))             # an error group this often, last seen this recently
-HARVESTER_STUCK = timedelta(hours=2)               # one topic is cut at 1 h (research/harvester.py TOPIC_LIMIT_S)
+HARVESTER_STUCK = timedelta(hours=2)               # one attempt is cut at 60 or 90 min (research/harvester.py ATTEMPT_LIMITS_S)
 TESTS_MAX = timedelta(hours=36)                   # results/TESTS.md: the nightly full test run (research/nightly_tests.py)
 HARVESTER_FAILED = 2                               # topics marked failed
 

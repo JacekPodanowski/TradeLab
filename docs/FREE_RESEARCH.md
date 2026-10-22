@@ -27,10 +27,10 @@ For the Executor and every agent session the WebHarvester is a **black box**: ne
 1. **The `harvester` service** (docker-compose.yml) runs one agent at a time, all the time: the first topic
    in `queue/` **in the Executor's order** (its place in `research/topics.yaml`, top first; the idle topic last)
    → `opencode run -m opencode/big-pickle`, told to read `researcher.md` and `brief/`, write
-   `results/<id>.md` and each draft file, and check the drafts with `tools/check_draft.py`. **One model: Big Pickle** (owner, 2026-10-07: no switching between models). **At most an
-   hour per attempt** (a topic once cycled 12 h through the free models). **The first failed hour resets it**
+   `results/<id>.md` and each draft file, and check the drafts with `tools/check_draft.py`. **One model: Big Pickle** (owner, 2026-10-07: no switching between models). **The first attempt
+   gets 60 minutes, the second 90** (owner, 2026-10-22: was an hour each; a topic once cycled 12 h through the free models). **The first failed attempt resets it**
    (owner, 2026-10-07): the runner exits, Docker restarts the container with a fresh OpenCode, and the same topic
-   runs again; its second failed hour → `failed/` (the Executor splits it into smaller topics, a new id each).
+   runs again; its second failed attempt → `failed/` (the Executor splits it into smaller topics, a new id each).
    **The free limit named by OpenCode** (T-179: a quota, a rate limit or an expired key in a failed attempt's output, `quota_hit`) makes it wait at once, for 10 minutes flat, whatever reset time the message gives (owner, 2026-10-20: try again as often as we can), the topic not counted as a failure; the panel and results/HARVESTER.md say `free limit hit (message): waiting until ...`.
    **Two failures in a row = the free limit?** (the fallback for a failure with no known text) It waits
    1 hour (owner, 2026-10-07), then goes on. An empty queue: it looks again every minute. **While research is asleep** (the

@@ -299,7 +299,11 @@ def test_the_idle_topic_stops_while_twelve_idle_reports_wait_in_the_inbox(tmp_pa
     assert hv._explore(root, work, {}, {}, later) is not None
 
 
-def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch):
+def test_an_attempt_at_a_topic_gets_60_then_90_minutes_then_fails():
+    assert [hv.attempt_limit(n) for n in range(3)] == [60 * 60, 90 * 60, 90 * 60]
+
+
+def test_a_topic_gets_at_most_its_attempts_minutes_over_all_the_models(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
     clock = [0.0]
@@ -312,7 +316,7 @@ def test_a_topic_gets_at_most_an_hour_over_all_the_models(tmp_path, monkeypatch)
         return ""
     monkeypatch.setattr(hv, "_agent", slow)
     assert hv.step(work, models=["m1", "m2"], now=NOW) == "reset"
-    assert [t for _, t in asked] == [3600]                # one run is the hour; m2 is never tried
+    assert [t for _, t in asked] == [60 * 60]             # the first attempt is 60 minutes; m2 is never tried
     assert hv.free_models() == ["opencode/big-pickle"]   # Big Pickle only (owner, 2026-10-07)
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # it runs again after the reset
 

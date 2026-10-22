@@ -9,7 +9,7 @@ Two halves:
                         data/. One agent at a time: the first topic in queue/ (the Executor's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model (Big Pickle only, owner 2026-10-07), told to read researcher.md and write
-                        results/<id>.md, for at most TOPIC_LIMIT_S. No result: the runner exits, so Docker
+                        results/<id>.md, for at most attempt_limit() (60 min, then 90 min). No result: the runner exits, so Docker
                         restarts the container fresh, and the same topic runs again; a second failure -> failed. Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
@@ -43,9 +43,16 @@ from pathlib import Path
 
 log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
-RUN_TIMEOUT_S = 60 * 60          # one agent run (one model, so one run is the whole attempt)
-TOPIC_LIMIT_S = 60 * 60          # one attempt at a topic (owner, 2026-10-07: a topic stuck for 12 h cycling through the
-                                 # free models was a bug); no result -> the container restarts and the topic runs again
+RUN_TIMEOUT_S = 90 * 60          # the longest one agent run may go (one model, so one run is the whole attempt): the attempt's own
+                                 # limit below is what cuts it, and no attempt is longer than this
+ATTEMPT_LIMITS_S = (60 * 60, 90 * 60)  # one attempt at a topic, by attempt number: the first 60 min, the second 90 min
+                                 # (owner, 2026-10-22), then failed (owner, 2026-10-07: a topic stuck for 12 h cycling through
+                                 # the free models was a bug); no result -> the container restarts and the topic runs again
+
+
+def attempt_limit(tries: int) -> int:
+    """The seconds one attempt at a topic may take, given the failed attempts it already had."""
+    return ATTEMPT_LIMITS_S[min(tries, len(ATTEMPT_LIMITS_S) - 1)]
 COOLDOWN = timedelta(minutes=10) # the wait after the free limit (named by OpenCode, or two failures in a row): owner,
                                  # 2026-10-20: 10 min flat, retry as often as the limit lets us (was 1 h)
 MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
@@ -205,7 +212,7 @@ def quota_hit(text: str) -> tuple[str, timedelta] | None:
 
 
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
-              timeout_s: int = RUN_TIMEOUT_S, limit_s: int = TOPIC_LIMIT_S, prompt: str | None = None,
+              timeout_s: int = RUN_TIMEOUT_S, limit_s: int = ATTEMPT_LIMITS_S[0], prompt: str | None = None,
               min_bytes: int = MIN_RESULT_BYTES, signal: dict | None = None) -> tuple[str | None, int]:
     """Try each model until results/<tid>.md appears, for at most limit_s in all. Returns (the model that answered
     or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile. A failed
@@ -354,7 +361,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
             return "idle"
         q = queue[0]
         tid = key = q.stem
-        rec, prompt, limit, min_bytes, failed_dir = topics, None, TOPIC_LIMIT_S, MIN_RESULT_BYTES, work / "failed"
+        rec, prompt, min_bytes, failed_dir = topics, None, MIN_RESULT_BYTES, work / "failed"
+        limit = attempt_limit(topics.get(tid, {}).get("tries", 0))
     st.update(running=tid, started=now_iso(), limited_until=None, limited_message=None)
     _write_state(work, st)
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
@@ -417,7 +425,7 @@ def run_forever(work: Path, opencode: str = "opencode") -> None:
             log.exception("harvester step: %s", e)
             what = "error"
         if what == "reset":
-            log.warning("harvester: a topic failed its first hour: the container restarts and tries it again")
+            log.warning("harvester: a topic failed its first attempt: the container restarts and tries it again")
             raise SystemExit(3)                          # restart: unless-stopped brings it back fresh
         if what in ("idle", "paused", "limited", "error"):
             time.sleep(IDLE_S)
