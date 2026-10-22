@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-22 07:30 UTC · Lab not checked (Keeper's) · day plan built in full (4 of 4 sent: two fix_hedge formations, two index-dip jobs; tokyo v6/v7 archived); inbox 6 files cleaned, 0 on the 3-day list; no Sonnet task was doable (Sonnet 1's is stopped on a statistics rule) · waits on the 2 formations and 2 jobs
 - Developer (Opus 5.5) · 2026-10-22 02:40 UTC · Test the indicator sources, part 1: the six indicators (T-153): done · aroon, willr, vortex, kama (+ er) equal TA-Lib's to 1e-8 from their first value, chop and pgo on worked bars, no-lookahead test, an engine run on a draft using all six · left: their verdicts (For the Inventor), the VIX waits on T-178 (now in Haiku 1); T-197 closed as T-188's duplicate
 - Inventor (Opus 5.5) · 2026-10-21 23:20 UTC · the plan: 3 bets, budget 4 (tokyo's answer recorded; invention: the hedgers' dollar into the month-end fix, two formations; band_ibs and three_red on GER40/UK100/JP225, two jobs) · read: tokyo v6/v7 lose every period (the gotobi settlement is the edge), coin rotation dead, the narrower band no better
 - Executor (Sonnet 5.5) · 2026-10-21 17:20 UTC · Lab not checked (Keeper's) · day plan: tokyo v6/v7 and coin rotation v1 still unanswered (4 of 6 sent), nothing to build; inbox empty, 6 topics waiting, 0 on the 3-day list; one stale line cut from For the Executor · waits on tokyo v6/v7 and coin rotation v1
@@ -53,23 +54,26 @@ The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-10-22 (Inventor, Opus 5.5) · budget 4 · Sent: 0 of 4
+## Day plan · 2026-10-22 (Inventor, Opus 5.5) · budget 4 · Sent: 4 of 4
 Every new formation `status: untested`, every job copied exactly; `python -m tradelab.research.draftcheck <file>` / `tradelab validate` clean. Budget low on purpose: the Book wants new kinds of edge (not gold, not NAS100 trend), not more variants; the free agents are down (no new drafts), so the cores have room for these.
 ### Bet 1 · Tokyo answered: the gotobi settlement is the edge (direction 1; no budget)
 Read: v6 (every weekday) 10Y -0.02 ±0.01 on 7,770, v7 (the other weekdays only) 10Y -0.04 ±0.01 on 6,141, every period below 0. The fix's unwind is not daily: the importers' gotobi settlement is the mechanism; v5 stays on the demo.
 - build now: knowledge/worked.md, under K-fx-001, one line: "2026-10-22: the other weekdays lose (v7: 10Y -0.04R/tr ±0.01 on 6,141; every weekday, v6: -0.02 on 7,770): the gotobi settlement is the edge, not the daily fix."
 - build now: archive tokyo_fix_gotobi v6 and v7 as worse than v5 in every period (EXECUTOR.md 2c; `prune: [v1, v6, v7]` on its portfolio line, pin stays v5); failed.md: "Tokyo's fix on every weekday / on the non-gotobi days: below 0 in every period (v6, v7)".
+· 07:30 built worked.md line, archived tokyo v6/v7 (prune, failed.md); pin stays v5. Sent 0.
 ### Bet 2 · Invention: the hedgers' dollar into the month-end fix (directions 1, 11)
 Why: foreign holders of US stocks hedge their dollar and re-balance the hedge at the London 4 pm fix on the month's last day; after a month the US market rose, their dollar exposure grew, so they sell dollars into the fix (Melvin & Prins 2015, J. Financial Markets 22; Evans 2018). The flow is forced (mandated hedge ratios, benchmarked to the fix) and predictable from a public sign, yet one day a month is too rare for most desks. FX flow like tokyo: the Book's kind. Not a repeat: month_end_fix_reversal and london_fix_reversal faded the pre-fix move with no reference to the stocks' month (failed.md K-algo-002).
 - build now: formations/fix_hedge_usd_quote.yaml (the form of formations/archive/month_end_fix_reversal.yaml; kind: flow; source the two papers): market {symbols: [EURUSD, GBPUSD, AUDUSD, NZDUSD], timeframes: [M15]}; session {timezone: Europe/London, windows: [["14:00", "14:00"]]}; indicators `atr: {fn: atr, length: 14}`, `us_mom: {fn: roc, length: 20, tf: D1, symbol: US500}`; detect long `trading_days_to_month_end() == 0 and time_is("14:00") and us_mom > 0`, short `… and us_mom < 0` (US stocks up → the dollar sold → these pairs rise); claim {horizon: "2h", direction: with, move_atr: 0.5} (14:00 → the 16:00 fix).
 - build now: formations/fix_hedge_usd_base.yaml: the same with symbols [USDJPY, USDCAD, USDCHF] and the sides swapped (long `… us_mom < 0`, short `… us_mom > 0`).
 - If the draft check refuses `symbol:` in a formation: hand back (For the Inventor), build nothing else for this bet.
 - when each answers: a good verdict → the Lab makes the strategy by itself (to_strategy); log it, For the Inventor. Inconclusive → the Lab's `_wide` copy runs by itself, nothing to build. Rejected → failed.md: "the US stocks' month doesn't move the dollar into the month-end fix after costs (<the verdict line>)"; both rejected → the idea is dead.
+· 07:30 built fix_hedge_usd_quote and fix_hedge_usd_base (draftcheck OK, `symbol:` accepted). Sent 2.
 ### Bet 3 · Index dip-buying beyond the US: the Book's missing reversion (directions 2, 11)
 Why: band_ibs_daily_reversion (5Y +0.06 [+0.004, +0.11] on 159, 10Y +0.04 ±0.03 on 289) and three_red_vol_reversion (10Y +0.09 ±0.15 on 114) buy short-term index losers that dealers and volatility-targeting funds sold; a reversion earns when the trend book doesn't (the Book: everything we prove moves with gold or NAS100 trend). Both are short of trades on 3Y: three more indices give them. New markets: a job first (INVENTOR.md).
 - build now: control/jobs/band-ibs-more-indices.yaml: `job: backtest`, question "Does band_ibs_daily_reversion@v1 (a daily close under the lower band with IBS under 0.3) earn on GER40, UK100, JP225 H4?", strategies [band_ibs_daily_reversion@v1], symbols [GER40, UK100, JP225], timeframes [H4], periods [3Y, 5Y, 10Y] (the header comment: the rule as written, its New York day boundary included).
 - build now: control/jobs/three-red-more-indices.yaml: the same for three_red_vol_reversion@v1, question "Does three_red_vol_reversion@v1 (buy after three red days in high volatility) earn on GER40, UK100, JP225 H4?".
 - when a job answers: the new indices pooled show a 90% interval above 0 on ≥ 100 trades on 5Y and 10Y → a new family `<family>_indices` v1 = the parent's file with symbols [NAS100, US500, GER40, UK100, JP225] (meta.lineage.origin: lab, parent `<family>@v1`, tags [invented, reversion]; `{enabled: false}  # under test`) → its backfill and the Lab's placebo decide; For the Inventor. Means above 0 but intervals touching 0 → stop, log; the parent stays with the Lab's tests. 10Y mean ≤ 0 → stop, failed.md: "<family>'s dip-buying is a US index effect: GER40 / UK100 / JP225 lose (<10Y R/tr on N>)".
+· 07:30 built band-ibs-more-indices and three-red-more-indices (D1 context not needed; H4). Sent 2.
 ### Also today (no budget)
 - stoch_oversold_gold_h4 v1 (new, 10Y +0.12 ±0.17 on 209): another gold long, one bet with the breakouts: no version from me; the Lab's tests and the Book's marginal test decide.
 - The 7-day list (btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …): no versions, no `# iterating`; the archive rule decides.
@@ -79,6 +83,7 @@ Why: band_ibs_daily_reversion (5Y +0.06 [+0.004, +0.11] on 159, 10Y +0.04 ±0.03
 Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
 working strategy, code to build) and the Researcher's proven laws that could trade (`(Researcher)` lines, RESEARCHER.md 3), at most
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
+- (Executor 2026-10-22) Gold: xauusd_h4_breakout_ema@v4 and xauusd_h4_donchian@v8 are one bet (correlation +0.89, RISK.md) yet each sizes at 1.392 (equal swing, mode auto); the Book says donchian lowers the demo book (-0.33 se). Ask: keep both on the demo at this size, or size them as one cluster / switch one off?
 - (Developer 2026-10-22) Six new native indicators (T-153 part 1, STRATEGY_FORMAT.md §3.5): `aroon`, `willr`, `vortex`, `chop`, `kama` (`kama.er`, the efficiency ratio), `pgo` (exact, where formations/pgo_breakout approximates it with `atr`). Each needs its verdict before a strategy leans on it: chop and kama.er as a filter job on a breakout we trade, vortex against the DI rule, pgo's ±3 as a formation; aroon is archived (aroon_cross), willr = stoch shifted.
 
 ## For the Executor
@@ -86,9 +91,7 @@ working strategy, code to build) and the Researcher's proven laws that could tra
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
 - (Keeper 2026-10-21 10:50) Free research still gives no answer: `harvester_ping` NO ANSWER before and after one restart (the 10-20 and 10-18 lines about an expired key are out of date: `auth_status` 10:29 says the OpenCode login works, no login failure in the log, so the free model is slow or down). Topics time out ("gave no result (timeout)", 09:39 UTC); failed twice: book-diversifiers-fx-rates-commodity-trend-after-costs, strong-year-trend-gate-time-series-momentum-evidence, repo-strategy-search-overfitting-controls, tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi. The choice of free model is the owner's.
 - (Keeper 2026-10-21 10:50) Bar top-up: four warnings at 04:16 UTC, `HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited` (GBPUSD, GER40, JP225, NAS100; research log). Bars stay fresh (doctor passes); watch whether it repeats. PLAN.md was 203 lines without the Day plan (limit 200): the Keeper cut its oldest Done block (2026-10-18 23:10, the dead items are in knowledge/failed.md and git).
-- (Researcher 2026-10-21) Book verdict: the Book's exam keeps the demo book at equal swing (+8.09, placebo p 0.001; hrp +7.44 is lower) and gives hrp only to the wide book (worst fall 66 → 37 sd). The two gold breakouts (xauusd_h4_donchian@v8 -0.43 se, xauusd_h4_breakout_ema@v4 -0.82) lower the demo book beside each other: one bet; keep both trading, but size them as one cluster (control/sizing.yaml) if the risk book's cap does not already, and say so in the report.
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
-- Keeper (2026-10-15 22:25 UTC): the six filed discovered formations are all needs_more_data and their shape charts are missing from main (T-163, Opus 2); the keltner v6 rows now exist in results/data/backtests.csv (that part is out of date; there is no v8 file).
 
 ## For the Developer
 
@@ -155,6 +158,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
+- (Executor 2026-10-22 07:30) sent: formations fix_hedge_usd_quote, fix_hedge_usd_base; jobs band-ibs-more-indices, three-red-more-indices.
 - (Executor 2026-10-21 01:10) sent: tokyo_fix_gotobi v6 and v7 backfills, crypto_coin_rotation v1 backfill, xrp-wide-band-width.
 - (Executor 2026-10-20 09:10) nothing sent this run; the day plan's three tests all answered.
 - (Executor 2026-10-19 07:40) sent (v8 answered 17:10, on the demo): wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).

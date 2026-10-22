@@ -1,0 +1,25 @@
+formation: "1"
+id: fix_hedge_usd_quote
+name: "Month-end hedge flow into the London fix: the dollar sold when US stocks rose (EURUSD, GBPUSD, AUDUSD, NZDUSD)"
+kind: flow
+source:
+  type: paper
+  ref: "Melvin, M. & Prins, J. (2015), Equity hedging and exchange rates at the London 4 p.m. fix, Journal of Financial Markets 22; Evans, M.D.D. (2018), Forex trading and the WMR Fix, Journal of Banking & Finance 87"
+  link: https://doi.org/10.1016/j.finmar.2014.11.001
+  summary: >
+    Foreign holders of US stocks hedge their dollar and re-balance the hedge at the London 4 pm fix on the
+    month's last day; after a month the US market rose their dollar exposure grew, so they sell dollars into
+    the fix. The sign is public (the month's US move), the flow forced by mandated hedge ratios. Thresholds are ours.
+description: >
+  On the month's last trading day at 14:00 London: the US500 20-day move decides the side: US stocks up means the dollar is sold, down means bought, into the
+  16:00 fix.
+market: {symbols: [EURUSD, GBPUSD, AUDUSD, NZDUSD], timeframes: [M15], context_timeframes: [D1]}
+session: {timezone: Europe/London, windows: [["14:00", "14:00"]]}
+indicators:
+  atr:    {fn: atr, length: 14}
+  us_mom: {fn: roc, length: 20, tf: D1, symbol: US500}
+detect:
+  long:  "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom > 0"
+  short: "trading_days_to_month_end() == 0 and time_is(\"14:00\") and us_mom < 0"
+claim: {horizon: "2h", direction: with, move_atr: 0.5}
+status: untested

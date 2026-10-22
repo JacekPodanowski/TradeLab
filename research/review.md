@@ -1,7 +1,7 @@
 ---
-at: 2026-10-22 02:40 UTC
+at: 2026-10-22 07:30 UTC
 lab: not checked (Keeper's)
-by: Developer
+by: Executor
 ---
-# Six new indicators the free agents named, checked against TA-Lib
-**Strategies can now use `aroon`, `willr`, `vortex`, `chop`, `kama` (with its efficiency ratio `kama.er`) and `pgo` directly**, instead of the long hand-written formulas or approximations the drafts used. Four of them give exactly TA-Lib's numbers from their first bar; the Choppiness Index and the Pretty Good Oscillator (not in TA-Lib) are checked on hand-worked bars. None is proven yet: the Inventor gives each a test (a filter job or a formation) before a strategy leans on it. The VIX half of the task waits on the broker's symbol list (a Keeper check, now due).
+# The day plan is built: two month-end fix formations, two index dip jobs, Tokyo's dead versions archived
+**tokyo_fix_gotobi v6 and v7 were archived** (10Y -0.02R a trade on 7,770 and -0.04 on 6,141): the gotobi settlement is the edge, v5 stays on the demo. **Four tests went to the Lab** (the whole budget): the hedgers' dollar into the month-end fix as two formations, and band_ibs and three_red on GER40, UK100 and JP225. **Six free-agent reports were cleaned** (one imported strategy checked, the not-to-trade findings in failed.md); 0 strategies are due on the 3-day list. **The two gold breakouts (+0.89 correlated) each size at 1.392**, so I asked the Inventor whether that stays.

@@ -50,14 +50,15 @@ topics:
 # Executor 2026-10-21: bet 2 (crypto_coin_rotation): evidence on the strongest-coin rule and its holding period
 
 # Executor 2026-10-21: bet 1 (tokyo_fix_gotobi v6 / v7): does the 09:55 JST fix pay on ordinary weekdays too
-  - id: tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi
-    topic: "Evidence on USDJPY (and EURJPY, GBPJPY) behaviour around the 09:55 Tokyo fix on ordinary business days, not only gotobi days: dollar-buying by Japanese importers, dealers' fix risk, the post-fix unwind; exact windows, trade counts, years, costs, whether the effect is stronger on gotobi days."
-    focus: "exact entry and exit times, direction, sample size, years, spread assumptions, the gotobi against non-gotobi split"
-    where: "SSRN, BIS and BoJ working papers, FX microstructure papers, GitHub"
-    searches: 10
   # Executor 2026-10-21: bet 3 (the coins' daily band break): a method for sharpening it
   - id: crypto-daily-bollinger-breakout-regime-evidence
     topic: "Published tests of daily Bollinger or volatility-band breakout rules on large crypto coins (XRP, ETH, SOL, BTC): band width, holding rule, years including the 2018 and 2022 bear markets, costs, trade counts, whether the edge holds out of sample."
     focus: "exact band length and multiple, exits, trade count, years, costs, a code link"
     where: "SSRN, arXiv q-fin, GitHub, QuantPedia, TradingView"
+    searches: 10
+  # Executor 2026-10-22: bet 2 (the hedgers' dollar into the month-end fix): evidence for or against
+  - id: month-end-fix-equity-hedge-flow-evidence
+    topic: "Evidence that foreign holders of US stocks re-balance their currency hedge at the London 4 pm fix on the month's last day, so the dollar is sold into the fix after a month the US market rose: Melvin and Prins 2015, Evans 2018, later work; which pairs, the size in basis points, the years, whether it survives dealers' pre-positioning and costs."
+    focus: "exact windows, which pairs, size of the move, sample years, whether the sign follows the month's US stock return"
+    where: "SSRN, BIS and central-bank working papers, Journal of Financial Markets"
     searches: 10

@@ -1,0 +1,9 @@
+# Inventor day plan 2026-10-22, bet 3 (directions 2, 11); built by the Executor. three_red_vol_reversion as written (its New York day boundary
+# included) on three indices beyond the US. Pooled 90% interval above 0 on >= 100 trades on 5Y and 10Y -> a family
+# three_red_vol_reversion_indices; 10Y mean <= 0 -> failed.md ("a US index effect").
+job: backtest
+question: "Does three_red_vol_reversion@v1 (buy after three red days in high volatility) earn on GER40, UK100, JP225 H4?"
+strategies: [three_red_vol_reversion@v1]
+symbols: [GER40, UK100, JP225]
+timeframes: [H4]
+periods: [3Y, 5Y, 10Y]
