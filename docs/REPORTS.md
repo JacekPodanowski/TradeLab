@@ -59,7 +59,8 @@ results/
 │                         its seven indicators' scores, the crypto Fear & Greed; for the Researcher (RESEARCHER.md)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
-├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme
+├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday) by the analyzer, which removes only those two kinds;
+│                         disc_*_shape.svg (a discovered formation's shape, formations/discover.py); SVG, dark theme
 ├── jobs/<job-id>.md      answers to research jobs from control/jobs/
 ├── data/
 │   ├── trades.csv        one row per trade, compact columns (for deep dives)

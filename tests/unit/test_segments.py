@@ -131,9 +131,12 @@ def test_charts_are_written_per_family_and_old_ones_removed(tmp_path):
     from tradelab.analyzer import charts
     (tmp_path / "charts").mkdir()
     (tmp_path / "charts" / "gone_equity.svg").write_text("<svg/>", encoding="utf-8")
+    (tmp_path / "charts" / "gone_hours.svg").write_text("<svg/>", encoding="utf-8")
+    (tmp_path / "charts" / "disc_nas100_h1_1_up01_shape.svg").write_text("<svg/>", encoding="utf-8")   # discover.py's
     ts_ = _trades(60, lambda t, rng: rng.gauss(0.1, 1.0)) + _trades(60, lambda t, rng: rng.gauss(0, 1.0), variant="alpha@v2")
     assert charts.write(tmp_path, {"alpha": ts_}) == ["alpha_equity.svg", "alpha_hours.svg"]
     eq = (tmp_path / "charts" / "alpha_equity.svg").read_text(encoding="utf-8")
     assert eq.startswith("<svg") and "alpha@v1" in eq and "alpha@v2" in eq and eq.count("<polyline") == 2
-    assert not (tmp_path / "charts" / "gone_equity.svg").exists()
+    assert not (tmp_path / "charts" / "gone_equity.svg").exists() and not (tmp_path / "charts" / "gone_hours.svg").exists()
+    assert (tmp_path / "charts" / "disc_nas100_h1_1_up01_shape.svg").exists()         # T-163: another writer's chart stays
     assert charts.equity("x", {}) is None and charts.hours("x", []) is None
