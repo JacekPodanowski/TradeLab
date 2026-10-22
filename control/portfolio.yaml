@@ -75,6 +75,9 @@ families:
   btc_asia_drift_us_open: {enabled: false}   # harvested explore-20261014-0822#1 2026-10-21
   three_red_vol_reversion: {enabled: false}   # harvested explore-20261014-1023#1 2026-10-21
   eu_close_selloff_continuation_f: {enabled: false}   # from formation eu_close_selloff_continuation 2026-10-22
+  xauusd_orb_m15ny: {enabled: false}   # harvested explore-20261017-0929 2026-10-22
+  vwap_mean_reversion: {enabled: false}   # harvested explore-20261017-0929 2026-10-22
+  xauusd_rsi_mr_scalp: {enabled: false}   # harvested explore-20261017-0929 2026-10-22
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

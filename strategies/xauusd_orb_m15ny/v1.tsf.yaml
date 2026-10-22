@@ -1,0 +1,93 @@
+# Harvested from explore-20261017-0929 by the free research agents (2026-10-22); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_orb_m15ny
+  version: 1
+  name: XAUUSD Opening Range Breakout (NY 18:03)
+  author: webharvester
+  created: '2026-10-22'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. XAUUSD ORB - breakout of 15-min opening range (18:03-18:18 NY).  Enter on breakout
+    close, SL at breakout candle extreme, TP 3x SL. Max 1 trade/day. Source: https://github.com/mehulbagga/trading-strategies/tree/main/XAUUSD-ORB
+
+    '
+  tags:
+  - breakout
+  - orb
+  - xauusd
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0929
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  - M15
+  context_timeframes:
+  - M15
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '18:18'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  range_start_hour: 18
+  range_start_min: 3
+  range_end_hour: 18
+  range_end_min: 18
+  tp_mult: 3.0
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: range_formed
+  when: 'true'
+open:
+  long:
+    trigger: close > close[1]
+    order:
+      type: market
+  short:
+    trigger: close < close[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_mult
+evolution:
+  tune:
+    tp_mult:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints:
+  - tp_mult >= 2.0
+risk:
+  size: default

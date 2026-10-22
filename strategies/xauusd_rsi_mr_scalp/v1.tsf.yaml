@@ -1,0 +1,98 @@
+# Harvested from explore-20261017-0929 by the free research agents (2026-10-22); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_rsi_mr_scalp
+  version: 1
+  name: XAUUSD RSI Mean Reversion Scalping
+  author: webharvester
+  created: '2026-10-22'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. RSI(14) mean reversion on XAUUSD M1/M5 with optional 200 EMA trend filter. SL
+    5 pips, TP 10 pips (1:2). Source: TradingView script by uzair2join
+
+    '
+  tags:
+  - scalp
+  - mean_reversion
+  - rsi
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-0929
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30m
+params:
+  rsi_oversold: 30
+  rsi_overbought: 70
+  sl_pips: 5
+  tp_pips: 10
+indicators:
+  rsi:
+    fn: rsi
+    length: 14
+  ema200:
+    fn: ema
+    length: 200
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: trend_filter_long
+  when: close > ema200
+- name: trend_filter_short
+  when: close < ema200
+open:
+  long:
+    trigger: rsi < $rsi_oversold and close > ema200
+    order:
+      type: market
+  short:
+    trigger: rsi > $rsi_overbought and close < ema200
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    sl_pips:
+      role: stop
+      min: 3
+      max: 7
+      step: 1
+    tp_pips:
+      role: exit
+      min: 6
+      max: 15
+      step: 1
+  constraints:
+  - tp_pips >= 2 * sl_pips
+risk:
+  size: default
