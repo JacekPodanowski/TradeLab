@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1532` since 2026-10-22T07:03:10Z
+**Agent:** running `month-end-fix-equity-hedge-flow-evidence` since 2026-10-22T08:03:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -13,7 +13,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `month-end-fix-equity-hedge-flow-evidence` | queued |
+| `month-end-fix-equity-hedge-flow-evidence` | running |
 | `explore-20261018-2131` | queued |
 | `explore-20261018-2232` | queued |
 | `explore-20261018-2333` | queued |
