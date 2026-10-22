@@ -1,0 +1,117 @@
+# Harvested from explore-20261016-2018#1 by the free research agents (2026-10-22); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: wvf_fear_regime
+  version: 1
+  name: Williams VIX Fix fear-gauge regime flip
+  author: webharvester
+  created: '2026-10-22'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, BTCUSD. Regime rule on the Williams VIX Fix gauge: WVF = (highest(close,
+    20) - low) / highest(close, 20) * 100, the price-only "fear" gauge (Larry Williams, Active Trader, December 2007). Long
+    while the gauge is above its own 20-bar mean, short while it is below (Nasdaq, 10 January 2013: "we will go long when
+    the VIX Fix is greater than the 20-day moving average. The system will be short when fear is falling and the VIX Fix is
+    below the 20-day MA"). Entry on the cross of the gauge over/under its mean, exit on the opposite cross, stop 2 ATR(14),
+    target 2R (4 ATR), no session filter.
+
+    '
+  tags:
+  - volatility
+  - regime
+  - mean_reversion
+  - wvf
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-2018#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 96h
+params:
+  wv_period: 20
+  wv_ma: 20
+  atr_len: 14
+  sl_atr: 2.0
+  tp_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: cross_above((highest(close, $wv_period) - low) / highest(close, $wv_period) * 100, mean((highest(close, $wv_period)
+      - low) / highest(close, $wv_period) * 100, $wv_ma))
+    order:
+      type: market
+  short:
+    trigger: cross_below((highest(close, $wv_period) - low) / highest(close, $wv_period) * 100, mean((highest(close, $wv_period)
+      - low) / highest(close, $wv_period) * 100, $wv_ma))
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_r
+  exit_when:
+    long: cross_below((highest(close, $wv_period) - low) / highest(close, $wv_period) * 100, mean((highest(close, $wv_period)
+      - low) / highest(close, $wv_period) * 100, $wv_ma))
+    short: cross_above((highest(close, $wv_period) - low) / highest(close, $wv_period) * 100, mean((highest(close, $wv_period)
+      - low) / highest(close, $wv_period) * 100, $wv_ma))
+  time_exit_bars: 96
+evolution:
+  tune:
+    wv_period:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 22
+      - 40
+    wv_ma:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_r:
+      role: exit
+      min: 1.5
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_r >= 1.5
+risk:
+  size: default
