@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 17 · rejected 1
+needs_more_data 18
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -8,6 +8,7 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 |---|---|---|---|---|---|---|---|
 | [island_reversal_bottom_wide](island_reversal_bottom_wide.md) | needs_more_data | 38 | +0.390 R | [+0.122, +0.659] | - | - | 38 events < 100 |
 | [eu_close_selloff_continuation](eu_close_selloff_continuation.md) | needs_more_data | 312 | +0.199 R | [+0.093, +0.306] | 0.0399 | +0.051R | edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0 |
+| [nas100_stress_day_peak_fade](nas100_stress_day_peak_fade.md) | needs_more_data | 120 | +0.194 R | [-0.006, +0.394] | 0.4622 | +0.065R | inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120 |
 | [fear_index_extreme_fear_rebound_wide](fear_index_extreme_fear_rebound_wide.md) | needs_more_data | 342 | +0.168 R | [-0.029, +0.365] | 0.5866 | +0.080R | inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024 |
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
 | [pgo_breakout](pgo_breakout.md) | needs_more_data | 598 | +0.136 R | [+0.066, +0.205] | 0.0288 | +0.003R | edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0 |
@@ -23,4 +24,3 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
-| [xauusd_round20_approach_rejection](xauusd_round20_approach_rejection.md) | rejected | 5953 | -0.005 R | [-0.011, +0.001] | - | -0.064R | no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907 |

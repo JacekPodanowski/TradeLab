@@ -57,4 +57,26 @@ claim:
   horizon_bars: 5
   direction: against
   move_atr: 2.0
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-22'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 120
+  excess_r: 0.194
+  ci: [-0.006, 0.394]
+  p: 0.10976
+  q: 0.4622
+  hit: 0.283
+  baseline_hit: 0.19
+  backtest:
+    trades: 120
+    e_r: 0.065
+    ci: [-0.125, 0.255]
+    pf: 1.12
+    total_r: 7.8
+    cost_atr: 0.167
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120'
+  report: results/formations/nas100_stress_day_peak_fade.md

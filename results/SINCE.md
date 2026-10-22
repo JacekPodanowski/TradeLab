@@ -12,10 +12,10 @@ Research queue: empty: the cores are free.
   - … 1 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
-  - xauusd_round20_approach_rejection: rejected (no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907)
+  - nas100_stress_day_peak_fade: needs_more_data (inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120)
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported
+- drafts from the free agents → research/intake.jsonl: 5 archived, 7 imported
 - archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
   - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
@@ -28,7 +28,7 @@ Decisions left for the Executor:
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, nas100_stress_day_peak_fade …
 
 ## Inventor: since its last run (2026-10-21 23:08, 186f7de)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -38,10 +38,10 @@ Decisions left for the Executor:
   - … 1 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
-  - xauusd_round20_approach_rejection: rejected (no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.06R after costs on 5907)
+  - nas100_stress_day_peak_fade: needs_more_data (inconclusive: excess +0.19 R, q 0.462; as a trade +0.07R after costs on 120)
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 5 archived, 6 imported
+- drafts from the free agents → research/intake.jsonl: 5 archived, 7 imported
 - archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
   - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
@@ -51,7 +51,7 @@ Decisions left for the Executor:
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, nas100_stress_day_peak_fade …
 
 ## Researcher: since its last run (2026-10-21 04:07, 9927c08)
 - K-mass-009: job law-fear-trend-regime-2 answered → results/jobs/law-fear-trend-regime-2.md: JOB law-fear-trend-regime-2 | filter | keltner_d1_trend@v4, crypto_donchian_trend@v4, xauu
@@ -59,9 +59,10 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): K-mass-009
 
-## Inbox: 5 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 6 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-2018: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-0325: testable 3 (1 formation, 2 rule), files imported 1
 - explore-20261017-0527: testable 2 (1 formation, 1 rule), files imported 1
 - explore-20261017-0728: testable 2 (2 rule), files imported 0
 - explore-20261017-0929: nothing testable → read for: leads
+- explore-20261017-1130: testable 2 (1 formation, 1 rule), files imported 1
