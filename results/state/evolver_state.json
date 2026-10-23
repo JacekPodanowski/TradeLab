@@ -1,6 +1,6 @@
 {
  "search": {
-  "id": "C-0324/N002",
+  "id": "C-0324/N006",
   "family": "xauusd_forecast_to_fill",
   "parent": "xauusd_forecast_to_fill@v1",
   "path": "strategies/xauusd_forecast_to_fill/v1.tsf.yaml",
@@ -21,9 +21,9 @@
     "H4"
    ]
   ],
-  "started_at": "2026-10-23T00:40:16+00:00",
-  "t0": 1792716018.004019,
-  "cpu_s": 371.63588094711304,
+  "started_at": "2026-10-23T00:54:57+00:00",
+  "t0": 1792716898.6211238,
+  "cpu_s": 348.13583755493164,
   "costs_v": 3,
   "climb": 4,
   "stage": "variants",
@@ -53,17 +53,17 @@
      "to": 1.5
     },
     "round": 1,
-    "n": 533,
-    "total": -55.8503,
-    "mean": -0.1048,
-    "d": -0.01664165784058584,
-    "se": 0.01813387774110349,
-    "p": 0.8203872923840563,
+    "n": 531,
+    "total": -13.8136,
+    "mean": -0.026,
+    "d": -0.006754474889507721,
+    "se": 0.01926915154951773,
+    "p": 0.6369523052791739,
     "ok": false,
-    "why": "total -55.9R not above 0; R/trade -0.105 under 1\u00d7 its costs (0.029R); gain +0.05 se < 1; better in 4 of 8 years (score -2.25\u2192-2.22, gain +0.05 se, 50% of years; total -43.7\u2192-55.9R)",
-    "score": -2.2241,
-    "score_base": -2.2451,
-    "z": 0.0525
+    "why": "total -13.8R not above 0; R/trade -0.026 under 1\u00d7 its costs (0.037R); gain -0.13 se < 1; better in 4 of 8 years (score -0.46\u2192-0.51, gain -0.13 se, 50% of years; total -9.5\u2192-13.8R)",
+    "score": -0.5083,
+    "score_base": -0.4616,
+    "z": -0.1264
    },
    "R1V2": {
     "changes": [
@@ -80,17 +80,17 @@
      "to": 2.5
     },
     "round": 1,
-    "n": 470,
-    "total": -32.8725,
-    "mean": -0.0699,
-    "d": 0.018201655799588184,
-    "se": 0.014639214951514379,
-    "p": 0.10718284666574485,
+    "n": 472,
+    "total": 2.1865,
+    "mean": 0.0046,
+    "d": 0.023892252982432017,
+    "se": 0.015263314638201192,
+    "p": 0.05910246807466607,
     "ok": false,
-    "why": "total -32.9R not above 0; R/trade -0.070 under 1\u00d7 its costs (0.018R); gain +0.41 se < 1; better in 4 of 8 years (score -2.25\u2192-2.08, gain +0.41 se, 50% of years; total -43.7\u2192-32.9R)",
-    "score": -2.0827,
-    "score_base": -2.2451,
-    "z": 0.4074
+    "why": "R/trade +0.005 under 1\u00d7 its costs (0.022R) (score -0.46\u2192+0.13, gain +1.64 se, 88% of years; total -9.5\u2192+2.2R)",
+    "score": 0.1317,
+    "score_base": -0.4616,
+    "z": 1.6379
    },
    "R1V3": {
     "changes": [
@@ -107,17 +107,17 @@
      "to": 1.25
     },
     "round": 1,
-    "n": 574,
-    "total": -33.4012,
-    "mean": -0.0582,
-    "d": 0.02995290125885129,
-    "se": 0.027390407101173346,
-    "p": 0.1373194603730788,
+    "n": 566,
+    "total": -5.7877,
+    "mean": -0.0102,
+    "d": 0.009034219353636422,
+    "se": 0.021617759317382242,
+    "p": 0.3380937047144391,
     "ok": false,
-    "why": "total -33.4R not above 0; R/trade -0.058 under 1\u00d7 its costs (0.022R); gain +0.68 se < 1 (score -2.25\u2192-1.74, gain +0.68 se, 88% of years; total -43.7\u2192-33.4R)",
-    "score": -1.7423,
-    "score_base": -2.2451,
-    "z": 0.6833
+    "why": "total -5.8R not above 0; R/trade -0.010 under 1\u00d7 its costs (0.027R); gain +0.33 se < 1; better in 4 of 8 years (score -0.46\u2192-0.28, gain +0.33 se, 50% of years; total -9.5\u2192-5.8R)",
+    "score": -0.2817,
+    "score_base": -0.4616,
+    "z": 0.334
    },
    "R1V4": {
     "changes": [
@@ -134,17 +134,17 @@
      "to": 1.75
     },
     "round": 1,
-    "n": 432,
-    "total": -38.6005,
-    "mean": -0.0894,
-    "d": -0.0012098640979689435,
-    "se": 0.02328616075828535,
-    "p": 0.5207072988102898,
+    "n": 427,
+    "total": -3.483,
+    "mean": -0.0082,
+    "d": 0.01110292906308934,
+    "se": 0.03676205654870275,
+    "p": 0.3813850893687882,
     "ok": false,
-    "why": "total -38.6R not above 0; R/trade -0.089 under 1\u00d7 its costs (0.022R); gain +0.47 se < 1 (score -2.25\u2192-1.99, gain +0.47 se, 62% of years; total -43.7\u2192-38.6R)",
-    "score": -1.991,
-    "score_base": -2.2451,
-    "z": 0.467
+    "why": "total -3.5R not above 0; R/trade -0.008 under 1\u00d7 its costs (0.027R); gain +0.39 se < 1; better in 3 of 8 years (score -0.46\u2192-0.16, gain +0.39 se, 38% of years; total -9.5\u2192-3.5R)",
+    "score": -0.1615,
+    "score_base": -0.4616,
+    "z": 0.3867
    },
    "R1V5": {
     "changes": [
@@ -161,16 +161,16 @@
      "to": 90
     },
     "round": 1,
-    "n": 496,
-    "total": -43.719,
-    "mean": -0.0881,
+    "n": 493,
+    "total": -9.4951,
+    "mean": -0.0193,
     "d": 0.0,
     "se": 0.0,
     "p": 1.0,
     "ok": false,
-    "why": "total -43.7R not above 0; R/trade -0.088 under 1\u00d7 its costs (0.022R); gain +0.00 se < 1 (score -2.25\u2192-2.25, gain +0.00 se, 100% of years; total -43.7\u2192-43.7R)",
-    "score": -2.2451,
-    "score_base": -2.2451,
+    "why": "total -9.5R not above 0; R/trade -0.019 under 1\u00d7 its costs (0.027R); gain +0.00 se < 1 (score -0.46\u2192-0.46, gain +0.00 se, 100% of years; total -9.5\u2192-9.5R)",
+    "score": -0.4616,
+    "score_base": -0.4616,
     "z": 0.0
    },
    "R1V6": {
@@ -188,16 +188,16 @@
      "to": 270
     },
     "round": 1,
-    "n": 496,
-    "total": -43.719,
-    "mean": -0.0881,
+    "n": 493,
+    "total": -9.4951,
+    "mean": -0.0193,
     "d": 0.0,
     "se": 0.0,
     "p": 1.0,
     "ok": false,
-    "why": "total -43.7R not above 0; R/trade -0.088 under 1\u00d7 its costs (0.022R); gain +0.00 se < 1 (score -2.25\u2192-2.25, gain +0.00 se, 100% of years; total -43.7\u2192-43.7R)",
-    "score": -2.2451,
-    "score_base": -2.2451,
+    "why": "total -9.5R not above 0; R/trade -0.019 under 1\u00d7 its costs (0.027R); gain +0.00 se < 1 (score -0.46\u2192-0.46, gain +0.00 se, 100% of years; total -9.5\u2192-9.5R)",
+    "score": -0.4616,
+    "score_base": -0.4616,
     "z": 0.0
    },
    "R1V7": {
@@ -215,17 +215,17 @@
      "to": 450
     },
     "round": 1,
-    "n": 499,
-    "total": -42.0236,
-    "mean": -0.0842,
-    "d": 0.003927513898765264,
-    "se": 0.0030260466212800427,
-    "p": 0.09748489986511327,
+    "n": 495,
+    "total": -8.6431,
+    "mean": -0.0175,
+    "d": 0.0017990296473866484,
+    "se": 0.006088382633268107,
+    "p": 0.3838803709921354,
     "ok": false,
-    "why": "total -42.0R not above 0; R/trade -0.084 under 1\u00d7 its costs (0.022R); better in 4 of 8 years (score -2.25\u2192-2.16, gain +1.04 se, 50% of years; total -43.7\u2192-42.0R)",
-    "score": -2.1634,
-    "score_base": -2.2451,
-    "z": 1.0393
+    "why": "total -8.6R not above 0; R/trade -0.017 under 1\u00d7 its costs (0.027R); gain +0.29 se < 1; better in 4 of 8 years (score -0.46\u2192-0.42, gain +0.29 se, 50% of years; total -9.5\u2192-8.6R)",
+    "score": -0.4186,
+    "score_base": -0.4616,
+    "z": 0.2943
    },
    "R1V8": {
     "changes": [
@@ -242,17 +242,17 @@
      "to": 750
     },
     "round": 1,
-    "n": 498,
-    "total": -43.5712,
-    "mean": -0.0875,
-    "d": 0.0006507756833786654,
-    "se": 0.0018369727220087723,
-    "p": 0.36165138162232563,
+    "n": 497,
+    "total": -12.8153,
+    "mean": -0.0258,
+    "d": -0.006525474143032638,
+    "se": 0.004972393009623904,
+    "p": 0.9049614323290243,
     "ok": false,
-    "why": "total -43.6R not above 0; R/trade -0.087 under 1\u00d7 its costs (0.022R); gain +0.10 se < 1; better in 4 of 8 years (score -2.25\u2192-2.24, gain +0.10 se, 50% of years; total -43.7\u2192-43.6R)",
-    "score": -2.2402,
-    "score_base": -2.2451,
-    "z": 0.0963
+    "why": "total -12.8R not above 0; R/trade -0.026 under 1\u00d7 its costs (0.027R); gain -1.30 se < 1; better in 3 of 8 years (score -0.46\u2192-0.62, gain -1.30 se, 38% of years; total -9.5\u2192-12.8R)",
+    "score": -0.6204,
+    "score_base": -0.4616,
+    "z": -1.3019
    },
    "R1V9": {
     "changes": [
@@ -269,17 +269,17 @@
      "to": 0.5
     },
     "round": 1,
-    "n": 500,
-    "total": -45.6032,
-    "mean": -0.0912,
-    "d": -0.0030632548387096864,
-    "se": 0.003222729268151981,
-    "p": 0.8288253004973747,
+    "n": 499,
+    "total": -11.0127,
+    "mean": -0.0221,
+    "d": -0.0028097013499615853,
+    "se": 0.003213580449827998,
+    "p": 0.8087940817070607,
     "ok": false,
-    "why": "total -45.6R not above 0; R/trade -0.091 under 1\u00d7 its costs (0.022R); gain -1.02 se < 1; better in 4 of 8 years (score -2.25\u2192-2.34, gain -1.02 se, 50% of years; total -43.7\u2192-45.6R)",
-    "score": -2.3383,
-    "score_base": -2.2451,
-    "z": -1.018
+    "why": "total -11.0R not above 0; R/trade -0.022 under 1\u00d7 its costs (0.027R); gain -0.93 se < 1; better in 3 of 8 years (score -0.46\u2192-0.53, gain -0.93 se, 38% of years; total -9.5\u2192-11.0R)",
+    "score": -0.5345,
+    "score_base": -0.4616,
+    "z": -0.9263
    },
    "R1V10": {
     "changes": [
@@ -296,58 +296,98 @@
      "to": 0.54
     },
     "round": 1,
-    "n": 495,
-    "total": -42.5429,
-    "mean": -0.0859,
-    "d": 0.002197892636037785,
-    "se": 0.001911920816002604,
-    "p": 0.1254605068584223,
+    "n": 491,
+    "total": -8.7147,
+    "mean": -0.0177,
+    "d": 0.0015109578911275158,
+    "se": 0.0026896703745008144,
+    "p": 0.28728072282204775,
     "ok": false,
-    "why": "total -42.5R not above 0; R/trade -0.086 under 1\u00d7 its costs (0.022R) (score -2.25\u2192-2.19, gain +1.07 se, 62% of years; total -43.7\u2192-42.5R)",
-    "score": -2.1881,
-    "score_base": -2.2451,
-    "z": 1.0748
+    "why": "total -8.7R not above 0; R/trade -0.018 under 1\u00d7 its costs (0.027R); gain +0.58 se < 1 (score -0.46\u2192-0.42, gain +0.58 se, 62% of years; total -9.5\u2192-8.7R)",
+    "score": -0.424,
+    "score_base": -0.4616,
+    "z": 0.5793
    },
    "R1V11": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_range20_max",
+      "path": "evolution.optional_filters.inv_hour_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "range20",
+       "feature": "hour",
        "op": "<=",
-       "cut": 0.169,
+       "cut": 2.0,
        "side": null
       }
      }
     ],
     "role": "variant",
     "step": {
-     "path": "evolution.optional_filters.inv_range20_max",
+     "path": "evolution.optional_filters.inv_hour_max",
      "from": "off",
      "to": "on",
      "invented": {
-      "feature": "range20",
+      "feature": "hour",
       "op": "<=",
-      "cut": 0.169,
+      "cut": 2.0,
       "side": null
      }
     },
     "round": 1,
-    "n": 159,
-    "total": -3.1378,
-    "mean": -0.0197,
-    "d": 0.06840855396632177,
-    "se": 0.06356721635498509,
-    "p": 0.14120665966755241,
+    "n": 407,
+    "total": 4.7869,
+    "mean": 0.0118,
+    "d": 0.03102126278961979,
+    "se": 0.02408734657485659,
+    "p": 0.09922513916014114,
     "ok": false,
-    "why": "total -3.1R not above 0; R/trade -0.020 under 1\u00d7 its costs (0.022R) (score -2.25\u2192-0.26, gain +2.11 se, 75% of years; total -43.7\u2192-3.1R)",
-    "score": -0.258,
-    "score_base": -2.2451,
-    "z": 2.1053
+    "why": "R/trade +0.012 under 1\u00d7 its costs (0.027R); gain +1.33 se < 1.5 (score -0.46\u2192+0.26, gain +1.33 se, 75% of years; total -9.5\u2192+4.8R)",
+    "score": 0.2551,
+    "score_base": -0.4616,
+    "z": 1.3259
    },
    "R1V12": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_body_max",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "body",
+       "op": "<=",
+       "cut": -0.643,
+       "side": null
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_body_max",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "body",
+      "op": "<=",
+      "cut": -0.643,
+      "side": null
+     }
+    },
+    "round": 1,
+    "n": 313,
+    "total": 17.6766,
+    "mean": 0.0565,
+    "d": 0.0757345981115813,
+    "se": 0.034694764828565594,
+    "p": 0.014776888367064256,
+    "ok": true,
+    "why": "score -0.46\u2192+1.05, gain +2.21 se, 75% of years; total -9.5\u2192+17.7R",
+    "score": 1.0454,
+    "score_base": -0.4616,
+    "z": 2.2097,
+    "evolution": 1
+   },
+   "R1V13": {
     "changes": [
      {
       "path": "evolution.optional_filters.inv_trend_h4_max",
@@ -356,7 +396,7 @@
       "invented": {
        "feature": "trend_h4",
        "op": "<=",
-       "cut": -0.662,
+       "cut": 0.233,
        "side": null
       }
      }
@@ -369,62 +409,22 @@
      "invented": {
       "feature": "trend_h4",
       "op": "<=",
-      "cut": -0.662,
+      "cut": 0.233,
       "side": null
      }
     },
     "round": 1,
-    "n": 151,
-    "total": 5.6869,
-    "mean": 0.0377,
-    "d": 0.12580473456526384,
-    "se": 0.07001733849758618,
-    "p": 0.03651015740586783,
-    "ok": true,
-    "why": "score -2.25\u2192+0.44, gain +2.94 se, 88% of years; total -43.7\u2192+5.7R",
-    "score": 0.442,
-    "score_base": -2.2451,
-    "z": 2.9365,
-    "evolution": 1
-   },
-   "R1V13": {
-    "changes": [
-     {
-      "path": "evolution.optional_filters.inv_trend_d1_min",
-      "from": "off",
-      "to": "on",
-      "invented": {
-       "feature": "trend_d1",
-       "op": ">=",
-       "cut": 3.867,
-       "side": null
-      }
-     }
-    ],
-    "role": "variant",
-    "step": {
-     "path": "evolution.optional_filters.inv_trend_d1_min",
-     "from": "off",
-     "to": "on",
-     "invented": {
-      "feature": "trend_d1",
-      "op": ">=",
-      "cut": 3.867,
-      "side": null
-     }
-    },
-    "round": 1,
-    "n": 190,
-    "total": -21.6556,
-    "mean": -0.114,
-    "d": -0.025833696943972834,
-    "se": 0.04739313870486786,
-    "p": 0.7070224727669797,
+    "n": 249,
+    "total": 4.868,
+    "mean": 0.0196,
+    "d": 0.038810038531407576,
+    "se": 0.04321523283123544,
+    "p": 0.18481481360313462,
     "ok": false,
-    "why": "total -21.7R not above 0; R/trade -0.114 under 1\u00d7 its costs (0.023R); gain +0.26 se < 1.5; better in 4 of 8 years (score -2.25\u2192-2.00, gain +0.26 se, 50% of years; total -43.7\u2192-21.7R)",
-    "score": -1.9962,
-    "score_base": -2.2451,
-    "z": 0.2555
+    "why": "R/trade +0.020 under 1\u00d7 its costs (0.026R); gain +0.97 se < 1.5 (score -0.46\u2192+0.34, gain +0.97 se, 75% of years; total -9.5\u2192+4.9R)",
+    "score": 0.3426,
+    "score_base": -0.4616,
+    "z": 0.9708
    },
    "R1V14": {
     "changes": [
@@ -453,17 +453,17 @@
      "group": "ag"
     },
     "round": 1,
-    "n": 1025,
-    "total": -139.8604,
-    "mean": -0.1364,
-    "d": -0.048306025570416994,
-    "se": 0.027673845100892828,
-    "p": 0.9593658909390936,
+    "n": 967,
+    "total": -67.6201,
+    "mean": -0.0699,
+    "d": -0.05066787685298417,
+    "se": 0.029377298826354425,
+    "p": 0.9575129923733745,
     "ok": false,
-    "why": "total -139.9R not above 0; R/trade -0.136 under 1\u00d7 its costs (0.084R); gain -3.64 se < 1; better in 0 of 8 years (score -2.25\u2192-5.07, gain -3.64 se, 0% of years; total -43.7\u2192-139.9R)",
-    "score": -5.0747,
-    "score_base": -2.2451,
-    "z": -3.644
+    "why": "total -67.6R not above 0; R/trade -0.070 under 1\u00d7 its costs (0.075R); gain -2.50 se < 1; better in 0 of 8 years (score -0.46\u2192-2.37, gain -2.50 se, 0% of years; total -9.5\u2192-67.6R)",
+    "score": -2.3672,
+    "score_base": -0.4616,
+    "z": -2.5009
    },
    "R1V15": {
     "changes": [
@@ -504,17 +504,17 @@
      "group": "fx"
     },
     "round": 1,
-    "n": 3793,
-    "total": -168.0627,
-    "mean": -0.0443,
-    "d": 0.043834497652721904,
-    "se": 0.03620272467955256,
-    "p": 0.11298476928712886,
+    "n": 3593,
+    "total": -194.7679,
+    "mean": -0.0542,
+    "d": -0.03494776037923639,
+    "se": 0.03861474326534366,
+    "p": 0.8172770314665898,
     "ok": false,
-    "why": "total -168.1R not above 0; R/trade -0.044 under 1\u00d7 its costs (0.026R); gain -0.68 se < 1; better in 1 of 8 years (score -2.25\u2192-2.98, gain -0.68 se, 12% of years; total -43.7\u2192-168.1R)",
-    "score": -2.9778,
-    "score_base": -2.2451,
-    "z": -0.6838
+    "why": "total -194.8R not above 0; R/trade -0.054 under 1\u00d7 its costs (0.027R); gain -2.73 se < 1; better in 2 of 8 years (score -0.46\u2192-3.47, gain -2.73 se, 25% of years; total -9.5\u2192-194.8R)",
+    "score": -3.4745,
+    "score_base": -0.4616,
+    "z": -2.7282
    },
    "R1V16": {
     "changes": [
@@ -545,17 +545,17 @@
      "group": "eur"
     },
     "round": 1,
-    "n": 1464,
-    "total": -61.1836,
-    "mean": -0.0418,
-    "d": 0.04635106865855808,
-    "se": 0.03258409056332266,
-    "p": 0.07743968620882602,
+    "n": 1421,
+    "total": -66.6372,
+    "mean": -0.0469,
+    "d": -0.027634743552593453,
+    "se": 0.03351668921883871,
+    "p": 0.795174218755943,
     "ok": false,
-    "why": "total -61.2R not above 0; R/trade -0.042 under 1\u00d7 its costs (0.025R); gain +0.55 se < 1; better in 4 of 8 years (score -2.25\u2192-1.71, gain +0.55 se, 50% of years; total -43.7\u2192-61.2R)",
-    "score": -1.7051,
-    "score_base": -2.2451,
-    "z": 0.5535
+    "why": "total -66.6R not above 0; R/trade -0.047 under 1\u00d7 its costs (0.023R); gain -1.56 se < 1; better in 3 of 8 years (score -0.46\u2192-1.86, gain -1.56 se, 38% of years; total -9.5\u2192-66.6R)",
+    "score": -1.8595,
+    "score_base": -0.4616,
+    "z": -1.5582
    },
    "R1V17": {
     "changes": [
@@ -588,17 +588,17 @@
      "group": "jpy"
     },
     "round": 1,
-    "n": 1955,
-    "total": -24.3873,
-    "mean": -0.0125,
-    "d": 0.07566882291065094,
-    "se": 0.03501198489850331,
-    "p": 0.015338931020134616,
+    "n": 2136,
+    "total": -23.303,
+    "mean": -0.0109,
+    "d": 0.008350193533438173,
+    "se": 0.03646321341307923,
+    "p": 0.40943320404642014,
     "ok": false,
-    "why": "total -24.4R not above 0; R/trade -0.012 under 1\u00d7 its costs (0.029R) (score -2.25\u2192-0.55, gain +1.61 se, 75% of years; total -43.7\u2192-24.4R)",
-    "score": -0.5511,
-    "score_base": -2.2451,
-    "z": 1.6052
+    "why": "total -23.3R not above 0; R/trade -0.011 under 1\u00d7 its costs (0.029R); gain -0.06 se < 1 (score -0.46\u2192-0.52, gain -0.06 se, 62% of years; total -9.5\u2192-23.3R)",
+    "score": -0.5151,
+    "score_base": -0.4616,
+    "z": -0.0582
    },
    "R1V18": {
     "changes": [
@@ -629,17 +629,17 @@
      "group": "usidx"
     },
     "round": 1,
-    "n": 1718,
-    "total": -41.894,
-    "mean": -0.0244,
-    "d": 0.06375781338014946,
-    "se": 0.03465293397714277,
-    "p": 0.03289171393489665,
+    "n": 1749,
+    "total": -38.5907,
+    "mean": -0.0221,
+    "d": -0.0028045990928458678,
+    "se": 0.03936294391094096,
+    "p": 0.5284004980999742,
     "ok": false,
-    "why": "total -41.9R not above 0; R/trade -0.024 under 1\u00d7 its costs (0.040R) (score -2.25\u2192-1.01, gain +1.20 se, 75% of years; total -43.7\u2192-41.9R)",
-    "score": -1.0065,
-    "score_base": -2.2451,
-    "z": 1.1992
+    "why": "total -38.6R not above 0; R/trade -0.022 under 1\u00d7 its costs (0.039R); gain -0.30 se < 1; better in 4 of 8 years (score -0.46\u2192-0.77, gain -0.30 se, 50% of years; total -9.5\u2192-38.6R)",
+    "score": -0.7745,
+    "score_base": -0.4616,
+    "z": -0.2961
    },
    "R1V19": {
     "changes": [
@@ -670,17 +670,17 @@
      "group": "euidx"
     },
     "round": 1,
-    "n": 1516,
-    "total": -68.0661,
-    "mean": -0.0449,
-    "d": 0.0432446623116861,
-    "se": 0.033761469339503684,
-    "p": 0.10011649702804326,
+    "n": 1631,
+    "total": -69.4275,
+    "mean": -0.0426,
+    "d": -0.023307605558132674,
+    "se": 0.03482608507013779,
+    "p": 0.7483342640387527,
     "ok": false,
-    "why": "total -68.1R not above 0; R/trade -0.045 under 1\u00d7 its costs (0.030R); gain +0.46 se < 1 (score -2.25\u2192-1.78, gain +0.46 se, 62% of years; total -43.7\u2192-68.1R)",
-    "score": -1.7791,
-    "score_base": -2.2451,
-    "z": 0.4608
+    "why": "total -69.4R not above 0; R/trade -0.043 under 1\u00d7 its costs (0.030R); gain -1.45 se < 1; better in 4 of 8 years (score -0.46\u2192-1.83, gain -1.45 se, 50% of years; total -9.5\u2192-69.4R)",
+    "score": -1.8271,
+    "score_base": -0.4616,
+    "z": -1.4484
    },
    "R1V20": {
     "changes": [
@@ -717,17 +717,17 @@
      "group": "crypto"
     },
     "round": 1,
-    "n": 1555,
-    "total": -217.56,
-    "mean": -0.1399,
-    "d": -0.05176682268436886,
-    "se": 0.03336765758507071,
-    "p": 0.9395979290408776,
+    "n": 1673,
+    "total": -41.1565,
+    "mean": -0.0246,
+    "d": -0.0053405806818471145,
+    "se": 0.03606113039128355,
+    "p": 0.5588672794546742,
     "ok": false,
-    "why": "total -217.6R not above 0; R/trade -0.140 under 1\u00d7 its costs (0.109R); gain -3.48 se < 1; better in 1 of 8 years (score -2.25\u2192-5.55, gain -3.48 se, 12% of years; total -43.7\u2192-217.6R)",
-    "score": -5.5478,
-    "score_base": -2.2451,
-    "z": -3.4754
+    "why": "total -41.2R not above 0; R/trade -0.025 under 1\u00d7 its costs (0.027R); gain -0.59 se < 1; better in 3 of 8 years (score -0.46\u2192-1.03, gain -0.59 se, 38% of years; total -9.5\u2192-41.2R)",
+    "score": -1.0273,
+    "score_base": -0.4616,
+    "z": -0.5893
    },
    "R1V21": {
     "changes": [
@@ -756,17 +756,17 @@
      "group": "apidx"
     },
     "round": 1,
-    "n": 1104,
-    "total": -93.0286,
-    "mean": -0.0843,
-    "d": 0.0038781089294062654,
-    "se": 0.028570980235797568,
-    "p": 0.4460306620641463,
+    "n": 1127,
+    "total": -114.82,
+    "mean": -0.1019,
+    "d": -0.08262126253799872,
+    "se": 0.030380418634466954,
+    "p": 0.9966668331321126,
     "ok": false,
-    "why": "total -93.0R not above 0; R/trade -0.084 under 1\u00d7 its costs (0.041R); gain -1.23 se < 1; better in 1 of 8 years (score -2.25\u2192-3.22, gain -1.23 se, 12% of years; total -43.7\u2192-93.0R)",
-    "score": -3.2234,
-    "score_base": -2.2451,
-    "z": -1.2347
+    "why": "total -114.8R not above 0; R/trade -0.102 under 1\u00d7 its costs (0.071R); gain -4.35 se < 1; better in 0 of 8 years (score -0.46\u2192-3.91, gain -4.35 se, 0% of years; total -9.5\u2192-114.8R)",
+    "score": -3.9059,
+    "score_base": -0.4616,
+    "z": -4.3536
    },
    "R1V22": {
     "changes": [
@@ -797,17 +797,17 @@
      "group": "energy"
     },
     "round": 1,
-    "n": 1166,
-    "total": -174.1616,
-    "mean": -0.1494,
-    "d": -0.06122357868090522,
-    "se": 0.029294655305673722,
-    "p": 0.9815425519045393,
+    "n": 1236,
+    "total": -86.4092,
+    "mean": -0.0699,
+    "d": -0.050650518258860286,
+    "se": 0.033526280045755225,
+    "p": 0.9344041079751637,
     "ok": false,
-    "why": "total -174.2R not above 0; R/trade -0.149 under 1\u00d7 its costs (0.108R); gain -3.96 se < 1; better in 2 of 8 years (score -2.25\u2192-5.55, gain -3.96 se, 25% of years; total -43.7\u2192-174.2R)",
-    "score": -5.5539,
-    "score_base": -2.2451,
-    "z": -3.9561
+    "why": "total -86.4R not above 0; R/trade -0.070 under 1\u00d7 its costs (0.072R); gain -2.37 se < 1; better in 2 of 8 years (score -0.46\u2192-2.58, gain -2.37 se, 25% of years; total -9.5\u2192-86.4R)",
+    "score": -2.5833,
+    "score_base": -0.4616,
+    "z": -2.3706
    },
    "R1V23": {
     "changes": [
@@ -834,17 +834,17 @@
      ]
     },
     "round": 1,
-    "n": 1473,
-    "total": -108.0136,
-    "mean": -0.0733,
-    "d": 0.014814156702362968,
-    "se": 0.029987621822569654,
-    "p": 0.31070479630653247,
+    "n": 1532,
+    "total": -46.7621,
+    "mean": -0.0305,
+    "d": -0.01126372624047368,
+    "se": 0.03142703592144022,
+    "p": 0.6399812965723802,
     "ok": false,
-    "why": "total -108.0R not above 0; R/trade -0.073 under 1\u00d7 its costs (0.035R); gain -1.07 se < 1; better in 3 of 8 years (score -2.25\u2192-3.15, gain -1.07 se, 38% of years; total -43.7\u2192-108.0R)",
-    "score": -3.1472,
-    "score_base": -2.2451,
-    "z": -1.0729
+    "why": "total -46.8R not above 0; R/trade -0.031 under 1\u00d7 its costs (0.042R); gain -0.85 se < 1; better in 4 of 8 years (score -0.46\u2192-1.16, gain -0.85 se, 50% of years; total -9.5\u2192-46.8R)",
+    "score": -1.1637,
+    "score_base": -0.4616,
+    "z": -0.8485
    },
    "R1V24": {
     "changes": [
@@ -861,17 +861,17 @@
      "to": 144
     },
     "round": 1,
-    "n": 479,
-    "total": -43.8801,
-    "mean": -0.0916,
-    "d": -0.003464579264596937,
-    "se": 0.008908451425727769,
-    "p": 0.6512385824102433,
+    "n": 489,
+    "total": -10.8128,
+    "mean": -0.0221,
+    "d": -0.0028522277114780767,
+    "se": 0.007225034301542929,
+    "p": 0.6534002089343101,
     "ok": false,
-    "why": "total -43.9R not above 0; R/trade -0.092 under 1\u00d7 its costs (0.022R); gain -0.18 se < 1 (score -2.25\u2192-2.29, gain -0.18 se, 62% of years; total -43.7\u2192-43.9R)",
-    "score": -2.2894,
-    "score_base": -2.2451,
-    "z": -0.1829
+    "why": "total -10.8R not above 0; R/trade -0.022 under 1\u00d7 its costs (0.027R); gain -0.39 se < 1; better in 2 of 8 years (score -0.46\u2192-0.53, gain -0.39 se, 25% of years; total -9.5\u2192-10.8R)",
+    "score": -0.5306,
+    "score_base": -0.4616,
+    "z": -0.3909
    },
    "R1V25": {
     "changes": [
@@ -888,17 +888,17 @@
      "to": 288
     },
     "round": 1,
-    "n": 518,
-    "total": -41.6792,
-    "mean": -0.0805,
-    "d": 0.007681369099514251,
-    "se": 0.011069560918004224,
-    "p": 0.24403426449003135,
+    "n": 494,
+    "total": -12.9041,
+    "mean": -0.0261,
+    "d": -0.006861822190833613,
+    "se": 0.009237514764530072,
+    "p": 0.7710133769041649,
     "ok": false,
-    "why": "total -41.7R not above 0; R/trade -0.080 under 1\u00d7 its costs (0.023R); gain +0.46 se < 1; better in 4 of 8 years (score -2.25\u2192-2.11, gain +0.46 se, 50% of years; total -43.7\u2192-41.7R)",
-    "score": -2.1064,
-    "score_base": -2.2451,
-    "z": 0.4568
+    "why": "total -12.9R not above 0; R/trade -0.026 under 1\u00d7 its costs (0.027R); gain -0.72 se < 1; better in 2 of 8 years (score -0.46\u2192-0.62, gain -0.72 se, 25% of years; total -9.5\u2192-12.9R)",
+    "score": -0.6232,
+    "score_base": -0.4616,
+    "z": -0.7207
    },
    "R1V26": {
     "changes": [
@@ -915,17 +915,17 @@
      "to": 3
     },
     "round": 1,
-    "n": 493,
-    "total": -35.2303,
-    "mean": -0.0715,
-    "d": 0.016682090394556037,
-    "se": 0.007822744003012532,
-    "p": 0.016742914064082237,
+    "n": 497,
+    "total": -10.6733,
+    "mean": -0.0215,
+    "d": -0.002215614988103059,
+    "se": 0.008019397533315424,
+    "p": 0.6087712492802165,
     "ok": false,
-    "why": "total -35.2R not above 0; R/trade -0.071 under 1\u00d7 its costs (0.022R) (score -2.25\u2192-1.83, gain +1.95 se, 88% of years; total -43.7\u2192-35.2R)",
-    "score": -1.8306,
-    "score_base": -2.2451,
-    "z": 1.9474
+    "why": "total -10.7R not above 0; R/trade -0.021 under 1\u00d7 its costs (0.027R); gain -0.28 se < 1; better in 3 of 8 years (score -0.46\u2192-0.52, gain -0.28 se, 38% of years; total -9.5\u2192-10.7R)",
+    "score": -0.5171,
+    "score_base": -0.4616,
+    "z": -0.2843
    },
    "R1V27": {
     "changes": [
@@ -942,17 +942,17 @@
      "to": 12
     },
     "round": 1,
-    "n": 494,
-    "total": -37.5925,
-    "mean": -0.0761,
-    "d": 0.012044967023638498,
-    "se": 0.010393346310977809,
-    "p": 0.12354165327533279,
+    "n": 497,
+    "total": -10.9872,
+    "mean": -0.0221,
+    "d": -0.0028472045253263994,
+    "se": 0.009551479932056486,
+    "p": 0.6171148825341813,
     "ok": false,
-    "why": "total -37.6R not above 0; R/trade -0.076 under 1\u00d7 its costs (0.022R) (score -2.25\u2192-1.95, gain +1.08 se, 75% of years; total -43.7\u2192-37.6R)",
-    "score": -1.9452,
-    "score_base": -2.2451,
-    "z": 1.0834
+    "why": "total -11.0R not above 0; R/trade -0.022 under 1\u00d7 its costs (0.027R); gain -0.28 se < 1; better in 3 of 8 years (score -0.46\u2192-0.53, gain -0.28 se, 38% of years; total -9.5\u2192-11.0R)",
+    "score": -0.5263,
+    "score_base": -0.4616,
+    "z": -0.2805
    },
    "R1V28": {
     "changes": [
@@ -969,17 +969,17 @@
      "to": 150
     },
     "round": 1,
-    "n": 530,
-    "total": -44.9269,
-    "mean": -0.0848,
-    "d": 0.003375409312233721,
-    "se": 0.02534011101161419,
-    "p": 0.4470394081634907,
+    "n": 574,
+    "total": -29.0755,
+    "mean": -0.0507,
+    "d": -0.031394343456474266,
+    "se": 0.0238631566989489,
+    "p": 0.9055769582997327,
     "ok": false,
-    "why": "total -44.9R not above 0; R/trade -0.085 under 1\u00d7 its costs (0.023R); gain +0.02 se < 1; better in 3 of 8 years (score -2.25\u2192-2.23, gain +0.02 se, 38% of years; total -43.7\u2192-44.9R)",
-    "score": -2.2334,
-    "score_base": -2.2451,
-    "z": 0.0163
+    "why": "total -29.1R not above 0; R/trade -0.051 under 1\u00d7 its costs (0.029R); gain -1.44 se < 1; better in 1 of 8 years (score -0.46\u2192-1.32, gain -1.44 se, 12% of years; total -9.5\u2192-29.1R)",
+    "score": -1.3223,
+    "score_base": -0.4616,
+    "z": -1.4427
    },
    "R1V29": {
     "changes": [
@@ -996,28 +996,28 @@
      "to": 450
     },
     "round": 1,
-    "n": 476,
-    "total": -36.1018,
-    "mean": -0.0758,
-    "d": 0.012299027514231509,
-    "se": 0.020264916025622415,
-    "p": 0.2720880181649361,
+    "n": 465,
+    "total": 1.5965,
+    "mean": 0.0034,
+    "d": 0.022693171061528062,
+    "se": 0.022258232249357156,
+    "p": 0.15421776966672351,
     "ok": false,
-    "why": "total -36.1R not above 0; R/trade -0.076 under 1\u00d7 its costs (0.022R); better in 4 of 8 years (score -2.25\u2192-1.74, gain +1.02 se, 50% of years; total -43.7\u2192-36.1R)",
-    "score": -1.7403,
-    "score_base": -2.2451,
-    "z": 1.0168
+    "why": "R/trade +0.003 under 1\u00d7 its costs (0.028R) (score -0.46\u2192+0.08, gain +1.03 se, 75% of years; total -9.5\u2192+1.6R)",
+    "score": 0.0802,
+    "score_base": -0.4616,
+    "z": 1.0275
    },
    "R2F": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      }
@@ -1029,13 +1029,13 @@
    "R2V1": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1056,13 +1056,13 @@
    "R2V2": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1083,13 +1083,13 @@
    "R2V3": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1110,13 +1110,13 @@
    "R2V4": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1137,13 +1137,13 @@
    "R2V5": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1164,13 +1164,13 @@
    "R2V6": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1191,13 +1191,13 @@
    "R2V7": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1218,13 +1218,13 @@
    "R2V8": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1245,13 +1245,13 @@
    "R2V9": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1272,13 +1272,13 @@
    "R2V10": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1300,7 +1300,7 @@
     "changes": [],
     "role": "variant",
     "step": {
-     "path": "evolution.optional_filters.inv_trend_h4_max",
+     "path": "evolution.optional_filters.inv_body_max",
      "from": "on",
      "to": "off"
     },
@@ -1309,37 +1309,37 @@
    "R2V12": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
      {
-      "path": "evolution.optional_filters.inv_vol_min",
+      "path": "evolution.optional_filters.inv_trend_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "vol",
-       "op": ">=",
-       "cut": 0.905,
+       "feature": "trend",
+       "op": "<=",
+       "cut": -0.203,
        "side": null
       }
      }
     ],
     "role": "variant",
     "step": {
-     "path": "evolution.optional_filters.inv_vol_min",
+     "path": "evolution.optional_filters.inv_trend_max",
      "from": "off",
      "to": "on",
      "invented": {
-      "feature": "vol",
-      "op": ">=",
-      "cut": 0.905,
+      "feature": "trend",
+      "op": "<=",
+      "cut": -0.203,
       "side": null
      }
     },
@@ -1348,13 +1348,13 @@
    "R2V13": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1365,7 +1365,7 @@
       "invented": {
        "feature": "range20",
        "op": "<=",
-       "cut": 0.252,
+       "cut": 0.471,
        "side": null
       }
      }
@@ -1378,7 +1378,7 @@
      "invented": {
       "feature": "range20",
       "op": "<=",
-      "cut": 0.252,
+      "cut": 0.471,
       "side": null
      }
     },
@@ -1387,37 +1387,37 @@
    "R2V14": {
     "changes": [
      {
+      "path": "evolution.optional_filters.inv_body_max",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "body",
+       "op": "<=",
+       "cut": -0.643,
+       "side": null
+      }
+     },
+     {
       "path": "evolution.optional_filters.inv_trend_h4_max",
       "from": "off",
       "to": "on",
       "invented": {
        "feature": "trend_h4",
        "op": "<=",
-       "cut": -0.662,
-       "side": null
-      }
-     },
-     {
-      "path": "evolution.optional_filters.inv_range100_min",
-      "from": "off",
-      "to": "on",
-      "invented": {
-       "feature": "range100",
-       "op": ">=",
-       "cut": 0.261,
+       "cut": 0.765,
        "side": null
       }
      }
     ],
     "role": "variant",
     "step": {
-     "path": "evolution.optional_filters.inv_range100_min",
+     "path": "evolution.optional_filters.inv_trend_h4_max",
      "from": "off",
      "to": "on",
      "invented": {
-      "feature": "range100",
-      "op": ">=",
-      "cut": 0.261,
+      "feature": "trend_h4",
+      "op": "<=",
+      "cut": 0.765,
       "side": null
      }
     },
@@ -1426,13 +1426,13 @@
    "R2V15": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1465,13 +1465,13 @@
    "R2V16": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1516,13 +1516,13 @@
    "R2V17": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1557,13 +1557,13 @@
    "R2V18": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1600,13 +1600,13 @@
    "R2V19": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1641,13 +1641,13 @@
    "R2V20": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1682,13 +1682,13 @@
    "R2V21": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1729,13 +1729,13 @@
    "R2V22": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1768,13 +1768,13 @@
    "R2V23": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1809,13 +1809,13 @@
    "R2V24": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1846,13 +1846,13 @@
    "R2V25": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1873,13 +1873,13 @@
    "R2V26": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1900,13 +1900,13 @@
    "R2V27": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1927,13 +1927,13 @@
    "R2V28": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1954,13 +1954,13 @@
    "R2V29": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -1981,13 +1981,13 @@
    "R2V30": {
     "changes": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      },
@@ -2007,6 +2007,36 @@
    }
   },
   "todo": [
+   [
+    "R2V1",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R2V2",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R2V3",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R2V4",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R2V5",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
    [
     "R2V6",
     "XAUUSD",
@@ -2249,82 +2279,77 @@
    ]
   ],
   "results": {
-   "P|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1F|XAUUSD|H4|train": "ab3222a2ccb8a4aa",
-   "R1V14|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V15|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V16|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V17|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V18|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V19|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V20|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V21|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V22|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V23|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R1V1|XAUUSD|H4|train": "b48814fef99280f6",
-   "R1V2|XAUUSD|H4|train": "802405df5281b6c5",
-   "R1V3|XAUUSD|H4|train": "c45d0a7e7aaf5dd4",
-   "R1V4|XAUUSD|H4|train": "30b4e39c3ff621e3",
-   "R1V5|XAUUSD|H4|train": "dab4c66115dcc1b9",
-   "R1V7|XAUUSD|H4|train": "498d5c761400a39c",
-   "R1V8|XAUUSD|H4|train": "8fcf602e402319fe",
-   "R1V6|XAUUSD|H4|train": "18c603533a704dc4",
-   "R1V9|XAUUSD|H4|train": "a81dc9629449c90c",
-   "R1V10|XAUUSD|H4|train": "4e5dbbcf671e632a",
-   "R1V11|XAUUSD|H4|train": "deab7f3a03491927",
-   "R1V12|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R1V13|XAUUSD|H4|train": "fe68416d15c46f18",
-   "R1V14|XAGUSD|H4|train": "a02c04184ffd0664",
-   "R1V15|EURUSD|H4|train": "68bc400c15873ba5",
-   "R1V16|EURUSD|H4|train": "68bc400c15873ba5",
-   "R1V15|GBPUSD|H4|train": "3a26a9c3878345bb",
-   "R1V15|USDJPY|H4|train": "c21f29240998a9a7",
-   "R1V17|USDJPY|H4|train": "c21f29240998a9a7",
-   "R1V15|AUDUSD|H4|train": "8434b0e5deb0344f",
-   "R1V15|USDCAD|H4|train": "392cbe015ab2c510",
-   "R1V15|USDCHF|H4|train": "5619006e8ab6c961",
-   "R1V15|NZDUSD|H4|train": "889f7e2b4a6c71ab",
-   "R1V16|EURJPY|H4|train": "5816beb6433c016c",
-   "R1V17|EURJPY|H4|train": "5816beb6433c016c",
-   "R1V17|GBPJPY|H4|train": "87d56d098a434194",
-   "R1V18|NAS100|H4|train": "2945207f12b9e98c",
-   "R1V18|US500|H4|train": "62b81b658eaae8c1",
-   "R1V19|GER40|H4|train": "2d6a54e347a89ae7",
-   "R1V20|BTCUSD|H4|train": "bc46ea4afaede55c",
-   "R1V19|UK100|H4|train": "bf8dfae673514693",
-   "R1V20|ETHUSD|H4|train": "020e4b71f242ed41",
-   "R1V20|SOLUSD|H4|train": "a333149ff1265193",
-   "R1V20|XMRUSD|H4|train": "889c214ffb9f4713",
-   "R1V20|XRPUSD|H4|train": "e7a71a8d41aceafe",
-   "R1V22|XTIUSD|H4|train": "cf7ecfd4bbf309e7",
-   "R1V22|XNGUSD|H4|train": "d4ae4e4001feced8",
-   "R1V21|JP225|H4|train": "d9ac549eebab384a",
-   "R1V23|XAUUSD|H1|train": "a37affacc783da8c",
-   "R1V24|XAUUSD|H4|train": "14e4602a2a5a9d1b",
-   "R1V25|XAUUSD|H4|train": "90e36e6f1bad2337",
-   "R1V26|XAUUSD|H4|train": "b82342cac2918960",
-   "R1V27|XAUUSD|H4|train": "6436c047b50fb6ce",
-   "R1V28|XAUUSD|H4|train": "0f72e32244108073",
-   "R1V29|XAUUSD|H4|train": "cb257d076d31d888",
-   "R2F|XAUUSD|H4|train": "51456e4ca678b99a",
-   "R2V11|XAUUSD|H4|train": "ac5673f49cc51a26",
-   "R2V15|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V16|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V17|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V18|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V19|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V20|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V21|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V22|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V23|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V24|XAUUSD|H4|train": "8f455625e0d0e742",
-   "R2V4|XAUUSD|H4|train": "86cb1bdd8ed5186c",
-   "R2V2|XAUUSD|H4|train": "3b52ed6eeea3994d",
-   "R2V3|XAUUSD|H4|train": "3f6a90c76986e7ac",
-   "R2V1|XAUUSD|H4|train": "4732eff8ce7bc741",
-   "R2V5|XAUUSD|H4|train": "81d0b73dc576aec4"
+   "P|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1F|XAUUSD|H4|train": "8500920f23abcd91",
+   "R1V14|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V15|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V16|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V17|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V18|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V19|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V20|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V21|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V22|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V23|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R1V2|XAUUSD|H4|train": "822a6b8f5e3356d5",
+   "R1V1|XAUUSD|H4|train": "802b287926d24523",
+   "R1V3|XAUUSD|H4|train": "aad046918f1a0ce0",
+   "R1V4|XAUUSD|H4|train": "bed79b800a6b7fcc",
+   "R1V5|XAUUSD|H4|train": "bba326e654b5cdc7",
+   "R1V6|XAUUSD|H4|train": "dda270993cd3c3d4",
+   "R1V7|XAUUSD|H4|train": "1ad6cdf6d0dde60d",
+   "R1V8|XAUUSD|H4|train": "5d514b7ccca0ecd2",
+   "R1V9|XAUUSD|H4|train": "01455ca8bf757f95",
+   "R1V10|XAUUSD|H4|train": "7debdd9ac3821b00",
+   "R1V11|XAUUSD|H4|train": "a00f05a81f30a58d",
+   "R1V12|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R1V13|XAUUSD|H4|train": "b0af64d0f3c1a8bb",
+   "R1V14|XAGUSD|H4|train": "6db4fc25c97c64d8",
+   "R1V15|EURUSD|H4|train": "ecb8c899847e7ac9",
+   "R1V16|EURUSD|H4|train": "ecb8c899847e7ac9",
+   "R1V15|GBPUSD|H4|train": "2111c66765063919",
+   "R1V15|USDJPY|H4|train": "39e27f56504fa121",
+   "R1V17|USDJPY|H4|train": "39e27f56504fa121",
+   "R1V15|AUDUSD|H4|train": "2326609dc0a082d8",
+   "R1V15|USDCHF|H4|train": "adf3ab6502e08479",
+   "R1V15|USDCAD|H4|train": "83ef8f060763777e",
+   "R1V15|NZDUSD|H4|train": "3067c54c52ceeee7",
+   "R1V16|EURJPY|H4|train": "00b625a387ff8925",
+   "R1V17|EURJPY|H4|train": "00b625a387ff8925",
+   "R1V17|GBPJPY|H4|train": "14e8f7a5ea42cffb",
+   "R1V18|NAS100|H4|train": "f432942d3bee3fec",
+   "R1V18|US500|H4|train": "f19a87986d377bbd",
+   "R1V19|GER40|H4|train": "338f909a717fc077",
+   "R1V19|UK100|H4|train": "7c9062bc7bb6973c",
+   "R1V20|BTCUSD|H4|train": "9298a1549a748617",
+   "R1V20|ETHUSD|H4|train": "f14492d6194e4a5b",
+   "R1V20|XRPUSD|H4|train": "187651b384e26e10",
+   "R1V20|SOLUSD|H4|train": "4a207f0c0b4ec13a",
+   "R1V20|XMRUSD|H4|train": "aa2fbba6537c0c17",
+   "R1V22|XNGUSD|H4|train": "a6c0f369488ab0f2",
+   "R1V22|XTIUSD|H4|train": "14bf7bd5af83a18f",
+   "R1V21|JP225|H4|train": "cba2577e76d8406b",
+   "R1V23|XAUUSD|H1|train": "d577c5e331dac5d9",
+   "R1V24|XAUUSD|H4|train": "98cf0bdf21e115f2",
+   "R1V25|XAUUSD|H4|train": "f14d3e7f4eaeca1f",
+   "R1V26|XAUUSD|H4|train": "b27e8351c4cf1f7e",
+   "R1V27|XAUUSD|H4|train": "f5f5936edb59d2d1",
+   "R1V28|XAUUSD|H4|train": "c8a2414a10a44a0b",
+   "R1V29|XAUUSD|H4|train": "f84626cbc550a680",
+   "R2F|XAUUSD|H4|train": "ba24efb008955852",
+   "R2V11|XAUUSD|H4|train": "c77c1a5fe8f01a48",
+   "R2V15|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V16|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V17|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V18|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V19|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V20|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V21|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V22|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V23|XAUUSD|H4|train": "48299401c04c0fc1",
+   "R2V24|XAUUSD|H4|train": "48299401c04c0fc1"
   },
-  "units": 74,
+  "units": 69,
   "best": "R1V12",
   "k": 1,
   "round": 2,
@@ -2336,26 +2361,26 @@
     "half": false,
     "from": "P",
     "before": {
-     "n": 496,
-     "total": -43.719,
-     "mean": -0.0881,
-     "score": -2.2451
+     "n": 493,
+     "total": -9.4951,
+     "mean": -0.0193,
+     "score": -0.4616
     },
     "hints": {
-     "n": 496,
-     "measured": 496,
-     "losers_1r": 0.036,
-     "winners_mfe": 1.566,
+     "n": 493,
+     "measured": 493,
+     "losers_1r": 0.038,
+     "winners_mfe": 1.686,
      "tp_share": 0.0,
-     "stops_back_1r": 0.228
+     "stops_back_1r": 0.24
     },
     "invented": {
-     "measured": 496,
-     "cuts": 64,
+     "measured": 493,
+     "cuts": 56,
      "tried": [
-      "range20 <= 0.169",
-      "trend_h4 <= -0.662",
-      "trend_d1 >= 3.867"
+      "hour <= 2",
+      "body <= -0.643",
+      "trend_h4 <= 0.233"
      ]
     },
     "tried": 29,
@@ -2364,23 +2389,23 @@
     "vid": "R1V12",
     "steps": [
      {
-      "path": "evolution.optional_filters.inv_trend_h4_max",
+      "path": "evolution.optional_filters.inv_body_max",
       "from": "off",
       "to": "on",
       "invented": {
-       "feature": "trend_h4",
+       "feature": "body",
        "op": "<=",
-       "cut": -0.662,
+       "cut": -0.643,
        "side": null
       }
      }
     ],
-    "change": "+inv_trend_h4_max [invented: trend_h4 <= -0.662]",
+    "change": "+inv_body_max [invented: body <= -0.643]",
     "after": {
-     "n": 151,
-     "total": 5.6869,
-     "mean": 0.0377,
-     "score": 0.442
+     "n": 313,
+     "total": 17.6766,
+     "mean": 0.0565,
+     "score": 1.0454
     },
     "file": null
    },
@@ -2390,26 +2415,26 @@
     "half": false,
     "from": "R1V12",
     "before": {
-     "n": 151,
-     "total": 5.6869,
-     "mean": 0.0377,
-     "score": 0.442
+     "n": 313,
+     "total": 17.6766,
+     "mean": 0.0565,
+     "score": 1.0454
     },
     "hints": {
-     "n": 151,
-     "measured": 151,
-     "losers_1r": 0.032,
-     "winners_mfe": 1.636,
+     "n": 313,
+     "measured": 313,
+     "losers_1r": 0.037,
+     "winners_mfe": 1.819,
      "tp_share": 0.0,
-     "stops_back_1r": 0.208
+     "stops_back_1r": 0.256
     },
     "invented": {
-     "measured": 151,
-     "cuts": 13,
+     "measured": 313,
+     "cuts": 45,
      "tried": [
-      "vol >= 0.905",
-      "range20 <= 0.252",
-      "range100 >= 0.261"
+      "trend <= -0.203",
+      "range20 <= 0.471",
+      "trend_h4 <= 0.765"
      ]
     },
     "tried": 30
@@ -2419,15 +2444,15 @@
    "R1V12"
   ],
   "noise": {
-   "seed": 2,
+   "seed": 6,
    "block_days": 20,
    "until": "2023-04-01T00:00:00+00:00"
   },
   "base_train": {
-   "n": 496,
-   "total": -43.719,
-   "mean": -0.0881,
-   "score": -2.2451
+   "n": 493,
+   "total": -9.4951,
+   "mean": -0.0193,
+   "score": -0.4616
   }
  },
  "done": {
@@ -3985,7 +4010,7 @@
   ],
   "started_at": "2026-10-23T00:27:51+00:00",
   "t0": 1792715276.8204901,
-  "cpu_s": 866.9483540058136,
+  "cpu_s": 3007.044859647751,
   "costs_v": 3,
   "climb": 4,
   "qualified": "10Y +32.0R on 835",
@@ -7080,7 +7105,7 @@
    "P|XAUUSD|H4|check": "e94cb7f70e915f9c",
    "R1K1|XAUUSD|H4|check": "7ac44e18e72ef15d"
   },
-  "units": 188,
+  "units": 559,
   "best": "R1K1",
   "k": 1,
   "round": 3,
@@ -7246,10 +7271,62 @@
      },
      "backtests": 65,
      "why": "no step better on train, at full and half steps"
+    },
+    {
+     "seed": 2,
+     "gain": 3.22958,
+     "evolutions": 2,
+     "base": {
+      "n": 496,
+      "total": -43.719,
+      "mean": -0.0881,
+      "score": -2.2451
+     },
+     "backtests": 176,
+     "why": "no step better on train, at full and half steps"
+    },
+    {
+     "seed": 3,
+     "gain": 0.0,
+     "evolutions": 0,
+     "base": {
+      "n": 470,
+      "total": -44.8512,
+      "mean": -0.0954,
+      "score": -2.3074
+     },
+     "backtests": 65,
+     "why": "no step better on train, at full and half steps"
+    },
+    {
+     "seed": 4,
+     "gain": 0.0,
+     "evolutions": 0,
+     "base": {
+      "n": 486,
+      "total": -17.4823,
+      "mean": -0.036,
+      "score": -0.8538
+     },
+     "backtests": 65,
+     "why": "no step better on train, at full and half steps"
+    },
+    {
+     "seed": 5,
+     "gain": 0.0,
+     "evolutions": 0,
+     "base": {
+      "n": 439,
+      "total": -41.6478,
+      "mean": -0.0949,
+      "score": -2.4747
+     },
+     "backtests": 65,
+     "why": "no step better on train, at full and half steps"
     }
    ],
-   "k": 0,
-   "p": 0.0099
+   "k": 1,
+   "p": 0.0198
   }
  }
 }
