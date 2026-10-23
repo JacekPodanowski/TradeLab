@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-0043` since 2026-10-23T00:19:30Z
+**Agent:** running `explore-20261018-0144` since 2026-10-23T01:19:32Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-23 | `xagusd_weekend_gap_fill` |  | archived: rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257 |
+| 2026-10-23 | `fx_weekend_gap_fill_settled` |  | archived: rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061 |
 | 2026-10-23 | `strategies/xauusd_forecast_to_fill/v1.tsf.yaml` | explore-20261017-2341#1 | testing |
 | 2026-10-23 | `london_open_liquidity_sweep` |  | archived: rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854 |
 | 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
@@ -44,5 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `swing_bos_continuation` | explore-20261013-2110#1 | archived: 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1 |
 | 2026-10-21 | `sr_touch_breakout_h4` | explore-20261013-1909#1 | archived: 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0 |
 | 2026-10-21 | `strategies/stoch_oversold_gold_h4/v1.tsf.yaml` | explore-20261013-1708#3 | testing |
-| 2026-10-21 | `xauusd_vwap_ema_pullback` | explore-20261013-1506#2 | archived: 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on |
-| 2026-10-21 | `strategies/band_ibs_daily_reversion/v1.tsf.yaml` | explore-20261013-1506#1 | testing |
