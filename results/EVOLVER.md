@@ -1,9 +1,10 @@
-# EVOLVER · 2026-10-22
+# EVOLVER · 2026-10-23
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **noise test:** C-0324 xauusd_forecast_to_fill@v1: path 2 of 100, 0 of 1 at least as good as its gain +2.489R a trade
+- **climbing:** C-0324/N002 xauusd_forecast_to_fill@v1, stage variants, e1, round 2, since 2026-10-23T00:40, 69 backtests (0 from backfill cells), 45 queued
 
 ## Last search per family
 
@@ -136,7 +137,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
 - 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T11:38 REFUSED apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: no evolution holds on check: at least the base's score there, on a total above 0
@@ -166,3 +166,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
 - 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
+- 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
