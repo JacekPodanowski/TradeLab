@@ -466,3 +466,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-22 · **nas100_stress_day_peak_fade_wide** · rejected; 1,153 events; excess +0.10 R; as a trade -0.34R after costs on 928
 - 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
 - 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
+- 2026-10-23 · **london_open_liquidity_sweep** · rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854

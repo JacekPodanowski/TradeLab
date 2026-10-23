@@ -1,0 +1,137 @@
+# Harvested from explore-20261017-2341#1 by the free research agents (2026-10-23); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_forecast_to_fill
+  version: 1
+  name: Forecast-to-Fill gold trend-momentum regime (H4 sampling of a daily signal)
+  author: webharvester
+  created: '2026-10-23'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long-only gold trend/momentum regime from Singha, Aguilera-Toste and Lahiri (arXiv
+    2511.08571): smooth price, take the z-score of the smoothed slope, clip it to [-3, 3], map to a 0-1 trend score, blend
+    60% trend score with 40% (50-day momentum > 0), and enter when p_bull >= 0.52 and the slope is positive. Exit on a 2-ATR
+    hard stop, a 1.5-ATR trailing stop, a 30-trading-day timeout, or when p_bull < 0.50. The source is daily; this draft samples
+    the same rules on H4 (6 bars = 1 day) because D1 is context only in our engine. The paper''s volatility targeting and
+    fractional-Kelly sizing are not reproduced; size is default.
+
+    '
+  tags:
+  - gold
+  - trend
+  - momentum
+  - regime
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-2341#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  ema_len: 192
+  slope_lag: 6
+  z_len: 600
+  mom_len: 300
+  pbull: 0.52
+  sl_atr: 2.0
+  trail_atr: 1.5
+  timeout_bars: 180
+indicators:
+  ema_trend:
+    fn: ema
+    length: $ema_len
+  mom:
+    fn: roc
+    length: $mom_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: (0.6 * ((min(max(zscore(ema_trend - ema_trend[$slope_lag], $z_len), -3), 3) + 3) / 6) + 0.4 * (mom > 0)) >= $pbull
+      and ema_trend > ema_trend[$slope_lag]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+  exit_when:
+    long: (0.6 * ((min(max(zscore(ema_trend - ema_trend[$slope_lag], $z_len), -3), 3) + 3) / 6) + 0.4 * (mom > 0)) < 0.50
+  time_exit_bars: $timeout_bars
+evolution:
+  tune:
+    ema_len:
+      role: entry
+      choices:
+      - 96
+      - 144
+      - 192
+      - 288
+    slope_lag:
+      role: entry
+      choices:
+      - 3
+      - 6
+      - 12
+    z_len:
+      role: filter
+      min: 300
+      max: 900
+      step: 150
+    mom_len:
+      role: entry
+      choices:
+      - 150
+      - 300
+      - 450
+    pbull:
+      role: filter
+      min: 0.5
+      max: 0.6
+      step: 0.02
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    timeout_bars:
+      role: exit
+      choices:
+      - 90
+      - 180
+      - 270
+  constraints:
+  - trail_atr <= sl_atr
+risk:
+  size: default

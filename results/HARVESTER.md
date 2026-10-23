@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-2240` since 2026-10-22T23:33:48Z
+**Agent:** running `explore-20261018-0043` since 2026-10-23T00:19:30Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-23 | `strategies/xauusd_forecast_to_fill/v1.tsf.yaml` | explore-20261017-2341#1 | testing |
+| 2026-10-23 | `london_open_liquidity_sweep` |  | archived: rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854 |
+| 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
 | 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
 | 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | testing |
 | 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | testing |
@@ -43,6 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `strategies/stoch_oversold_gold_h4/v1.tsf.yaml` | explore-20261013-1708#3 | testing |
 | 2026-10-21 | `xauusd_vwap_ema_pullback` | explore-20261013-1506#2 | archived: 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on |
 | 2026-10-21 | `strategies/band_ibs_daily_reversion/v1.tsf.yaml` | explore-20261013-1506#1 | testing |
-| 2026-10-21 | `second_candle_trend_us` | explore-20261013-1306#1 | archived: 3Y -0.039R/tr on 1393 (not above +0.02: no edge now), 10Y -497.0R (-0.11R/tr) on |
-| 2026-10-21 | `strategies/crypto_xsec_momentum_2w2w/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#2 | testing |
-| 2026-10-21 | `strategies/crypto_xsec_momentum_top_30d_7d/v1.tsf.yaml` | crypto-cross-sectional-momentum-holding-period-after-costs#1 | testing |

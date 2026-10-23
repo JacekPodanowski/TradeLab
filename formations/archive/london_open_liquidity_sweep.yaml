@@ -1,0 +1,68 @@
+# Harvested from explore-20261017-2240#2 by the free research agents (2026-10-23); imported untested (T-64).
+formation: '1'
+id: london_open_liquidity_sweep
+name: London Open Liquidity Sweep & Reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: ICT/SMC community - London Killzone sweep
+  link: https://goldbtc.ai/blog/scalping-strategies-gold-xauusd
+  summary: 'London Killzone (07:00-09:30 UTC) sweeps Asian range high/low to grab liquidity, then reverses back inside range
+    targeting opposite side.
+
+    '
+  harvest: explore-20261017-2240#2
+description: 'Price sweeps the Asian session range high or low during London Killzone with a wick that closes back inside
+  the range, indicating a false break/liquidity grab before reversal.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 07:00
+    - 09:30
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  asian_range:
+    fn: session_range
+    start: 00:00
+    end: 06:00
+detect:
+  long: low < asian_range.low and close > asian_range.low and close < asian_range.high
+  short: high > asian_range.high and close < asian_range.high and close > asian_range.low
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.5
+status: rejected
+results:
+  tested: '2026-10-23'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 3661
+  excess_r: -0.055
+  ci: [-0.094, -0.016]
+  p: 0.0199
+  q: 0.1762
+  hit: 0.376
+  baseline_hit: 0.399
+  backtest:
+    trades: 5854
+    e_r: -0.319
+    ci: [-0.349, -0.288]
+    pf: 0.57
+    total_r: -1865.9
+    cost_atr: 0.31
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.02 < 0.1; as a trade -0.32R after costs on 5854'
+  report: results/formations/london_open_liquidity_sweep.md
