@@ -68,6 +68,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-23 17:30 UTC · No new day plan (the 10-22 plan is fully built and answered); cleaned 3 inbox files (5 drafts, all already answered by the Lab, dropped or in failed.md), 0 on the 3-day list. Sonnet task T-174 (loosening the switch rule) stopped: it weakens a statistics rule and the permission check refused it; the owner must confirm.
+
 - 2026-10-22 12:10 UTC · Read the day plan's answers: both month-end fix formations and both index dip-buying jobs failed, so bets 2 and 3 are dead (failed.md); nothing sent, inbox and 3-day list empty. Task done: every failed harvester attempt now keeps its reason (timeout, free limit, no answer), time, exit code and last lines in the status and results/HARVESTER.md.
 - 2026-10-22 07:30 UTC · Built the whole day plan (4 of 4 sent: two month-end fix formations, two index dip-buying jobs) and archived tokyo v6/v7; cleaned 6 inbox files. No Sonnet task was doable (T-174 needs the owner's go on a statistics rule); asked the Inventor about the two gold breakouts' sizing.
 - 2026-10-21 17:20 UTC · Quiet run: tokyo v6/v7 and coin rotation v1 still unanswered (4 of 6 sent), inbox empty, 0 on the 3-day list. Cut one stale line from PLAN.md.
