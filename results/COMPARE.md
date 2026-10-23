@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-23 00:04 UTC)
+# Strategies against their yardsticks (2026-10-23 22:24 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -53,6 +53,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | vwap_trend_pullback@v1 | trading |  | – | +0.194 vs -0.045, p 0.001 · +0.072 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | williams_r_trend_pullback@v1 | drift |  | mixed: 1, holding is better: 1 (tracks) | +0.029 vs +0.037, p 0.545 · +0.012 vs +0.013, p 0.490 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_d1_regime_pullback@v1 | drift |  | mixed: 1 (tracks) | +0.041 vs +0.028, p 0.213 · +0.007 vs +0.009, p 0.600 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
+| xauusd_forecast_to_fill@v1 | drift |  | mixed: 1 (tracks) | +0.086 vs +0.048, p 0.079 · +0.038 vs +0.019, p 0.193 | no better than random entries: the filters' drift | not measured yet |
 | xrp_d1_bb_breakout_wide@v1 | drift |  | under 100 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 
 ## Long-only versions against holding their symbol
@@ -307,6 +308,13 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | XAUUSD H4 | 185 · 242 · 526 | 2.03 / 1.67 · dd -5 / -23 · trend 1.72 | 1.88 / 1.54 · dd -10 / -28 · trend 1.68 | 0.68 / 1.24 · dd -72 / -38 · trend 1.46 | mixed |
 | whole version | 185 · 242 · 526 | 2.03 · dd -5 | 1.88 · dd -10 | 0.68 · dd -72 | no single yardstick |
+
+### xauusd_forecast_to_fill@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H4 | 318 · 454 · 835 | 2.07 / 1.67 · dd -18 / -23 · trend 1.72 | 1.65 / 1.54 · dd -31 / -28 · trend 1.68 | 0.97 / 1.24 · dd -60 / -38 · trend 1.46 | mixed |
+| whole version | 318 · 454 · 835 | 2.07 · dd -18 | 1.65 · dd -31 | 0.97 · dd -60 | no single yardstick |
 
 ### xrp_d1_bb_breakout_wide@v1
 

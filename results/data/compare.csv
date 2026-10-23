@@ -623,6 +623,12 @@ xauusd_d1_regime_pullback@v1,drift,False,XAUUSD,H4,10Y,2016-04-01,526,0.6816,-72
 xauusd_d1_regime_pullback@v1,drift,False,ALL,ALL,3Y,2023-04-01,185,2.034,-4.7,,,,,,
 xauusd_d1_regime_pullback@v1,drift,False,ALL,ALL,5Y,2021-04-01,242,1.8818,-9.6,,,,,,
 xauusd_d1_regime_pullback@v1,drift,False,ALL,ALL,10Y,2016-04-01,526,0.6816,-72.3,,,,,,
+xauusd_forecast_to_fill@v1,drift,False,XAUUSD,H4,3Y,2023-04-01,318,2.0672,-17.7,1.667,-23.0,mom12v,1.72,0.4,
+xauusd_forecast_to_fill@v1,drift,False,XAUUSD,H4,5Y,2021-04-01,454,1.6465,-30.8,1.543,-28.5,mom12v,1.684,0.104,
+xauusd_forecast_to_fill@v1,drift,False,XAUUSD,H4,10Y,2016-04-01,835,0.9695,-60.0,1.239,-38.1,mom12v,1.459,-0.27,
+xauusd_forecast_to_fill@v1,drift,False,ALL,ALL,3Y,2023-04-01,318,2.0672,-17.7,,,,,,
+xauusd_forecast_to_fill@v1,drift,False,ALL,ALL,5Y,2021-04-01,454,1.6465,-30.8,,,,,,
+xauusd_forecast_to_fill@v1,drift,False,ALL,ALL,10Y,2016-04-01,835,0.9695,-60.0,,,,,,
 xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,3Y,2023-04-01,29,0.3665,-15.2,0.124,-36.0,mom12v,0.668,0.242,n<100
 xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,5Y,2021-04-01,41,0.779,-17.1,-0.648,-38.4,mom12v,0.414,1.427,n<100
 xrp_d1_bb_breakout_wide@v1,drift,False,BTCUSD,H4,10Y,2016-04-01,68,1.3181,-23.0,,,,,,n<100; history from 2017-06-19
