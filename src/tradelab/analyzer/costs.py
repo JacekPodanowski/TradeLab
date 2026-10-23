@@ -2,8 +2,11 @@
 beside config/costs.yaml.
 
 From the journal, every fill the Trader made, one sample each:
-- entry slippage (opens): a market order against the quote it took (`slippage`), a stop or limit entry against its
-  order price (`order_type`); + = worse for us
+- entry slippage (opens): a market order against the bar close's quote, the price the backtest fills at (A-25: its
+  `slippage` against the fresh quote it took + the `drift` from the bar close's quote to that one, which the order
+  row records; older rows, before the fresh quote, measured against the bar close's quote already), a stop or limit
+  entry against its order price (`order_type`); + = worse for us
+- the drift alone (kind `drift`): what the Trader's delay cost a market entry, shown beside it, never a proposal
 - exit slippage (trades): a stop exit (SL, BE, TRAIL) against the stop it left on, a take-profit against its
   target; offline closes are left out (a gap while the Trader was away is not a fill)
 - the spread (opens): the quote's ask - bid at the signal bar's close, the moment the Trader acted
@@ -60,9 +63,20 @@ def _sign(side) -> int:
     return SIGN.get(str(side or "").lower(), 0)
 
 
-def samples(opens: list[dict], trades: list[dict]) -> list[dict]:
-    """One {kind, symbol, type, t, value} per measured fill (price units); slippage + = worse for us."""
-    out, seen = [], set()
+def drift_by_position(orders: list[dict]) -> dict[str, float]:
+    """{position_id: drift} from the order rows that recorded it (execution/trading.py, a market order)."""
+    out = {}
+    for o in orders:
+        d, pid = _f(o.get("drift")), o.get("position_id")
+        if d is not None and pid:
+            out[str(pid)] = d
+    return out
+
+
+def samples(opens: list[dict], trades: list[dict], drift: dict[str, float] | None = None) -> list[dict]:
+    """One {kind, symbol, type, t, value} per measured fill (price units); slippage + = worse for us. `drift`
+    ({position_id: drift}, drift_by_position) adds each market entry's delay to its slippage."""
+    out, seen, drift = [], set(), drift or {}
     for o in opens:
         pid = str(o.get("position_id"))
         if pid in seen:
@@ -75,8 +89,12 @@ def samples(opens: list[dict], trades: list[dict]) -> list[dict]:
         t_fill = t_fill.timestamp() if t_fill else t_quote
         typ = str(o.get("order_type") or "market")
         slip = _f(o.get("slippage"))
+        d = (_f(o.get("drift")) if o.get("drift") is not None else drift.get(pid)) if typ == "market" else None
         if sym and slip is not None and t_fill is not None and typ in TYPES:
-            out.append({"kind": "slippage", "symbol": sym, "type": typ, "t": t_fill, "value": slip})
+            out.append({"kind": "slippage", "symbol": sym, "type": typ, "t": t_fill,
+                        "value": slip + d if d is not None else slip})
+        if sym and d is not None and t_fill is not None:
+            out.append({"kind": "drift", "symbol": sym, "type": typ, "t": t_fill, "value": d})
         spread = _f(o.get("spread"))
         t_sp = t_quote if t_quote is not None else t_fill
         if sym and spread is not None and spread >= 0 and t_sp is not None:
@@ -148,21 +166,22 @@ def _suggest(r: dict, c) -> tuple[str, float] | None:
     return "slippage", max(med, 0.0)
 
 
-def measure(opens: list[dict], trades: list[dict], root) -> list[dict]:
-    """The table: per symbol x type, one `hour: all` row (with its `suggest`) and one row per local hour. A spread
+def measure(opens: list[dict], trades: list[dict], root, orders: list[dict] = ()) -> list[dict]:
+    """The table: per kind x symbol x type, one `hour: all` row (with its `suggest`; never for the drift) and one row
+    per local hour; `orders` the order rows carrying a market entry's `drift` (A-25). A spread
     row also carries `x_model` as the median of measured / model at each fill's own hour, with its interval
     (`x_lo`, `x_hi`): the factor the good-hours `spread` would take."""
     model, groups = Model(root), {}
-    for s in samples(opens, trades):
+    for s in samples(opens, trades, drift_by_position(orders)):
         if not s["symbol"]:
             continue
         s["model"], s["hour"] = model.value(s), model.hour(s["symbol"], s["t"])
         groups.setdefault((s["kind"], s["symbol"], s["type"]), []).append(s)
     order = {t: i for i, t in enumerate(("spread",) + TYPES)}
     out = []
-    for (kind, sym, typ), ss in sorted(groups.items(), key=lambda kv: (kv[0][1], order[kv[0][2]])):
+    for (kind, sym, typ), ss in sorted(groups.items(), key=lambda kv: (kv[0][1], order[kv[0][2]], kv[0][0] == "drift")):
         r = _group(kind, sym, typ, "all", ss)
-        r["suggest"] = _suggest(r, model.costs.get(sym))
+        r["suggest"] = _suggest(r, model.costs.get(sym)) if kind != "drift" else None
         out.append(r)
         by_hour: dict[int, list] = {}
         for s in ss:
@@ -210,6 +229,7 @@ def report(rows: list[dict], now: datetime) -> str:
     alls = [r for r in rows if r["hour"] == "all"]
     slip = [r for r in alls if r["kind"] == "slippage"]
     spread = [r for r in alls if r["kind"] == "spread"]
+    drift = [r for r in alls if r["kind"] == "drift"]
     hours = [r for r in rows if r["hour"] != "all" and r["kind"] == "spread" and r["n"] >= 5]
     props = [r for r in alls if r["suggest"]]
     lines = [f"# COSTS {now:%Y-%m-%dT%H:%MZ} (measured on the demo against config/costs.yaml)", "",
@@ -223,10 +243,16 @@ def report(rows: list[dict], now: datetime) -> str:
                                    f"{_x(r['x_model'])} the model)" + (" · **cheaper than the model: it lowers every "
                                    "backtest's costs**" if (r["x_model"] or 1.0) < 1.0 else "") for r in props]
                                  or ["- none"])
-    lines += ["", "## Slippage by order type"]
+    lines += ["", "## Slippage by order type (a market entry against the bar close's quote: the Trader's slippage + its "
+              "delay's drift, A-25)"]
     lines += table(["symbol", "type", "N", "median", "90% CI", "model", "x model", "proposal"],
                    [[r["symbol"], NAMES.get(r["type"], r["type"]), r["n"], _g(r["median"]), _ci(r), _g(r["model"]),
                      _x(r["x_model"]), _note(r)] for r in slip], 40, "data/costs_measured.csv") if slip else ["-"]
+    lines += ["", "## The Trader's delay (market entries: the drift from the bar close's quote to the one it ordered "
+              "on; in the slippage above, never a proposal)"]
+    lines += table(["symbol", "N", "median", "90% CI", "share of the slippage"],
+                   [[r["symbol"], r["n"], _g(r["median"]), _ci(r), _share(r, slip)] for r in drift], 40,
+                   "data/costs_measured.csv") if drift else ["- none recorded yet"]
     lines += ["", "## Spread (at the signal bar's close; x model = measured / the model at each fill's hour)"]
     lines += table(["symbol", "N", "median", "90% CI", "model", "x model", "x 90% CI", "proposal"],
                    [[r["symbol"], r["n"], _g(r["median"]), _ci(r), _g(r["model"]), _x(r["x_model"]),
@@ -237,6 +263,12 @@ def report(rows: list[dict], now: datetime) -> str:
                    [[r["symbol"], f"{r['hour']:02d}", r["n"], _g(r["median"]), _g(r["model"]), _x(r["x_model"])]
                     for r in hours], 60, "data/costs_measured.csv") if hours else ["-"]
     return "\n".join(lines) + "\n"
+
+
+def _share(d: dict, slip: list[dict]) -> str:
+    """The drift's median as a share of the same symbol's market-entry median (slippage + drift)."""
+    m = next((r for r in slip if r["symbol"] == d["symbol"] and r["type"] == "market"), None)
+    return "-" if m is None or not m["median"] or m["median"] <= 0 else f"{d['median'] / m['median']:.0%}"
 
 
 def csv_text(rows: list[dict]) -> str:

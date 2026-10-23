@@ -21,6 +21,7 @@ class Journal:
     trades: list[dict] = field(default_factory=list)
     decisions: list[dict] = field(default_factory=list)
     orders: list[dict] = field(default_factory=list)
+    drifts: list[dict] = field(default_factory=list)   # every market order that recorded its drift (A-25), all time
     opens: list[dict] = field(default_factory=list)
     events: list[dict] = field(default_factory=list)
     equity: list[dict] = field(default_factory=list)
@@ -30,7 +31,8 @@ class Journal:
 
 def journal(engine: Engine, since: str | None = None, sync: bool = True, signals_since: str | None = None) -> Journal:
     """Every row kind the reports need, oldest first: all trades, opens and equity rows (one per 15 min);
-    orders and events from `since` (they only feed the recent health and flags); of the decisions only the signals
+    orders and events from `since` (they only feed the recent health and flags), and of the older orders only those
+    that recorded their `drift` (the measured costs, costs.py); of the decisions only the signals
     (W-SPREAD's, flags.py; the twin check's signal bars, twin.py) from `signals_since` (default `since`), streamed: every other decision is let go as it is
     read (T-162). `sync` first imports raw rows the typed tables don't have yet (the same idempotent import lab-sync
     runs after every pull)."""
@@ -43,6 +45,7 @@ def journal(engine: Engine, since: str | None = None, sync: bool = True, signals
             log.exception("journal import")
     return Journal(trades=read.trades(engine), decisions=read.decisions(engine, signals_since or since, signals=True),
                    orders=read.orders(engine, since),
+                   drifts=read.orders(engine, keep=lambda r: r.get("drift") is not None),
                    opens=read.opens(engine), events=read.events(engine, since), equity=read.equity(engine),
                    variants=read.variants(engine), hash_changed=changed)
 

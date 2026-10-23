@@ -70,6 +70,32 @@ def test_samples_by_order_type_and_side():
     assert len(samples([], trades)) == 3       # the offline close and the manual one are no fills
 
 
+def test_a_market_entry_pays_its_drift_from_the_bar_close():
+    """A-25: the backtest fills at the bar close's quote, so a market entry costs the Trader's slippage against its
+    fresh quote + the drift to that quote; from the open row or, as the Trader writes it, the order row."""
+    opens = [op("a", slip=0.5), op("b", slip=0.5) | {"drift": -0.25}, op("c", slip=0.5), op("s", slip=0.2, order_type="stop")]
+    orders = [{"position_id": "a", "drift": 3.0}, {"position_id": "s", "drift": 9.0}, {"position_id": "x"}]
+    got = {(s["kind"], s["type"]): [] for s in samples(opens, [], costs.drift_by_position(orders))}
+    for s in samples(opens, [], costs.drift_by_position(orders)):
+        got[(s["kind"], s["type"])].append(s["value"])
+    assert got[("slippage", "market")] == [3.5, 0.25, 0.5]   # c: an older row, already against the bar close's quote
+    assert got[("drift", "market")] == [3.0, -0.25]          # the delay alone, beside it
+    assert got[("slippage", "stop")] == [0.2]                # a stop entry has no drift: it fills at its own price
+
+
+def test_the_drift_moves_the_proposal_and_never_makes_its_own(root):
+    opens = [op(f"p{i}", slip=0.01 * i) for i in range(MIN_FILLS)]
+    cheap = measure(opens, [], root)
+    assert row(cheap, "market")["suggest"][1] == pytest.approx(0.145)   # without the drift: cheaper than the model
+    orders = [{"position_id": f"p{i}", "drift": 2.0} for i in range(MIN_FILLS)]
+    rows = measure(opens, [], root, orders)
+    assert row(rows, "market")["suggest"][1] == pytest.approx(2.145)    # with it: the open's real cost
+    d = next(r for r in rows if r["kind"] == "drift" and r["hour"] == "all")
+    assert d["median"] == pytest.approx(2.0) and d["suggest"] is None
+    md = report(rows, NOW)
+    assert "## The Trader's delay" in md and "|NAS100|30|2|[2, 2]|93%|" in md
+
+
 def test_spread_is_timed_at_the_signal_bars_close():
     s = [x for x in samples([op("a", spread=1.0, t=T_ROLL)], []) if x["kind"] == "spread"][0]
     assert s["t"] == T_ROLL                    # open_bar + the M5 bar = the moment the quote was taken
@@ -125,7 +151,8 @@ def test_report_and_csv(root):
     got = list(csv.DictReader(io.StringIO(costs.csv_text(rows))))
     assert {(g["kind"], g["type"], g["hour"]) for g in got} >= {("slippage", "market", "all"), ("spread", "spread", "10"),
                                                                   ("slippage", "sl_exit", "all")}
-    assert measure([], [], root) == [] and "## Slippage by order type\n-" in report([], NOW)
+    assert measure([], [], root) == [] and "## Slippage by order type" in report([], NOW)
+    assert "delay's drift, A-25)\n-" in report([], NOW) and "- none recorded yet" in report([], NOW)
 
 
 def test_a_symbol_without_a_cost_line_is_still_measured(root):
@@ -139,7 +166,10 @@ def test_the_nightly_run_writes_costs(tmp_path):
     lab = SyntheticLab(tmp_path)
     t = NOW - timedelta(days=1)
     lab.add("open", t, op("p1", slip=0.00003, spread=0.00004, symbol="EURUSD", t=t.timestamp()), "p1")
+    old = NOW - timedelta(days=60)                     # an order older than the 30 days of orders the reports read
+    lab.add("order", old, {"symbol": "EURUSD", "slippage": 0.00003, "drift": 0.00002}, "p1")
     lab.run("nightly")
+    assert "|EURUSD|1|2e-05|-|" in lab.read("COSTS.md")          # the drift reached it through the journal
     assert "EURUSD" in lab.read("COSTS.md") and (tmp_path / "results" / "data" / "costs_measured.csv").exists()
     lab.run("brief", NOW + timedelta(hours=4))
     assert lab.read("COSTS.md").startswith("# COSTS 2026-10-20T15:45Z")    # only the nightly run writes it

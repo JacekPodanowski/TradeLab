@@ -200,7 +200,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         _write(results / "data" / "variants.csv", reports.variants_csv(m))
         _write(results / "data" / "backtests.csv", reports.backtests_csv(m))
         _write(results / "data" / "findings.csv", reports.findings_csv(m))                  # NOTE T-10
-        measured = costs.measure(j.opens, j.trades, root)                                  # T-157: the measured costs
+        measured = costs.measure(j.opens, j.trades, root, j.drifts)                       # T-157, A-25: the measured costs
         _write(results / "COSTS.md", costs.report(measured, now))
         _write(results / "data" / "costs_measured.csv", costs.csv_text(measured))
         try:                                                           # T-155: each demo trade beside its twin

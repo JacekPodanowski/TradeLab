@@ -167,8 +167,9 @@ trades 212 | E +0.07 | P/L +1,480 | best day +14.2R | worst -9.8R | gaps 3 (tota
 config/costs.yaml's figure for the same order type and hour (backtest/fills.py's reading: a stop entry and a stop exit
 pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and a take-profit nothing; the spread is
 `spread` x the local hour's `spread_by_hour` factor).
-- **Samples:** entry slippage from the `open` rows (a market order against the quote it took; a stop or limit entry
-  against its order price, `order_type`), exit slippage from the `trade` rows (SL / BE / TRAIL against the stop it
+- **Samples:** entry slippage from the `open` rows (a market order against the bar close's quote, the price the
+  backtest fills at: its `slippage` against the fresh quote + the `drift` its `order` row records, A-25, every order
+  that recorded one, not only the last 30 days; a stop or limit entry against its order price, `order_type`), exit slippage from the `trade` rows (SL / BE / TRAIL against the stop it
   left on, TP against its target; `OFFLINE_*` closes are no fills), the spread from the `open` rows at the signal
   bar's close. + = worse for us; price units; every fill since the start (one per position).
 - **Per symbol x order type** (and per local hour in results/data/costs_measured.csv): the count, the median and its
@@ -179,6 +180,8 @@ pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and
   good-hours figure x the median ratio). Fewer fills: `descriptive (n < 30)`. A limit or target filled better than
   the model's 0 is never credited. **Changing config/costs.yaml is the Executor's reviewed step** (it moves every
   backtest: the reason in its comment).
+- **The Trader's delay** (kind `drift` in the csv): each symbol's market-entry drift alone and its share of the
+  market entry's cost; never a proposal (a delay is fixed in the Trader, not in config/costs.yaml).
 - SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
 
 ## TWIN.md (nightly: each demo trade beside its backtest twin, T-155)

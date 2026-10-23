@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-23 14:20 UTC · Count the Trader's delay in the measured costs (T-199, TOOLS_AUDIT A-25 high): done · COSTS.md's market entries are slippage + drift (every order row that recorded it), the drift alone in its own table, never a proposal; two new tests and two extended, 398 reached tests and the full suite pass · left: the Keeper reads the first nightly COSTS.md (T-199 check)
 - Developer (Opus 5.5) · 2026-10-22 14:20 UTC · Find why the six filed discovery formations have no shape chart (T-163): done · the analyzer deleted every chart it hadn't written (now only its own equity / hours), test in test_segments.py, 360 reached tests pass; the six charts rewritten by discover.chart(), identical to the deleted originals · nothing left
 - Executor (Sonnet 5.5) · 2026-10-22 12:10 UTC · Lab not checked (Keeper's) · read the day plan's four answers: both fix_hedge formations rejected, both index dip-buying jobs ≤ 0 on 10Y → bets 2 and 3 dead, failed.md; inbox empty, 0 on the 3-day list; Sonnet task T-198 (harvester attempt log) done · waits on the next plan
 - Executor (Sonnet 5.5) · 2026-10-22 07:30 UTC · Lab not checked (Keeper's) · day plan built in full (4 of 4 sent: two fix_hedge formations, two index-dip jobs; tokyo v6/v7 archived); inbox 6 files cleaned, 0 on the 3-day list; no Sonnet task was doable (Sonnet 1's is stopped on a statistics rule) · waits on the 2 formations and 2 jobs
@@ -49,7 +50,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Executor (Sonnet 5.5) · 2026-10-21 12:20 UTC · Lab not checked (Keeper's) · day plan: nothing new (tokyo v6/v7 unanswered, 4 of 6 sent); inbox empty; 3-day list not run (tools install timed out) · waits on tokyo v6/v7
 - Keeper (Haiku 5.5) · 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (login works per auth_status; the choice of model is the owner's) · T-184 and T-191 checked and done, T-193 part-checked (dashboard version open); the nightly reds stay with T-188; left the harvester and the bar top-up warnings for the Executor
 - Researcher (Sonnet 5.5) · 2026-10-22 05:00 UTC · plain fear 27 → 31, crypto greed 68, Europe's French-fiscal risk and the 28-30 Oct central banks; K-mass-009 (fear filter for trend entries) decided: right sign for 6 of 9 rules but all intervals overlap and swing scores fall → failed.md; no new test (the Book needs a new kind of edge; the Inventor's bets test it); compendium edition and the 21 Oct state saved
-- Researcher (Sonnet 5.5) · 2026-10-21 05:00 UTC · fear eases 23 → 27 (plain fear), Europe's French-fiscal risk and the 28-30 Oct central banks; K-mass-009 first job undecided (2 of 3 right sign, all intervals overlap) → retest job law-fear-trend-regime-2; Book law updated from v3 (demo book proven vs placebo; hrp only for the wide book)
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
@@ -222,6 +222,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-23 14:20 · Fixed: COSTS.md priced a market entry without the Trader's delay (A-25): it now pays slippage + drift, so its proposals can't make backtests cheaper than the open really costs.
 - 2026-10-21 23:20 · Dead: crypto_coin_rotation (the strongest coin doesn't keep winning: 10Y -11.2R on 339), the narrower daily band for xrp (no width beats 2.2), tokyo on every weekday or the non-gotobi days (v6, v7 below 0 everywhere).
 - 2026-10-21 14:30 · Fixed: the nightly test reds (T-188): tests no longer see the Lab container's environment; the panel's Sleep this PC buttons sleep again (they woke the PC on newer FastAPI).
 - 2026-10-21 02:30 · Built: the Book's panel card (direction 11 part 6): the Strategies page shows the demo and wide books, their exam, who raises the demo book and who is one bet; direction 11's six parts are built.
