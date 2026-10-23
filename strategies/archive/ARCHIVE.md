@@ -180,3 +180,7 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-22 · **wvf_fear_regime** · 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0
 - 2026-10-22 · **xauusd_orb_m15ny** · 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0
+- 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
+- 2026-10-23 · **index_tiny_gap_fade** · 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-23 · **xauusd_cme_reopen_drift** · 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck?; 7 days with the Inventor, no new version
