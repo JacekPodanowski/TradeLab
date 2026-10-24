@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261024-1759` since 2026-10-24T18:00:23Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261024-1434` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-24T14:35 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-24T14:50 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261024-1515` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-24T15:16 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-24T15:31 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -29,6 +26,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261024-1718` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-24T17:19 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-24T17:34 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261024-1759` | running |
 
 ## Imports
 
