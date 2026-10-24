@@ -41,7 +41,7 @@ Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
-## Researcher: since its last run (2026-10-22 04:05, b3fdeb5)
+## Researcher: since its last run (2026-10-24 04:05, 577dc94)
 - nothing new: answers to the Researcher's tests
 
 Decisions left for the Researcher:
