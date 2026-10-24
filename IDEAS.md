@@ -10,6 +10,20 @@ The Executor (TradeLab's AI) writes ideas here for making TradeLab better: autom
 
 ## Open: waiting for your decision (newest first)
 
+### I-028 · 2026-10-24 · BIG · PROPOSED (the AI team: the owner's decision): a reserve plan, so one silent routine doesn't stop the work
+
+**Problem:** the whole day's research hangs on one routine. The Inventor last ran 2026-10-21 23:20 UTC; since then the Day plan is still 10-22's (all its bets answered by 10-22 12:10), the Executor has run seven times with "no new day plan, waits on the next plan", and the Lab's research queue is empty (results/LAB.md: "the cores are free", `tradelab doctor`: queue 0) while the free agents are down too. Three days of six cores and seven Executor runs produced nothing, with no rule allowed to fill the gap.
+
+**Proposal:** (1) INVENTOR.md: every Day plan ends with **Reserve**: 2-3 more bets written like the others (exact builds, decision rules, their own budget), the ones it would run next. (2) EXECUTOR.md Task A: when every bet of the Day plan is answered and the plan is older than 30 h (the Inventor missed a night), build the next Reserve bet, at most one a run and within its budget, log it under the bet as usual; off-reserve work stays the Inventor's. (3) docs/AI_TEAM.md one line. No code: the doctor already names the silent routine (T-201).
+
+**Benefit:** the cores keep testing new ideas the Inventor already judged, at the same statistics and budget, instead of sitting idle for days; the Executor's runs build instead of waiting.
+
+**Effort:** S (three role-file paragraphs, one run) · **Risk:** low (the reserve bets are the Inventor's own, written in advance with their rules; the Executor still invents nothing) · **Touches:** INVENTOR.md, EXECUTOR.md, docs/AI_TEAM.md
+
+**Po ludzku (PL):** **Co jest nie tak:** cała praca badawcza czeka na jednego agenta (Inventora); gdy nie uruchomi się przez trzy dni, Executor siedem razy z rzędu nie ma nic do zrobienia, a sześć rdzeni VPS stoi bezczynnie. **Co proponuję:** Inventor do każdego planu dnia dopisuje 2-3 zapasowe zakłady (dokładnie opisane, z regułami decyzji); gdy plan jest stary ponad 30 godzin, Executor buduje następny zapasowy zakład, jeden na uruchomienie, w ramach budżetu. **Co grozi, jeśli nic nie zrobimy:** każda przerwa jednego agenta to stracone dni testów. **Co może pójść źle przy zmianie:** niewiele: zapasowe zakłady to pomysły samego Inventora z regułami spisanymi z góry, Executor dalej nic nie wymyśla. **Co zyskujemy:** rdzenie zawsze testują nowe pomysły, a praca idzie dalej, nawet gdy jeden agent milczy.
+
+**Your decision:** PROPOSED
+
 ### I-027 · 2026-10-18 · BIG · APPROVED (owner, 2026-10-18) → T-176 (the AI team): every routine runs `tradelab todo check` before its commit
 
 **Problem:** TODO.md is the team's shared map, and its rules (sections in order, no id twice, History at most 10 lines, slot headings) break a little in almost every run: this run's own History line made it 11 and only `tradelab todo check` (T-172, 2026-10-17) caught it. The check exists and `tradelab doctor` shows it, but no role file asks for it before a commit, so a broken TODO.md waits for the Keeper's next look (up to 12 hours) while every other routine reads it. T-172's History line says the role files' line waits for the owner's approval; nothing asked for that approval until now.

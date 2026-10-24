@@ -7,10 +7,11 @@ that reads it, so the Executor reads the suspects and decides (a month can be fe
   fifth of the range) is the typical bad tick, a big body is usually real news;
 - **jumps**: two consecutive minutes whose open and previous close differ by over JUMP_X median ranges.
 Beside the checks, each Friday's last M1 close in New York time (tools audit A-07): `flatten.before_weekend` without
-`flatten.at` closes on the last bar that closes by 16:45 New York (strategy/engine.py `WEEKEND_NY`), so on a symbol
-whose week ends earlier (the European indices at ~16:00) a track whose last Friday bar closes too early never fires
-and holds over the weekend. The report shows, per symbol over its last FRIDAYS Fridays, how often each timeframe
-misses the cutoff.
+`flatten.at` closes on the last bar that closes by the symbol's cutoff (symbols.weekend_cutoff: 16:45 New York, or 15
+minutes before the measured close listed in symbols.WEEK_CLOSE_NY), so on a symbol whose week ends earlier (the
+European indices at ~16:00) and isn't listed a track whose last Friday bar closes too early never fires and holds
+over the weekend. The report shows, per symbol over its last FRIDAYS Fridays, its cutoff, how often each timeframe
+misses it, and the WEEK_CLOSE_NY line that would fix a symbol held over the weekend.
 Months are re-checked only when their file changed (data/research/datacheck.json), so a weekly pass after the
 first one reads only the new month.
 """
@@ -197,8 +198,8 @@ def _hm(m: int) -> str:
 
 
 def weekend(st: dict) -> list[str]:
-    """DATA.md's weekend section: each symbol's Friday close and the timeframes the 16:45 New York cutoff misses."""
-    from ..strategy.engine import WEEKEND_NY
+    """DATA.md's weekend section: each symbol's Friday close and the timeframes its weekend cutoff misses."""
+    from ..symbols import WEEK_CLOSE_NY, WEEKEND_MARGIN, WEEKEND_NY, weekend_cutoff
     by_sym: dict[str, dict[str, int]] = {}
     for key, m in (st.get("months") or {}).items():
         days = by_sym.setdefault(key.split("/")[0], {})
@@ -208,25 +209,35 @@ def weekend(st: dict) -> list[str]:
         return []
     tfs = [tf for tf, _ in WEEKEND_TFS]
     lines = ["", "## The Friday close and the weekend flatten (tools audit A-07)", "",
-             f"`flatten.before_weekend` without `flatten.at` closes on the last bar that closes by {_hm(WEEKEND_NY)} New "
-             f"York. Each symbol's last M1 close on its last {FRIDAYS} Fridays (New York time; a holiday's early close "
-             "counts) and the share of them on which a track of that timeframe never fires and holds over the weekend.",
-             "", "| symbol | Fridays | close: median | earliest | latest | " + " | ".join(f"misses {tf}" for tf in tfs) + " |",
-             "|---|---|---|---|---|" + "---|" * len(tfs)]
-    late = []
+             f"`flatten.before_weekend` without `flatten.at` closes on the last bar that closes by the symbol's cutoff: "
+             f"{_hm(WEEKEND_NY)} New York, or 15 minutes before its measured close in `WEEK_CLOSE_NY` "
+             f"(src/tradelab/symbols.py). Each symbol's last M1 close on its last {FRIDAYS} Fridays (New York time; a "
+             "holiday's early close counts) and the share of them on which a track of that timeframe never fires and "
+             "holds over the weekend.",
+             "", "| symbol | Fridays | close: median | earliest | latest | cutoff | "
+             + " | ".join(f"misses {tf}" for tf in tfs) + " |",
+             "|---|---|---|---|---|---|" + "---|" * len(tfs)]
+    late, add = [], []
     for sym, days in sorted(by_sym.items()):
         closes = [days[d] for d in sorted(days)[-FRIDAYS:]]
         if not closes:
             continue
-        miss = weekend_misses(closes, WEEKEND_NY)
-        lines.append(f"| {sym} | {len(closes)} | {_hm(int(statistics.median(closes)))} | {_hm(min(closes))} | "
-                     f"{_hm(max(closes))} | " + " | ".join(f"{miss[tf]:.0%}" for tf in tfs) + " |")
+        median, cut = int(statistics.median(closes)), weekend_cutoff(sym)
+        miss = weekend_misses(closes, cut)
+        lines.append(f"| {sym} | {len(closes)} | {_hm(median)} | {_hm(min(closes))} | {_hm(max(closes))} | {_hm(cut)} | "
+                     + " | ".join(f"{miss[tf]:.0%}" for tf in tfs) + " |")
         bad = [tf for tf in tfs if miss[tf] >= 0.5]
         if bad:
             late.append(f"{sym} ({', '.join(bad)})")
+            if sym not in WEEK_CLOSE_NY and median - WEEKEND_MARGIN < WEEKEND_NY:
+                add.append(f'"{sym}": {median // 60} * 60' + (f" + {median % 60}" if median % 60 else "")
+                           + f",   # {_hm(median)} New York: median of {len(closes)} Fridays, results/DATA.md")
     lines += ["", ("**Held over the weekend on most Fridays:** " + "; ".join(late) + ". A strategy there needs "
-                   "`flatten.at` before the close, or the engine a per-symbol cutoff (A-07).") if late
-              else "Every timeframe fires the cutoff on most Fridays."]
+                   "`flatten.at` before the close, or the symbol's measured close in `WEEK_CLOSE_NY` (A-07, T-200).")
+              if late else "Every timeframe fires the cutoff on most Fridays."]
+    if add:
+        lines += ["", "The lines for `WEEK_CLOSE_NY` in src/tradelab/symbols.py (then a backfill of every family using "
+                      "`before_weekend` on them):", "", "```python", *add, "```"]
     return lines
 
 

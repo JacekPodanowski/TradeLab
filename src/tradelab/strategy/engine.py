@@ -33,13 +33,12 @@ from .expr import (NAN, SYMBOL_FIELDS, Compiler, Const, Env, ExprError, Node, Re
 from .manage import Rounding, better_sl, round_price, tp_allowed
 from .pyblock import BarCtx, PyBlock, Request, condition_series
 from .series import DAYS, BarSeries, data_key, parse_duration, parse_hm
-from ..symbols import trading_day
+from ..symbols import trading_day, weekend_cutoff
 from .spec import SpecError, identity, resolve, track_doc
 
 SIDES = ("long", "short")
 SIGN = {"long": 1, "short": -1}
 BASE_KEYS = ("open", "high", "low", "close", "volume", "spread")
-WEEKEND_NY = 16 * 60 + 45      # before_weekend without flatten.at: Friday 16:45 New York (results/DATA.md: who closes earlier)
 
 
 @dataclass
@@ -123,6 +122,7 @@ class Track:
         fl = ses.get("flatten")
         self.flatten_at = parse_hm(fl["at"]) if isinstance(fl, dict) and fl.get("at") else None
         self.before_weekend = bool(isinstance(fl, dict) and fl.get("before_weekend"))
+        self.weekend_ny = weekend_cutoff(symbol)          # Friday, New York: 16:45 or earlier (symbols.py, A-07)
         self.max_hold = parse_duration(resolve(ses["max_hold"], self.params)) if ses.get("max_hold") else None
         mhb = ses.get("max_hold_bars")
         self.max_hold_bars = int(_num(mhb, self.params, "session.max_hold_bars")) if mhb is not None else None
@@ -799,12 +799,13 @@ class Track:
         return base + direction * spec["value"] * atr
 
     def _weekend_close(self, i) -> bool:
-        """Before the weekend: Friday at flatten.at, or 16:45 New York (15 min before the FX week ends) without it,
-        on the last bar that closes by then (an H1 track closes at 16:00 NY, not at 17:00 when the market is shut)."""
+        """Before the weekend: Friday at flatten.at, or without it at the symbol's cutoff in New York (16:45, 15 min
+        before the FX week ends, or 15 min before an earlier measured close: symbols.weekend_cutoff), on the last
+        bar that closes by then (an H1 track closes at 16:00 NY, not at 17:00 when the market is shut)."""
         if self.flatten_at is not None:
             return int(self.local.weekday[i]) == 4 and int(self.local.minute[i]) + self.tf_min > self.flatten_at
         ny = self.main.close_local("America/New_York")
-        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) + self.tf_min > WEEKEND_NY
+        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) + self.tf_min > self.weekend_ny
 
     # ---------------- convenience ----------------
     def scan(self, start: int = 0) -> list[Decision]:

@@ -562,6 +562,26 @@ def test_a_cutoff_fires_on_the_last_bar_that_closes_before_it(family, tf, fires,
         assert ("FLATTEN" in [a.reason for a in tr.manage(i, p)]) is want, (minute, want)
 
 
+@pytest.mark.parametrize("symbol, fires, not_yet", [
+    ("GER40", 15 * 60 + 45, 15 * 60 + 30),                  # its week ends at 16:00 New York: 15 minutes before
+    ("XAUUSD", 16 * 60 + 45, 16 * 60 + 30),                 # not listed: 16:45
+])
+def test_the_weekend_cutoff_is_the_symbols_own(symbol, fires, not_yet, monkeypatch):
+    from tradelab import symbols
+    monkeypatch.setitem(symbols.WEEK_CLOSE_NY, "GER40", 16 * 60)
+    assert symbols.weekend_cutoff("GER40") == 15 * 60 + 45 and symbols.weekend_cutoff("XAUUSD") == 16 * 60 + 45
+    monkeypatch.setitem(symbols.WEEK_CLOSE_NY, "XNGUSD", 17 * 60 + 30)                # a later close keeps 16:45
+    assert symbols.weekend_cutoff("XNGUSD") == 16 * 60 + 45
+    doc = load(ROOT / "strategies/archive/ema_pullback/v1.tsf.yaml")                 # before_weekend, no flatten.at
+    tr = Track(doc, symbol, "M15", digits=2)
+    tr.prepare(synthetic.data_for(symbol, tr.needed_tfs(), days=20))
+    ny = tr.main.close_local("America/New_York")
+    for minute, want in ((fires, True), (not_yet, False)):
+        i = next(k for k in range(50, len(tr.main)) if ny.weekday[k] == 4 and ny.minute[k] == minute)
+        p = Position("long", 100.0, 90.0, None, 90.0, i - 1, float(tr.main.close_time[i - 1]))
+        assert ("FLATTEN" in [a.reason for a in tr.manage(i, p)]) is want, (symbol, minute, want)
+
+
 def test_the_mirror_test_counts_signals_on_their_own(monkeypatch):
     """1,000 rejections and 10 signals; 2 signals differ = 0.4% of all decisions (the old limit passed it), 20% of signals."""
     from types import SimpleNamespace as D
