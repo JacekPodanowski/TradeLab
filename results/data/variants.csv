@@ -7,10 +7,12 @@ index_orb@v1,index_orb,1,retired,general,3,0.0,-0.9387,0.1936,0.1118,3,-1.2651,-
 index_orb@v2,index_orb,2,retired,general,4,75.0,2.9933,4.977,2.4885,4,-2.8631,8.8497,8.8497,12.24,-1.07,,-0.0076,n<100,,4,4.6477,3.0275,6.5369,4.9651
 index_orb@v4,index_orb,4,challenger,general,3,66.7,3.7694,5.6889,3.2845,3,-5.8213,13.3601,13.3601,12.25,-1.0,,0.0126,n<100,,3,2.6776,3.803,6.383,5.6652
 intraday_momentum@v1,intraday_momentum,1,retired,general,4,50.0,-0.1381,0.6936,0.461,2,-3.0486,2.7724,2.7724,0.54,-1.2,,0.0616,n<100,,0,,,,
-keltner_breakout@v10,keltner_breakout,10,challenger,general,6,16.7,-0.8625,0.4766,0.1681,5,-1.2208,-0.5041,-0.5041,0.02,-5.28,,0.017,n<100,,0,,,,
-keltner_breakout@v13,keltner_breakout,13,champion,general,1,0.0,-1.0667,,,1,,,,0.0,-1.07,,0.0038,n<100,,0,,,,
+keltner_breakout@v10,keltner_breakout,10,challenger,general,7,28.6,-0.6749,0.66,0.2775,5,-1.2665,-0.0832,-0.0832,0.11,-5.28,,0.0175,n<100,,0,,,,
+keltner_breakout@v11,keltner_breakout,11,challenger,general,1,100.0,0.448,,,1,,,,,0.0,,0.0161,n<100,,0,,,,
+keltner_breakout@v12,keltner_breakout,12,challenger,general,1,100.0,0.3846,,,1,,,,,0.0,,0.0118,n<100,,0,,,,
+keltner_breakout@v13,keltner_breakout,13,champion,general,2,50.0,-0.3503,1.0131,0.7164,2,-4.8732,4.1725,4.1725,0.34,-1.07,,0.0078,n<100,,0,,,,
 keltner_breakout@v6,keltner_breakout,6,retired,general,1,0.0,-1.0301,,,1,,,,0.0,-1.03,,-0.0043,n<100,,0,,,,
-keltner_breakout@v9,keltner_breakout,9,challenger,general,4,0.0,-1.0546,0.0601,0.03,4,-1.1253,-0.9839,-0.9839,0.0,-4.22,,-0.0001,n<100,,0,,,,
+keltner_breakout@v9,keltner_breakout,9,challenger,general,5,20.0,-0.7669,0.6455,0.2887,5,-1.3823,-0.1514,-0.1514,0.09,-4.22,,0.003,n<100,,0,,,,
 pdh_pdl_sweep@v1,pdh_pdl_sweep,1,retired,general,5,40.0,0.1469,1.6154,0.3062,2,-1.7862,2.08,2.08,1.24,-2.06,,0.0341,n<100,,5,-0.4132,-0.4802,1.3762,1.2264
 rsi2_reversion@v1,rsi2_reversion,1,retired,general,23,60.9,-0.0095,0.7271,0.0804,3,-0.2443,0.2253,0.2253,0.97,-4.2,,0.0527,n<100,,0,,,,
 squeeze_breakout@v1,squeeze_breakout,1,retired,general,6,16.7,-0.7872,0.6008,0.1797,3,-1.3118,-0.2625,-0.2625,0.08,-4.72,,0.0151,n<100,,6,-0.5214,-0.7729,1.2517,0.6359
