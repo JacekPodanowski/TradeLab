@@ -11,9 +11,10 @@
 - VO-5 dashboard RAM_PANEL_MB 256 -> 192 after 24 h of data (peak 131 x 1.25). Status: waiting for data.
 - VO-6 analyzer stays 2304 until tonight's nightly (22:15 UTC) is measured; the VPS's own "raise to 3456" is not taken (OOM counts are from the old caps). Status: waiting.
 - VO-7 research: keep 4608 now, LAB_RAM_MB=3072 once YES is on the VPS (~11-10). It is the lowest tier and will be squeezed first under load. Status: planned.
-- VO-8 research limit: the VPS Manager saved 6144 MB but the container recreated at ~02:10 still runs 4608. Handled by the VPS agent, nothing for TradeLab. Status: open.
+- VO-8 research limit: the VPS Manager saved 6144 MB but the container recreated at ~02:10 still runs 4608. Handled by the VPS agent, nothing for TradeLab. Status: closed 2026-10-24.
 ### Log
 - 2026-10-18 vps_ops (3rd run): live data via the bridge; nothing urgent; VO-3 closed, VO-4..7 added.
 - 2026-10-19 vps_ops (4th run): 02:53 UTC data; trader healthy; VO-1/VO-2 still open; built the dormant day/night schedule core.
 - 2026-10-20 vps_ops (5th run): 03:03 UTC data; trader healthy (202/512 MB); research runs 5632 (VO-8 open); built the dormant schedule runner (mode off).
 - 2026-10-22 vps_ops (6th run): 02:57 UTC data; trader healthy (203/512 MB); research still 5632 (VO-8 open); schedule change times now persisted (mode off).
+- 2026-10-24 vps_ops (7th run): 03:01 UTC data; trader healthy (193/512 MB); research now 6144 live (VO-8 closed); dashboard /p/status DeadlockError (VO-2) and harvester provider errors still restart them (29 each).
