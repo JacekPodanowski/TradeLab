@@ -26,7 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-24 | `strategies/engulfing_zone_retest/v1.tsf.yaml` | explore-20261018-1057#1 | testing |
+| 2026-10-24 | `engulfing_zone_retest` | explore-20261018-1057#1 | archived: 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0 |
 | 2026-10-23 | `xagusd_weekend_gap_fill` |  | archived: rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257 |
 | 2026-10-23 | `fx_weekend_gap_fill_settled` |  | archived: rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061 |
 | 2026-10-23 | `strategies/xauusd_forecast_to_fill/v1.tsf.yaml` | explore-20261017-2341#1 | testing |
