@@ -39,6 +39,7 @@ from .spec import SpecError, identity, resolve, track_doc
 SIDES = ("long", "short")
 SIGN = {"long": 1, "short": -1}
 BASE_KEYS = ("open", "high", "low", "close", "volume", "spread")
+WEEKEND_NY = 16 * 60 + 45      # before_weekend without flatten.at: Friday 16:45 New York (results/DATA.md: who closes earlier)
 
 
 @dataclass
@@ -803,7 +804,7 @@ class Track:
         if self.flatten_at is not None:
             return int(self.local.weekday[i]) == 4 and int(self.local.minute[i]) + self.tf_min > self.flatten_at
         ny = self.main.close_local("America/New_York")
-        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) + self.tf_min > 16 * 60 + 45
+        return int(ny.weekday[i]) == 4 and int(ny.minute[i]) + self.tf_min > WEEKEND_NY
 
     # ---------------- convenience ----------------
     def scan(self, start: int = 0) -> list[Decision]:
