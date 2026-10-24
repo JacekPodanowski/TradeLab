@@ -50,6 +50,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-24 22:20 UTC · broken: harvester stalls on the free model (six topics failed twice, no restart: one an hour); spread logger T-195 and T-196 done, Haiku 2 emptied; harvester_ping NO ANSWER (big-pickle silent); T-178 done (no VIX-like symbol)
 - 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (the login works; the model is the owner's choice); T-184 and T-191 checked and done, T-193 part-checked (its dashboard version still open); the nightly reds are T-188's
 - 2026-10-20 10:30 UTC · broken: harvester's OpenCode key expired (owner's; no restart), two nightly reds (T-188 for Opus 1), the Trader on its older image until idle; T-171, T-189, T-190 checked and closed, T-170 still open; a formation gave up on memory (For the Executor)
 - 2026-10-19 10:25 UTC · broken: harvester's free key still expired (owner's); doctor's Trader and cron checks measured against its own clock, now at the snapshot's time (T-187); the two nightly reds pass alone, a flake task to Opus 1 (T-188); Haiku 1's WORKING lock is stale (left for the Executor)
