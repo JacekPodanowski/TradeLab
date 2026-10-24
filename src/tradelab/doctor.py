@@ -413,12 +413,50 @@ def waiting(src: Source, now: datetime) -> list[Check]:
                   if due else "")]
 
 
+def routines(src: Source, now: datetime) -> list[Check]:
+    """Every routine ran on schedule (T-201): its newest dated entry in RAPORT.md is no older than two of its intervals plus an hour
+    (once a day 49 h, twice 25 h, four times 13 h). Skipped: a routine with no `routine:` cron in control/agents.yaml or `enabled: false`."""
+    import yaml
+    agents_text, report = src.read("control/agents.yaml"), src.read("RAPORT.md")
+    if agents_text is None:
+        return []
+    try:
+        agents = yaml.safe_load(agents_text) or {}
+    except yaml.YAMLError:
+        return [Check("Every routine ran on schedule", False, "control/agents.yaml is unreadable")]
+    sections: dict[str, list[datetime]] = {}
+    name = None
+    for line in (report or "").splitlines():
+        if line.startswith("## "):
+            name = line[3:].strip().lower()
+            sections[name] = []
+        m = re.match(r"- (\d{4}-\d\d-\d\d)(?: (\d\d:\d\d))? UTC\b", line)
+        if m and name:
+            sections[name].append(datetime.strptime(f"{m.group(1)} {m.group(2) or '00:00'}", "%Y-%m-%d %H:%M").replace(tzinfo=UTC))
+    late, ran = [], 0
+    for who in ("inventor", "developer", "keeper", "researcher", "executor"):
+        cfg = agents.get(who)
+        if not isinstance(cfg, dict) or not cfg.get("routine") or cfg.get("enabled") is False:
+            continue
+        hours = str(cfg["routine"]).split()[1].split(",")
+        limit = timedelta(hours=2 * 24 / len(hours) + 1)
+        last = max(sections.get(who, []), default=None)
+        ran += 1
+        if last is None:
+            late.append(f"{who.title()} has no dated entry in RAPORT.md")
+        elif now - last > limit:
+            late.append(f"{who.title()} last wrote {last:%Y-%m-%d %H:%M} UTC ({_age(last, now)}, limit {limit // timedelta(hours=1)} h)")
+    return [Check("Every routine ran on schedule", not late, "; ".join(late) or f"{ran} routines, each wrote its RAPORT.md entry within its limit",
+                  "", "the routine's run on claude.ai (https://claude.ai/code/routines): switched off, out of credit or failing? Tell the owner (TODO.md For you)"
+                  if late else "")]
+
+
 def run(src: Source, now: datetime | None = None, since: datetime | None = None) -> list[Check]:
     now = now or datetime.now(UTC)
     since = since or now - timedelta(hours=24)
     return [*publishing(src, now), *reports(src, now), *trader(src, now, since), *vps(src, now), *errors(src, now),
             *harvester(src, now), *nightly_tests(src, now), *todo_shape(src), *ops_answers(src, now, since),
-            *waiting(src, now)]
+            *waiting(src, now), *routines(src, now)]
 
 
 def parse_since(text: str | None, now: datetime) -> datetime | None:
