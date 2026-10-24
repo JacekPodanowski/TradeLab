@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1057` since 2026-10-23T23:50:22Z
+**Agent:** running `explore-20261018-1158` since 2026-10-24T00:14:08Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -26,6 +26,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-24 | `strategies/engulfing_zone_retest/v1.tsf.yaml` | explore-20261018-1057#1 | testing |
 | 2026-10-23 | `xagusd_weekend_gap_fill` |  | archived: rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257 |
 | 2026-10-23 | `fx_weekend_gap_fill_settled` |  | archived: rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061 |
 | 2026-10-23 | `strategies/xauusd_forecast_to_fill/v1.tsf.yaml` | explore-20261017-2341#1 | testing |
@@ -45,4 +46,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `eod_losers_only_bounce` |  | archived: rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227 |
 | 2026-10-21 | `swing_bos_continuation` | explore-20261013-2110#1 | archived: 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1 |
 | 2026-10-21 | `sr_touch_breakout_h4` | explore-20261013-1909#1 | archived: 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0 |
-| 2026-10-21 | `strategies/stoch_oversold_gold_h4/v1.tsf.yaml` | explore-20261013-1708#3 | testing |
