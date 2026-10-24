@@ -15,11 +15,11 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-21 23:08, 186f7de)
-- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - eu_close_selloff_continuation_f@v1 (new): 3Y +0.17R/tr ±0.21 on 85 · 5Y +0.13R/tr ±0.15 on 183 · 10Y +0.21R/tr ±0.11 on 313
   - xauusd_forecast_to_fill@v1 (new): 3Y +0.14R/tr ±0.11 on 318 · 5Y +0.09R/tr ±0.09 on 454 · 10Y +0.04R/tr ±0.07 on 835
-  - engulfing_zone_retest@v1 (new): 3Y -0.13R/tr ±0.03 on 3556 · 5Y -0.16R/tr ±0.02 on 5974 · 10Y -0.23R/tr ±0.01 on 11731
-  - … 2 more
+  - vwap_mean_reversion@v1 (new): 3Y running · 5Y running · 10Y running
+  - … 1 more
 - formation verdicts: 3 new or moved → results/formations/INDEX.md:
   - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
   - xagusd_weekend_gap_fill: rejected (doesn't pay: excess +0.07 R (q 0.701), but as a trade -0.29R after costs, 90% CI top -0.19)

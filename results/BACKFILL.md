@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-24 00:17 UTC
-cells 1772: done 1772
+# BACKFILL  2026-10-24 01:14 UTC
+cells 1768: done 1768
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -20,7 +20,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_xsec_momentum_2w2w@v1 | -1.1R 75tr (-0.01R/tr ±0.24) score -0.10 n<100 | -4.0R 94tr (-0.04R/tr ±0.21) score -0.35 n<100 ! | -4.0R 94tr (-0.04R/tr ±0.21) score -0.35 n<100 ! | -4.0R 94tr (-0.04R/tr ±0.21) score -0.35 n<100 ! |
 | crypto_xsec_momentum_top_30d_7d@v1 | +1.5R 23tr score +0.21 n<100 | -0.4R 28tr score -0.06 n<100 ! | -0.4R 28tr score -0.06 n<100 ! | -0.4R 28tr score -0.06 n<100 ! |
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
-| engulfing_zone_retest@v1 | -78.7R 1182tr (-0.07R/tr ±0.05) score -2.28 | -466.4R 3556tr (-0.13R/tr ±0.03) score -7.95 | -981.9R 5974tr (-0.16R/tr ±0.02) score -13.37 | -2739.8R 11731tr (-0.23R/tr ±0.01) score -26.69 |
 | envelope_reversion_index@v1 | +5.8R 53tr (+0.11R/tr ±0.11) score +1.32 n<100 | +12.1R 136tr (+0.09R/tr ±0.08) score +1.38 | +8.7R 193tr (+0.04R/tr ±0.07) score +0.80 | +10.8R 342tr (+0.03R/tr ±0.05) score +0.76 |
 | eu_close_selloff_continuation_f@v1 | +12.8R 31tr (+0.41R/tr ±0.34) score +1.46 n<100 | +14.4R 85tr (+0.17R/tr ±0.21) score +1.11 n<100 | +23.4R 183tr (+0.13R/tr ±0.15) score +1.21 | +64.5R 313tr (+0.21R/tr ±0.11) score +2.49 |
 | ftse_rebalance_auction_short@v1 | +2.2R 4tr (+0.55R/tr ±0.92) score +0.98 n<100 | +5.5R 12tr (+0.46R/tr ±0.49) score +1.47 n<100 | +6.2R 20tr (+0.31R/tr ±0.43) score +1.16 n<100 | +3.6R 40tr (+0.09R/tr ±0.32) score +0.46 n<100 |
