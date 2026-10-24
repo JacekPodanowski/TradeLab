@@ -2,6 +2,7 @@
 import json
 import os
 import subprocess
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -470,3 +471,24 @@ def test_a_free_limit_failure_is_kept_with_its_reason_and_the_last_five_stay(tmp
     assert len(a) == hv.ATTEMPTS_KEPT and a[-1]["reason"] == "free_limit" and a[-1]["exit"] == 1
     assert "API key has expired" in a[-1]["tail"]
     assert "free_limit on `m1`" in hv.report([{"id": "gold-asia"}], {}, st)
+
+
+def test_an_agent_with_no_searches_is_stopped_as_stalled(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "STALL_S", 0)
+    monkeypatch.setattr(hv, "POLL_S", 0.2)
+    info = {}
+    with pytest.raises(hv.Stalled):
+        hv._agent([sys.executable, "-c", "import time; print('thinking'); time.sleep(30)"], tmp_path, 30, info)
+    assert "thinking" in info["text"]
+
+
+def test_a_stalled_attempt_is_kept_with_its_reason(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+
+    def stalled(cmd, work, timeout_s, info=None):
+        raise hv.Stalled()
+    monkeypatch.setattr(hv, "_agent", stalled)
+    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    a = hv.read_state(work)["topics"]["gold-asia"]["attempts"]
+    assert len(a) == 1 and a[0]["reason"] == "stalled" and "0 searches" in a[0]["tail"]

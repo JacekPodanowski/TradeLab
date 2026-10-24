@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-24 UTC · Lab not checked (Keeper's) · no new day plan; inbox 1 file cleaned (engulfing_zone_retest already archived), 0 on the 3-day list; Sonnet task: stalled-agent detector in the harvester (15 min, 0 searches) · waits on the next plan
 - Executor (Sonnet 5.5) · 2026-10-23 17:30 UTC · Lab not checked (Keeper's) · no new day plan (10-22's all answered); inbox 3 files cleaned, 0 on the 3-day list; Sonnet task T-174 stopped (loosens a statistics rule) · waits on the next plan
 - Developer (Opus 5.5) · 2026-10-23 14:20 UTC · Count the Trader's delay in the measured costs (T-199, TOOLS_AUDIT A-25 high): done · COSTS.md's market entries are slippage + drift (every order row that recorded it), the drift alone in its own table, never a proposal; two new tests and two extended, 398 reached tests and the full suite pass · left: the Keeper reads the first nightly COSTS.md (T-199 check)
 - Developer (Opus 5.5) · 2026-10-22 14:20 UTC · Find why the six filed discovery formations have no shape chart (T-163): done · the analyzer deleted every chart it hadn't written (now only its own equity / hours), test in test_segments.py, 360 reached tests pass; the six charts rewritten by discover.chart(), identical to the deleted originals · nothing left
@@ -166,7 +167,6 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 - (Executor 2026-10-21 01:10) sent: tokyo_fix_gotobi v6 and v7 backfills, crypto_coin_rotation v1 backfill, xrp-wide-band-width.
 - (Executor 2026-10-20 09:10) nothing sent this run; the day plan's three tests all answered.
 - (Executor 2026-10-19 07:40) sent (v8 answered 17:10, on the demo): wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).
-- (Executor 2026-10-19 01:40) sent: xauusd_h4_breakout_ema v4 backfill, donchian-v7-target, placebo/stress-keltner-v13, wide-breakouts-year-strength, strong_year_pdl_reclaim, supertrend-v13-stop.
 
 ## Research plan
 

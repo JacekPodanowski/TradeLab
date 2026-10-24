@@ -45,6 +45,7 @@ log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
 RUN_TIMEOUT_S = 90 * 60          # the longest one agent run may go (one model, so one run is the whole attempt): the attempt's own
                                  # limit below is what cuts it, and no attempt is longer than this
+STALL_S = 15 * 60                # an agent with 0 searches or page reads this long is stuck (owner, 2026-10-24): killed, "stalled"
 ATTEMPT_LIMITS_S = (60 * 60, 90 * 60)  # one attempt at a topic, by attempt number: the first 60 min, the second 90 min
                                  # (owner, 2026-10-22), then failed (owner, 2026-10-07: a topic stuck for 12 h cycling through
                                  # the free models was a bug); no result -> the container restarts and the topic runs again
@@ -173,14 +174,19 @@ def paused(work: Path) -> bool:
     return (Path(work) / PAUSED).exists()
 
 
+class Stalled(Exception):
+    """The agent made no web search or page read in STALL_S (its container may need a restart)."""
+
+
 def _agent(cmd: list[str], work: Path, timeout_s: int, info: dict | None = None) -> str:
     """One `opencode run`: its output (the exit code into `info["exit"]`); stopped (Paused) when the `paused` flag
-    appears, TimeoutExpired past timeout_s. Meanwhile live.json says how it is going (progress_line), for the panel."""
+    appears, TimeoutExpired past timeout_s, Stalled when it has searched nothing in STALL_S. Meanwhile live.json says how it is going (progress_line), for the panel."""
     _write_live(work, "starting up")
     with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as out:
         p = subprocess.Popen(cmd, cwd=work, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
         #                     stdin closed: an open one makes `opencode run` wait for it forever (2026-10-09)
-        end, seen = time.monotonic() + timeout_s, None
+        start = time.monotonic()
+        end, seen = start + timeout_s, None
         while True:
             try:
                 p.wait(timeout=POLL_S)
@@ -190,15 +196,21 @@ def _agent(cmd: list[str], work: Path, timeout_s: int, info: dict | None = None)
                 return out.read()
             except subprocess.TimeoutExpired:
                 out.seek(0)
-                line = progress_line(out.read())
+                text = out.read()
+                line = progress_line(text)
                 if line != seen:
                     _write_live(work, line)
                     seen = line
-                if paused(work) or time.monotonic() > end:
+                stalled = time.monotonic() - start > STALL_S and count_searches(text) == 0
+                if paused(work) or stalled or time.monotonic() > end:
                     p.kill()
                     p.wait()
                     if paused(work):
                         raise Paused() from None
+                    if stalled:
+                        if info is not None:
+                            info["text"] = text
+                        raise Stalled() from None
                     raise
 
 
@@ -214,7 +226,7 @@ def quota_hit(text: str) -> tuple[str, timedelta] | None:
 
 
 def _attempt(m: str, t0: str, secs: float, reason: str, used: int, text: str, exit_code: int | None) -> dict:
-    """One attempt's record (T-198): why it failed (timeout | free_limit | no_answer | error), for the status file."""
+    """One attempt's record (T-198): why it failed (timeout | stalled | free_limit | no_answer | error), for the status file."""
     lines = [re.sub(r"\x1b\[[0-9;]*m", "", l) for l in text.strip().splitlines()[-20:]]
     return {"model": m, "start": t0, "secs": round(secs), "exit": exit_code, "reason": reason, "searches": used,
             "tail": " | ".join(lines)[-ATTEMPT_TAIL:]}
@@ -256,6 +268,8 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
                 break
         except subprocess.TimeoutExpired:
             tail, reason = "timeout", "timeout"
+        except Stalled:
+            text, tail, reason = info.get("text", ""), f"stalled: 0 searches in {STALL_S // 60} min", "stalled"
         except OSError as e:
             tail, reason = str(e), "error"
         if out.exists() and out.stat().st_size >= min_bytes:
