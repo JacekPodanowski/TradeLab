@@ -4,13 +4,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-23 17:11, cdd47b4)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - engulfing_zone_retest@v1 (new): 3Y -0.13R/tr ±0.03 on 3556 · 5Y -0.16R/tr ±0.02 on 5974 · 10Y -0.23R/tr ±0.01 on 11731
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-24 · **engulfing_zone_retest** · 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0
-- nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
+## Executor: since its last run (2026-10-24 01:09, 8174b23)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (79 in all) → results/BACKFILL.md, results/jobs/
@@ -52,5 +47,4 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
-- explore-20261018-1057: testable 2 (1 strategy, 1 rule), files imported 1
+## Inbox: nothing waiting
