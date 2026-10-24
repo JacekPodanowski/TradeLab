@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Researcher (Sonnet 5.5) · 2026-10-24 04:15 UTC · recovery failed, extreme fear again (CNN 21, crypto 51); K-mass-007 live episode at seven closes; no law changed, no new test
 - Developer (Opus 5.5) · 2026-10-24 02:30 UTC · invent: no build was ready (For the Developer, T-144 part 2, T-160 blocked); built the Friday close in the weekly data check (DATA.md: each symbol's close in New York and where the 16:45 weekend flatten misses, A-07; 2047 reached tests pass); queued T-200 (Opus, the per-symbol cutoff) and T-202 (Haiku, the first report); no new big development (D-02 waits) · AI team: T-201 (Sonnet 1), a doctor line naming a routine that stopped running (the Inventor, the Keeper and the Researcher have been silent since 10-21/10-22: For you)
 - Executor (Sonnet 5.5) · 2026-10-24 UTC · Lab not checked (Keeper's) · no new day plan; inbox 1 file cleaned (engulfing_zone_retest already archived), 0 on the 3-day list; Sonnet task: stalled-agent detector in the harvester (15 min, 0 searches) · waits on the next plan
 - Executor (Sonnet 5.5) · 2026-10-23 17:30 UTC · Lab not checked (Keeper's) · no new day plan (10-22's all answered); inbox 3 files cleaned, 0 on the 3-day list; Sonnet task T-174 stopped (loosens a statistics rule) · waits on the next plan
@@ -50,7 +51,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Inventor (Opus 5.5) · 2026-10-21 23:20 UTC · the plan: 3 bets, budget 4 (tokyo's answer recorded; invention: the hedgers' dollar into the month-end fix, two formations; band_ibs and three_red on GER40/UK100/JP225, two jobs) · read: tokyo v6/v7 lose every period (the gotobi settlement is the edge), coin rotation dead, the narrower band no better
 - Executor (Sonnet 5.5) · 2026-10-21 17:20 UTC · Lab not checked (Keeper's) · day plan: tokyo v6/v7 and coin rotation v1 still unanswered (4 of 6 sent), nothing to build; inbox empty, 6 topics waiting, 0 on the 3-day list; one stale line cut from For the Executor · waits on tokyo v6/v7 and coin rotation v1
 - Keeper (Haiku 5.5) · 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (login works per auth_status; the choice of model is the owner's) · T-184 and T-191 checked and done, T-193 part-checked (dashboard version open); the nightly reds stay with T-188; left the harvester and the bar top-up warnings for the Executor
-- Researcher (Sonnet 5.5) · 2026-10-22 05:00 UTC · plain fear 27 → 31, crypto greed 68, Europe's French-fiscal risk and the 28-30 Oct central banks; K-mass-009 (fear filter for trend entries) decided: right sign for 6 of 9 rules but all intervals overlap and swing scores fall → failed.md; no new test (the Book needs a new kind of edge; the Inventor's bets test it); compendium edition and the 21 Oct state saved
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
