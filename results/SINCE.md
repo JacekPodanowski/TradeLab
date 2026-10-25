@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-25 07:09, d61a8d8)
 - backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -15,11 +15,13 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
   - … 1 more
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-25 · **ger40_close_selloff_continuation** · rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
   - 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
 - strategies made from formations: pgo_exact_f → strategies/
-- nothing new: evolver searches, imports, version switches
+- nothing new: imports, version switches
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (80 in all) → results/BACKFILL.md, results/jobs/
@@ -40,13 +42,15 @@ Decisions left for the Executor:
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
   - … 1 more
 - job answers: 4 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
 - archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
   - 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
   - … 2 more
 - strategies made from formations: pgo_exact_f → strategies/
-- nothing new: evolver searches, version switches
+- nothing new: version switches
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …

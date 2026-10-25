@@ -3,8 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **noise test:** C-0325 pgo_exact_f@v1: path 1 of 100, 0 of 0 at least as good as its gain +1.343R a trade
-- **climbing:** C-0325/N001 pgo_exact_f@v1, stage variants, e1, round 3, since 2026-10-25T07:38, 238 backtests (0 from backfill cells), 20 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -86,6 +85,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | pdh_pdl_sweep>XAUUSD | pdh_pdl_sweep@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:21 | refused | 0.11 | 34 | 0 | no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family) |
 | pension_rebalance_month_end | pension_rebalance_month_end@v1 · costs_v3 · climb4 | 2026-10-15T14:11 | too_few | 0.06 | 267 | 10 | too few trades to check (each evolution under 100 on check) |
 | pgo_breakout_f | pgo_breakout_f@v1 · costs_v3 · climb4 | 2026-10-16T02:35 | noise | 0.32 | 937 | 10 | the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02 |
+| pgo_exact_f | pgo_exact_f@v1 · costs_v3 · climb4 | 2026-10-25T07:49 | noise | 0.43 | 779 | 10 | the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02 |
 | pwh_pwl_sweep_reversal_eurusd_wide_f | pwh_pwl_sweep_reversal_eurusd_wide_f@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:58 | refused | 0.01 | 30 | 4 | no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family) |
 | rsi2_index_cfd_dip | rsi2_index_cfd_dip@v1 · costs_v3 · climb4 | 2026-10-15T04:43 | nothing | 0.01 | 74 | 0 | no evolution: no step better on train, at full and half steps |
 | rsi2_reversion | rsi2_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:16 | refused | 0.45 | 172 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0329 (81 tried in the family) |
@@ -138,7 +138,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T11:38 REFUSED apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-18T11:38 SEARCH xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: climb (10Y +57.7R on 235): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-18T11:40 REFUSED xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: no evolution: no step better on train, at full and half steps
 - 2026-10-18T11:40 SEARCH xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: climb (10Y +38.9R on 220): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
@@ -168,3 +167,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-23T01:25 REFUSED xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02
 - 2026-10-25T07:23 SEARCH pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: climb (10Y +71.2R on 1077): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-25T07:49 REFUSED pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02
