@@ -470,3 +470,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-23 · **fx_weekend_gap_fill_settled** · rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061
 - 2026-10-23 · **xagusd_weekend_gap_fill** · rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257
 - 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
+- 2026-10-25 · **ger40_close_selloff_continuation** · rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
+- 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256

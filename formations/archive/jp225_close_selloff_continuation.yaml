@@ -40,4 +40,26 @@ claim:
   horizon_bars: 16
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-10-25'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 194
+  excess_r: -0.081
+  ci: [-0.199, 0.037]
+  p: 0.25862
+  q: 0.6661
+  hit: 0.448
+  baseline_hit: 0.48
+  backtest:
+    trades: 256
+    e_r: -0.36
+    ci: [-0.456, -0.264]
+    pf: 0.47
+    total_r: -92.2
+    cost_atr: 0.247
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256'
+  report: results/formations/jp225_close_selloff_continuation.md

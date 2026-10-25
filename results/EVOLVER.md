@@ -1,9 +1,9 @@
-# EVOLVER · 2026-10-23
+# EVOLVER · 2026-10-25
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0325 pgo_exact_f@v1, stage variants, e0, round 1, since 2026-10-25T07:23, 60 backtests (5 from backfill cells), 59 queued
 
 ## Last search per family
 
@@ -137,7 +137,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
 - 2026-10-18T11:38 REFUSED apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-18T11:38 SEARCH xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: climb (10Y +57.7R on 235): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-18T11:40 REFUSED xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: no evolution: no step better on train, at full and half steps
@@ -167,3 +166,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
 - 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-23T01:25 REFUSED xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02
+- 2026-10-25T07:23 SEARCH pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: climb (10Y +71.2R on 1077): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks

@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-25 02:12 UTC
-cells 1768: done 1768
+# BACKFILL  2026-10-25 07:22 UTC
+cells 1840: done 1840
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -22,6 +22,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | disc_nas100_h1_252699_up06_f@v1 | -0.6R 74tr (-0.01R/tr ±0.13) score -0.10 n<100 | +18.4R 251tr (+0.07R/tr ±0.09) score +1.35 | +28.0R 408tr (+0.07R/tr ±0.07) score +1.61 | +9.1R 840tr (+0.01R/tr ±0.05) score +0.36 |
 | envelope_reversion_index@v1 | +5.8R 53tr (+0.11R/tr ±0.11) score +1.32 n<100 | +12.1R 136tr (+0.09R/tr ±0.08) score +1.38 | +8.7R 193tr (+0.04R/tr ±0.07) score +0.80 | +10.8R 342tr (+0.03R/tr ±0.05) score +0.76 |
 | eu_close_selloff_continuation_f@v1 | +12.8R 31tr (+0.41R/tr ±0.34) score +1.46 n<100 | +14.4R 85tr (+0.17R/tr ±0.21) score +1.11 n<100 | +23.4R 183tr (+0.13R/tr ±0.15) score +1.21 | +64.5R 313tr (+0.21R/tr ±0.11) score +2.49 |
+| eu_close_selloff_continuation_f@v2 | +7.4R 96tr (+0.08R/tr ±0.18) score +0.53 n<100 | +21.6R 275tr (+0.08R/tr ±0.11) score +0.88 | +22.5R 516tr (+0.04R/tr ±0.08) score +0.68 | +53.4R 881tr (+0.06R/tr ±0.07) score +1.19 |
+| eu_close_selloff_continuation_f@v3 | +12.7R 31tr (+0.41R/tr ±0.34) score +1.45 n<100 | +16.5R 87tr (+0.19R/tr ±0.21) score +1.23 n<100 | +30.9R 192tr (+0.16R/tr ±0.14) score +1.50 | +64.5R 334tr (+0.19R/tr ±0.11) score +2.38 |
 | ftse_rebalance_auction_short@v1 | +2.2R 4tr (+0.55R/tr ±0.92) score +0.98 n<100 | +5.5R 12tr (+0.46R/tr ±0.49) score +1.47 n<100 | +6.2R 20tr (+0.31R/tr ±0.43) score +1.16 n<100 | +3.6R 40tr (+0.09R/tr ±0.32) score +0.46 n<100 |
 | ftse_rebalance_auction_short_wide@v1 | +0.2R 8tr (+0.03R/tr ±0.61) score +0.11 n<100 | +4.4R 24tr (+0.18R/tr ±0.36) score +0.70 n<100 | +0.9R 40tr (+0.02R/tr ±0.29) score +0.11 n<100 | -6.1R 80tr (-0.08R/tr ±0.20) score -0.49 n<100 |
 | ger40_four_ema_long@v1 | +0.3R 427tr (+0.00R/tr ±0.00) score +2.66 | +0.5R 1042tr (+0.00R/tr ±0.00) score +2.80 | +0.6R 1734tr (+0.00R/tr ±0.00) score +2.23 | +0.4R 2910tr (+0.00R/tr ±0.00) score +1.03 |
@@ -88,6 +90,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | nas100_macd_session@v3 | +2.4R 4tr (+0.60R/tr ±0.89) score +1.08 n<100 | +14.6R 113tr (+0.13R/tr ±0.15) score +1.38 | +26.1R 187tr (+0.14R/tr ±0.12) score +1.93 | +31.3R 337tr (+0.09R/tr ±0.09) score +1.75 |
 | nas100_macd_session@v4 | -1.8R 52tr (-0.03R/tr ±0.23) score -0.24 n<100 | +12.9R 185tr (+0.07R/tr ±0.12) score +0.93 | +29.7R 269tr (+0.11R/tr ±0.10) score +1.81 | +39.6R 485tr (+0.08R/tr ±0.07) score +1.83 |
 | pgo_breakout_f@v1 | -24.5R 93tr (-0.26R/tr ±0.22) score -1.88 n<100 | +11.9R 275tr (+0.04R/tr ±0.14) score +0.51 | +50.4R 459tr (+0.11R/tr ±0.11) score +1.63 | +80.7R 831tr (+0.10R/tr ±0.08) score +1.93 ! |
+| pgo_exact_f@v1 | -8.4R 117tr (-0.07R/tr ±0.20) score -0.62 | +18.3R 349tr (+0.05R/tr ±0.12) score +0.73 | +39.8R 578tr (+0.07R/tr ±0.10) score +1.20 | +71.2R 1077tr (+0.07R/tr ±0.07) score +1.53 ! |
 | rsi2_index_cfd_dip@v1 | +8.3R 24tr (+0.34R/tr ±0.23) score +1.97 n<100 | +11.6R 89tr (+0.13R/tr ±0.13) score +1.38 n<100 | +10.6R 117tr (+0.09R/tr ±0.12) score +1.06 | +8.0R 212tr (+0.04R/tr ±0.09) score +0.54 |
 | stoch_daily_breakout_xauusd_h1@v1 | +17.9R 98tr (+0.18R/tr ±0.15) score +2.16 n<100 | +20.7R 229tr (+0.09R/tr ±0.09) score +1.80 | +18.4R 344tr (+0.05R/tr ±0.07) score +1.33 | +10.1R 659tr (+0.02R/tr ±0.05) score +0.55 |
 | stoch_oversold_gold_h4@v1 | +22.6R 25tr (+0.90R/tr ±0.67) score +2.06 n<100 | +29.9R 60tr (+0.50R/tr ±0.37) score +2.16 n<100 | +27.1R 106tr (+0.26R/tr ±0.26) score +1.60 | +25.4R 209tr (+0.12R/tr ±0.17) score +1.15 |
@@ -117,6 +120,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | volatility_regime_momentum@v1 | +10.0R 92tr (+0.11R/tr ±0.08) score +2.03 n<100 | +14.4R 267tr (+0.05R/tr ±0.05) score +1.78 | +16.3R 375tr (+0.04R/tr ±0.04) score +1.71 | +3.9R 689tr (+0.01R/tr ±0.03) score +0.30 ! |
 | vortex_approx_15m@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 ! |
 | vwap_mean_reversion@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
+| vwap_mean_reversion@v2 | -1529.7R 4655tr (-0.33R/tr ±0.02) score -17.90 | -6061.4R 13973tr (-0.43R/tr ±0.01) score -39.77 | -10595.0R 23320tr (-0.45R/tr ±0.01) score -54.01 | -24824.0R 46586tr (-0.53R/tr ±0.01) score -81.06 |
 | vwap_trend_pullback@v1 | +22.8R 207tr (+0.11R/tr ±0.24) score +0.58 | +87.9R 518tr (+0.17R/tr ±0.15) score +1.64 | +151.9R 785tr (+0.19R/tr ±0.13) score +2.21 | +93.0R 1282tr (+0.07R/tr ±0.10) score +1.03 ! |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | williams_r_trend_pullback@v1 | +29.9R 126tr (+0.24R/tr ±0.23) score +1.60 | +28.4R 363tr (+0.08R/tr ±0.13) score +0.95 | +15.4R 528tr (+0.03R/tr ±0.10) score +0.45 | +11.8R 962tr (+0.01R/tr ±0.07) score +0.26 ! |
@@ -257,6 +261,7 @@ Data warnings (months without bars or thin ones):
 - keltner_d1_trend@v4|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_d1_trend@v4|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - pgo_breakout_f@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- pgo_exact_f@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

@@ -74,6 +74,7 @@ families:
   vwap_mean_reversion: {enabled: false}   # harvested explore-20261017-0929 2026-10-22
   xauusd_rsi_mr_scalp: {enabled: false}   # harvested explore-20261017-0929 2026-10-22
   xauusd_forecast_to_fill: {enabled: false}   # harvested explore-20261017-2341#1 2026-10-23
+  pgo_exact_f: {enabled: false}   # from formation pgo_exact 2026-10-25
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

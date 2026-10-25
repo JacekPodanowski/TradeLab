@@ -45,4 +45,25 @@ claim:
   horizon_bars: 50
   direction: with
   move_atr: 1.0
-status: untested
+status: needs_more_data
+results:
+  tested: '2026-10-25'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 751
+  excess_r: 0.108
+  ci: [0.045, 0.17]
+  p: 0.00465
+  q: 0.0674
+  hit: 0.55
+  baseline_hit: 0.499
+  backtest:
+    trades: 1329
+    e_r: 0.001
+    ci: [-0.045, 0.048]
+    pf: 1.0
+    total_r: 1.9
+    cost_atr: 0.068
+    bracket: not needed
+  why: edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0
+  report: results/formations/pgo_exact.md

@@ -331,6 +331,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **NAS100 stress-day afternoon peak fade (widened)** · formation nas100_stress_day_peak_fade_wide → archived: rejected; 1,153 events; excess +0.10 R; as a trade -0.34R after costs on 928 (2026-10-22)
 - **Month-end hedge flow into the London fix: the dollar sold when US stocks rose (USDJPY, USDCAD, USDCHF)** · formation fix_hedge_usd_base → archived: rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360 (2026-10-22)
 - **Month-end hedge flow into the London fix: the dollar sold when US stocks rose (EURUSD, GBPUSD, AUDUSD, NZDUSD)** · formation fix_hedge_usd_quote → archived: rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480 (2026-10-22)
+- **German-close sell-off continues into the US afternoon** · formation ger40_close_selloff_continuation → archived: rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267 (2026-10-25)
+- **Tokyo-close sell-off continues into Europe** · formation jp225_close_selloff_continuation → archived: rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256 (2026-10-25)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

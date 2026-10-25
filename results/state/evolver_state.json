@@ -1,5 +1,1060 @@
 {
- "search": null,
+ "search": {
+  "id": "C-0325",
+  "family": "pgo_exact_f",
+  "parent": "pgo_exact_f@v1",
+  "path": "strategies/pgo_exact_f/v1.tsf.yaml",
+  "key": "pgo_exact_f@v1|costs_v3|climb4",
+  "window": {
+   "train": [
+    "2016-04-01T00:00:00+00:00",
+    "2023-04-01T00:00:00+00:00"
+   ],
+   "check": [
+    "2023-04-01T00:00:00+00:00",
+    "2026-04-01T00:00:00+00:00"
+   ]
+  },
+  "tracks": [
+   [
+    "XAUUSD",
+    "H4"
+   ],
+   [
+    "NAS100",
+    "H4"
+   ],
+   [
+    "EURUSD",
+    "H4"
+   ],
+   [
+    "USDJPY",
+    "H4"
+   ],
+   [
+    "BTCUSD",
+    "H4"
+   ]
+  ],
+  "started_at": "2026-10-25T07:23:05+00:00",
+  "t0": 1792912991.5771585,
+  "cpu_s": 37.02133250236511,
+  "costs_v": 3,
+  "climb": 4,
+  "qualified": "10Y +71.2R on 1077",
+  "stage": "variants",
+  "variants": {
+   "P": {
+    "changes": [],
+    "role": "base"
+   },
+   "R1F": {
+    "changes": [],
+    "role": "features",
+    "features": true,
+    "round": 1
+   },
+   "R1V1": {
+    "changes": [
+     {
+      "path": "params.sl_atr",
+      "from": 2.0,
+      "to": 1.5
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_atr",
+     "from": 2.0,
+     "to": 1.5
+    },
+    "round": 1
+   },
+   "R1V2": {
+    "changes": [
+     {
+      "path": "params.sl_atr",
+      "from": 2.0,
+      "to": 2.5
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_atr",
+     "from": 2.0,
+     "to": 2.5
+    },
+    "round": 1
+   },
+   "R1V3": {
+    "changes": [
+     {
+      "path": "params.tp_atr",
+      "from": 4.0,
+      "to": 3.0
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.tp_atr",
+     "from": 4.0,
+     "to": 3.0
+    },
+    "round": 1
+   },
+   "R1V4": {
+    "changes": [
+     {
+      "path": "params.tp_atr",
+      "from": 4.0,
+      "to": 5.0
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.tp_atr",
+     "from": 4.0,
+     "to": 5.0
+    },
+    "round": 1
+   },
+   "R1V5": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_range20_short_max",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "range20",
+       "op": "<=",
+       "cut": 0.017,
+       "side": "short"
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_range20_short_max",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "range20",
+      "op": "<=",
+      "cut": 0.017,
+      "side": "short"
+     }
+    },
+    "round": 1
+   },
+   "R1V6": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_d1_short_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_d1",
+       "op": ">=",
+       "cut": -3.877,
+       "side": "short"
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_trend_d1_short_min",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "trend_d1",
+      "op": ">=",
+      "cut": -3.877,
+      "side": "short"
+     }
+    },
+    "round": 1
+   },
+   "R1V7": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_short_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -3.652,
+       "side": "short"
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_trend_h4_short_min",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "trend_h4",
+      "op": ">=",
+      "cut": -3.652,
+      "side": "short"
+     }
+    },
+    "round": 1
+   },
+   "R1V8": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "XAGUSD"
+      ],
+      "group": "ag"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "XAGUSD"
+     ],
+     "group": "ag"
+    },
+    "round": 1
+   },
+   "R1V9": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "GBPUSD",
+       "AUDUSD",
+       "USDCHF",
+       "USDCAD",
+       "NZDUSD"
+      ],
+      "group": "fx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "NZDUSD"
+     ],
+     "group": "fx"
+    },
+    "round": 1
+   },
+   "R1V10": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "EURJPY"
+      ],
+      "group": "eur"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "EURJPY"
+     ],
+     "group": "eur"
+    },
+    "round": 1
+   },
+   "R1V11": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "EURJPY",
+       "GBPJPY"
+      ],
+      "group": "jpy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "EURJPY",
+      "GBPJPY"
+     ],
+     "group": "jpy"
+    },
+    "round": 1
+   },
+   "R1V12": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "US500"
+      ],
+      "group": "usidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "US500"
+     ],
+     "group": "usidx"
+    },
+    "round": 1
+   },
+   "R1V13": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "GER40",
+       "UK100"
+      ],
+      "group": "euidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "GER40",
+      "UK100"
+     ],
+     "group": "euidx"
+    },
+    "round": 1
+   },
+   "R1V14": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "ETHUSD",
+       "XRPUSD",
+       "SOLUSD",
+       "XMRUSD"
+      ],
+      "group": "crypto"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "ETHUSD",
+      "XRPUSD",
+      "SOLUSD",
+      "XMRUSD"
+     ],
+     "group": "crypto"
+    },
+    "round": 1
+   },
+   "R1V15": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "JP225"
+      ],
+      "group": "apidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "JP225"
+     ],
+     "group": "apidx"
+    },
+    "round": 1
+   },
+   "R1V16": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD"
+      ],
+      "to": [
+       "XAUUSD",
+       "NAS100",
+       "EURUSD",
+       "USDJPY",
+       "BTCUSD",
+       "XTIUSD",
+       "XNGUSD"
+      ],
+      "group": "energy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD"
+     ],
+     "to": [
+      "XAUUSD",
+      "NAS100",
+      "EURUSD",
+      "USDJPY",
+      "BTCUSD",
+      "XTIUSD",
+      "XNGUSD"
+     ],
+     "group": "energy"
+    },
+    "round": 1
+   },
+   "R1V17": {
+    "changes": [
+     {
+      "path": "market.timeframes",
+      "from": [
+       "H4"
+      ],
+      "to": [
+       "H1",
+       "H4"
+      ]
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.timeframes",
+     "from": [
+      "H4"
+     ],
+     "to": [
+      "H1",
+      "H4"
+     ]
+    },
+    "round": 1
+   }
+  },
+  "todo": [
+   [
+    "R1V3",
+    "NAS100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V3",
+    "EURUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V3",
+    "USDJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V3",
+    "BTCUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V4",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V4",
+    "NAS100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V4",
+    "EURUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V4",
+    "USDJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V4",
+    "BTCUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V5",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V5",
+    "NAS100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V5",
+    "EURUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V5",
+    "USDJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V5",
+    "BTCUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V6",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V6",
+    "NAS100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V6",
+    "EURUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V6",
+    "USDJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V6",
+    "BTCUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V7",
+    "XAUUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V7",
+    "NAS100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V7",
+    "EURUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V7",
+    "USDJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V7",
+    "BTCUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V8",
+    "XAGUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V9",
+    "GBPUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V9",
+    "AUDUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V9",
+    "USDCHF",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V9",
+    "USDCAD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V9",
+    "NZDUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V10",
+    "EURJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V11",
+    "EURJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V11",
+    "GBPJPY",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V12",
+    "US500",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V13",
+    "GER40",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V13",
+    "UK100",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V14",
+    "ETHUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V14",
+    "XRPUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V14",
+    "SOLUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V14",
+    "XMRUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V15",
+    "JP225",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V16",
+    "XTIUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V16",
+    "XNGUSD",
+    "H4",
+    "train"
+   ],
+   [
+    "R1V17",
+    "XAUUSD",
+    "H1",
+    "train"
+   ],
+   [
+    "R1V17",
+    "NAS100",
+    "H1",
+    "train"
+   ],
+   [
+    "R1V17",
+    "EURUSD",
+    "H1",
+    "train"
+   ],
+   [
+    "R1V17",
+    "USDJPY",
+    "H1",
+    "train"
+   ],
+   [
+    "R1V17",
+    "BTCUSD",
+    "H1",
+    "train"
+   ]
+  ],
+  "results": {
+   "P|XAUUSD|H4|train": "1146d28750c154b3",
+   "P|NAS100|H4|train": "5376b0d3c3a533f3",
+   "P|EURUSD|H4|train": "fb43d2524db3dd31",
+   "P|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "P|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1F|NAS100|H4|train": "f3c2f0e273cee83a",
+   "R1F|XAUUSD|H4|train": "81d54ef80fd1c48e",
+   "R1F|EURUSD|H4|train": "24f1f0dfeca70287",
+   "R1F|USDJPY|H4|train": "83e7078d39e4e877",
+   "R1F|BTCUSD|H4|train": "861a8292947b5053",
+   "R1V8|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V8|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V8|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V8|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V8|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V9|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V9|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V9|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V9|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V9|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V10|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V10|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V10|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V10|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V10|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V11|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V11|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V11|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V11|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V11|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V12|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V12|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V12|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V12|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V12|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V13|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V13|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V13|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V13|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V13|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V14|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V14|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V14|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V14|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V14|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V15|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V15|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V15|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V15|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V15|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V16|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V16|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V16|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V16|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V16|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V17|XAUUSD|H4|train": "1146d28750c154b3",
+   "R1V17|NAS100|H4|train": "5376b0d3c3a533f3",
+   "R1V17|EURUSD|H4|train": "fb43d2524db3dd31",
+   "R1V17|USDJPY|H4|train": "c3d5bc97ae7af5af",
+   "R1V17|BTCUSD|H4|train": "9036e29c67414bcf",
+   "R1V1|XAUUSD|H4|train": "5e12960b81cee35b",
+   "R1V1|NAS100|H4|train": "0e955c27cbb6f4df",
+   "R1V1|EURUSD|H4|train": "972b00af5c89afc2",
+   "R1V1|USDJPY|H4|train": "5adc928ed31d8377",
+   "R1V1|BTCUSD|H4|train": "12fc4866766411bd",
+   "R1V2|XAUUSD|H4|train": "de3cd50733e5b31f",
+   "R1V2|NAS100|H4|train": "9d19581f6c7cc5d0",
+   "R1V2|EURUSD|H4|train": "6d4dab7532e85a79",
+   "R1V2|USDJPY|H4|train": "0d7f1b2755b89741",
+   "R1V2|BTCUSD|H4|train": "4c93209ca5fd93c4",
+   "R1V3|XAUUSD|H4|train": "2886765e151c3999"
+  },
+  "units": 71,
+  "best": "P",
+  "k": 0,
+  "round": 1,
+  "half": false,
+  "rounds": [
+   {
+    "round": 1,
+    "k": 1,
+    "half": false,
+    "from": "P",
+    "before": {
+     "n": 727,
+     "total": 54.0054,
+     "mean": 0.0743,
+     "score": 1.3801
+    },
+    "hints": {
+     "n": 727,
+     "measured": 727,
+     "losers_1r": 0.257,
+     "winners_mfe": 1.994,
+     "tp_share": 0.36,
+     "stops_back_1r": 0.335
+    },
+    "invented": {
+     "measured": 727,
+     "cuts": 171,
+     "tried": [
+      "range20 <= 0.017 (short)",
+      "trend_d1 >= -3.877 (short)",
+      "trend_h4 >= -3.652 (short)"
+     ]
+    },
+    "tried": 17
+   }
+  ],
+  "evolutions": [],
+  "reused": 5,
+  "base_train": {
+   "n": 727,
+   "total": 54.0054,
+   "mean": 0.0743,
+   "score": 1.3801
+  }
+ },
  "done": {
   "donchian_trend": {
    "key": "donchian_trend@v1|2023-04-01|costs_v2|ev2",
@@ -1537,7 +2592,7 @@
    "from_cells": 2
   }
  },
- "seq": 324,
+ "seq": 325,
  "lifecycle_day": "2026-10-25",
  "noise_done": [
   "C-0141"
