@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **vol_squeeze_breakout**: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
-- formation **h_vol_squeeze_breakout**: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
