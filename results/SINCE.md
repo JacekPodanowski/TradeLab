@@ -2,26 +2,11 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
-## Executor: since its last run (2026-10-25 07:09, d61a8d8)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - pgo_exact_f@v1 (new): 3Y +0.05R/tr ±0.12 on 349 · 5Y +0.07R/tr ±0.10 on 578 · 10Y +0.07R/tr ±0.07 on 1077
-  - eu_close_selloff_continuation_f@v3 (new): 3Y +0.19R/tr ±0.21 on 87 · 5Y +0.16R/tr ±0.14 on 192 · 10Y +0.19R/tr ±0.11 on 334
-  - eu_close_selloff_continuation_f@v2 (new): 3Y +0.08R/tr ±0.11 on 275 · 5Y +0.04R/tr ±0.08 on 516 · 10Y +0.06R/tr ±0.07 on 881
-  - … 1 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - pgo_exact: needs_more_data (edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0)
-  - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
-  - … 1 more
-- job answers: 4 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-25 · **ger40_close_selloff_continuation** · rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
-  - 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
-- strategies made from formations: pgo_exact_f → strategies/
-- nothing new: imports, version switches
+## Executor: since its last run (2026-10-25 12:09, 244d23d)
+- job answers: 1 new → results/jobs/<name>.md: trend-efficiency-keltner
+- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (80 in all) → results/BACKFILL.md, results/jobs/
@@ -41,7 +26,7 @@ Decisions left for the Executor:
   - pgo_exact: needs_more_data (edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0)
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
   - … 1 more
-- job answers: 4 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
+- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
