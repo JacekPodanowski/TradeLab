@@ -20,6 +20,7 @@ symbols:
   NAS100: {spread: 1.0, commission: 0.0, slippage: 0.5, market_slippage: 1.0,
            spread_by_hour: {timezone: America/New_York, factors: {17: 6.0}}}
   EURUSD: {spread: 0.00002, commission: 0.00007, slippage: 0.00002}
+  XAUUSD: {spread: 0.15, commission: 0.07, slippage: 0.10, swap: {long: -0.45, short: 0.0, triple: wed}}
 """
 
 
@@ -160,6 +161,49 @@ def test_a_symbol_without_a_cost_line_is_still_measured(root):
     assert r["model"] is None and r["x_model"] is None and r["suggest"] is None
 
 
+# ---------------- the swaps (A-02) ----------------
+MON = datetime(2026, 10, 19, 15, 0, tzinfo=UTC)          # 11:00 New York; the rollover is 17:00 New York (21:00 UTC)
+WED = datetime(2026, 10, 21, 15, 0, tzinfo=UTC)          # XAUUSD's triple day
+
+
+def held(pid, t0, t1, swap, side="long", risk=100.0, entry=2000.0, sl=1990.0, symbol="XAUUSD"):
+    """A trade row as the reconciler writes it: the swap in money, the risk at the fill (|entry - sl| = 10)."""
+    return {"position_id": pid, "symbol": symbol, "side": side, "entry": entry, "initial_sl": sl, "risk_money": risk,
+            "swap": swap, "exit_reason": "MANUAL", "exit": entry, "opened_at": t0.isoformat(), "exit_time": t1.isoformat()}
+
+
+def test_a_swap_per_unit_and_night_from_the_risk_at_the_fill(root):
+    day = timedelta(days=1)
+    rows = measure([], [held("a", MON, MON + day, -9.0),                 # one night: -9 x 10 / 100 = -0.9 per unit
+                        held("b", WED, WED + day, -27.0),                # the triple night counts three
+                        held("c", MON, MON + timedelta(hours=2), -1.0),  # no rollover crossed: not a swap sample
+                        held("d", MON, MON + day, None),                 # a trade from before the swap was recorded
+                        held("e", MON, MON + day, -9.0, risk=0.0)], root)
+    r = row(rows, "swap_long", symbol="XAUUSD")
+    assert r["kind"] == "swap" and r["n"] == 2 and r["median"] == pytest.approx(-0.9)
+    assert r["model"] == -0.45 and r["x_model"] == pytest.approx(2.0)
+    assert [x["hour"] for x in rows if x["kind"] == "swap"] == ["all"]   # charged at the rollover: no hours
+
+
+def test_a_swap_proposal_needs_30_trades_and_never_credits(root):
+    day = timedelta(days=1)
+    dear = measure([], [held(f"p{i}", MON, MON + day, -9.0 - 0.1 * (i % 3)) for i in range(MIN_FILLS)], root)
+    key, v = row(dear, "swap_long", symbol="XAUUSD")["suggest"]
+    assert key == "swap.long" and v == pytest.approx(-0.91)
+    assert "swap, long: swap.long -0.91" in report(dear, NOW)
+    few = measure([], [held(f"p{i}", MON, MON + day, -9.0) for i in range(MIN_FILLS - 1)], root)
+    assert row(few, "swap_long", symbol="XAUUSD")["suggest"] is None
+    paid_to_us = measure([], [held(f"p{i}", MON, MON + day, 2.0, side="short", sl=2010.0) for i in range(40)], root)
+    r = row(paid_to_us, "swap_short", symbol="XAUUSD")
+    assert r["median"] == pytest.approx(0.2) and r["model"] == 0.0 and r["suggest"] is None
+
+
+def test_the_swaps_section(root):
+    assert "## Swaps" in report([], NOW)
+    md = report(measure([], [held("a", MON, MON + timedelta(days=1), -9.0)], root), NOW)
+    assert "|XAUUSD|long|1|-0.9|-|-0.45|2.00x|descriptive (n < 30)|" in md
+
+
 # ---------------- in the analyzer's nightly run ----------------
 def test_the_nightly_run_writes_costs(tmp_path):
     from tests.unit.test_analyzer import SyntheticLab
@@ -168,8 +212,10 @@ def test_the_nightly_run_writes_costs(tmp_path):
     lab.add("open", t, op("p1", slip=0.00003, spread=0.00004, symbol="EURUSD", t=t.timestamp()), "p1")
     old = NOW - timedelta(days=60)                     # an order older than the 30 days of orders the reports read
     lab.add("order", old, {"symbol": "EURUSD", "slippage": 0.00003, "drift": 0.00002}, "p1")
+    lab.add("trade", t, held("x", t - timedelta(days=1), t, -0.6, symbol="EURUSD", entry=1.1, sl=1.099), "x")
     lab.run("nightly")
     assert "|EURUSD|1|2e-05|-|" in lab.read("COSTS.md")          # the drift reached it through the journal
+    assert "|EURUSD|long|1|-6e-06|" in lab.read("COSTS.md")      # and the swap: -0.6 x 0.001 / 100 a night
     assert "EURUSD" in lab.read("COSTS.md") and (tmp_path / "results" / "data" / "costs_measured.csv").exists()
     lab.run("brief", NOW + timedelta(hours=4))
     assert lab.read("COSTS.md").startswith("# COSTS 2026-10-20T15:45Z")    # only the nightly run writes it

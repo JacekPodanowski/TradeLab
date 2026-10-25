@@ -10,6 +10,10 @@ From the journal, every fill the Trader made, one sample each:
 - exit slippage (trades): a stop exit (SL, BE, TRAIL) against the stop it left on, a take-profit against its
   target; offline closes are left out (a gap while the Trader was away is not a fill)
 - the spread (opens): the quote's ask - bid at the signal bar's close, the moment the Trader acted
+- the swap (trades held over a rollover, A-02): what the broker charged (the trade row's `swap`, money) per unit and
+  night in price units, as config/costs.yaml writes it (negative = paid): swap x |entry - initial stop| / (risk at
+  the fill x nights), the nights counted as the backtester counts them (backtest/extra.py `nights`, the triple day
+  three times); no contract size needed, the risk at the fill carries it. Per symbol x side, no hours
 
 per symbol x order type x local hour (the symbol's `spread_by_hour` timezone in config/costs.yaml, the hours the
 model prices): the count, the median and its 90% interval (distribution-free, from order statistics), against the
@@ -29,13 +33,15 @@ import math
 import statistics
 from datetime import datetime
 
-from ..backtest.extra import _hour, extra_for, spread_factor
+from ..backtest.extra import _hour, extra_for, nights, spread_factor
 from ..execution.costs import load_costs
+from ..symbols import trading_day
 from .clean import _f, ts
 
 MIN_FILLS = 30
 LEVEL = 0.90
 TYPES = ("market", "stop", "limit", "sl_exit", "tp_exit")
+SWAPS = ("swap_long", "swap_short")
 STOP_EXITS = ("SL", "BE", "TRAIL")
 SIGN = {"long": 1, "short": -1, "buy": 1, "sell": -1}
 TF_S = {"M1": 60, "M5": 300, "M15": 900, "M30": 1800, "H1": 3600, "H4": 14400, "D1": 86400}
@@ -120,8 +126,30 @@ def samples(opens: list[dict], trades: list[dict], drift: dict[str, float] | Non
     return out
 
 
+def swap_samples(trades: list[dict], model: "Model") -> list[dict]:
+    """One {kind: swap, symbol, type: swap_long | swap_short, t, value, nights} per trade held over >= 1 rollover
+    that recorded its `swap` (execution/trading.py, since 2026-10-25): the swap per unit and night in price units."""
+    out, seen = [], set()
+    for r in trades:
+        pid = str(r.get("position_id") or f"{r.get('node')}:{r.get('seq')}")
+        sym, side = str(r.get("symbol") or ""), str(r.get("side") or "").lower()
+        sw, risk, entry, sl0 = _f(r.get("swap")), _f(r.get("risk_money")), _f(r.get("entry")), _f(r.get("initial_sl"))
+        t0, t1 = ts(r.get("opened_at") or r.get("open_time")), ts(r.get("exit_time") or r.get("time"))
+        if pid in seen or not sym or side not in ("long", "short") or None in (sw, risk, entry, sl0, t0, t1):
+            continue
+        seen.add(pid)
+        dist = abs(entry - sl0)
+        k = nights(t0.timestamp(), t1.timestamp(), trading_day(sym, model.root), model.extra(sym).triple)
+        if not k or not risk or risk <= 0 or not dist:
+            continue
+        out.append({"kind": "swap", "symbol": sym, "type": f"swap_{side}", "t": t1.timestamp(),
+                    "value": sw * dist / (risk * k), "nights": k})
+    return out
+
+
 class Model:
-    """config/costs.yaml's figure for a sample: the order type's slippage, the spread at the sample's hour."""
+    """config/costs.yaml's figure for a sample: the order type's slippage, the spread at the sample's hour, the
+    swap of its side."""
 
     def __init__(self, root):
         self.root, self.costs, self._extra = root, load_costs(root), {}
@@ -138,6 +166,9 @@ class Model:
         c = self.costs.get(s["symbol"])
         if c is None:
             return None
+        if s["type"] in SWAPS:
+            e = self.extra(s["symbol"])
+            return e.swap_long if s["type"] == "swap_long" else e.swap_short
         return {"spread": c.spread * spread_factor(self.extra(s["symbol"]), s["t"]), "market": c.market_slip * c.slippage,
                 "stop": c.slippage, "sl_exit": c.slippage, "limit": 0.0, "tp_exit": 0.0}[s["type"]]
 
@@ -159,6 +190,9 @@ def _suggest(r: dict, c) -> tuple[str, float] | None:
     if r["lo"] is None or r["model"] is None or r["lo"] <= r["model"] <= r["hi"]:
         return None
     med = r["median"]
+    if r["type"] in SWAPS:                        # a swap paid to us stays 0 (config/costs.yaml): never credited
+        v = min(med, 0.0)
+        return None if v == r["model"] else ("swap." + r["type"][5:], v)
     if r["type"] in ("limit", "tp_exit"):         # the model pays nothing here: never credit a better fill
         return ("slippage of limit fills (no key yet)", med) if med > 0 else None
     if r["type"] == "market":
@@ -172,17 +206,19 @@ def measure(opens: list[dict], trades: list[dict], root, orders: list[dict] = ()
     row also carries `x_model` as the median of measured / model at each fill's own hour, with its interval
     (`x_lo`, `x_hi`): the factor the good-hours `spread` would take."""
     model, groups = Model(root), {}
-    for s in samples(opens, trades, drift_by_position(orders)):
+    for s in samples(opens, trades, drift_by_position(orders)) + swap_samples(trades, model):
         if not s["symbol"]:
             continue
         s["model"], s["hour"] = model.value(s), model.hour(s["symbol"], s["t"])
         groups.setdefault((s["kind"], s["symbol"], s["type"]), []).append(s)
-    order = {t: i for i, t in enumerate(("spread",) + TYPES)}
+    order = {t: i for i, t in enumerate(("spread",) + TYPES + SWAPS)}
     out = []
     for (kind, sym, typ), ss in sorted(groups.items(), key=lambda kv: (kv[0][1], order[kv[0][2]], kv[0][0] == "drift")):
         r = _group(kind, sym, typ, "all", ss)
         r["suggest"] = _suggest(r, model.costs.get(sym)) if kind != "drift" else None
         out.append(r)
+        if kind == "swap":                        # charged at the rollover: no hours
+            continue
         by_hour: dict[int, list] = {}
         for s in ss:
             by_hour.setdefault(s["hour"], []).append(s)
@@ -221,7 +257,7 @@ def _note(r: dict) -> str:
 
 
 NAMES = {"market": "market entry", "stop": "stop entry", "limit": "limit entry", "sl_exit": "stop exit",
-         "tp_exit": "take-profit"}
+         "tp_exit": "take-profit", "swap_long": "swap, long", "swap_short": "swap, short"}
 
 
 def report(rows: list[dict], now: datetime) -> str:
@@ -230,6 +266,7 @@ def report(rows: list[dict], now: datetime) -> str:
     slip = [r for r in alls if r["kind"] == "slippage"]
     spread = [r for r in alls if r["kind"] == "spread"]
     drift = [r for r in alls if r["kind"] == "drift"]
+    swap = [r for r in alls if r["kind"] == "swap"]
     hours = [r for r in rows if r["hour"] != "all" and r["kind"] == "spread" and r["n"] >= 5]
     props = [r for r in alls if r["suggest"]]
     lines = [f"# COSTS {now:%Y-%m-%dT%H:%MZ} (measured on the demo against config/costs.yaml)", "",
@@ -258,6 +295,11 @@ def report(rows: list[dict], now: datetime) -> str:
                    [[r["symbol"], r["n"], _g(r["median"]), _ci(r), _g(r["model"]), _x(r["x_model"]),
                      "-" if r.get("x_lo") is None else f"[{r['x_lo']:.2f}, {r['x_hi']:.2f}]", _note(r)]
                     for r in spread], 40, "data/costs_measured.csv") if spread else ["-"]
+    lines += ["", "## Swaps (each trade held over a rollover: the swap charged per unit and night, price units, negative "
+              "= paid, as config/costs.yaml; A-02)"]
+    lines += table(["symbol", "side", "N trades", "median", "90% CI", "model", "x model", "proposal"],
+                   [[r["symbol"], r["type"][5:], r["n"], _g(r["median"]), _ci(r), _g(r["model"]), _x(r["x_model"]),
+                     _note(r)] for r in swap], 40, "data/costs_measured.csv") if swap else ["- none recorded yet"]
     lines += ["", "## Spread by local hour (the hours of config/costs.yaml's spread_by_hour; N ≥ 5)"]
     lines += table(["symbol", "hour", "N", "median", "model", "x model"],
                    [[r["symbol"], f"{r['hour']:02d}", r["n"], _g(r["median"]), _g(r["model"]), _x(r["x_model"])]

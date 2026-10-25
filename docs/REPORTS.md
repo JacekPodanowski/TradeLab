@@ -182,6 +182,11 @@ pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and
   backtest: the reason in its comment).
 - **The Trader's delay** (kind `drift` in the csv): each symbol's market-entry drift alone and its share of the
   market entry's cost; never a proposal (a delay is fixed in the Trader, not in config/costs.yaml).
+- **Swaps** (kind `swap`, A-02, 2026-10-25): each trade held over a rollover that recorded its `swap` (the Trader
+  writes it on its trade rows since 2026-10-25) gives the swap charged per unit and night in price units, as
+  config/costs.yaml writes it (negative = paid): swap x |entry - initial stop| / (risk at the fill x nights), the
+  nights counted as the backtester counts them (backtest/extra.py `nights`, the triple day three times). Per symbol x
+  side against the model's `swap.long` / `swap.short`; a proposal by the same ≥ 30 rule; a swap paid to us stays 0.
 - SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
 
 ## TWIN.md (nightly: each demo trade beside its backtest twin, T-155)

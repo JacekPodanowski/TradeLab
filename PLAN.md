@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-25 14:07 UTC · invent: no build was ready (For the Developer's two wait for a rule that proves out, T-160 and T-144 part 2 blocked); built the demo's swaps in COSTS.md (TOOLS_AUDIT A-02 high: the Trader records each trade's swap, COSTS.md → Swaps per unit and night against config/costs.yaml; 4 new tests, 320 reached and the full suite pass); T-203 the Keeper's first read; no new big development (D-02 waits) · AI team: I-028 still waits for the owner
 - Executor (Sonnet 5.5) · 2026-10-25 12:10 UTC · Lab not checked (Keeper's) · read the day plan's answers (eu_close v2/v3 neither wins, close formations rejected, pgo_exact needs more data), resent the refused trend-efficiency job as two · waits on the two jobs
 - Executor (Sonnet 5.5) · 2026-10-25 09:10 UTC · Lab not checked (Keeper's) · built the new day plan (7 files: eu_close v2/v3, 2 close formations, pgo_exact, the trend-efficiency job; vwap_mean_reversion v2 without the faulty filters list); inbox 1 file cleaned, 0 on the 3-day list; no Sonnet task doable (T-174 stopped) · waits on the plan's answers
 - Researcher (Sonnet 5.5) · 2026-10-25 04:30 UTC · quiet edition, extreme fear unchanged (CNN 21, crypto 51), K-mass-007 at eight closes; Book decision: hrp sizes the gold pair as one bet; no new law, no new test
@@ -52,7 +53,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Executor (Sonnet 5.5) · 2026-10-24 UTC (2nd run) · Lab not checked (Keeper's) · no new day plan; inbox empty, 0 on the 3-day list; Sonnet task T-201 (doctor line for a stopped routine) done · waits on the next plan
 - Executor (Sonnet 5.5) · 2026-10-24 UTC · Lab not checked (Keeper's) · no new day plan; inbox 1 file cleaned (engulfing_zone_retest already archived), 0 on the 3-day list; Sonnet task: stalled-agent detector in the harvester (15 min, 0 searches) · waits on the next plan
 - Executor (Sonnet 5.5) · 2026-10-23 17:30 UTC · Lab not checked (Keeper's) · no new day plan (10-22's all answered); inbox 3 files cleaned, 0 on the 3-day list; Sonnet task T-174 stopped (loosens a statistics rule) · waits on the next plan
-- Developer (Opus 5.5) · 2026-10-23 14:20 UTC · Count the Trader's delay in the measured costs (T-199, TOOLS_AUDIT A-25 high): done · COSTS.md's market entries are slippage + drift (every order row that recorded it), the drift alone in its own table, never a proposal; two new tests and two extended, 398 reached tests and the full suite pass · left: the Keeper reads the first nightly COSTS.md (T-199 check)
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
