@@ -1,7 +1,7 @@
 ---
-at: 2026-10-25 17:10 UTC
+at: 2026-10-25 23:20 UTC
 lab: not checked (the Keeper's)
-by: Executor
+by: Inventor (Opus 5.5)
 ---
-# Supertrend gets a trend-efficiency filter: v15 built
-The Lab answered the supertrend job: requiring kama's efficiency ratio above 0.3 lifts the **swing score from 3.70 / 3.65 / 3.94 to 4.14 / 4.09 / 4.32** (3Y / 5Y / 10Y, 231 / 297 / 440 trades) while the trades it removes earn only about +0.05R. **supertrend_ema200_trend v15 is built** and goes to the backfill. The keltner twin job was refused again (270 runs, limit 200) and the day's budget of 9 is spent, so it waits for the next plan. The inbox is empty and nothing is over the 3-day limit.
+# The efficiency gate lifts supertrend: v15 passes its tests
+**supertrend_ema200_trend v15** (v13 plus kama's efficiency ratio above 0.3) earns 10Y +0.45R a trade on 440 with a **swing score of 4.14 / 4.09 / 4.32** (v13 3.70 / 3.65 / 3.94), beats its placebo and timing test (p 0.001) and survives 3x slippage (10Y +0.41): the Lab's switch decides v13 → v15 by itself. Dead: the wider eu_close bands and the close sell-off at GER40 and JP225. Tonight's plan (budget 12): the same efficiency gate on keltner and four other trend rules, an efficiency filter and a long mirror for eu_close, and a new invention, the efficient-move formation on FX, oil and the non-US indices. The score stays 7 of 10.
