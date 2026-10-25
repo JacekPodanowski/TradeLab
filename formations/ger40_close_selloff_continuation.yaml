@@ -1,0 +1,43 @@
+# Executor 2026-10-25 from the Inventor's day plan (bet 2).
+formation: '1'
+id: ger40_close_selloff_continuation
+name: German-close sell-off continues into the US afternoon
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Inventor 2026-10-25: the eu_close mechanism at the German cash close'
+  summary: Desks cut risk into their cash close and the next session does not give the fall back (eu_close_selloff_continuation,
+    10Y +0.21R on NAS100/US500), tested at the German cash close.
+description: 'GER40 is 1-2% below its 09:00 Berlin open at 17:00, just before the German cash close. The claim: the fall continues
+  (short only).'
+market:
+  symbols:
+  - GER40
+  timeframes:
+  - M15
+session:
+  timezone: Europe/Berlin
+  windows:
+  - - 09:00
+    - '22:00'
+params:
+  decline_low: 1.0
+  decline_high: 2.0
+  detect_at: '17:00'
+  detect_until: '17:15'
+indicators:
+  sr:
+    fn: session_range
+    start: 09:00
+    end: '17:30'
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open * (1 - $decline_high
+    / 100)
+claim:
+  horizon_bars: 16
+  direction: with
+  move_atr: 1.0
+status: untested
