@@ -31,11 +31,14 @@ something that isn't there, write no file: give the rules in words and say what 
   vocabulary can't express (a head higher than both shoulders, a neckline through two lows) means no file, not
   a simpler rule under the shape's name.
 - **TradeLab runs every draft on a year of our bars before it imports it**: a draft that never fires, or a
-  formation true on many bars in a row, is refused (the reason is in known.md). Two traps:
+  formation true on many bars in a row, or one whose filters block every entry, is refused (the reason is in known.md). Three traps:
   - `sr_levels`' `support` is always **below** the close and `resistance` always **above** it, so
     `close < sr.support` is never true. A break is `close < sr.support[1]` (the level of the bar before).
   - A formation's `detect` must be true on **the one bar** the pattern completes, not every bar after it:
     `cross_below(close, x)`, or `st.bos == -1` with `st: {fn: structure}`, never just `close < x`.
+  - A `filters:` **list applies to both sides**: a long condition and a short one in one list block every
+    entry. Give each side its own (`filters: {long: [...], short: [...]}`), or leave out a filter that only
+    repeats the trigger. A draft whose trigger fires but whose filters never pass with it is refused.
 - `close:` takes only `stop_loss`, `take_profit`, `break_even`, `trailing`, `exit_when`, `time_exit`,
   `time_exit_bars`, `manage`; any other key is refused (a signal exit is `exit_when: <condition>`).
 - One idea, one file: variants that differ only in a number (2 touches or 3) are one file with that number

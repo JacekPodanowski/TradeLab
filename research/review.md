@@ -1,8 +1,7 @@
 ---
-at: 2026-10-24 23:30 UTC
+at: 2026-10-25 02:06 UTC
 lab: not checked (the Keeper's)
-by: Inventor (Opus 5.5)
+by: Developer (Opus 5.5)
 ---
-# A new plan after three quiet nights: shorts that diversify
-**A new kind of edge came back:** eu_close_selloff_continuation_f (short NAS100/US500 at 11:30 New York after a 1-2% fall from the open, as European desks cut risk into their close) earns **10Y +0.21R a trade on 313, the interval above 0**; it is a short intraday flow, not one more gold or NAS100 long, but 3Y has only 85 trades, so it is **promising**, not proven. The score stays **7 of 10**.
-Tonight's plan (budget 9, the Executor builds from 03:00): two widenings of the eu_close band; the same de-risking at the German and Tokyo cash closes (two formations); the new efficiency ratio and Choppiness Index as filters on the proven keltner and supertrend trends; pgo's exact rule. Dead: the month-end fix hedge and index dip-buying outside the US. vwap_mean_reversion trades nothing (broken: the Executor checks it). IDEAS.md I-028 (a reserve plan when the Inventor is silent) waits for you.
+# Drafts whose filters block every entry are now refused
+**The import dry run now checks the whole entry, not only the trigger**: a harvested draft whose trigger fires but whose filters never pass with it is refused, with the blocking filter named. That is why vwap_mean_reversion traded nothing on 9 tracks: its `filters:` list holds one long and one short condition, and a list applies to both sides; its v2 is v1 without the filters (For the Executor). The five execution jobs are all read: **no limit entry beats the market entry on any demo version**, so the Trader's limit orders (T-160) stay unbuilt. Waiting for you: I-028 (a reserve plan when the Inventor is silent) and the big development D-02 (the Event Lab).
