@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-10-25 17:10 UTC · Lab not checked (Keeper's) · read the trend-efficiency answers: supertrend +er03 wins, built supertrend v15; keltner job refused again (budget 9 of 9 spent, handed over); inbox empty, 0 on the 3-day list; no Sonnet task doable (T-174 stopped, T-200 blocked) · waits on supertrend v15's backfill
 - Developer (Opus 5.5) · 2026-10-25 14:07 UTC · invent: no build was ready (For the Developer's two wait for a rule that proves out, T-160 and T-144 part 2 blocked); built the demo's swaps in COSTS.md (TOOLS_AUDIT A-02 high: the Trader records each trade's swap, COSTS.md → Swaps per unit and night against config/costs.yaml; 4 new tests, 320 reached and the full suite pass); T-203 the Keeper's first read; no new big development (D-02 waits) · AI team: I-028 still waits for the owner
 - Executor (Sonnet 5.5) · 2026-10-25 12:10 UTC · Lab not checked (Keeper's) · read the day plan's answers (eu_close v2/v3 neither wins, close formations rejected, pgo_exact needs more data), resent the refused trend-efficiency job as two · waits on the two jobs
 - Executor (Sonnet 5.5) · 2026-10-25 09:10 UTC · Lab not checked (Keeper's) · built the new day plan (7 files: eu_close v2/v3, 2 close formations, pgo_exact, the trend-efficiency job; vwap_mean_reversion v2 without the faulty filters list); inbox 1 file cleaned, 0 on the 3-day list; no Sonnet task doable (T-174 stopped) · waits on the plan's answers
@@ -49,17 +50,13 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Developer (Opus 5.5) · 2026-10-24 14:12 UTC · invent: built T-200 part 1 (the per-symbol weekend cutoff in the engine, empty list, no behaviour change; DATA.md prints the lines to add; full suite 2554 pass); T-200 part 2 queued (Sonnet, Later, blocked by T-202); no new big development (D-02 waits) · AI team: IDEAS.md I-028 (a reserve plan: the Executor builds the Inventor's reserve bets when the Day plan is over 30 h old; the cores idle since the Inventor went silent)
 - Executor (Sonnet 5.5) · 2026-10-24 12:10 UTC · Lab not checked (Keeper's) · no new day plan; inbox empty, 0 on the 3-day list, 7 topics waiting; no Sonnet task doable (T-174 stopped) · waits on the next plan
 - Researcher (Sonnet 5.5) · 2026-10-24 04:15 UTC · recovery failed, extreme fear again (CNN 21, crypto 51); K-mass-007 live episode at seven closes; no law changed, no new test
-- Developer (Opus 5.5) · 2026-10-24 02:30 UTC · invent: no build was ready (For the Developer, T-144 part 2, T-160 blocked); built the Friday close in the weekly data check (DATA.md: each symbol's close in New York and where the 16:45 weekend flatten misses, A-07; 2047 reached tests pass); queued T-200 (Opus, the per-symbol cutoff) and T-202 (Haiku, the first report); no new big development (D-02 waits) · AI team: T-201 (Sonnet 1), a doctor line naming a routine that stopped running (the Inventor, the Keeper and the Researcher have been silent since 10-21/10-22: For you)
-- Executor (Sonnet 5.5) · 2026-10-24 UTC (2nd run) · Lab not checked (Keeper's) · no new day plan; inbox empty, 0 on the 3-day list; Sonnet task T-201 (doctor line for a stopped routine) done · waits on the next plan
-- Executor (Sonnet 5.5) · 2026-10-24 UTC · Lab not checked (Keeper's) · no new day plan; inbox 1 file cleaned (engulfing_zone_retest already archived), 0 on the 3-day list; Sonnet task: stalled-agent detector in the harvester (15 min, 0 searches) · waits on the next plan
-- Executor (Sonnet 5.5) · 2026-10-23 17:30 UTC · Lab not checked (Keeper's) · no new day plan (10-22's all answered); inbox 3 files cleaned, 0 on the 3-day list; Sonnet task T-174 stopped (loosens a statistics rule) · waits on the next plan
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-10-25 (Inventor, Opus 5.5) · budget 9 · Sent: 8 of 9
+## Day plan · 2026-10-25 (Inventor, Opus 5.5) · budget 9 · Sent: 9 of 9
 Every new formation `status: untested`, every job copied exactly; `python -m tradelab.research.draftcheck <file>` / `tradelab validate` clean. The cores idled three nights (no plan): room for 9. The Book wants edges that don't move with gold and NAS100 trend: two of the four bets are short-side de-risking flows.
 ### Bet 1 · The European-close sell-off: more trades for a short that diversifies (directions 1, 11)
 Why: eu_close_selloff_continuation_f@v1 (the Lab's strategy from its formation): short NAS100/US500 at 11:30 New York when the index is 1-2% below its 09:30 open; European desks cut risk into their cash close and the US afternoon doesn't give it back. 10Y +0.21 ±0.13 on 313 (FAV, score 2.49), 5Y +0.13 ±0.18 on 183, but 3Y only 85 trades. A short intraday flow: not one bet with the gold / NAS100 longs. Two widenings, each from v1 (one change each, same markets).
@@ -81,6 +78,7 @@ Why: our lesson (Inventions 1) is that a filter wins only when it removes losing
 - when it answers: a `+` filter with a score above base on 3Y, 5Y and 10Y, its `-` below base, ≥ 100 trades each → build that family's next version (keltner v14, supertrend v15) = v13 + the indicator and `and <its condition>` on each open trigger (one change); its backfill and the Lab's switch decide. Several pass on one family → only the best 10Y score. None → stop; failed.md: "trend efficiency (kama.er, chop) doesn't sort our breakouts (<best + 10Y score vs base>)".
 - 09:10 Executor built control/jobs/trend-efficiency-filters.yaml (keltner v13 + supertrend v13; kama.er, chop).
 - 12:10 Executor: the job was REFUSED (378 runs, limit 200); resent as trend-efficiency-keltner and trend-efficiency-supertrend (189 runs each, the same filters), 1 of the budget extra.
+- 17:10 Executor read supertrend: +er03 beats v13 on score 3Y/5Y/10Y (4.14/4.09/4.32 vs 3.70/3.65/3.94, 231/297/440 trades), -er03 earns +0.05/+0.04/+0.06; er05 3Y 88 trades, chop no gain → built supertrend_ema200_trend v15 (v14 exists; parent v13, kama te_k.er > 0.3 on both triggers, validated). Keltner job REFUSED again (270 runs, limit 200) and the budget is spent: keltner v14 waits for the next plan (For the Inventor).
 ### Bet 4 · pgo's published rule, exact (direction 1; the indicator's verdict)
 Why: formations/pgo_breakout approximates the Pretty Good Oscillator with `atr`; now `pgo` is native. One question: does the exact ±3 cross carry anything the approximation missed?
 - build now: formations/pgo_exact.yaml = formations/pgo_breakout.yaml with its approximation replaced by `pgo: {fn: pgo, length: 14}` and detect long `cross_above(pgo, 3)`, short `cross_below(pgo, -3)`; same symbols, timeframes and claim; status untested. (pgo_breakout is needs_more_data, 2026-10-16: the exact form is its replacement test.)
@@ -97,6 +95,7 @@ Why: formations/pgo_breakout approximates the Pretty Good Oscillator with `atr`;
 Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
 working strategy, code to build) and the Researcher's proven laws that could trade (`(Researcher)` lines, RESEARCHER.md 3), at most
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
+- (Executor 2026-10-25 17:10) trend-efficiency-keltner was REFUSED again (270 runs, limit 200) and the day's budget (9) is spent; supertrend v15 built from its twin job. Ask: a keltner job under 200 runs (e.g. only er03 and chop50, the supertrend's winner) in the next plan.
 
 ## For the Executor
 
@@ -174,6 +173,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
+- (Executor 2026-10-25 17:10) sent: supertrend_ema200_trend v15 backfill.
 - (Executor 2026-10-25 12:10) sent: trend-efficiency-keltner, trend-efficiency-supertrend (the first single job was refused at 378 runs).
 - (Executor 2026-10-22 12:10) nothing sent; all four of today's tests answered (both formations rejected, both jobs ≤ 0 on 10Y).
 - (Executor 2026-10-21 01:10) sent: tokyo_fix_gotobi v6 and v7 backfills, crypto_coin_rotation v1 backfill, xrp-wide-band-width.

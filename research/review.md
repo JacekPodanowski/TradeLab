@@ -1,7 +1,7 @@
 ---
-at: 2026-10-25 14:10 UTC
+at: 2026-10-25 17:10 UTC
 lab: not checked (the Keeper's)
-by: Developer (Opus 5.5)
+by: Executor
 ---
-# The demo's swaps are now measured against the cost model
-No build was ready, so the Developer built one tool from the tools audit (A-02, high). **The Trader now records each trade's swap**, and **results/COSTS.md → Swaps shows what the broker charged per unit and night against config/costs.yaml's estimates**, side by side, with a proposal once 30 overnight trades disagree with the model. The slow gold and crypto trends hold nights, so their backtests stop resting on guessed swaps once the numbers come in. The Keeper reads the first rows (T-203).
+# Supertrend gets a trend-efficiency filter: v15 built
+The Lab answered the supertrend job: requiring kama's efficiency ratio above 0.3 lifts the **swing score from 3.70 / 3.65 / 3.94 to 4.14 / 4.09 / 4.32** (3Y / 5Y / 10Y, 231 / 297 / 440 trades) while the trades it removes earn only about +0.05R. **supertrend_ema200_trend v15 is built** and goes to the backfill. The keltner twin job was refused again (270 runs, limit 200) and the day's budget of 9 is spent, so it waits for the next plan. The inbox is empty and nothing is over the 3-day limit.

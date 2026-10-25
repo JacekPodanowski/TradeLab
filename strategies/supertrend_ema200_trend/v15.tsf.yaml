@@ -1,0 +1,139 @@
+# Executor, 2026-10-25 (Inventor's day plan bet 3). One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.1'
+meta:
+  id: supertrend_ema200_trend
+  version: 15
+  name: Supertrend EMA200 trend v15, v13 only when kama's efficiency ratio is above 0.3
+  author: executor
+  created: '2026-10-25'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close
+    is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR
+    safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source, BTCUSD 1H): its report ran 2011-2026 with 107 trades,
+    PF 2.45 and, unlike almost every other script on the site, a commission of 0.075% and one tick of slippage; the Supertrend
+    length and factor are not stated on the page, so the usual 10 and 3 are used and tuned. Hypothesis: our supertrend_adx
+    failed on short timeframes (-0.06R over 5,185 trades); a slow trend-follower on H1 and H4 trades ~10 times a year, so
+    costs matter little and the few big winners of a trending market (bitcoin, gold) can pay for many small losses. Tested
+    by the backfill. v15: v13 and one change: a flip opens only while kama''s efficiency ratio (length 10) is above 0.3.
+
+    '
+  tags:
+  - trend
+  - supertrend
+  - ema
+  - btc
+  - gold
+  - h1
+  - h4
+  - d1-gate
+  - tradingview
+  - invented
+  lineage:
+    parent: supertrend_ema200_trend@v13
+    origin: lab
+    changes:
+    - path: open.long.trigger
+      from: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1 and mom_d > 10
+      to: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1 and mom_d > 10 and te_k.er > 0.3
+    - path: open.short.trigger
+      from: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1 and mom_d < -10
+      to: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1 and mom_d < -10 and te_k.er > 0.3
+    evidence:
+      why: 'The job trend-efficiency-supertrend (results/jobs/trend-efficiency-supertrend.md, 2026-10-25) on v13: the +er03 filter
+        (kama efficiency ratio > 0.3) keeps 10Y +0.453 ±0.162 on 440, 5Y +0.425 on 297, 3Y +0.513 on 231, swing score
+        4.32 / 4.09 / 4.14 against v13''s 3.94 / 3.65 / 3.70; the trades it removes (-er03) earn 10Y +0.061, 5Y +0.042,
+        3Y +0.048, scores 0.81 / 0.53 / 0.52. Mechanism: a flip in a path that walked far for its net move is chop, which a
+        trend-follower pays for. er05 and chop were not better (er05 3Y 88 trades). One rule and its mirror (one change).
+        Proves: swing score above v13 on 3Y and 5Y with a 10Y paired gain; kills: a lower score or 3Y under 100 trades.'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  st_len: 10
+  st_mult: 2.0
+  sl_atr: 3.0
+  be_at_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: supertrend
+    length: $st_len
+    mult: $st_mult
+    tfs:
+    - H1
+    - H4
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+  ema_t:
+    fn: ema
+    length: 200
+  te_k:
+    fn: kama
+    length: 10
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and close > ema_t and st.dir@H4 == 1 and mom_d > 10 and te_k.er > 0.3
+    order:
+      type: market
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and close < ema_t and st.dir@H4 == -1 and mom_d < -10 and te_k.er > 0.3
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: st.dir == -1
+    short: st.dir == 1
+  break_even:
+    at_r: $be_at_r
+    lock_r: 0.05
+risk:
+  size: default
+evolution:
+  tune:
+    st_mult:
+      choices:
+      - 1.5
+      - 2.0
+      - 2.5
+      - 3.0
+      - 4.0
+      - 5.0
+    st_len:
+      choices:
+      - 10
+      - 20
+    be_at_r:
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+  max_changes_per_version: 1
+  objective: expectancy_r
