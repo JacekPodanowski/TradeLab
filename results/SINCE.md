@@ -2,12 +2,13 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-25 17:09, 05ebbed)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v15 (new): 3Y +0.51R/tr ±0.19 on 231 · 5Y +0.42R/tr ±0.16 on 297 · 10Y +0.45R/tr ±0.16 on 440
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 2 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v15, auto-stress-supertrend_ema200_trend-v15
+- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (81 in all) → results/BACKFILL.md, results/jobs/
@@ -27,7 +28,7 @@ Decisions left for the Executor:
   - pgo_exact: needs_more_data (edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0)
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
   - … 1 more
-- job answers: 6 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
+- job answers: 8 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-placebo-supertrend_ema200_trend-v15, auto-regime-eu_close_selloff_continuation_f-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
