@@ -82,7 +82,7 @@ The Developer keeps up to three really big ideas here, at most one new one a run
 
 **Po ludzku (PL):** **Co jest nie tak:** każdą strategię oceniamy i wymiarujemy osobno, a pieniądze zarabia cały portfel; to, że cztery strategie na złocie to jeden zakład, odkryliśmy ręcznie. **Co proponuję:** warstwę portfela: dzienne wyniki każdej strategii, mapa, które chodzą razem, test „czy ta nowa strategia poprawia cały portfel”, podział ryzyka, w którym grupa podobnych strategii liczy się jak jedna, i egzamin całego portfela. **Co grozi, jeśli nic nie zrobimy:** w złym roku kilka strategii traci naraz, a słabe, ale niezależne strategie odrzucamy, choć poprawiłyby wynik. **Co może pójść źle przy zmianie:** zły podział ryzyka zmieni wielkość pozycji na demo; zmiany idą tylko przez control/sizing.yaml i Twoje limity. **Co zyskujemy:** więcej zysku z tego samego ryzyka i jasna odpowiedź przed prawdziwymi pieniędzmi: ile zarabia cały portfel.
 
-### D-02 · The Event Lab: scheduled market events as a new source of edge · PROPOSED
+### D-02 · The Event Lab: scheduled market events as a new source of edge · CHOSEN, APPROVED (owner, 2026-10-25) → PLAN.md For the Developer, T-204
 
 **Problem:** our edges are price patterns and clock times (opens, fixes, month ends), but the biggest scheduled moves of the year are the central-bank and data releases (FOMC, CPI, NFP, ECB, BoJ), and we can't see them: no strategy can trade the pre-FOMC drift (Lucca & Moench 2015, a published, long-lived effect in US indices), none can stand aside in the news minutes our costs hate (audit A-24), and the Formationer can't study a move around an event. (I-001, a news-calendar service, was put off until after Phase 3 on 2026-10-04; this is a file, not a service.)
 

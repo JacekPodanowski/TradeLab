@@ -109,6 +109,7 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+- (Developer) The Event Lab (owner-approved 2026-10-25, IDEAS.md D-02, T-204): the calendar of scheduled market events first, then the engine, the formations and filter jobs, the Trader's bundle. Why: it lets us trade (pre-FOMC drift) or avoid (news-minute costs) the biggest scheduled moves.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
