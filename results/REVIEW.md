@@ -1,2 +1,2 @@
-# REVIEW 2026-10-24 | 0 open items | decide in control/portfolio.yaml or the panel's Review page
+# REVIEW 2026-10-25 | 0 open items | decide in control/portfolio.yaml or the panel's Review page
 - nothing to decide

@@ -1,4 +1,4 @@
-# FAMILY supertrend_ema200_trend | GENERAL | versions 6/10
+# FAMILY supertrend_ema200_trend | GENERAL | versions 7/10
 [GENERAL] Works on: BTCUSD, XAUUSD. On H1 and H4, go long when the Supertrend (10, 3) flips up while the close is above the EMA 200 (short: the mirror); no target, the trade is held until the Supertrend flips back, with a wide 5-ATR safety stop. Source: "Bitcoin SuperFlip" (TradingView, open source,
 
 ## LINEAGE (live)
@@ -56,6 +56,7 @@
 |variant|track|period|N|E|CI|PF|v|
 |supertrend_ema200_trend@v5|XAUUSD@H4|1Y|7|+1.34|-0.85..+3.52|4.5|n<100|
 |supertrend_ema200_trend@v6|XAUUSD@H4|1Y|12|+1.33|+0.16..+2.50|9.5|n<100|
+|supertrend_ema200_trend@v15|XAUUSD@H4|1Y|12|+1.09|+0.05..+2.13|9.7|n<100|
 |supertrend_ema200_trend@v8|XAUUSD@H4|1Y|20|+1.07|0.00..+2.14|4.0|n<100|
 |supertrend_ema200_trend@v4|XAUUSD@H4|1Y|20|+0.93|+0.04..+1.83|4.2|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1Y|20|+0.93|+0.04..+1.82|4.2|n<100|
@@ -63,15 +64,14 @@
 |supertrend_ema200_trend@v13|XAUUSD@H4|1Y|27|+0.89|+0.23..+1.54|5.3|n<100|
 |supertrend_ema200_trend@v14|XAUUSD@H4|1Y|27|+0.89|+0.23..+1.54|5.3|n<100|
 |supertrend_ema200_trend@v10|XAUUSD@H4|1Y|19|+0.89|+0.09..+1.68|5.7|n<100|
+|supertrend_ema200_trend@v15|BTCUSD@H4|3Y|32|+0.86|+0.21..+1.52|4.5|n<100|
+|supertrend_ema200_trend@v15|BTCUSD@H4|10Y|87|+0.65|+0.22..+1.09|2.8|n<100|
 |supertrend_ema200_trend@v11|XAUUSD@H1|3Y|72|+0.58|+0.22..+0.94|2.6|n<100|
 |supertrend_ema200_trend@v6|XAUUSD@H4|3Y|38|+0.57|+0.07..+1.07|2.5|n<100|
+|supertrend_ema200_trend@v15|XAUUSD@H1|3Y|72|+0.56|+0.28..+0.85|2.8|n<100|
 |supertrend_ema200_trend@v1|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v2|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v3|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v8|XAUUSD@H4|3Y|57|+0.55|+0.08..+1.02|2.3|n<100|
-|supertrend_ema200_trend@v11|XAUUSD@H1|1Y|25|+0.53|-0.03..+1.09|2.9|n<100|
-|supertrend_ema200_trend@v9|XAUUSD@H4|1Y|31|+0.46|-0.03..+0.95|2.6|n<100|
-|supertrend_ema200_trend@v3|XAUUSD@H1|3Y|75|+0.46|+0.04..+0.87|1.9|n<100|
-|supertrend_ema200_trend@v13|XAUUSD@H4|3Y|74|+0.44|+0.14..+0.75|2.5|n<100|
-|supertrend_ema200_trend@v4|XAUUSD@H4|3Y|57|+0.42|+0.02..+0.83|2.1|n<100|
-(+204 more → data/backtests.csv)
+|supertrend_ema200_trend@v15|XAUUSD@H1|1Y|31|+0.55|+0.12..+0.98|2.7|n<100|
+(+220 more → data/backtests.csv)
