@@ -472,3 +472,14 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
 - 2026-10-25 · **ger40_close_selloff_continuation** · rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
 - 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
+- 2026-10-25 · **disc_audusd_h1_252699_down06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- 2026-10-25 · **disc_audusd_h4_252699_down01** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- 2026-10-25 · **disc_ger40_h1_252699_down06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- 2026-10-25 · **disc_usdjpy_h1_252699_up06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- 2026-10-25 · **disc_xauusd_h4_252699_up02** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- 2026-10-25 · **cta_month_turn_strong_year_wide** · excess +0.05 R, q 0.535, as a trade -0.02R after costs on 1000
+- 2026-10-25 · **law_fear_recovery_confirmed_wide** · excess -0.05 R, q 1.000, +0.00R after costs on 355
+- 2026-10-25 · **trend_crash_rebound_wide** · excess -0.00 R, q 0.997, +0.05R after costs on 337 (fear laws failed, K-mass)
+- 2026-10-25 · **fear_index_sharp_drop_rebound_wide** · excess -0.01 R, +0.04R after costs on 896 (fear laws failed, K-mass)
+- 2026-10-25 · **herd_climax_reversal_wide** · 59 events even widened: too few to ever conclude
+- 2026-10-25 · **island_reversal_bottom_wide** · 38 events even widened: too few to ever conclude

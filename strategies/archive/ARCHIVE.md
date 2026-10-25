@@ -187,3 +187,15 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-23 · **ny_orb_xauusd** · 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on 1755: none overall
 - 2026-10-24 · **engulfing_zone_retest** · 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0
 - 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
+- 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
+- 2026-10-25 · **crypto_xsec_momentum_top_30d_7d** · 10Y -0.016R/tr on 28 trades, too few to ever conclude
+- 2026-10-25 · **index_event_day_ftse_uk100** · 3Y -0.136, 5Y -0.203, 10Y -0.156R/tr on 80 trades: loses in every period
+- 2026-10-25 · **liquidity_sweep_mtf_xauusd** · 10Y -1.40R/tr on 35 trades: loses in every period
+- 2026-10-25 · **m15_exhaustion_reversal_wide** · 3Y -0.16, 5Y -0.215, 10Y -0.307R/tr on 369 trades: loses in every period
+- 2026-10-25 · **m15_exhaustion_reversal** · 10Y +0.13R/tr on 17 trades only, its wide copy loses in every period
+- 2026-10-25 · **ftse_rebalance_auction_short_wide** · 10Y -0.076R/tr on 80 trades, 3Y/5Y near zero
+- 2026-10-25 · **ict_nas_prebos_retest** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **vortex_approx_15m** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
