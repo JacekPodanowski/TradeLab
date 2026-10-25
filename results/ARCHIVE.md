@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **ger40_close_selloff_continuation**: rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
-- formation **jp225_close_selloff_continuation**: rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0

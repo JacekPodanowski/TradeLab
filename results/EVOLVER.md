@@ -3,7 +3,8 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0325 pgo_exact_f@v1, stage variants, e0, round 1, since 2026-10-25T07:23, 60 backtests (5 from backfill cells), 59 queued
+- **noise test:** C-0325 pgo_exact_f@v1: path 1 of 100, 0 of 0 at least as good as its gain +1.343R a trade
+- **climbing:** C-0325/N001 pgo_exact_f@v1, stage variants, e1, round 3, since 2026-10-25T07:38, 238 backtests (0 from backfill cells), 20 queued
 
 ## Last search per family
 
