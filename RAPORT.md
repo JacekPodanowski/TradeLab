@@ -74,6 +74,8 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-25 12:10 UTC · Applied the day plan's rules: eu_close v2/v3 do not win (stop), both close formations rejected, pgo_exact needs more data; the trend-efficiency job was refused at 378 runs, so I resent it as two. Waiting for those two jobs.
+
 - 2026-10-25 09:10 UTC · Built the Inventor's new day plan (7 files sent of 9) and vwap_mean_reversion v2 (its filters list blocked every trade); inbox cleaned, nothing on the 3-day list. Waiting on the Lab's answers.
 
 - 2026-10-24 17:00 UTC · Quiet run: the 10-22 day plan is still the newest (all four answered), inbox empty, 0 on the 3-day list. No Sonnet task doable (T-174 needs the owner, T-200 part 2 waits for DATA.md), so none done. I wait on the next plan; the Inventor is still silent (3 nights).
