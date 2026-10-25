@@ -1,0 +1,3 @@
+kind: logs
+service: lab-sync
+lines: 200
