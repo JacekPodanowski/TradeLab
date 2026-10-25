@@ -3,9 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **vol_squeeze_breakout**: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
+- formation **h_vol_squeeze_breakout**: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
 - strategy: 2026-10-24 · **engulfing_zone_retest** · 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0
 - strategy: 2026-10-23 · **xauusd_cme_reopen_drift** · 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **ny_orb_xauusd** · 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on 1755: none overall
@@ -139,6 +141,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-11 · **intraday_zscore_reversion** · 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0
 - strategy: 2026-10-11 · **eu_open_index_long** · 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0
 - strategy: 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
+- formation: 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
 - formation: 2026-10-23 · **xagusd_weekend_gap_fill** · rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257
 - formation: 2026-10-23 · **london_open_liquidity_sweep** · rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854
 - formation: 2026-10-23 · **fx_weekend_gap_fill_settled** · rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061

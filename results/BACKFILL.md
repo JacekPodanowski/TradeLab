@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-24 14:18 UTC
-cells 1768: done 1768
+# BACKFILL  2026-10-25 00:40 UTC
+cells 1804: done 1804
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -114,6 +114,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | usd_month_end_hedge_flow@v1 | -3.0R 44tr (-0.07R/tr ±0.15) score -0.42 n<100 | +20.5R 140tr (+0.15R/tr ±0.08) score +1.61 | +0.6R 232tr (+0.00R/tr ±0.07) score +0.04 | +14.4R 452tr (+0.03R/tr ±0.05) score +0.62 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
+| vol_squeeze_breakout@v1 | -44.6R 1202tr (-0.04R/tr ±0.05) score -1.09 | -462.2R 3851tr (-0.12R/tr ±0.03) score -6.18 | -713.9R 6529tr (-0.11R/tr ±0.02) score -7.13 | -1820.7R 12909tr (-0.14R/tr ±0.02) score -13.18 |
 | volatility_regime_momentum@v1 | +10.0R 92tr (+0.11R/tr ±0.08) score +2.03 n<100 | +14.4R 267tr (+0.05R/tr ±0.05) score +1.78 | +16.3R 375tr (+0.04R/tr ±0.04) score +1.71 | +3.9R 689tr (+0.01R/tr ±0.03) score +0.30 ! |
 | vortex_approx_15m@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 ! |
 | vwap_mean_reversion@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |

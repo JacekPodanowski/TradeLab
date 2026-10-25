@@ -1,0 +1,77 @@
+# Harvested from explore-20261025-0009 by the free research agents (2026-10-25); imported untested (T-64).
+formation: '1'
+id: h_vol_squeeze_breakout
+name: Volatility squeeze breakout
+kind: breakout
+source:
+  type: practitioner
+  ref: TTM Squeeze
+  link: https://www.tradingview.com/scripts/volatility/
+  summary: 'Squeeze fired followed by close outside Keltner channel.
+
+    '
+  harvest: explore-20261025-0009
+description: 'End of squeeze with directional breakout of Keltner channel.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - M15
+  - M30
+  - H1
+session:
+  timezone: UTC
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  bb:
+    fn: bbands
+    length: 20
+    mult: 2.0
+  kc:
+    fn: keltner
+    length: 20
+    mult: 1.5
+  sq:
+    fn: squeeze
+    bb_length: 20
+    kc_length: 20
+    bb_mult: 2.0
+    kc_mult: 1.5
+detect:
+  long: sq.fired == 1 and close > kc.upper
+  short: sq.fired == 1 and close < kc.lower
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-25'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 17324
+  excess_r: -0.005
+  ci: [-0.019, 0.008]
+  p: 0.52002
+  q: 0.8902
+  hit: 0.485
+  baseline_hit: 0.482
+  backtest:
+    trades: 17528
+    e_r: -0.17
+    ci: [-0.184, -0.157]
+    pf: 0.7
+    total_r: -2986.7
+    cost_atr: 0.179
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 17528'
+  report: results/formations/h_vol_squeeze_breakout.md

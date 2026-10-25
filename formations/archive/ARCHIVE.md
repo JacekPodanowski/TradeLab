@@ -469,3 +469,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-23 · **london_open_liquidity_sweep** · rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854
 - 2026-10-23 · **fx_weekend_gap_fill_settled** · rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061
 - 2026-10-23 · **xagusd_weekend_gap_fill** · rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257
+- 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528

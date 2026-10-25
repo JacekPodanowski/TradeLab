@@ -1,6 +1,6 @@
 # Formations: the Formationer's verdicts
 
-needs_more_data 17 · rejected 2
+needs_more_data 17 · rejected 1
 
 Excess = the claim's trade in R before costs vs the same trade on random bars at the same hour and volatility (study 3; a value marked ATR is from an older study, waiting for its re-test); q = Benjamini-Hochberg over every test ever run. Backtest = the claim as a trade after costs (a screen unless the excess passed FDR). Rules: src/tradelab/formations/run.py.
 
@@ -23,5 +23,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_xauusd_h4_252699_up02](disc_xauusd_h4_252699_up02.md) | needs_more_data | 980 | +0.036 R | [-0.031, +0.102] | 0.8127 | -0.001R | inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543 |
 | [fear_index_sharp_drop_rebound_wide](fear_index_sharp_drop_rebound_wide.md) | needs_more_data | 576 | -0.013 R | [-0.179, +0.154] | - | +0.037R | inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896 |
 | [trend_crash_rebound_wide](trend_crash_rebound_wide.md) | needs_more_data | 144 | -0.002 R | [-0.152, +0.147] | 0.9972 | +0.054R | inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337 |
-| [xagusd_weekend_gap_fill](xagusd_weekend_gap_fill.md) | rejected | 244 | +0.067 R | [-0.038, +0.173] | 0.7010 | -0.287R | doesn't pay: excess +0.07 R (q 0.701), but as a trade -0.29R after costs, 90% CI top -0.19 < 0 on 257 |
-| [fx_weekend_gap_fill_settled](fx_weekend_gap_fill_settled.md) | rejected | 1122 | +0.035 R | [-0.018, +0.087] | 0.6858 | -0.050R | no edge: excess +0.03 R, 90% CI top +0.09 < 0.1; as a trade -0.05R after costs on 1061 |
+| [h_vol_squeeze_breakout](h_vol_squeeze_breakout.md) | rejected | 17324 | -0.005 R | [-0.019, +0.008] | 0.8902 | -0.170R | no edge: excess -0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 17528 |

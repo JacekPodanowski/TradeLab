@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0009` since 2026-10-25T00:24:03Z
+**Agent:** running `explore-20261025-0047` since 2026-10-25T00:48:03Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261024-2125` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-24T21:25 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-24T21:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261024-2205` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-24T22:06 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-24T22:21 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -26,8 +23,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261024-2328` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-24T23:28 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-24T23:43 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261025-0009` | running |
+| `explore-20261025-0009` | result in research/inbox/free/explore-20261025-0009.md (2026-10-25) · 20 searches of about 15 |
 | ↳ 2026-10-25T00:09 | no_answer on `opencode/big-pickle`, 14 min, exit 0, 17 searches: blocks, liquidity voids, London open range fade, Asian range ideas, midnight/open-filter variations. Searching for untested idea not in known/failed/dead lists. |
+| `explore-20261025-0047` | running |
 
 ## Imports
 
@@ -35,6 +33,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-25 | `h_vol_squeeze_breakout` |  | archived: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528 |
+| 2026-10-25 | `vol_squeeze_breakout` | explore-20261025-0009 | archived: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0 |
 | 2026-10-24 | `engulfing_zone_retest` | explore-20261018-1057#1 | archived: 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0 |
 | 2026-10-23 | `xagusd_weekend_gap_fill` |  | archived: rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257 |
 | 2026-10-23 | `fx_weekend_gap_fill_settled` |  | archived: rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061 |
@@ -53,5 +53,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | testing |
 | 2026-10-21 | `silver_rsi4_recovery` | explore-20261014-0420#2 | archived: 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 1 |
 | 2026-10-21 | `eod_losers_only_bounce` |  | archived: rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227 |
-| 2026-10-21 | `swing_bos_continuation` | explore-20261013-2110#1 | archived: 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1 |
-| 2026-10-21 | `sr_touch_breakout_h4` | explore-20261013-1909#1 | archived: 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0 |
