@@ -8,15 +8,19 @@ Research queue: empty: the cores are free.
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - supertrend_ema200_trend@v15 (new): 3Y +0.51R/tr ±0.19 on 231 · 5Y +0.42R/tr ±0.16 on 297 · 10Y +0.45R/tr ±0.16 on 440
 - job answers: 2 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v15, auto-stress-supertrend_ema200_trend-v15
-- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
+  - 2026-10-25 · **crypto_xsec_momentum_top_30d_7d** · 10Y -0.016R/tr on 28 trades, too few to ever conclude
+  - … 21 more
+- nothing new: formation verdicts, evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (81 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (4.3 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
-- 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
-- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- 'looks broken' items: 5 → results/ARCHIVE.md: strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy gold_treasury_regime_momentum: v1: 15 trades over 10Y (under ; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
+- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, vol_control_relever_wide
 
 ## Inventor: since its last run (2026-10-24 23:06, 3c350a6)
 - backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -32,16 +36,16 @@ Decisions left for the Executor:
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
-- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 27 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
-  - 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
-  - … 2 more
+  - 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
+  - … 25 more
 - strategies made from formations: pgo_exact_f → strategies/
 - nothing new: version switches
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short, ftse_rebalance_auction_short_wide …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, vol_control_relever_wide
 
 ## Researcher: since its last run (2026-10-25 04:05, f3b821b)
 - nothing new: answers to the Researcher's tests

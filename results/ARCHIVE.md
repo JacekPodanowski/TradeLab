@@ -6,7 +6,19 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- strategy: 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- strategy: 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- strategy: 2026-10-25 · **vortex_approx_15m** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
+- strategy: 2026-10-25 · **m15_exhaustion_reversal_wide** · 3Y -0.16, 5Y -0.215, 10Y -0.307R/tr on 369 trades: loses in every period
+- strategy: 2026-10-25 · **m15_exhaustion_reversal** · 10Y +0.13R/tr on 17 trades only, its wide copy loses in every period
+- strategy: 2026-10-25 · **liquidity_sweep_mtf_xauusd** · 10Y -1.40R/tr on 35 trades: loses in every period
+- strategy: 2026-10-25 · **index_event_day_ftse_uk100** · 3Y -0.136, 5Y -0.203, 10Y -0.156R/tr on 80 trades: loses in every period
+- strategy: 2026-10-25 · **ict_nas_prebos_retest** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- strategy: 2026-10-25 · **ftse_rebalance_auction_short_wide** · 10Y -0.076R/tr on 80 trades, 3Y/5Y near zero
+- strategy: 2026-10-25 · **crypto_xsec_momentum_top_30d_7d** · 10Y -0.016R/tr on 28 trades, too few to ever conclude
+- strategy: 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
 - strategy: 2026-10-24 · **engulfing_zone_retest** · 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0
 - strategy: 2026-10-23 · **xauusd_cme_reopen_drift** · 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **ny_orb_xauusd** · 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on 1755: none overall
@@ -140,9 +152,20 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-11 · **intraday_zscore_reversion** · 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0
 - strategy: 2026-10-11 · **eu_open_index_long** · 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0
 - strategy: 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
+- formation: 2026-10-25 · **trend_crash_rebound_wide** · excess -0.00 R, q 0.997, +0.05R after costs on 337 (fear laws failed, K-mass)
+- formation: 2026-10-25 · **law_fear_recovery_confirmed_wide** · excess -0.05 R, q 1.000, +0.00R after costs on 355
 - formation: 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
+- formation: 2026-10-25 · **island_reversal_bottom_wide** · 38 events even widened: too few to ever conclude
+- formation: 2026-10-25 · **herd_climax_reversal_wide** · 59 events even widened: too few to ever conclude
 - formation: 2026-10-25 · **h_vol_squeeze_breakout** · rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528
 - formation: 2026-10-25 · **ger40_close_selloff_continuation** · rejected; 226 events; excess -0.04 R; as a trade -0.14R after costs on 267
+- formation: 2026-10-25 · **fear_index_sharp_drop_rebound_wide** · excess -0.01 R, +0.04R after costs on 896 (fear laws failed, K-mass)
+- formation: 2026-10-25 · **disc_xauusd_h4_252699_up02** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- formation: 2026-10-25 · **disc_usdjpy_h1_252699_up06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- formation: 2026-10-25 · **disc_ger40_h1_252699_down06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- formation: 2026-10-25 · **disc_audusd_h4_252699_down01** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- formation: 2026-10-25 · **disc_audusd_h1_252699_down06** · inconclusive on 10Y, as a trade -0.04 to 0.00R after costs on ~1,500 events
+- formation: 2026-10-25 · **cta_month_turn_strong_year_wide** · excess +0.05 R, q 0.535, as a trade -0.02R after costs on 1000
 - formation: 2026-10-23 · **xagusd_weekend_gap_fill** · rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257
 - formation: 2026-10-23 · **london_open_liquidity_sweep** · rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854
 - formation: 2026-10-23 · **fx_weekend_gap_fill_settled** · rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061
@@ -481,13 +504,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-11 · **adr_exhaustion_reversal** · rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- strategy **crypto_xsec_momentum_2w2w**: v1: 94 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **ftse_rebalance_auction_short_wide**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **gold_treasury_regime_momentum**: v1: 15 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **index_event_day_ftse_uk100**: v1: 80 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **liquidity_sweep_mtf_xauusd**: v1: 35 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **m15_exhaustion_reversal**: v1: 17 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
 - strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
@@ -498,26 +516,12 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **btc_asia_drift_us_open**: 3Y +0.044R/tr on 199 works now, but 10Y -5.8R (-0.01R/tr) on 481: a new regime, or luck? (with the Inventor since 2026-10-21)
 - **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
-- **crypto_xsec_momentum_2w2w**: 10Y done with 94 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-21)
 - **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-23)
-- **ftse_rebalance_auction_short_wide**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
 - **gold_treasury_regime_momentum**: 10Y done with 15 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-20)
-- **index_event_day_ftse_uk100**: 10Y done with 80 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
-- **liquidity_sweep_mtf_xauusd**: 10Y done with 35 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
-- **m15_exhaustion_reversal**: 10Y done with 17 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-22)
 - **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-24)
 - **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
-- **cta_month_turn_strong_year_wide**: inconclusive: excess +0.05 R, q 0.535; as a trade -0.02R after costs on 1000
 - **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024
-- **fear_index_sharp_drop_rebound_wide**: inconclusive: excess -0.01 R, q -; as a trade +0.04R after costs on 896
-- **law_fear_recovery_confirmed_wide**: inconclusive: excess -0.05 R, q 1.000; as a trade +0.00R after costs on 355
-- **trend_crash_rebound_wide**: inconclusive: excess -0.00 R, q 0.997; as a trade +0.05R after costs on 337
 - **vol_control_relever_wide**: inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147
-- **disc_audusd_h1_252699_down06**: inconclusive: excess +0.05 R, q 0.598; as a trade -0.03R after costs on 1660
-- **disc_audusd_h4_252699_down01**: inconclusive: excess +0.05 R, q 0.630; as a trade -0.04R after costs on 1659
-- **disc_ger40_h1_252699_down06**: inconclusive: excess +0.06 R, q 0.544; as a trade -0.02R after costs on 1187
-- **disc_usdjpy_h1_252699_up06**: inconclusive: excess +0.06 R, q 0.284; as a trade -0.04R after costs on 1522
-- **disc_xauusd_h4_252699_up02**: inconclusive: excess +0.04 R, q 0.813; as a trade -0.00R after costs on 1543

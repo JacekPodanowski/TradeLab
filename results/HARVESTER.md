@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1738` since 2026-10-25T17:39:25Z
+**Agent:** running `explore-20261025-1738` since 2026-10-25T17:54:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -27,6 +27,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-25T16:58 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-25T17:13 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261025-1738` | running |
+| ↳ 2026-10-25T17:39 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
@@ -43,7 +44,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-23 | `london_open_liquidity_sweep` |  | archived: rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854 |
 | 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
 | 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
-| 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | testing |
+| 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | archived |
 | 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | testing |
 | 2026-10-22 | `xauusd_orb_m15ny` | explore-20261017-0929 | archived: 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0 |
 | 2026-10-22 | `xauusd_round20_approach_rejection` |  | archived: rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907 |
