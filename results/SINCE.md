@@ -2,14 +2,15 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
-## Executor: since its last run (2026-10-25 12:09, 244d23d)
-- job answers: 2 new → results/jobs/<name>.md: trend-efficiency-keltner, trend-efficiency-supertrend
-- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+## Executor: since its last run (2026-10-25 17:09, 05ebbed)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - supertrend_ema200_trend@v15 (new): 3Y +0.51R/tr ±0.19 on 231 · 5Y +0.42R/tr ±0.16 on 297 · 10Y +0.45R/tr ±0.16 on 440
+- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (80 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (81 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (4.3 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
 - 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
@@ -17,11 +18,11 @@ Decisions left for the Executor:
 - formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
 
 ## Inventor: since its last run (2026-10-24 23:06, 3c350a6)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - supertrend_ema200_trend@v15 (new): 3Y +0.51R/tr ±0.19 on 231 · 5Y +0.42R/tr ±0.16 on 297 · 10Y +0.45R/tr ±0.16 on 440
   - pgo_exact_f@v1 (new): 3Y +0.05R/tr ±0.12 on 349 · 5Y +0.07R/tr ±0.10 on 578 · 10Y +0.07R/tr ±0.07 on 1077
   - eu_close_selloff_continuation_f@v3 (new): 3Y +0.19R/tr ±0.21 on 87 · 5Y +0.16R/tr ±0.14 on 192 · 10Y +0.19R/tr ±0.11 on 334
-  - eu_close_selloff_continuation_f@v2 (new): 3Y +0.08R/tr ±0.11 on 275 · 5Y +0.04R/tr ±0.08 on 516 · 10Y +0.06R/tr ±0.07 on 881
-  - … 1 more
+  - … 2 more
 - formation verdicts: 3 new or moved → results/formations/INDEX.md:
   - pgo_exact: needs_more_data (edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0)
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)

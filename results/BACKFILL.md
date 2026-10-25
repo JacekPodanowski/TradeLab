@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-25 14:15 UTC
-cells 1840: done 1840
+# BACKFILL  2026-10-25 17:16 UTC
+cells 1856: done 1856
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -100,6 +100,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v12 | +64.2R 176tr (+0.36R/tr ±0.19) score +2.94 | +115.7R 468tr (+0.25R/tr ±0.12) score +3.24 | +114.1R 672tr (+0.17R/tr ±0.09) score +2.85 | +202.4R 1114tr (+0.18R/tr ±0.08) score +3.36 ! |
 | supertrend_ema200_trend@v13 | +69.0R 167tr (+0.41R/tr ±0.19) score +3.19 | +130.0R 436tr (+0.30R/tr ±0.13) score +3.70 | +139.8R 512tr (+0.27R/tr ±0.12) score +3.71 | +220.5R 815tr (+0.27R/tr ±0.11) score +3.94 ! |
 | supertrend_ema200_trend@v14 | +55.7R 133tr (+0.42R/tr ±0.22) score +2.98 | +117.6R 398tr (+0.30R/tr ±0.13) score +3.52 | +120.3R 438tr (+0.27R/tr ±0.13) score +3.51 | +191.2R 717tr (+0.27R/tr ±0.11) score +3.70 ! |
+| supertrend_ema200_trend@v15 | +52.4R 88tr (+0.60R/tr ±0.27) score +3.28 n<100 | +118.4R 231tr (+0.51R/tr ±0.19) score +4.14 | +126.2R 297tr (+0.42R/tr ±0.16) score +4.09 | +199.3R 440tr (+0.45R/tr ±0.16) score +4.32 ! |
 | supertrend_ema200_trend@v2 | +29.1R 169tr (+0.17R/tr ±0.15) score +1.97 | +52.7R 471tr (+0.11R/tr ±0.08) score +2.19 | +61.2R 755tr (+0.08R/tr ±0.07) score +1.96 | +125.7R 1312tr (+0.10R/tr ±0.06) score +2.56 ! |
 | supertrend_ema200_trend@v3 | +23.9R 108tr (+0.22R/tr ±0.26) score +1.09 | +35.0R 313tr (+0.11R/tr ±0.14) score +1.08 | +47.0R 493tr (+0.10R/tr ±0.12) score +1.14 | +65.0R 882tr (+0.07R/tr ±0.09) score +1.10 ! |
 | supertrend_ema200_trend@v4 | +56.4R 169tr (+0.33R/tr ±0.24) score +2.35 | +98.9R 471tr (+0.21R/tr ±0.14) score +2.55 | +105.2R 755tr (+0.14R/tr ±0.11) score +2.12 | +223.3R 1312tr (+0.17R/tr ±0.09) score +2.86 ! |
@@ -274,6 +275,8 @@ Data warnings (months without bars or thin ones):
 - supertrend_ema200_trend@v13|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v14|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v14|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- supertrend_ema200_trend@v15|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- supertrend_ema200_trend@v15|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v3|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
