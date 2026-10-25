@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261025-0214` since 2026-10-25T02:15:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261024-2205` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-24T22:06 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-24T22:21 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261024-2246` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-24T22:47 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-24T23:02 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -28,6 +25,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261025-0047` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-25T00:48 | timeout on `opencode/big-pickle`, 60 min, exit None, 0 searches: timeout |
 | ↳ 2026-10-25T01:48 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261025-0214` | running |
 
 ## Imports
 
