@@ -2,10 +2,10 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-25 12:09, 244d23d)
-- job answers: 1 new → results/jobs/<name>.md: trend-efficiency-keltner
+- job answers: 2 new → results/jobs/<name>.md: trend-efficiency-keltner, trend-efficiency-supertrend
 - nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -26,7 +26,7 @@ Decisions left for the Executor:
   - pgo_exact: needs_more_data (edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0)
   - jp225_close_selloff_continuation: rejected (no edge: excess -0.08 R, 90% CI top +0.04 < 0.1; as a trade -0.36R after costs on 256)
   - … 1 more
-- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
+- job answers: 6 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v2, auto-regime-eu_close_selloff_continuation_f-v2, auto-stress-eu_close_selloff_continuation_f-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pgo_exact_f: noise (the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
