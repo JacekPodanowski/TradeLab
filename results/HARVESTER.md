@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0047` since 2026-10-25T01:48:09Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -25,8 +25,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-24T23:43 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261025-0009` | result in research/inbox/free/explore-20261025-0009.md (2026-10-25) · 20 searches of about 15 |
 | ↳ 2026-10-25T00:09 | no_answer on `opencode/big-pickle`, 14 min, exit 0, 17 searches: blocks, liquidity voids, London open range fade, Asian range ideas, midnight/open-filter variations. Searching for untested idea not in known/failed/dead lists. |
-| `explore-20261025-0047` | running |
+| `explore-20261025-0047` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-25T00:48 | timeout on `opencode/big-pickle`, 60 min, exit None, 0 searches: timeout |
+| ↳ 2026-10-25T01:48 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
