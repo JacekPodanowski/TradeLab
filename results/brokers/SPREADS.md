@@ -1,4 +1,4 @@
-# SPREADS · IC Markets and Pepperstone EU, measured · 2026-10-26 22:01 UTC
+# SPREADS · IC Markets and Pepperstone EU, measured · 2026-10-26 23:04 UTC
 read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.py), one sample a minute from each broker's live prices, a quote older than 5 min (a closed market) left out. Spreads in price units, like config/costs.yaml; `good` = the median outside 17:00-18:59 New York (the rollover, what costs.yaml's `spread` means), `p90` its 90th percentile, `all` = every hour, `days` = UTC days with samples, `×costs` = good ÷ costs.yaml. Commission is not in a quote: compare it on the deals. Every hour: results/brokers/spreads.csv.
 
 ## Brokers
