@@ -9,7 +9,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- job answers: 6 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
@@ -33,7 +33,7 @@ Decisions left for the Executor:
   - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- job answers: 6 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
