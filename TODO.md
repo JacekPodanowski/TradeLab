@@ -39,7 +39,7 @@
 
 ### Finish the VPS
 Everything runs (2026-10-11): the VPS runs the Lab, the Trader, the harvester and the lab-api (no panel); the PC runs the panel (reading the VPS through the lab-api) and the helper (lending its cores); the ops cron is on; `.env` carries `LAB_TOKEN` and the link settings, `.env.vps` the VPS's `LAB_LINK_HOST`. Left for you:
-- When YES joins (~2026-11-10): set `.env.vps` back to `LAB_CORES=3` and `LAB_RAM_MB` 2304-3072 (the tray pushes it on save).
+- DONE 2026-10-26: YES joined; `.env.vps` is `LAB_CORES=4`, `LAB_RAM_MB=4096` (not 3 / 2304-3072: YES really uses ~0.6 GB).
 
 ### Are the Inventor, the Keeper and the Researcher switched off?
 (Developer, 2026-10-24) Their last entries in RAPORT.md and PLAN.md → Last runs: the Inventor 2026-10-21 23:20 UTC (two nights missed: the Day plan is still 10-22's, the Executor has waited three runs), the Keeper 2026-10-21 10:50 UTC (five runs missed: the Haiku slots' checks wait), the Researcher 2026-10-22 05:00 UTC. The Executor and the Developer still run. If you switched them off (the Pro plan's limits?), nothing to do; if not, their routines on claude.ai need a look. A doctor line that names a silent routine is queued (Sonnet 1, T-201).

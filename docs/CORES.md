@@ -160,7 +160,7 @@ at most, or at once after a pull). Sleep does the same at once.
 
 ## Memory: the tasks share the RAM
 
-Owner, 2026-10-11 (T-116): the VPS keeps **all its cores** (`LAB_CORES`, 4 now, 3 once YES joins; any number works)
+Owner, 2026-10-11 (T-116): the VPS keeps **all its cores** (`LAB_CORES`, 4, also with YES on the VPS (YES uses ~0.03 core); any number works)
 and never cuts them to save RAM. Until then one heavy task (2.3 GB on 2026-10-10) sized every worker, and the VPS ran
 1 worker for a week. Now the tasks share `LAB_RAM_MB` the way the cores share the lanes. Code:
 `research/memory.py` (the model and the budget), `Scheduler(budget=...)` (the admission).

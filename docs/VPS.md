@@ -45,8 +45,8 @@ VPS Manager's push gives the VPS the same one), and binds only to the VPS's Tail
 | `HELPER_CORES` | empty (= a quarter of the PC's cores, 2 of 8) | - | the PC helper's workers while the owner is at the PC (`light`); away: all but one; Full power: all |
 | `HELPER_RAM_MB` | empty (no cap) | - | the helper container's memory cap |
 | `TRADER_URL` | `http://host.docker.internal:8787` | `http://trader:8787` | where the Lab finds the Trader |
-| `LAB_CORES` | empty (= `research.cores`, 6) | `4` until YES joins (~2026-11-10), then `3` | research workers at most, and the research container's CPU cap (`cpus:`) |
-| `LAB_RAM_MB` | empty (no cap) | `5632` until YES joins, then 2304-3072 (2304 alone ran out of memory) | the research container's memory, no swap on top; the tasks share it by their learned need (CORES.md → Memory) |
+| `LAB_CORES` | empty (= `research.cores`, 6) | `4` (kept after YES moved here on 2026-10-26: YES uses ~0.03 core) | research workers at most, and the research container's CPU cap (`cpus:`) |
+| `LAB_RAM_MB` | empty (no cap) | `4096` since 2026-10-26 (was 5632; YES's real peak is ~0.6 GB, so not cut to 2304-3072) (2304 alone ran out of memory) | the research container's memory, no swap on top; the tasks share it by their learned need (CORES.md → Memory) |
 | `LAB_DISK_GB` | empty | `70` | data/ at most: over it no new bars are downloaded and the research status says so |
 | `RAM_DB_MB`, `RAM_SYNC_MB`, `RAM_ANALYZER_MB`, `RAM_PANEL_MB`, `RAM_HARVESTER_MB` | empty (128, 512, 1536, 512, 1024) | `128`, `256`, `1536` (768 once a day shows its new peak), `256`, `1024` | the other containers' caps (the Trader 512 (owner, 2026-10-18: `scripts/trader_memory.py` says what a portfolio needs) and autoheal 64 are fixed; the Trader is guaranteed 256 MB and the db 64 MB, `mem_reservation`, so on a full machine the others give way first) |
 
