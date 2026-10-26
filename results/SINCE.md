@@ -9,9 +9,10 @@ Research queue: empty: the cores are free.
   - keltner_breakout@v14 (new): 3Y +0.23R/tr ±0.10 on 824 · 5Y +0.21R/tr ±0.09 on 1009 · 10Y +0.19R/tr ±0.07 on 1695
   - index_orb@v6 (new): 3Y +0.35R/tr ±0.23 on 257 · 5Y +0.32R/tr ±0.18 on 400 · 10Y +0.32R/tr ±0.15 on 706
   - eu_close_selloff_continuation_f@v5 (new): 3Y +0.25R/tr ±0.25 on 62 · 5Y +0.22R/tr ±0.17 on 140 · 10Y +0.25R/tr ±0.13 on 237
+- job answers: 2 new → results/jobs/<name>.md: auto-placebo-index_orb-v6, auto-stress-index_orb-v6
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, job answers, imports, archived, version switches, strategies from formations
+- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (83 in all) → results/BACKFILL.md, results/jobs/
@@ -29,7 +30,7 @@ Decisions left for the Executor:
   - … 1 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 7 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- job answers: 9 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-placebo-index_orb-v6, auto-regime-eu_close_selloff_continuation_f-v4 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
