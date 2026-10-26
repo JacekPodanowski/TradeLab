@@ -6,23 +6,54 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **xrp_d1_bb_breakout** · 10Y: 2024 is 51% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **xrp_d1_adx_directional_wide** · 10Y: 2024 is 57% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xrp_d1_adx_directional** · owner cleanup 2026-10-26: best version 10Y +31.6R on 59 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **xrp_d1_adx_directional** · 10Y: only 5 of 10 years positive (under 60%)
+- strategy: 2026-10-26 · **xauusd_forecast_to_fill** · 10Y: 2025 is 85% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xauusd_d1_regime_pullback** · owner cleanup 2026-10-26: best version 10Y +3.7R on 526 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-26 · **xagusd_h1_ema_cross** · owner cleanup 2026-10-26: best version 10Y +5.1R on 28 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **williams_r_trend_pullback** · owner cleanup 2026-10-26: 10Y +0.012R/tr, under the new +0.03R a trade minimum
+- strategy: 2026-10-26 · **vwap_trend_pullback** · 10Y: 2024 is 61% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **vwap_mean_reversion** · owner cleanup 2026-10-26: 10Y -24824R on 46586 trades (-0.53R/tr), loses in every period
 - strategy: 2026-10-26 · **volatility_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +3.9R on 689 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **usd_month_end_hedge_flow** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
+- strategy: 2026-10-26 · **three_red_vol_reversion** · 10Y: 2021 is 87% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **three_down_close_50sma** · owner cleanup 2026-10-26: best version 10Y +5.9R on 136 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **stoch_oversold_gold_h4** · 10Y: only 5 of 11 years positive (under 60%)
+- strategy: 2026-10-26 · **stoch_daily_breakout_xauusd_h1** · owner cleanup 2026-10-26: 10Y +0.015R/tr, under the new +0.03R a trade minimum
 - strategy: 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
 - strategy: 2026-10-26 · **rsi2_index_cfd_dip** · owner cleanup 2026-10-26: best version 10Y +8.0R on 212 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **pgo_exact_f** · 10Y: 2020 is 43% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **pgo_breakout_f** · 10Y: 2024 is 44% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **keltner_d1_trend** · 10Y: 2024 is 47% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **index_tom_quarter_end** · owner cleanup 2026-10-26: best version 10Y +13.5R on 144 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **index_sma200_timing** · 10Y: 2024 is 60% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **ichimoku_silver_h1** · 10Y: 2025 is 42% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **ichimoku_gold_breakout** · 10Y: 2025 is 126% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **h_ichimoku_tk_cloud** · owner cleanup 2026-10-26: 10Y +0.020R/tr, under the new +0.03R a trade minimum
+- strategy: 2026-10-26 · **h_ichimoku_tk_cloud** · 10Y: 2020 is 66% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **golden_cross_h1_gold** · owner cleanup 2026-10-26: best version 10Y +6.0R on 178 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-26 · **gold_treasury_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +1.2R on 15 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **gold_h4_donchian_2r** · 10Y: 2025 is 70% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **gold_friday_reversal** · 10Y: 2023 is 42% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **gold_btc_dual_mom** · 10Y: 2025 is 66% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **ger40_late_lunch_long** · 10Y: 2025 is 61% of the total (at 40% or more the profit rests on one year)
+- strategy: 2026-10-26 · **ger40_four_ema_long** · owner rule 2026-10-26: 10Y +0.008R/tr, 10Y +24.3R: under +0.03R a trade and under +30R total
+- strategy: 2026-10-26 · **ger40_four_ema_long** · owner cleanup 2026-10-26: 10Y +0.008R/tr, under the new +0.03R a trade minimum
 - strategy: 2026-10-26 · **ftse_rebalance_auction_short** · owner cleanup 2026-10-26: best version 10Y +3.6R on 40 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **envelope_reversion_index** · 10Y: 2021 is 63% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **disc_nas100_h1_252699_up06_f** · owner cleanup 2026-10-26: best version 10Y +9.1R on 840 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **crypto_multi_lookback_trend** · 10Y: only 5 of 9 years positive (under 60%)
+- strategy: 2026-10-26 · **crypto_ma_momentum_d1** · 10Y: only 3 of 9 years positive (under 60%)
 - strategy: 2026-10-26 · **crypto_donchian_sma_trail_h4** · owner cleanup 2026-10-26: best version 10Y +11.0R on 244 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **chandelier_exit_trend** · 10Y: 2023 is 55% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **btc_asia_drift_us_open** · owner cleanup 2026-10-26: best version 10Y -5.8R on 481 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **bb_rsi_mean_reversion_h4** · owner rule 2026-10-26: 10Y +0.013R/tr, 10Y +16.6R: under +0.03R a trade and under +30R total
+- strategy: 2026-10-26 · **bb_rsi_mean_reversion_h4** · owner cleanup 2026-10-26: 10Y +0.013R/tr, under the new +0.03R a trade minimum
 - strategy: 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
@@ -507,10 +538,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
-- nothing
+- strategy **xauusd_h4_breakout_ema**: 10Y: 2025 is 70% of the total (at 40% or more the profit rests on one year)
+- strategy **xauusd_h4_donchian**: 10Y: 2025 is 55% of the total (at 40% or more the profit rests on one year)
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
+- **golden_master**: 3Y +0.239R/tr on 85 works now, but 10Y -1.8R (-0.01R/tr) on 286: a new regime, or luck? (with the Inventor since 2026-10-26)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing

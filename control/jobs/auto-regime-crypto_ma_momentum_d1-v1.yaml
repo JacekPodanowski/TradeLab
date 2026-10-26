@@ -1,0 +1,32 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): crypto_ma_momentum_d1@v1 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: filter
+question: Does crypto_ma_momentum_d1@v1 earn more in a calm or an expanding volatility
+  regime, with the daily trend up, or with the 12-month return?
+strategies:
+- crypto_ma_momentum_d1@v1
+periods:
+- 5Y
+- 10Y
+indicators:
+  rg_vr_fast:
+    fn: atr
+    length: 14
+  rg_vr_slow:
+    fn: atr
+    length: 100
+  rg_sma_d:
+    fn: sma
+    length: 200
+    tf: D1
+  rg_mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+filters:
+  vol_calm: rg_vr_fast < 0.9 * rg_vr_slow
+  vol_expanding: rg_vr_fast > 1.1 * rg_vr_slow
+  d1_uptrend: close > rg_sma_d
+  d1_mom12_with:
+    long: rg_mom_d > 0
+    short: rg_mom_d < 0

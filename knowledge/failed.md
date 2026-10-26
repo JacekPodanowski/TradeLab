@@ -397,6 +397,9 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **h_ichimoku_tk_cloud** · strategy h_ichimoku_tk_cloud → archived: 10Y +0.020R/tr, under the +0.03R a trade minimum (2026-10-26)
 - **stoch_daily_breakout_xauusd_h1** · strategy stoch_daily_breakout_xauusd_h1 → archived: 10Y +0.015R/tr, under the +0.03R a trade minimum (2026-10-26)
 - **williams_r_trend_pullback** · strategy williams_r_trend_pullback → archived: 10Y +0.012R/tr, under the +0.03R a trade minimum (2026-10-26)
+- **Pretty Good Oscillator breakout (as a strategy)** · strategy pgo_breakout_f → archived: 10Y: 2024 is 44% of the total (at 40% or more the profit rests on one year) (2026-10-26)
+- **Pretty Good Oscillator breakout (exact pgo) (as a strategy)** · strategy pgo_exact_f → archived: 10Y: 2020 is 43% of the total (at 40% or more the profit rests on one year) (2026-10-26)
+- **Month-end dollar hedge flow into the London 4 pm fix** · strategy usd_month_end_hedge_flow → archived: 10Y: only 5 of 11 years positive (under 60%) (2026-10-26)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
