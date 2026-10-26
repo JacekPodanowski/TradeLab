@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** idle
+**Agent:** running `explore-20261026-0242` since 2026-10-26T02:42:54Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261025-2306` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-25T23:07 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-25T23:22 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261025-2347` | result in research/inbox/free/explore-20261025-2347.md (2026-10-26) · 6 searches of about 15 |
 | `explore-20261026-0015` | result in research/inbox/free/explore-20261026-0015.md (2026-10-26) · 30 searches of about 15 |
 | `explore-20261026-0035` | failed (2 tries): `tradelab research harvester rerun` runs it again |
@@ -25,6 +22,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261026-0201` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-26T02:01 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-26T02:16 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261026-0242` | running |
 
 ## Imports
 
