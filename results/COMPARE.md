@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-26 19:05 UTC)
+# Strategies against their yardsticks (2026-10-26 19:16 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -14,9 +14,9 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | keltner_breakout@v13 | drift | yes | beats holding: 2, mixed: 4 (tracks) | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
 | tokyo_fix_gotobi@v5 | trading | yes | – | +0.116 vs +0.116, p 1.000 · +0.059 vs +0.059, p 1.000 | not measurable: a fixed-time entry | 5Y beats luck · 10Y mixed |
 | band_ibs_daily_reversion@v1 | drift |  | under 50 trades | +0.055 vs +0.030, p 0.121 · +0.037 vs +0.015, p 0.090 | no better than random entries: the filters' drift | not measured yet |
-| crypto_donchian_trend@v2 | drift |  | under 50 trades | – · – | no timing placebo yet | not measured yet |
-| crypto_donchian_trend@v4 | trading |  | – | – · – | no timing placebo yet | not measured yet |
-| eu_close_selloff_continuation_f@v1 | trading |  | – | – · – | no timing placebo yet | not measured yet |
+| crypto_donchian_trend@v2 | drift |  | under 50 trades | +0.539 vs -0.019, p 0.001 · +0.538 vs -0.096, p 0.001 | beats random entries | not measured yet |
+| crypto_donchian_trend@v4 | trading |  | – | +0.360 vs -0.038, p 0.001 · +0.338 vs -0.156, p 0.001 | beats random entries | not measured yet |
+| eu_close_selloff_continuation_f@v1 | trading |  | – | +0.128 vs -0.097, p 0.011 · +0.206 vs -0.172, p 0.001 | beats random entries | not measured yet |
 | eu_close_selloff_continuation_f@v2 | trading |  | – | +0.044 vs -0.097, p 0.004 · +0.061 vs -0.172, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | eu_close_selloff_continuation_f@v3 | trading |  | – | – · – | no timing placebo yet | not measured yet |
 | ger40_h1_dual_ma_long_trend@v7 | drift |  | beats holding: 1 (tracks) | +0.284 vs +0.081, p 0.001 · +0.143 vs +0.023, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |

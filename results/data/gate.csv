@@ -75,8 +75,8 @@ ger40_eurex_expiry_short@v1,11,2,2020,,,,,,,
 ger40_four_ema_long@v1,11,7,2025,0.941,2910,-0.0,,,,
 ger40_four_ema_long@v2,11,7,2025,0.842,2910,7.6,,,,
 ger40_h1_dual_ma_long_trend@v1,11,8,2020,0.24,950,69.9,43,-9.21,fail,2026-10-26
-ger40_h1_dual_ma_long_trend@v2,11,9,2025,0.306,950,40.8,,,,
-ger40_h1_dual_ma_long_trend@v3,11,8,2020,0.352,950,47.8,,,,
+ger40_h1_dual_ma_long_trend@v2,11,9,2025,0.306,950,40.8,43,-8.1,fail,2026-10-26
+ger40_h1_dual_ma_long_trend@v3,11,8,2020,0.352,950,47.8,43,-8.36,fail,2026-10-26
 ger40_h1_dual_ma_long_trend@v4,11,7,2025,0.309,577,25.0,,,,
 ger40_h1_dual_ma_long_trend@v5,11,8,2024,0.283,790,66.7,,,,
 ger40_h1_dual_ma_long_trend@v6,11,8,2025,0.282,950,85.9,,,,

@@ -1,4 +1,4 @@
-# GATE  2026-10-26 19:05 UTC
+# GATE  2026-10-26 19:16 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -15,8 +15,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | fail |
-| ger40_h1_dual_ma_long_trend@v2 | 2025 31% | 9 of 11 | +40.8R 950tr | not opened | - |
-| ger40_h1_dual_ma_long_trend@v3 | 2020 35% | 8 of 11 | +47.8R 950tr | not opened | - |
+| ger40_h1_dual_ma_long_trend@v2 | 2025 31% | 9 of 11 | +40.8R 950tr | -8.1R 43tr | fail |
+| ger40_h1_dual_ma_long_trend@v3 | 2020 35% | 8 of 11 | +47.8R 950tr | -8.4R 43tr | fail |
 | ger40_h1_dual_ma_long_trend@v4 | 2025 31% | 7 of 11 | +25.0R 577tr | not opened | - |
 | ger40_h1_dual_ma_long_trend@v5 | 2024 28% | 8 of 11 | +66.7R 790tr | not opened | - |
 | ger40_h1_dual_ma_long_trend@v6 | 2025 28% | 8 of 11 | +85.9R 950tr | not opened | - |
