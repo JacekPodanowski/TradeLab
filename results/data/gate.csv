@@ -215,8 +215,8 @@ supertrend_adx@v1,11,4,2024,,,,,,,
 supertrend_ema200_trend@v1,11,7,2020,0.336,,,,,,
 supertrend_ema200_trend@v10,11,8,2023,0.271,1635,172.4,113,8.72,pass,2026-10-26
 supertrend_ema200_trend@v11,11,9,2023,0.337,707,114.8,52,12.28,pass,2026-10-26
-supertrend_ema200_trend@v12,10,8,2020,0.259,1114,170.6,,,,
-supertrend_ema200_trend@v13,10,8,2020,0.24,815,195.1,,,,
+supertrend_ema200_trend@v12,10,8,2020,0.259,1114,170.6,57,8.06,pass,2026-10-26
+supertrend_ema200_trend@v13,10,8,2020,0.24,815,195.1,56,9.08,pass,2026-10-26
 supertrend_ema200_trend@v14,10,9,2025,0.248,717,170.6,,,,
 supertrend_ema200_trend@v15,10,7,2023,0.238,440,181.7,,,,
 supertrend_ema200_trend@v2,11,8,2017,0.19,1312,70.4,,,,
