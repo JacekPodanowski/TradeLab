@@ -199,3 +199,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall

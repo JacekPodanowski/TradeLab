@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **session_reopen**: 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
 - strategy: 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
@@ -142,16 +143,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
 - strategy: 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
 - strategy: 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
-- strategy: 2026-10-11 · **xtiusd_seasonal_driving_long** · 10Y +0.40R/tr ±1.12 on 17 trades: about 2 trades a year, can never reach 100, interval spans 0 (untestable)
-- strategy: 2026-10-11 · **xtiusd_ma_cross_long** · 10Y -0.03R/tr on 12 trades: about 1 trade a year, can never reach 100; the source itself shows no edge vs buy and hold
-- strategy: 2026-10-11 · **xauusd_power_of_3** · 3Y -0.007R/tr on 362 (not above +0.02: no edge now), 10Y -53.8R (-0.05R/tr) on 1136: none overall
-- strategy: 2026-10-11 · **us500_ema_adx_trend** · 3Y -0.078R/tr on 184 (not above +0.02: no edge now), 10Y -118.6R (-0.19R/tr) on 633: none overall
-- strategy: 2026-10-11 · **smash_day_reversal** · 3Y -0.21R/tr ±0.05 on 3045: loses now, the interval is below 0
-- strategy: 2026-10-11 · **orb_audit_gapthrough** · 3Y -0.24R/tr ±0.02 on 8581: loses now, the interval is below 0
-- strategy: 2026-10-11 · **nq_intraday_breakout_fill_audit** · 3Y -0.05R/tr ±0.04 on 3039: loses now, the interval is below 0
-- strategy: 2026-10-11 · **intraday_zscore_reversion** · 3Y -0.09R/tr ±0.00 on 49042: loses now, the interval is below 0
-- strategy: 2026-10-11 · **eu_open_index_long** · 3Y -0.07R/tr ±0.01 on 3090: loses now, the interval is below 0
-- strategy: 2026-10-11 · **eighty_twenty_bar** · 3Y -0.13R/tr ±0.06 on 352: loses now, the interval is below 0
 - formation: 2026-10-25 · **trend_crash_rebound_wide** · excess -0.00 R, q 0.997, +0.05R after costs on 337 (fear laws failed, K-mass)
 - formation: 2026-10-25 · **law_fear_recovery_confirmed_wide** · excess -0.05 R, q 1.000, +0.00R after costs on 355
 - formation: 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
@@ -491,17 +482,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **disc_nas100_h1_252699_down02** · rejected; 2,955 events; excess -0.00 R; as a trade -0.17R after costs on 4,127
 - formation: 2026-10-12 · **disc_nas100_h1_252699_down01** · rejected; 3,357 events; excess -0.02 R; as a trade -0.17R after costs on 4,456
 - formation: 2026-10-12 · **crypto_asian_range_break_continuation** · rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
-- formation: 2026-10-11 · **three_line_strike** · rejected; 1,488 events; excess +0.09 R; as a trade -0.03R after costs on 1,555
-- formation: 2026-10-11 · **td_sequential_setup** · rejected; 7,276 events; excess -0.01 R; as a trade -0.13R after costs on 7,541
-- formation: 2026-10-11 · **pwh_pwl_sweep_reversal_eurusd_wide** · wide copy: excess +0.07R, q 0.35 on 1003 events; -0.03R as a trade after costs on 1773
-- formation: 2026-10-11 · **overnight_first_halfhour_reversal** · rejected; 4,820 events; excess +0.01 R; as a trade -0.16R after costs on 4,811
-- formation: 2026-10-11 · **nas100_turn_of_month_wide** · retest of K-indices-003: excess +0.07R, q 0.556 on 216 events; +0.03R as a trade on 218, interval spans 0
-- formation: 2026-10-11 · **midnight_open_retrace** · rejected; 842 events; excess -0.01 R; as a trade -0.24R after costs on 838
-- formation: 2026-10-11 · **island_reversal_top_wide** · 21 events (wide copy, nothing left to widen), interval spans 0: cannot reach 100
-- formation: 2026-10-11 · **hidden_bull_div_xau_m1** · rejected; 125,794 events; excess +0.01 R; as a trade -0.54R after costs on 225,562
-- formation: 2026-10-11 · **gold_london_open_0815** · rejected; 2,574 events; excess -0.02 R; as a trade -0.20R after costs on 2,574
-- formation: 2026-10-11 · **cp_broadening_top_wide** · wide copy: excess +0.07R, q 0.72 on 222 events; -0.10R as a trade after costs on 229
-- formation: 2026-10-11 · **adr_exhaustion_reversal** · rejected; 7,954 events; excess +0.03 R; as a trade -0.13R after costs on 10,303
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
