@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-26 00:01 UTC)
+# Strategies against their yardsticks (2026-10-26 07:30 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 100 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -17,7 +17,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | bb_rsi_mean_reversion_h4@v2 | trading |  | – | +0.038 vs -0.022, p 0.018 · +0.013 vs -0.025, p 0.038 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | envelope_reversion_index@v1 | drift |  | under 100 trades | +0.045 vs -0.007, p 0.001 · +0.032 vs -0.012, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | eu_close_selloff_continuation_f@v2 | trading |  | – | +0.044 vs -0.097, p 0.004 · +0.061 vs -0.172, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| ger40_four_ema_long@v1 | drift |  | beats holding: 2 (tracks) | +0.000 vs +0.000, p 0.025 · +0.000 vs +0.000, p 0.064 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_four_ema_long@v2 | drift |  | beats holding: 2 (tracks) | +0.016 vs +0.010, p 0.017 · +0.008 vs +0.003, p 0.007 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v7 | drift |  | beats holding: 1 (tracks) | +0.284 vs +0.081, p 0.001 · +0.143 vs +0.023, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_late_lunch_long@v1 | drift |  | beats holding: 1 (tracks) | +0.059 vs +0.011, p 0.062 · +0.036 vs -0.014, p 0.018 | mixed | 5Y luck can explain it · 10Y luck can explain it |
@@ -107,14 +106,6 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | NAS100 H4 | 47 · 63 · 110 | 1.83 / 0.99 · dd -17 / -22 · trend 1.06 | 1.31 / 0.48 · dd -20 / -32 · trend 1.10 | 1.07 / 0.69 · dd -42 / -40 · trend 1.09 | under 100 trades |
 | US500 H4 | 39 · 55 · 104 | 0.61 / 0.90 · dd -18 / -24 · trend 0.95 | 0.09 / 0.36 · dd -35 / -29 · trend 0.54 | -0.26 / 0.36 · dd -57 / -35 · trend 0.16 | under 100 trades |
 | whole version | 136 · 193 · 342 | 1.38 · dd -21 | 0.80 · dd -33 | 0.76 · dd -47 | no single yardstick |
-
-### ger40_four_ema_long@v1
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| GER40 M1 | 435 · 722 · 1046 | 1.66 / 0.70 · dd -15 / -18 · trend 0.62 | 1.52 / 0.33 · dd -30 / -27 · trend 0.30 | 0.85 / 0.26 · dd -46 / -45 · trend 0.20 | beats holding |
-| GER40 M5 | 607 · 1012 · 1864 | 2.99 / 0.70 · dd -24 / -18 · trend 0.62 | 2.23 / 0.33 · dd -31 / -27 · trend 0.30 | 0.81 / 0.26 · dd -67 / -45 · trend 0.20 | beats holding |
-| whole version | 1042 · 1734 · 2910 | 2.80 · dd -18 | 2.23 · dd -27 | 1.03 · dd -58 | no single yardstick |
 
 ### ger40_four_ema_long@v2
 
@@ -358,8 +349,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | envelope_reversion_index@v1 | 10Y | 342 | +0.053 | 0.04 · 0.00 (207 · 16136) | 1.000 · 0.402 (538 · 5) | luck can explain it |
 | eu_close_selloff_continuation_f@v2 | 5Y | 516 | +0.038 | 0.03 · 0.00 (209 · 16138) | 1.000 · 0.481 (560 · 7) | luck can explain it |
 | eu_close_selloff_continuation_f@v2 | 10Y | 881 | +0.051 | 0.10 · 0.01 (207 · 16136) | 0.999 · 0.290 (538 · 7) | luck can explain it |
-| ger40_four_ema_long@v1 | 5Y | 1734 | +0.064 | 0.45 · 0.11 (209 · 16138) | 0.844 · 0.011 (560 · 2) | luck can explain it |
-| ger40_four_ema_long@v1 | 10Y | 2910 | +0.022 | 0.06 · 0.00 (207 · 16136) | 1.000 · 0.152 (538 · 2) | luck can explain it |
 | ger40_four_ema_long@v2 | 5Y | 1734 | +0.067 | 0.50 · 0.13 (209 · 16138) | 0.800 · 0.011 (560 · 2) | luck can explain it |
 | ger40_four_ema_long@v2 | 10Y | 2910 | +0.037 | 0.22 · 0.03 (207 · 16136) | 0.985 · 0.065 (538 · 2) | luck can explain it |
 | ger40_h1_dual_ma_long_trend@v7 | 5Y | 300 | +0.190 | 0.71 · 0.22 (209 · 16138) | 0.269 · 0.027 (560 · 24) | luck can explain it |

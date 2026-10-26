@@ -483,3 +483,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-25 · **fear_index_sharp_drop_rebound_wide** · excess -0.01 R, +0.04R after costs on 896 (fear laws failed, K-mass)
 - 2026-10-25 · **herd_climax_reversal_wide** · 59 events even widened: too few to ever conclude
 - 2026-10-25 · **island_reversal_bottom_wide** · 38 events even widened: too few to ever conclude
+- 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590

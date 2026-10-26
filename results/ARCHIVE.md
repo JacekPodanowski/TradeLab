@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **efficient_move_continuation**: rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
@@ -144,6 +144,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
 - strategy: 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
 - strategy: 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
+- formation: 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
 - formation: 2026-10-25 · **trend_crash_rebound_wide** · excess -0.00 R, q 0.997, +0.05R after costs on 337 (fear laws failed, K-mass)
 - formation: 2026-10-25 · **law_fear_recovery_confirmed_wide** · excess -0.05 R, q 1.000, +0.00R after costs on 355
 - formation: 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256

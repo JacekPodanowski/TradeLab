@@ -14,6 +14,13 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Executor writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### ger40_four_ema_long v2 over v1 · 2026-10-26
+- **What changed:** close.stop_loss: price: $sl_points (a fixed price level) → pips: $sl_points (350 points)
+- **Before → after (R a trade, after costs):** 3Y +0.00 ±0.00 → +0.03 ±0.01; 5Y +0.00 ±0.00 → +0.02 ±0.01; 10Y +0.00 ±0.00 on 2,910 trades → +0.01 ±0.01 on 2,910 (10Y total +0.4R → +24.3R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +18.4R, 10Y +7.6R.
+- **The rule's numbers (swing score, T-120):** 3Y score 2.80→2.77, 5Y score 2.23→2.33, 10Y score 1.03→1.71, 10Y gain +1.53 se
+- **Why it worked:** TODO (Executor)
+- **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-26.
+
 #### tokyo_fix_gotobi v5 over v1 · 2026-10-20
 - **What changed:** params.stop_pips: 20 → 30
 - **Before → after (R a trade, after costs):** 3Y +0.179 ±0.051 → +0.130 ±0.034; 5Y +0.166 ±0.036 → +0.116 ±0.024; 10Y +0.078 ±0.023 → +0.059 ±0.015 on 1,629 trades (R is in units of the stop, so a wider stop shows fewer R a trade). Direction placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +66.4R, 10Y +40.5R. The timing placebo is empty by design (p 1.000: the calendar and the fix time are the timing, v5 trades the same 1,629 moments as the anytime entry).

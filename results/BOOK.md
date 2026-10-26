@@ -1,4 +1,4 @@
-# BOOK · 2026-10-25 07:20 UTC · book v3
+# BOOK · 2026-10-26 07:41 UTC · book v3
 
 The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed by the Researcher): every trading version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' own mean score, **gain** = score ÷ mean (about √k for k independent members, 1 for one bet), **drawdown** = the worst fall in the book's own daily sd, **under water** = its longest spell below a high (days), **R** = the members' R summed. **marginal** = the marginal test's gain in standard errors (below). Information only: nothing is chosen or sized here.
 
@@ -13,6 +13,7 @@ The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed 
 | xauusd_h4_breakout_ema@v4 | demo | +60.1 | 3107 | +3.37 | 32.4 | 1303 | -0.82 |
 | index_orb@v5 | demo | +247.6 | 3103 | +3.21 | 21.1 | 402 | +1.73 ✓ |
 | ger40_h1_dual_ma_long_trend@v6 | demo | +119.5 | 3036 | +3.01 | 27.3 | 889 | +1.44 ✓ |
+| eu_close_selloff_continuation_f@v4 | candidate | +82.5 | 3103 | +2.51 | 20.3 | 808 | +0.91 |
 | xrp_d1_bb_breakout_wide@v1 | candidate | +57.7 | 3305 | +1.97 | 28.3 | 931 | +1.24 |
 | gold_friday_calendar_long@v1 | candidate | +29.5 | 3107 | +1.88 | 27.6 | 581 | -0.24 |
 | nas100_macd_session@v3 | candidate | +31.3 | 3103 | +1.75 | 42.5 | 968 | -0.08 |
@@ -20,7 +21,6 @@ The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed 
 | golden_master@v10 | candidate | +55.4 | 3107 | +1.68 | 61.0 | 2245 | -0.57 |
 | usdjpy_spx_selloff_rebound@v1 | candidate | +42.8 | 3121 | +1.36 | 46.5 | 2115 | +0.53 |
 | gold_h4_donchian_2r@v1 | candidate | +26.5 | 3107 | +1.34 | 77.4 | 2953 | -2.19 |
-| eu_close_selloff_continuation_f@v2 | candidate | +53.4 | 3103 | +1.19 | 30.0 | 959 | -0.35 |
 | gold_btc_dual_mom@v1 | candidate | +17.3 | 3230 | +1.16 | 54.8 | 1398 | -0.74 |
 | ger40_late_lunch_long@v1 | candidate | +29.0 | 3036 | +1.08 | 41.5 | 1590 | -0.83 |
 | h_ichimoku_tk_cloud@v1 | candidate | +146.5 | 3232 | +1.05 | 59.5 | 894 | -0.82 |
@@ -49,12 +49,12 @@ Each candidate against the demo book (7 members, score +8.09), each demo member 
 | 4 | keltner_breakout@v13 | demo | +7.54 → +8.09 | +1.66 | 64% | pass | no |
 | 5 | ger40_h1_dual_ma_long_trend@v6 | demo | +7.63 → +8.09 | +1.44 | 64% | pass | no |
 | 6 | xrp_d1_bb_breakout_wide@v1 | candidate | +8.09 → +8.28 | +1.24 | 55% | fail | no |
-| 7 | usdjpy_spx_selloff_rebound@v1 | candidate | +8.09 → +8.26 | +0.53 | 64% | fail | no |
-| 8 | ger40_four_ema_long@v2 | candidate | +8.09 → +8.13 | +0.14 | 55% | fail | no |
-| 9 | nas100_macd_session@v3 | candidate | +8.09 → +8.07 | -0.08 | 45% | fail | no |
-| 10 | gold_friday_calendar_long@v1 | candidate | +8.09 → +8.02 | -0.24 | 55% | fail | no |
-| 11 | vwap_trend_pullback@v1 | candidate | +8.09 → +8.01 | -0.27 | 45% | fail | no |
-| 12 | eu_close_selloff_continuation_f@v2 | candidate | +8.09 → +7.98 | -0.35 | 45% | fail | no |
+| 7 | eu_close_selloff_continuation_f@v4 | candidate | +8.09 → +8.37 | +0.91 | 36% | fail | no |
+| 8 | usdjpy_spx_selloff_rebound@v1 | candidate | +8.09 → +8.26 | +0.53 | 64% | fail | no |
+| 9 | ger40_four_ema_long@v2 | candidate | +8.09 → +8.13 | +0.14 | 55% | fail | no |
+| 10 | nas100_macd_session@v3 | candidate | +8.09 → +8.07 | -0.08 | 45% | fail | no |
+| 11 | gold_friday_calendar_long@v1 | candidate | +8.09 → +8.02 | -0.24 | 55% | fail | no |
+| 12 | vwap_trend_pullback@v1 | candidate | +8.09 → +8.01 | -0.27 | 45% | fail | no |
 | 13 | xauusd_h4_donchian@v8 | demo | +8.22 → +8.09 | -0.43 | 36% | fail | no |
 | 14 | keltner_d1_trend@v4 | candidate | +8.09 → +7.94 | -0.47 | 45% | fail | no |
 | 15 | golden_master@v10 | candidate | +8.09 → +7.92 | -0.57 | 36% | fail | no |
@@ -84,16 +84,16 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 
 **The wide book** (28 members):
 
-- Placebo: equal_swing +7.05 vs q95 +1.61, beats 100.0%, p 0.001, **pass**; hrp +5.36 vs q95 +1.51, beats 100.0%, p 0.001, **pass**.
-- Worst drawdown: equal_swing 62.5 sd, 2018-01-15 → 2020-08-10, **938 days** (longest under water 937); hrp 30.2 sd, 2018-05-01 → 2020-02-19, **659 days** (longest under water 658).
-- The years the trend fell: equal_swing 2018 -1.43, 2020 +2.10, 2021 +1.46, 2022 +0.85, all **+1.70**; hrp 2018 +0.29, 2020 +1.36, 2021 +1.00, 2022 +1.39, all **+2.03**.
+- Placebo: equal_swing +7.20 vs q95 +1.68, beats 100.0%, p 0.001, **pass**; hrp +5.74 vs q95 +1.57, beats 100.0%, p 0.001, **pass**.
+- Worst drawdown: equal_swing 57.3 sd, 2018-01-15 → 2020-08-06, **934 days** (longest under water 933); hrp 29.4 sd, 2018-08-09 → 2020-02-19, **559 days** (longest under water 558).
+- The years the trend fell: equal_swing 2018 -1.07, 2020 +2.19, 2021 +1.45, 2022 +0.87, all **+1.92**; hrp 2018 +1.00, 2020 +1.59, 2021 +1.02, 2022 +1.46, all **+2.55**.
 
 ## 10Y
 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
 | the demo book | 7 | +8.09 | +3.56 | +2.27 | 22.4 | 288 | +1126.6 |
-| the wide book | 28 | +7.05 | +1.71 | +4.13 | 62.5 | 937 | +1884.2 |
+| the wide book | 28 | +7.20 | +1.75 | +4.10 | 57.3 | 933 | +1913.3 |
 
 **Clusters** (weekly R ≥ 0.30 or quarterly ≥ 0.40, average linkage; singletons are their own bet):
 
@@ -106,7 +106,7 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 | C5 | keltner_breakout@v13, xrp_d1_bb_breakout_wide@v1 | +4.11 | +2.92 | +1.41 | 21.8 | 751 | +376.6 |
 | C6 | stoch_daily_breakout_xauusd_h1@v1, xauusd_d1_regime_pullback@v1 | +0.86 | +0.61 | +1.40 | 88.3 | 3227 | +13.8 |
 | bb_rsi_mean_reversion_h4@v2 | 1 | +0.48 | +0.48 | +1.00 | 33.4 | 1779 | +16.6 |
-| eu_close_selloff_continuation_f@v2 | 1 | +1.19 | +1.19 | +1.00 | 30.0 | 959 | +53.4 |
+| eu_close_selloff_continuation_f@v4 | 1 | +2.51 | +2.51 | +1.00 | 20.3 | 808 | +82.5 |
 | ger40_h1_dual_ma_long_trend@v6 | 1 | +3.01 | +3.01 | +1.00 | 27.3 | 889 | +119.5 |
 | ger40_late_lunch_long@v1 | 1 | +1.08 | +1.08 | +1.00 | 41.5 | 1590 | +29.0 |
 | gold_friday_calendar_long@v1 | 1 | +1.88 | +1.88 | +1.00 | 27.6 | 581 | +29.5 |
@@ -134,7 +134,7 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
 | the demo book | 7 | +1.48 | +0.47 | +3.13 | 18.3 | 250 | +147.1 |
-| the wide book | 28 | +0.98 | +0.12 | +8.51 | 21.3 | 278 | +261.8 |
+| the wide book | 28 | +1.03 | +0.13 | +8.06 | 22.2 | 222 | +265.7 |
 
 **Clusters** (weekly R in the window ≥ 0.30 over ≥ 26 weeks, average linkage; singletons are their own bet):
 
@@ -146,7 +146,7 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 | C4 | vwap_trend_pullback@v1, xrp_d1_bb_breakout_wide@v1 | +2.59 | +1.90 | +1.36 | 11.6 | 109 | +108.7 |
 | bb_rsi_mean_reversion_h4@v2 | 1 | -0.01 | -0.01 | - | 24.6 | 477 | -0.2 |
 | envelope_reversion_index@v1 | 1 | +0.72 | +0.72 | +1.00 | 30.2 | 376 | +4.8 |
-| eu_close_selloff_continuation_f@v2 | 1 | +0.43 | +0.43 | +1.00 | 26.2 | 530 | +10.1 |
+| eu_close_selloff_continuation_f@v4 | 1 | +0.77 | +0.77 | +1.00 | 16.9 | 471 | +14.1 |
 | ger40_h1_dual_ma_long_trend@v6 | 1 | +0.06 | +0.06 | +1.00 | 20.4 | 286 | +1.1 |
 | gold_friday_calendar_long@v1 | 1 | -0.80 | -0.80 | - | 26.5 | 455 | -4.9 |
 | gold_h4_donchian_2r@v1 | 1 | -2.93 | -2.93 | - | 75.6 | 773 | -21.9 |
@@ -172,7 +172,7 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 | book | members | score | mean | gain | drawdown | under water | R |
 |---|---|---|---|---|---|---|---|
 | the demo book | 7 | +1.23 | +0.36 | +3.43 | 11.9 | 145 | +21.6 |
-| the wide book | 28 | +0.85 | +0.03 | +30.38 | 17.9 | 215 | +77.6 |
+| the wide book | 28 | +0.88 | +0.03 | +29.47 | 17.5 | 215 | +75.5 |
 
 **Clusters** (weekly R in the window ≥ 0.30 over ≥ 26 weeks, average linkage; singletons are their own bet):
 
@@ -186,7 +186,7 @@ Each book at equal swing and with the risk book's **hrp** weights (full sample, 
 | C6 | index_orb@v5, nas100_macd_session@v3 | +1.16 | +0.92 | +1.25 | 11.7 | 281 | +21.3 |
 | C7 | usdjpy_spx_selloff_rebound@v1, volatility_regime_momentum@v1 | +0.84 | +0.60 | +1.40 | 13.9 | 102 | +9.1 |
 | envelope_reversion_index@v1 | 1 | -1.43 | -1.43 | - | 25.9 | 355 | -5.0 |
-| eu_close_selloff_continuation_f@v2 | 1 | +1.13 | +1.13 | +1.00 | 11.4 | 132 | +21.9 |
+| eu_close_selloff_continuation_f@v4 | 1 | +1.18 | +1.18 | +1.00 | 9.5 | 103 | +19.8 |
 | ger40_late_lunch_long@v1 | 1 | +0.50 | +0.50 | +1.00 | 15.6 | 259 | +4.3 |
 | gold_friday_calendar_long@v1 | 1 | -0.53 | -0.53 | - | 29.5 | 295 | -2.4 |
 | gold_h4_donchian_2r@v1 | 1 | -1.00 | -1.00 | - | 23.8 | 297 | -5.6 |
