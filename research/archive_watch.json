@@ -1,9 +1,3 @@
 {
- "btc_asia_drift_us_open": "2026-10-21",
- "crypto_multi_lookback_trend": "2026-10-20",
- "ftse_rebalance_auction_short": "2026-10-23",
- "gold_treasury_regime_momentum": "2026-10-20",
- "xagusd_h1_ema_cross": "2026-10-24",
- "xrp_d1_adx_directional": "2026-10-25",
- "xrp_d1_bb_breakout": "2026-10-25"
+ "crypto_multi_lookback_trend": "2026-10-20"
 }

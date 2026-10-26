@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261026-1812` since 2026-10-26T18:13:33Z
+**Agent:** running `explore-20261026-1812` since 2026-10-26T18:28:36Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -27,6 +27,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-26T17:32 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-26T17:47 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261026-1812` | running |
+| ↳ 2026-10-26T18:13 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
@@ -46,11 +47,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
 | 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
 | 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | archived |
-| 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | testing |
+| 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | archived |
 | 2026-10-22 | `xauusd_orb_m15ny` | explore-20261017-0929 | archived: 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0 |
 | 2026-10-22 | `xauusd_round20_approach_rejection` |  | archived: rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907 |
 | 2026-10-22 | `formations/eu_close_selloff_continuation.yaml` | explore-20261017-0325#1 | testing |
 | 2026-10-22 | `wvf_fear_regime` | explore-20261016-2018#1 | archived: 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0 |
 | 2026-10-21 | `gap_up_tuesday_pdh` | explore-20261016-0340#1 | archived: 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on  |
 | 2026-10-21 | `strategies/three_red_vol_reversion/v1.tsf.yaml` | explore-20261014-1023#1 | testing |
-| 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | testing |
+| 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | archived |

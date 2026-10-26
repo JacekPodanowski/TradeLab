@@ -6,8 +6,23 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **xrp_d1_adx_directional** · owner cleanup 2026-10-26: best version 10Y +31.6R on 59 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **xauusd_d1_regime_pullback** · owner cleanup 2026-10-26: best version 10Y +3.7R on 526 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **xagusd_h1_ema_cross** · owner cleanup 2026-10-26: best version 10Y +5.1R on 28 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **vwap_mean_reversion** · owner cleanup 2026-10-26: 10Y -24824R on 46586 trades (-0.53R/tr), loses in every period
+- strategy: 2026-10-26 · **volatility_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +3.9R on 689 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
+- strategy: 2026-10-26 · **three_down_close_50sma** · owner cleanup 2026-10-26: best version 10Y +5.9R on 136 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
+- strategy: 2026-10-26 · **rsi2_index_cfd_dip** · owner cleanup 2026-10-26: best version 10Y +8.0R on 212 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **index_tom_quarter_end** · owner cleanup 2026-10-26: best version 10Y +13.5R on 144 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **golden_cross_h1_gold** · owner cleanup 2026-10-26: best version 10Y +6.0R on 178 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **gold_treasury_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +1.2R on 15 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **ftse_rebalance_auction_short** · owner cleanup 2026-10-26: best version 10Y +3.6R on 40 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **disc_nas100_h1_252699_up06_f** · owner cleanup 2026-10-26: best version 10Y +9.1R on 840 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **crypto_donchian_sma_trail_h4** · owner cleanup 2026-10-26: best version 10Y +11.0R on 244 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **btc_asia_drift_us_open** · owner cleanup 2026-10-26: best version 10Y -5.8R on 481 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
@@ -489,23 +504,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-12 · **crypto_asian_range_break_continuation** · rejected; 5,599 events; excess +0.06 R; as a trade -0.33R after costs on 10,275
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- strategy **ftse_rebalance_auction_short**: v1: 40 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **gold_treasury_regime_momentum**: v1: 15 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xagusd_h1_ema_cross**: v1: 16 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xrp_d1_adx_directional**: v1: 59 trades over 10Y (under 100): untestable, the rules are too narrow
-- strategy **xrp_d1_bb_breakout**: v1: 60 trades over 10Y (under 100): untestable, the rules are too narrow
+- nothing
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **btc_asia_drift_us_open**: 3Y +0.044R/tr on 199 works now, but 10Y -5.8R (-0.01R/tr) on 481: a new regime, or luck? (with the Inventor since 2026-10-21)
 - **crypto_multi_lookback_trend**: 5Y +0.017R/tr on 106 (not above +0.02), but 10Y +11.8R (+0.07R/tr) on 171: an edge that faded? (with the Inventor since 2026-10-20)
-- **ftse_rebalance_auction_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-23)
-- **gold_treasury_regime_momentum**: 10Y done with 15 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-20)
-- **xagusd_h1_ema_cross**: 10Y done with 16 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-24)
-- **xrp_d1_adx_directional**: 10Y done with 59 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
-- **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing
