@@ -30,6 +30,7 @@ judged on two questions, never counting the same years twice: does it work **now
 when 3Y has fewer than min_trades, never the noisy 1Y) and did it work **overall** (10Y)?
 
     recent 90% interval wholly below 0          -> archive (it loses today, with proof)
+    overall > 0, 10Y under +30R, mean < min_r_trade (+0.03R) -> archive (+30R or more over 10Y holds) (owner, 2026-10-26: too thin an edge to keep)
     recent mean <= working_r, overall total <= 0 -> archive (no edge now, none overall)
     recent mean <= working_r, overall > 0        -> the Inventor (an edge that faded?)
     recent mean >  working_r, overall total <= 0 -> the Inventor (a new regime, or luck?)
@@ -57,7 +58,7 @@ CELL = re.compile(r"(?P<t>[+-]?\d+\.\d+)R (?P<n>\d+)tr \((?P<m>[+-]?\d+\.\d+)R/t
 MIN_TRADES = 100               # formations: the events a verdict needs
 PERIODS = ("1Y", "3Y", "5Y", "10Y")
 WATCH_FILE = "research/archive_watch.json"
-RULE_DEFAULTS = {"min_trades": 100, "working_r": 0.02, "inventor_days": 7}
+RULE_DEFAULTS = {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30}
 
 
 def rule(root: Path) -> dict:
@@ -99,6 +100,9 @@ def judge(cells: dict[str, dict | None], rl: dict) -> tuple[str, str]:
         return "wait", "its periods are not finished"
     if ten["n"] < mt:
         return "inventor", f"10Y done with {ten['n']} trades: too few to ever conclude (more symbols?)"
+    if 0 < ten["t"] and ten["t"] < rl["keep_total_r"] and ten["t"] / ten["n"] < rl["min_r_trade"]:                         # owner, 2026-10-26: under +0.03R a trade over 10Y goes
+        return "archive", (f"10Y {ten['t']:+.1f}R ({ten['t'] / ten['n']:+.3f}R/tr) on {ten['n']}: under the "
+                           f"{rl['min_r_trade']:+.2f}R a trade minimum")
     now = f"{per} {rec['t'] / rec['n']:+.3f}R/tr on {rec['n']}"
     overall = f"10Y {ten['t']:+.1f}R ({ten['m']:+.2f}R/tr) on {ten['n']}"
     works, earned = rec["t"] / rec["n"] > wr, ten["t"] > 0              # the exact mean, not the rounded one

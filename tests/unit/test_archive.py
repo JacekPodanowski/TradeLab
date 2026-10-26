@@ -36,7 +36,7 @@ def _repo(tmp_path):
         "| -50.0R 2000tr (-0.03R/tr ±0.02) |\n"
         "| gone@v1 | x | -10.0R 500tr (-0.05R/tr ±0.03) | -9.0R 900tr (-0.01R/tr ±0.02) | |\n"
         "| slow@v1 | -0.2R 106tr (-0.00R/tr ±0.26) | +1.0R 500tr (+0.00R/tr ±0.03) | 3/14 running "
-        "| +5.0R 2000tr (+0.00R/tr ±0.02) |\n"
+        "| +60.0R 2000tr (+0.03R/tr ±0.02) |\n"
         "\n## Costs\n| good@v1 | x | -99.0R 999tr (-0.50R/tr ±0.01) | -1.0R 999tr (-0.50R/tr ±0.01) | |\n", encoding="utf-8")
     return tmp_path
 
@@ -63,12 +63,14 @@ def test_the_archive_rule_judges_now_and_overall():
     assert ar.judge({"3Y": win, "10Y": c(90.0, 2000, 0.05, 0.03)}, rl)[0] == "keep"
     assert ar.judge({"3Y": flat, "10Y": lose}, rl)[0] == "archive"                  # no edge now, none overall
     assert ar.judge({"3Y": win, "10Y": lose}, rl)[0] == "inventor"                  # a new regime, or luck?
-    assert ar.judge({"3Y": flat, "10Y": c(40.0, 2000, 0.02, 0.02)}, rl)[0] == "inventor"   # an edge that faded?
+    assert ar.judge({"3Y": flat, "10Y": c(80.0, 2000, 0.04, 0.02)}, rl)[0] == "inventor"   # an edge that faded?
+    assert ar.judge({"3Y": win, "10Y": c(20.0, 900, 0.02, 0.02)}, rl)[0] == "archive"      # 10Y under +0.03R a trade
+    assert ar.judge({"3Y": win, "10Y": c(40.0, 2000, 0.02, 0.02)}, rl)[0] == "keep"         # +30R or more over 10Y: the total is proof enough
     assert ar.judge({"3Y": c(-30.0, 600, -0.05, 0.03)}, rl)[0] == "archive"         # loses now: no need to wait
     assert ar.judge({"3Y": flat, "10Y": None}, rl)[0] == "wait"                     # 10Y not finished
     assert ar.judge({"1Y": c(-5.0, 150, -0.03, 0.1), "3Y": win, "10Y": c(90.0, 2000, 0.05, 0.03)}, rl)[0] == "keep"
     assert ar.judge({"3Y": c(1.0, 60, 0.0, 0.3), "5Y": flat, "10Y": lose}, rl)[0] == "archive"   # 5Y when 3Y is thin
-    assert ar.judge({"3Y": c(1.0, 20, 0.0, 0.3), "5Y": c(1.0, 40, 0.0, 0.3), "10Y": c(2.0, 80, 0.0, 0.2)}, rl)[0] == "inventor"
+    assert ar.judge({"3Y": c(1.0, 20, 0.0, 0.3), "5Y": c(1.0, 30, 0.0, 0.3), "10Y": c(2.0, 40, 0.0, 0.2)}, rl)[0] == "inventor"
 
 
 def test_the_inventor_has_a_deadline_and_live_families_go_to_the_owner(tmp_path):
@@ -89,11 +91,11 @@ def test_the_inventor_has_a_deadline_and_live_families_go_to_the_owner(tmp_path)
 def test_the_rule_numbers_come_from_evidence_yaml_inside_the_owners_bounds(tmp_path):
     (tmp_path / "control").mkdir()
     (tmp_path / "control" / "evidence.yaml").write_text("archive:\n  working_r: {value: 0.03, min: 0.0, max: 0.05}\n")
-    assert ar.rule(tmp_path)["working_r"] == 0.03 and ar.rule(tmp_path)["min_trades"] == 100
+    assert ar.rule(tmp_path)["working_r"] == 0.03 and ar.rule(tmp_path)["min_trades"] == 50
     (tmp_path / "control" / "evidence.yaml").write_text("archive:\n  working_r: {value: 0.09, min: 0.0, max: 0.05}\n")
     with pytest.raises(ar.ArchiveError):
         ar.rule(tmp_path)
-    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 100, "working_r": 0.02, "inventor_days": 7}
+    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30}
 
 
 def test_suggest_watches_a_formation_inconclusive_on_the_full_period(tmp_path):
@@ -204,13 +206,13 @@ def test_auto_lists_what_looks_broken_instead_of_archiving_it(tmp_path):
     (root / "strategies" / "narrow").mkdir()
     bf = root / "results" / "BACKFILL.md"
     bf.write_text(bf.read_text(encoding="utf-8").replace("| gone@v1", "| narrow@v1 | +0.0R 0tr (+0.00R/tr ±0.00) | -1.0R 40tr (-0.02R/tr ±0.20) "
-                                          "| -2.0R 60tr (-0.03R/tr ±0.2) | -9.0R 80tr (-0.11R/tr ±0.2) |\n| gone@v1"), encoding="utf-8")
+                                          "| -2.0R 45tr (-0.03R/tr ±0.2) | -9.0R 40tr (-0.11R/tr ±0.2) |\n| gone@v1"), encoding="utf-8")
     (root / "formations" / "f1.yaml").write_text("id: f1\nstatus: rejected\nresults: {events: 0}\n")
     (root / "formations" / "f2.yaml").write_text(
         "id: f2\nstatus: rejected\nresults: {events: 500, excess_r: 0.30, backtest: {trades: 400, e_r: -0.30, cost_atr: 0.1}}\n")
     (root / "formations" / "f2_inverse.yaml").write_text("id: f2_inverse\nstatus: rejected\n")
     r = ar.auto(root, today=date(2026, 10, 9))
-    assert [n for _, n, _ in r["archived"]] == ["bad"]                          # narrow: 80 trades, never judged a loser
+    assert [n for _, n, _ in r["archived"]] == ["bad"]                          # narrow: 40 trades, never judged a loser
     assert dict(r["broken"]["strategies"])["narrow"].endswith("untestable, the rules are too narrow")
     assert {n for n, _ in r["broken"]["formations"]} == {"f1", "f2"}
     assert (root / "formations" / "f1.yaml").exists() and (root / "formations" / "f2.yaml").exists()

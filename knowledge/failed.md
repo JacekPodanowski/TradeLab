@@ -392,6 +392,11 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **xrp_d1_adx_directional** · strategy xrp_d1_adx_directional → archived by the owner's cleanup: best version under +10R over 10Y, or 3Y/5Y not positive, or under 100 trades (2026-10-26)
 - **xrp_d1_bb_breakout** · strategy xrp_d1_bb_breakout → archived by the owner's cleanup: best version under +10R over 10Y, or 3Y/5Y not positive, or under 100 trades (2026-10-26)
 - **vwap_mean_reversion** · strategy vwap_mean_reversion → archived by the owner: 10Y -24824R on 46586 trades, loses in every period (2026-10-26)
+- **bb_rsi_mean_reversion_h4** · strategy bb_rsi_mean_reversion_h4 → archived: 10Y +0.013R/tr, under the +0.03R a trade minimum (2026-10-26)
+- **ger40_four_ema_long** · strategy ger40_four_ema_long → archived: 10Y +0.008R/tr, under the +0.03R a trade minimum (2026-10-26)
+- **h_ichimoku_tk_cloud** · strategy h_ichimoku_tk_cloud → archived: 10Y +0.020R/tr, under the +0.03R a trade minimum (2026-10-26)
+- **stoch_daily_breakout_xauusd_h1** · strategy stoch_daily_breakout_xauusd_h1 → archived: 10Y +0.015R/tr, under the +0.03R a trade minimum (2026-10-26)
+- **williams_r_trend_pullback** · strategy williams_r_trend_pullback → archived: 10Y +0.012R/tr, under the +0.03R a trade minimum (2026-10-26)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

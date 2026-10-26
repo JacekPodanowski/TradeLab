@@ -218,3 +218,13 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-26 · **vwap_mean_reversion** · owner cleanup 2026-10-26: 10Y -24824R on 46586 trades (-0.53R/tr), loses in every period
 - 2026-10-26 · **xrp_d1_adx_directional** · restored
 - 2026-10-26 · **xrp_d1_bb_breakout** · restored
+- 2026-10-26 · **bb_rsi_mean_reversion_h4** · owner cleanup 2026-10-26: 10Y +0.013R/tr, under the new +0.03R a trade minimum
+- 2026-10-26 · **ger40_four_ema_long** · owner cleanup 2026-10-26: 10Y +0.008R/tr, under the new +0.03R a trade minimum
+- 2026-10-26 · **h_ichimoku_tk_cloud** · owner cleanup 2026-10-26: 10Y +0.020R/tr, under the new +0.03R a trade minimum
+- 2026-10-26 · **stoch_daily_breakout_xauusd_h1** · owner cleanup 2026-10-26: 10Y +0.015R/tr, under the new +0.03R a trade minimum
+- 2026-10-26 · **williams_r_trend_pullback** · owner cleanup 2026-10-26: 10Y +0.012R/tr, under the new +0.03R a trade minimum
+- 2026-10-26 · **h_ichimoku_tk_cloud** · restored
+- 2026-10-26 · **ger40_four_ema_long** · restored
+- 2026-10-26 · **bb_rsi_mean_reversion_h4** · restored
+- 2026-10-26 · **ger40_four_ema_long** · owner rule 2026-10-26: 10Y +0.008R/tr, 10Y +24.3R: under +0.03R a trade and under +30R total
+- 2026-10-26 · **bb_rsi_mean_reversion_h4** · owner rule 2026-10-26: 10Y +0.013R/tr, 10Y +16.6R: under +0.03R a trade and under +30R total
