@@ -1,9 +1,9 @@
-# SPREADS · IC Markets and Pepperstone EU, measured · 2026-10-26 14:30 UTC
+# SPREADS · IC Markets and Pepperstone EU, measured · 2026-10-26 15:45 UTC
 read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.py), one sample a minute from each broker's live prices, a quote older than 5 min (a closed market) left out. Spreads in price units, like config/costs.yaml; `good` = the median outside 17:00-18:59 New York (the rollover, what costs.yaml's `spread` means), `p90` its 90th percentile, `all` = every hour, `days` = UTC days with samples, `×costs` = good ÷ costs.yaml. Commission is not in a quote: compare it on the deals. Every hour: results/brokers/spreads.csv.
 
 ## Brokers
 - icmarkets: connected
-- pepperstone: connected
+- pepperstone: connected; not watched: JP225 (SYMBOL_NOT_FOUND: pepperstone has no symbol 'JP225' (for JP225); fix config/brokers/pepperstone.yaml); XNGUSD (SYMBOL_NOT_FOUND: pepperstone has no symbol 'XNGUSD' (for XNGUSD); fix config/brokers/pepperstone.yaml)
 
 ## By symbol
 | symbol | costs.yaml | icmarkets good | p90 | all | days | ×costs | pepperstone good | p90 | all | days | ×costs |
