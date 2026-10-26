@@ -538,6 +538,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
+- strategy **ger40_h1_dual_ma_long_trend**: 6-month check failed: -9.2R on 43 trades
 - strategy **xauusd_h4_breakout_ema**: 10Y: 2025 is 70% of the total (at 40% or more the profit rests on one year)
 - strategy **xauusd_h4_donchian**: 10Y: 2025 is 55% of the total (at 40% or more the profit rests on one year)
 

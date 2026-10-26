@@ -77,10 +77,10 @@ ger40_four_ema_long@v2,11,7,2025,0.842,2910,7.6,,,,
 ger40_h1_dual_ma_long_trend@v1,11,8,2020,0.24,950,69.9,43,-9.21,fail,2026-10-26
 ger40_h1_dual_ma_long_trend@v2,11,9,2025,0.306,950,40.8,43,-8.1,fail,2026-10-26
 ger40_h1_dual_ma_long_trend@v3,11,8,2020,0.352,950,47.8,43,-8.36,fail,2026-10-26
-ger40_h1_dual_ma_long_trend@v4,11,7,2025,0.309,577,25.0,,,,
-ger40_h1_dual_ma_long_trend@v5,11,8,2024,0.283,790,66.7,,,,
-ger40_h1_dual_ma_long_trend@v6,11,8,2025,0.282,950,85.9,,,,
-ger40_h1_dual_ma_long_trend@v7,10,7,2025,0.366,642,69.2,,,,
+ger40_h1_dual_ma_long_trend@v4,11,7,2025,0.309,577,25.0,28,-8.17,fail,2026-10-26
+ger40_h1_dual_ma_long_trend@v5,11,8,2024,0.283,790,66.7,43,-7.59,fail,2026-10-26
+ger40_h1_dual_ma_long_trend@v6,11,8,2025,0.282,950,85.9,43,-14.0,fail,2026-10-26
+ger40_h1_dual_ma_long_trend@v7,10,7,2025,0.366,642,69.2,43,-14.0,fail,2026-10-26
 ger40_late_lunch_long@v1,11,9,2025,0.608,808,4.8,,,,
 ger40_ma_stack_rsi_engulf_long@v1,11,4,2024,,,,,,,
 ger40_orb@v1,11,5,2025,,,,,,,

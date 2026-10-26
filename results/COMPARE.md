@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-26 19:16 UTC)
+# Strategies against their yardsticks (2026-10-26 19:36 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -18,14 +18,14 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | crypto_donchian_trend@v4 | trading |  | – | +0.360 vs -0.038, p 0.001 · +0.338 vs -0.156, p 0.001 | beats random entries | not measured yet |
 | eu_close_selloff_continuation_f@v1 | trading |  | – | +0.128 vs -0.097, p 0.011 · +0.206 vs -0.172, p 0.001 | beats random entries | not measured yet |
 | eu_close_selloff_continuation_f@v2 | trading |  | – | +0.044 vs -0.097, p 0.004 · +0.061 vs -0.172, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| eu_close_selloff_continuation_f@v3 | trading |  | – | – · – | no timing placebo yet | not measured yet |
+| eu_close_selloff_continuation_f@v3 | trading |  | – | +0.161 vs -0.097, p 0.003 · +0.193 vs -0.172, p 0.001 | beats random entries | not measured yet |
 | ger40_h1_dual_ma_long_trend@v7 | drift |  | beats holding: 1 (tracks) | +0.284 vs +0.081, p 0.001 · +0.143 vs +0.023, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | gold_friday_calendar_long@v1 | drift |  | mixed: 1 (tracks) | +0.061 vs +0.061, p 1.000 · +0.058 vs +0.058, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v1 | drift |  | mixed: 1 (tracks) | +0.208 vs -0.135, p 0.002 · +0.061 vs -0.193, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v10 | drift |  | beats holding: 1 (tracks) | +0.362 vs -0.144, p 0.001 · +0.178 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v4 | drift |  | mixed: 1 (tracks) | +0.220 vs -0.152, p 0.001 · +0.061 vs -0.206, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v7 | drift |  | mixed: 1 (tracks) | +0.318 vs -0.161, p 0.001 · +0.102 vs -0.212, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| h_turnaround_tuesday@v1 | drift |  | under 50 trades | – · – | no timing placebo yet | not measured yet |
+| h_turnaround_tuesday@v1 | drift |  | under 50 trades | +0.103 vs -0.006, p 0.004 · +0.066 vs -0.024, p 0.001 | beats random entries | not measured yet |
 | index_orb@v4 | trading |  | – | +0.150 vs -0.016, p 0.001 · +0.153 vs -0.082, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v10 | trading |  | – | +0.092 vs -0.031, p 0.001 · +0.074 vs -0.066, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v12 | drift |  | beats holding: 1, mixed: 3, holding is better: 1 (tracks) | +0.212 vs +0.009, p 0.001 · +0.156 vs -0.025, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -38,7 +38,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | mixed: 1 (tracks) | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | w52wh_long@v1 | drift |  | under 50 trades | +0.120 vs +0.043, p 0.132 · +0.083 vs +0.002, p 0.035 | mixed | not measured yet |
-| xauusd_h4_donchian@v7 | drift |  | beats holding: 1 (tracks) | – · – | no timing placebo yet | not measured yet |
+| xauusd_h4_donchian@v7 | drift |  | beats holding: 1 (tracks) | +0.526 vs +0.188, p 0.001 · +0.312 vs +0.153, p 0.024 | beats random entries | not measured yet |
 
 ## Long-only versions against holding their symbol
 
