@@ -7,29 +7,28 @@ under test, contradicted, not testable yet) and cites its test: proven rules in 
 ones in [failed.md](failed.md), the ones waiting in [under_test.md](under_test.md). Every past market state is kept,
 dated, in [history/](history/).
 
-**First edition:** 2026-10-13. **This edition:** 2026-10-25, Researcher (Sonnet 5.5).
+**First edition:** 2026-10-13. **This edition:** 2026-10-26, Researcher (Sonnet 5.5).
 
 ## Introduction
 
 Markets are crowds that must trade, with money that is borrowed, benchmarked or scared. A price move is only the footprint of that crowd: what it believes (mood), what it must do (margin, stops, mandates) and what it costs to act (spread and slippage). Anything that works is one of these three seen from a profitable side. So the report is organised the same way: the mood, the behaviour it leaves in prices, and then the strategies that survived our tests, which are the proof. Our test is hard on purpose: ten years of our broker's M1 data, costs included, at least 100 trades, a random-direction placebo, and no claim from the last six months. Most of what the books say fails it (failed.md); the short list that passes is below.
 
 ## The market now
+*Edition of 2026-10-26 (Monday, 06:00 Polish time: markets about to open after the weekend; the last close is Friday 23 October). Researcher (Sonnet 5.5). Still nothing new: the newest news file is 21 October, CNN's index has no row after Friday's close (the crypto index reads 51 on Saturday, 54 on Sunday), and a web search found no coverage later than the files. This is the same state a third time; the previous one is saved in history/2026-10-25.md.*
 
-*Edition of 2026-10-25 (Sunday, 06:00 Polish time: markets closed; the last close is Friday 23 October). Researcher (Sonnet 5.5). Nothing new has landed since the last edition: the newest news file is still 21 October, and the mood history ends at Friday's close (the 24 October row is empty, a Saturday). So this edition is the same state, read once more; the previous one is saved in history/2026-10-24.md.*
+**The state in one line (my reading):** unchanged: a failed recovery, extreme fear after three falling sessions, the central-bank week starts today.
 
-**The state in one line (my reading):** unchanged: a failed recovery, extreme fear on a market that has fallen for three sessions, a weekend before the central-bank week.
+**Fear & Greed:** CNN's index is **21 (extreme fear)** at Friday's close (previous close 20, 1 week ago 22, 1 month ago 33, 1 year ago 28); all seven indicators in extreme fear except junk bonds (40). The crypto index is **54 (neutral)**. Source: results/SENTIMENT.md, results/data/sentiment.csv.
 
-**Fear & Greed:** CNN's index is **21 (extreme fear)** at Friday's close (previous close 19, 1 week ago 22, 1 month ago 33, 1 year ago 28). The crypto index is **51 (neutral)** (68 on 22 October, 50 on 23 October). Source: results/SENTIMENT.md, results/data/sentiment.csv.
+**The crowd's attitude (my reading):** equity holders de-risking while credit stays calm; crypto has moved to neutral, so the fear is not shared across the two crowds. K-mass-007's live case: nine closes under 40 by 23 October (since 15 October), the median episode being about 20.
 
-**The crowd's attitude (my reading):** all seven indicators sit in extreme fear except junk bonds (fear, 40): credit is not under stress, equities and their hedges are. That is de-risking by holders of stocks, not a flight from credit. Ours to test: K-mass-007 says such a mood lasts weeks; the live episode has now stayed under 40 for eight closes (since 15 October) with two extreme lows (19 and 21).
+**What drives it:** unchanged (French unrest and the OAT/Bund spread, a hawkish Fed on 28 October and ECB on 29 October, Brent above $110); no news for 22-25 October, none guessed.
 
-**What drives it:** unchanged from the 21 October file: French unrest and a wide OAT/Bund spread, a hawkish Fed (decision 28 October) and ECB (29 October), Brent above $110. I have no news for 22-24 October and do not guess it.
+**Our own evidence:** SINCE.md shows only archivings and two new backfills (supertrend v15, a candidate; us500_lunch_effect lost and was archived); the Book is as on 25 October (demo book +8.09, +7.44 with hrp). No regime signal moved.
 
-**Our own evidence:** no new backfill moved the picture (SINCE.md: only losers archived; the Lab's queue is empty). The Book (results/BOOK.md, 23 October): the demo book scores +8.09 at equal swing, +7.44 with hrp weights, both beating a random-sign placebo (p 0.001); hrp's worst fall is smaller (16 sd against 22).
+**What changed since the last edition:** nothing in the data.
 
-**What changed since the last edition:** nothing in the data. The one decision made: the gold pair is sized as one bet by hrp (see the Book law below).
-
-**The calendar ahead:** 27 Oct US durable goods and consumer confidence; FOMC and BoC 28 Oct, ECB and US Q3 GDP 29 Oct, BoJ and the US employment cost index 30 Oct.
+**The calendar ahead:** 27 Oct US durable goods and consumer confidence; FOMC and BoC 28 Oct; ECB and US Q3 GDP 29 Oct; BoJ and the US employment cost index 30 Oct.
 
 ## General laws: the psychology of the mass
 
