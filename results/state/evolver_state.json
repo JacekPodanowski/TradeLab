@@ -1515,15 +1515,15 @@
    "from_cells": 2
   },
   "eu_close_selloff_continuation_f": {
-   "key": "eu_close_selloff_continuation_f@v4|costs_v3|climb4",
-   "at": "2026-10-26T08:00:24+00:00",
+   "key": "eu_close_selloff_continuation_f@v5|costs_v3|climb4",
+   "at": "2026-10-26T17:21:40+00:00",
    "outcome": "nothing",
-   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
-   "search": "C-0326",
-   "duration_s": 1397.2,
-   "backtest_s": 303.1,
-   "backtests": 214,
-   "from_cells": 4
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0327",
+   "duration_s": 245.0,
+   "backtest_s": 258.3,
+   "backtests": 76,
+   "from_cells": 2
   },
   "xauusd_forecast_to_fill": {
    "key": "xauusd_forecast_to_fill@v1|costs_v3|climb4",
@@ -1548,7 +1548,7 @@
    "from_cells": 10
   }
  },
- "seq": 326,
+ "seq": 327,
  "lifecycle_day": "2026-10-26",
  "noise_done": [
   "C-0141"

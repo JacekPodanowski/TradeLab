@@ -2,6 +2,15 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## eu_close_selloff_continuation_f: C-0327 from eu_close_selloff_continuation_f@v5 · 2026-10-26 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +59.3R on 237; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 76 backtests (2 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +44.0R (+0.251R/tr, 175, score 2.29) | - | 18 (invented: range100 <= 0.226, trend_h4 >= -10.334, trend <= -4.079; 32 cuts made) | 0 | losers at +1R first 17%, winners' MFE 1.96R, TP 25%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | +44.0R (+0.251R/tr, 175, score 2.29) | - | 4 | 0 | losers at +1R first 17%, winners' MFE 1.96R, TP 25%, stops back +1R 18% | no |
+
 ## eu_close_selloff_continuation_f: C-0326 from eu_close_selloff_continuation_f@v4 · 2026-10-26 · **nothing**
 
 no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +82.5R on 575; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 214 backtests (4 from backfill cells), 0.39 h.

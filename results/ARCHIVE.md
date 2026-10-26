@@ -144,7 +144,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-12 · **btc_cme_close_reversal** · 3Y -0.28R/tr ±0.06 on 777: loses now, the interval is below 0
 - strategy: 2026-10-12 · **atr_daily_range_reversion** · 3Y -0.09R/tr ±0.02 on 5952: loses now, the interval is below 0
 - strategy: 2026-10-12 · **asian_session_fakeout** · 3Y -0.14R/tr ±0.03 on 3158: loses now, the interval is below 0
+- formation: 2026-10-26 · **vol_control_relever_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
+- formation: 2026-10-26 · **fear_index_extreme_fear_rebound_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - formation: 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
+- formation: 2026-10-26 · **crypto_extreme_greed_pullback_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - formation: 2026-10-25 · **trend_crash_rebound_wide** · excess -0.00 R, q 0.997, +0.05R after costs on 337 (fear laws failed, K-mass)
 - formation: 2026-10-25 · **law_fear_recovery_confirmed_wide** · excess -0.05 R, q 1.000, +0.00R after costs on 355
 - formation: 2026-10-25 · **jp225_close_selloff_continuation** · rejected; 194 events; excess -0.08 R; as a trade -0.36R after costs on 256
@@ -505,5 +508,4 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **xrp_d1_bb_breakout**: 10Y done with 60 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-25)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
-- **fear_index_extreme_fear_rebound_wide**: inconclusive: excess +0.17 R, q 0.587; as a trade +0.08R after costs on 1024
-- **vol_control_relever_wide**: inconclusive: excess +0.08 R, q 0.767; as a trade +0.08R after costs on 147
+- nothing
