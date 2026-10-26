@@ -1,4 +1,4 @@
-# GATE  2026-10-26 19:36 UTC
+# GATE  2026-10-26 19:47 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -23,7 +23,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | ger40_h1_dual_ma_long_trend@v7 | 2025 37% | 7 of 10 | +69.2R 642tr | -14.0R 43tr | fail |
 | ger40_late_lunch_long@v1 | 2025 61% | 9 of 11 | +4.8R 808tr | not opened | - |
 | gold_btc_dual_mom@v1 | 2025 66% | 8 of 10 | +13.7R 409tr | not opened | - |
-| gold_friday_calendar_long@v1 | 2017 28% | 9 of 11 | +24.0R 507tr | not opened | - |
+| gold_friday_calendar_long@v1 | 2017 28% | 9 of 11 | +24.0R 507tr | +0.1R 26tr | pass |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | not opened | - |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | not opened | - |
@@ -32,6 +32,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v5 | 2024 248% | 5 of 11 | -10.8R 437tr | not opened | - |
 | golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | not opened | - |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - |
+| h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | - | +0.1R 21tr | pass |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - |
 | index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | not opened | - |
 | index_orb@v3 | 2018 29% | 9 of 11 | +93.0R 1675tr | not opened | - |
