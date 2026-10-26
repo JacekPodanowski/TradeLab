@@ -176,6 +176,47 @@ docker compose stop trader       # only the Trader
 docker compose up -d --build     # the VPS (the Trader also updates itself: above)
 ```
 
+# The PC helper: start and stop
+
+The helper runs on the PC only when you start it by hand. Nothing starts it at logon, and Docker doesn't start it
+on its own (`restart: no`).
+
+**How to start it**
+
+1. Open PowerShell and go to the TradeLab folder:
+   ```
+   cd C:\Users\Jacek\Stuff\Sprzety\TradeLab
+   ```
+2. Start the helper and its load sampler (`pc_load.py`):
+   ```
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\helper_up.ps1
+   ```
+   It starts `pc_load.py` first and waits until it writes its data, then builds and starts the `tradelab-helper`
+   container. It ends with `Helper running; pc_load.py running.` If anything fails, it stops the sampler again and shows an error.
+
+**How to stop it**
+
+1. In the same PowerShell window (still in the TradeLab folder):
+   ```
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\helper_down.ps1
+   ```
+   It stops the container first, which gives the helper 60 s to hand its tasks back to the VPS. Then it stops
+   `pc_load.py`. It ends with `Helper stopped; pc_load.py stopped.`
+
+**Checking it**
+
+```
+docker compose --profile helper ps          # is the helper running?
+docker compose logs --tail 20 helper        # what the helper is doing
+```
+
+**What the log tells you**
+
+- `scripts/pc_load.py is not running`: the helper stopped itself, because without the sampler it can't see that
+  you're at the PC. Its container stays off. Start it with `helper_up.ps1`.
+- No such message while it runs: the helper follows you at the PC (`light`, `backoff`, `away`). The details are in
+  [VPS.md](VPS.md#the-pc-helps-phase-2).
+
 # Run the tests
 
 ```

@@ -237,8 +237,8 @@ helper](CORES.md#the-pc-helper) for the scheduling):
 - **Bars**: from the PC's `data/bars`; a missing month comes from the VPS's cache, never from the broker.
   `tradelab bars pull` fetches every missing month of every symbol at once (optional; the helper needs no more than it asks for).
 - **Levels: gentle while the owner works, nearly all of the PC while away** (owner, 2026-10-11; T-100). A container
-  on Docker Desktop can't see Windows, so **`scripts/pc_load.py`** (a Windows task at logon, in the owner's session)
-  writes every 2 s to `data/helper/load.json`: the PC's CPU (over ~10 s) and free RAM, the seconds since the last key
+  on Docker Desktop can't see Windows, so **`scripts/pc_load.py`** (started by `scripts/helper_up.ps1` and stopped by
+  `helper_down.ps1`, in the owner's session; no logon task) writes every 2 s to `data/helper/load.json`: the PC's CPU (over ~10 s) and free RAM, the seconds since the last key
   or mouse input, whether a full-screen program is in front (a game, a full-screen video) and whether the camera or
   microphone is in use (a video call; Windows' privacy records). No program is named. The helper reads it every
   sync (2 s) and picks a level (`research/helper.py` `Governor`, the names in `MODES`):
@@ -255,8 +255,8 @@ helper](CORES.md#the-pc-helper) for the scheduling):
   least advanced extra tasks save their places at once (a backtest stops at its next month, about a second) and go
   back to the VPS, which resumes them there; one that hasn't stopped within 20 s is killed and its lease given back
   (requeued, not a death). The idle workers then exit, so their memory is freed. A key pressed after 10 minutes away
-  drops `away` to `light` within about 4 s (pc_load's 2 s + the helper's 2 s). Without a fresh load.json (the task
-  not running) the helper measures Docker's VM and can't see the owner: never `away`.
+  drops `away` to `light` within about 4 s (pc_load's 2 s + the helper's 2 s). Without a fresh load.json (`pc_load.py` not
+  running) the helper can't see the owner, so it stops itself and logs how to start it (owner, 2026-10-26).
 - **Priority**: the helper's workers run at Linux's lowest priority (`SCHED_IDLE`) under `nice 19`, the container
   has the lowest CPU weight (`cpu_shares: 2`) and is the first the VM's kernel kills when memory runs out
   (`oom_score_adj: 800`; a killed worker's task goes back to the VPS). That ranks it only inside Docker's VM; against
@@ -294,9 +294,8 @@ helper](CORES.md#the-pc-helper) for the scheduling):
 1. In the PC's `.env` set `COMPOSE_PROFILES=helper` (the panel is on the VPS now; `LAB_TOKEN` and `LAB_VPS_HOST` are there already; use the
    VPS's Tailscale address 100.x.y.z if the container can't resolve the name). Push `.env`; the VPS needs nothing new.
 2. On the VPS: `docker compose up -d research` (it publishes the helper port on `LAB_LINK_HOST`).
-3. On the PC: `docker compose up -d --build helper`, and the load task (PowerShell, once):
-   `schtasks /Create /TN "TradeLab PC load" /SC ONLOGON /RL LIMITED /F /TR "pythonw C:\Users\Jacek\Stuff\Sprzety\TradeLab\scripts\pc_load.py"`,
-   then `schtasks /Run /TN "TradeLab PC load"`.
+3. On the PC, start the helper with its load sampler by hand: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\helper_up.ps1`
+   (stop it with `scripts\helper_down.ps1`). Nothing starts them at logon, and the helper has `restart: no`.
 4. Check: `docker compose logs --tail 20 helper` names the VPS and shows no link error;
    `docker compose exec helper tradelab research full` prints the helper's mode and "link ok"; the panel's Cores card
    shows PC cores while research runs.

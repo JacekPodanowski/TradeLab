@@ -22,8 +22,9 @@ new tasks back (a backtest unit: function and arguments) and runs each in one of
   for AWAY_S -> all cores), else `light` (the owner at the PC: HELPER_CORES, default LIGHT_CORES).
   Coming down, the helper doesn't wait for tasks to end: the extra ones save their places at once (Processes.
   cancel_one; their results go back as `done`, cancelled, and resume on the VPS) and one that hasn't within
-  SAVE_GRACE_S is given back unfinished; the idle workers then exit, so their memory is freed. Without
-  scripts/pc_load.py (a container sees only Docker's VM) it measures /proc and can't see the owner: never `away`.
+  SAVE_GRACE_S is given back unfinished; the idle workers then exit, so their memory is freed. Without a fresh
+  scripts/pc_load.py load.json it can't see the owner, so it stops (owner, 2026-10-26): its tasks go back to the VPS,
+  it logs how to start it (scripts/helper_up.ps1), and the container stays off (restart: no).
   The workers run at the lowest priority Linux has (SCHED_IDLE, scheduler.worker_main) under `nice 19` and
   `cpu_shares: 2` (docker-compose.yml), so the owner's programs win even before a level changes.
 - **The VPS owns the controls** (owner, 2026-10-17: the panel runs on the VPS, the PC has no front end): Sleep and
@@ -406,6 +407,12 @@ class Helper:
         now = datetime.fromtimestamp(t, UTC)
         full = full_until(self.data, now) is not None
         asleep = sleep_state(self.data, now) is not None
+        if (self.last_load or {}).get("source") != "pc_load":
+            # no fresh data/helper/load.json: the owner's presence is unknown, so the helper stops here (its tasks go
+            # back to the VPS in run_forever's stop) and the container stays off (restart: no)
+            log.error("scripts/pc_load.py is not running (no data/helper/load.json younger than %d s): the helper "
+                      "stops. Start it with scripts\\helper_up.ps1 (it starts pc_load.py first)", HOST_LOAD_FRESH_S)
+            return False
         self.cores, new_ok, self.mode = self.gov.want(t, full, asleep)
         self._sleep(t, asleep)
         if not asleep:

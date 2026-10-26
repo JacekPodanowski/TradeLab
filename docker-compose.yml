@@ -117,6 +117,7 @@ services:
     <<: *app
     profiles: [helper]            # the PC only: COMPOSE_PROFILES=helper; needs LAB_TOKEN and LAB_VPS_HOST in .env
     container_name: tradelab-helper
+    restart: "no"                 # started by hand with scripts/helper_up.ps1 (it also starts pc_load.py); never at Docker's start
     command: ["nice", "-n", "19", "tradelab", "research", "helper"]
     volumes:
       - helper_tree:/repo         # its own clean checkout of main (never the development folder): the VPS's commit

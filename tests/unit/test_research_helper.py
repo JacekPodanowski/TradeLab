@@ -21,6 +21,10 @@ def s(t, own_us=0, own_mb=0, host=None, proc=None, avail_mb=None, cores=8):
     return {"t": t, "own_us": own_us, "own_mb": own_mb, "host": host, "proc": proc, "avail_mb": avail_mb, "cores": cores}
 
 
+# the owner at the PC with scripts/pc_load.py running (a fresh load.json): the `light` level, not the blind `full`
+AT_THE_PC = {"cpu": 0, "free_mb": 9000, "cores": 8, "idle_s": 5.0}
+
+
 def test_the_load_of_other_programs_is_the_pc_minus_the_helper():
     ld = H.Load()
     ld.measure(s(0, own_us=0, host={"cpu": 50, "free_mb": 8000, "cores": 8}))
@@ -58,6 +62,13 @@ def test_the_back_off_holds_after_the_last_busy_sample_and_full_power_ignores_it
     assert g.want(14 + H.QUIET_S - 1, False) == (0, False, "backoff")
     assert g.want(14 + H.QUIET_S, False) == (8, True, "away")
     assert g.want(16, True) == (8, True, "full")                  # Full power: all cores, the back-off ignored
+
+
+def test_without_pc_load_the_helper_stops_and_says_how_to_start_it(tmp_path, caplog):
+    h = H.Helper(tmp_path, tmp_path / "data", Down(), executor=Inline(), usual=2, most=4, code=dict(CODE),
+                 sampler=lambda: s(0), name="pc")
+    assert h.step() is False                                      # no pc_load.py data: nothing is taken, it stops
+    assert "helper_up.ps1" in caplog.text
 
 
 def test_the_owner_s_presence_from_pc_load_and_hard_reasons():
@@ -119,7 +130,7 @@ def vps(tmp_path, items, local=1):
 
 def pc(tmp_path, hub, **kw):
     return H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
-                    sampler=lambda: s(0), name="pc", **kw)
+                    sampler=lambda: s(0, host=AT_THE_PC), name="pc", **kw)
 
 
 def test_a_task_leased_by_the_vps_runs_on_the_pc_and_its_result_is_recorded_there(tmp_path):
@@ -160,7 +171,7 @@ def test_the_pc_refuses_a_task_whose_file_differs_and_takes_nothing_while_backin
 
 def test_the_pc_keeps_its_results_while_the_link_is_down(tmp_path):
     h = H.Helper(tmp_path, tmp_path / "data", Down(), executor=Inline(), usual=2, most=4, code=dict(CODE),
-                 sampler=lambda: s(0))
+                 sampler=lambda: s(0, host=AT_THE_PC))
     h.done.append(("1-1", b"x", 1.0))
     assert h.step()
     assert h.done == [("1-1", b"x", 1.0)]                        # sent at the next sync that works
@@ -181,7 +192,7 @@ def test_new_code_on_the_vps_the_pc_takes_nothing_then_checks_it_out_and_restart
     tree = FakeTree(tmp_path, "tree2")
     monkeypatch.setattr("tradelab.codeversion.fingerprint", lambda root: {"commit": "new1", "src": "tree2"})
     h = H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
-                 sampler=lambda: s(0), tree=tree)
+                 sampler=lambda: s(0, host=AT_THE_PC), tree=tree)
     hub.submit(5, 1, add, (1, 2))
     hub.leases["5-1"]["sent"] = True
     h.slots[1] = {"lease": "5-1", "tid": 9, "progress": None, "title": "t", "since": ""}   # still running a task
@@ -212,7 +223,7 @@ def test_the_pc_sleeps_alone_its_task_goes_back_to_the_vps_without_a_death(tmp_p
     s_, hub, ev = vps(tmp_path, [("u1", "evolver", 2.0)])
     clock = Clock()
     h = H.Helper(tmp_path, tmp_path / "data", HubLink(hub), executor=Held(), usual=2, most=4, code=dict(CODE),
-                 sampler=lambda: s(0), name="pc", clock=clock)
+                 sampler=lambda: s(0, host=AT_THE_PC), name="pc", clock=clock)
     h.step()
     s_.step(NOW)
     h.step()                                                                 # takes u1; it keeps running (Held)
@@ -312,7 +323,7 @@ def test_the_vps_owns_sleep_and_full_power_and_the_helper_mirrors_them(tmp_path)
     vps_data, pc_data = tmp_path / "vps" / "data", tmp_path / "pc" / "data"
     hub = remote.Hub(tmp_path / "vps", vps_data, "tok", code=dict(CODE))
     h = H.Helper(tmp_path / "pc", pc_data, HubLink(hub), executor=Inline(), usual=2, most=4, code=dict(CODE),
-                 sampler=lambda: s(0), name="pc")
+                 sampler=lambda: s(0, host=AT_THE_PC), name="pc")
     assert h.step() and H.sleep_state(pc_data) is None
     H.set_sleep(vps_data, 2)                                        # the panel's Sleep, on the VPS
     assert h.step() and H.sleep_state(pc_data) and h.step() and h.mode == "sleep"
