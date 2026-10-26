@@ -1,0 +1,80 @@
+# Harvested from explore-20261026-0015#1 by the free research agents (2026-10-26); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us500_lunch_effect
+  version: 1
+  name: S&P 500 lunch-hour short and after-lunch long
+  author: webharvester
+  created: '2026-10-26'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500 only. US cash session on H1. The source reports a negative average drift from 11:00
+    to 12:00 America/New_York and a positive average drift from 12:00 to 14:00 in SPY hourly bars from May 2010 to May 2024.
+    Rules as written: short at 11:00, cover at 12:00, go long at 12:00, exit at 14:00. The source has no stop; a 2.5 ATR(14)
+    stop is added as a tail-risk cap for the Lab. No target. Source: https://quantpedia.com/lunch-effect-in-the-u-s-stock-market-indices
+    Revisits midday seasonality: known nas100_midday_long is a long-only NAS100 rule; this is the two-leg US500 rule from
+    the source, with an explicit lunch-hour short.
+
+    '
+  tags:
+  - intraday
+  - seasonality
+  - timing
+  - sp500
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0015#1
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '11:00'
+    - '14:00'
+  flatten:
+    before_weekend: false
+  max_hold: 3h
+params:
+  sl_atr: 2.5
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: time_is('12:00')
+    order:
+      type: market
+  short:
+    trigger: time_is('11:00')
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: time_is('14:00')
+    short: time_is('12:00')
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

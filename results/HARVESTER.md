@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261025-2104` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-25T21:04 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-25T21:19 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261025-2145` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-25T21:45 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-25T22:00 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -27,6 +24,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-25T23:07 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-25T23:22 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261025-2347` | result in research/inbox/free/explore-20261025-2347.md (2026-10-26) · 6 searches of about 15 |
+| `explore-20261026-0015` | result in research/inbox/free/explore-20261026-0015.md (2026-10-26) · 30 searches of about 15 |
 
 ## Imports
 
@@ -34,6 +32,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-26 | `strategies/us500_lunch_effect/v1.tsf.yaml` | explore-20261026-0015#1 | testing |
 | 2026-10-26 | `session_reopen` | explore-20261025-2347#1 | archived: 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2 |
 | 2026-10-25 | `h_vol_squeeze_breakout` |  | archived: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528 |
 | 2026-10-25 | `vol_squeeze_breakout` | explore-20261025-0009 | archived: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0 |
@@ -53,4 +52,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-21 | `gap_up_tuesday_pdh` | explore-20261016-0340#1 | archived: 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on  |
 | 2026-10-21 | `strategies/three_red_vol_reversion/v1.tsf.yaml` | explore-20261014-1023#1 | testing |
 | 2026-10-21 | `strategies/btc_asia_drift_us_open/v1.tsf.yaml` | explore-20261014-0822#1 | testing |
-| 2026-10-21 | `silver_rsi4_recovery` | explore-20261014-0420#2 | archived: 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 1 |

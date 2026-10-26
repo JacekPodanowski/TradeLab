@@ -9,7 +9,7 @@ Research queue: empty: the cores are free.
   - supertrend_ema200_trend@v15 (new): 3Y +0.51R/tr ±0.19 on 231 · 5Y +0.42R/tr ±0.16 on 297 · 10Y +0.45R/tr ±0.16 on 440
   - session_reopen@v1 (new): 3Y +0.01R/tr ±0.03 on 617 · 5Y +0.01R/tr ±0.02 on 1032 · 10Y -0.01R/tr ±0.02 on 2065
 - job answers: 2 new → results/jobs/<name>.md: auto-placebo-supertrend_ema200_trend-v15, auto-stress-supertrend_ema200_trend-v15
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported
+- drafts from the free agents → research/intake.jsonl: 1 archived, 2 imported
 - archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
   - 2026-10-25 · **crypto_xsec_momentum_top_30d_7d** · 10Y -0.016R/tr on 28 trades, too few to ever conclude
@@ -27,7 +27,7 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-25 23:07, 57564ab)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - session_reopen@v1 (new): 3Y +0.01R/tr ±0.03 on 617 · 5Y +0.01R/tr ±0.02 on 1032 · 10Y -0.01R/tr ±0.02 on 2065
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported
+- drafts from the free agents → research/intake.jsonl: 1 archived, 2 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none over
 - nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
@@ -42,5 +42,6 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261025-2347: testable 1 (1 strategy), files imported 1
+- explore-20261026-0015: testable 1 (1 strategy), files imported 1
