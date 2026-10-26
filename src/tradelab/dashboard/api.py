@@ -493,8 +493,15 @@ def trade_detail(t: dict, bars_root: Path, before: int = 14, after: int = 8) -> 
             "sl": t.get("sl"), "tp": t.get("tp")}
 
 
+def ho_cell(g: dict | None) -> dict | None:
+    """A version's 6-month check for the Strategies page (research/gate.py): {r, n, verdict} or None (not opened)."""
+    if not g or not g.get("ho_at"):
+        return None
+    return {"r": g.get("ho_r"), "n": g.get("ho_n"), "verdict": g.get("ho_verdict"), "at": g.get("ho_at")}
+
+
 def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trading: dict,
-                  traded: dict | None = None) -> list[dict]:
+                  traded: dict | None = None, gate: dict | None = None) -> list[dict]:
     """The Strategies page: one row per family with its live results (all its versions' trades together), the
     newest version's backtest per period, and per-version detail for the expanded view and the version switch
     (owner, 2026-10-07: clicking a version shows its results and its own status: trading, not traded, backtest only)."""
@@ -514,11 +521,12 @@ def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trad
             # replaced = pruned in a family that trades (the analyzer's "retired" also covers a backtest-only family)
             replaced = trading.get(fam) is True and v.get("status") == "retired"
             versions.append({**v, "key": key, "live": lv, "bt": backtests.get(key) or {}, "state": state,
-                             "replaced": replaced, "old": v.get("status") == "retired"})
+                             "replaced": replaced, "old": v.get("status") == "retired",
+                             "ho": ho_cell((gate or {}).get(key))})
         newest = next((x for x in reversed(versions) if x["bt"]), versions[-1] if versions else None)
         # the version shown first (owner, 2026-10-07): the one that trades (the newest of them), else the newest tested
         sel = next((x for x in reversed(versions) if x["state"] == "trading"), newest)
-        out.append({**f, "trading": trading.get(fam), "live": {"n": n, "e": e, "win_rate": win},
+        out.append({**f, "ho": (sel or {}).get("ho") if sel else None, "trading": trading.get(fam), "live": {"n": n, "e": e, "win_rate": win},
                     "bt": (newest or {}).get("bt") or {}, "bt_version": (newest or {}).get("v"), "version_rows": versions,
                     "sel": (sel or {}).get("v")})
     return sorted(out, key=lambda r: (r["trading"] is not True, -(((r["bt"].get("3Y") or {}).get("mean_r")) or -9)))

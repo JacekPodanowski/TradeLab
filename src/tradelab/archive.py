@@ -58,7 +58,8 @@ CELL = re.compile(r"(?P<t>[+-]?\d+\.\d+)R (?P<n>\d+)tr \((?P<m>[+-]?\d+\.\d+)R/t
 MIN_TRADES = 100               # formations: the events a verdict needs
 PERIODS = ("1Y", "3Y", "5Y", "10Y")
 WATCH_FILE = "research/archive_watch.json"
-RULE_DEFAULTS = {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30}
+RULE_DEFAULTS = {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30,
+                 "max_year_share": 0.4, "min_years_pos_share": 0.6}
 
 
 def rule(root: Path) -> dict:
@@ -84,8 +85,9 @@ def _cell(text: str) -> dict | None:
     return {"t": float(m["t"]), "n": int(m["n"]), "m": float(m["m"]), "h": float(m["h"])} if m else None
 
 
-def judge(cells: dict[str, dict | None], rl: dict) -> tuple[str, str]:
-    """One version's verdict from its period cells ({period: cell or None}): (archive | inventor | keep | wait, why)."""
+def judge(cells: dict[str, dict | None], rl: dict, gate: dict | None = None) -> tuple[str, str]:
+    """One version's verdict from its period cells ({period: cell or None}): (archive | inventor | keep | wait, why).
+    `gate` = its row of results/data/gate.csv (research/gate.py): the years, the 3x-slippage 10Y and the 6-month check."""
     mt, wr = rl["min_trades"], rl["working_r"]
     per = next((p for p in ("3Y", "5Y") if cells.get(p) and cells[p]["n"] >= mt), None)
     rec = cells.get(per) if per else None
@@ -100,9 +102,21 @@ def judge(cells: dict[str, dict | None], rl: dict) -> tuple[str, str]:
         return "wait", "its periods are not finished"
     if ten["n"] < mt:
         return "inventor", f"10Y done with {ten['n']} trades: too few to ever conclude (more symbols?)"
-    if 0 < ten["t"] and ten["t"] < rl["keep_total_r"] and ten["t"] / ten["n"] < rl["min_r_trade"]:                         # owner, 2026-10-26: under +0.03R a trade over 10Y goes
-        return "archive", (f"10Y {ten['t']:+.1f}R ({ten['t'] / ten['n']:+.3f}R/tr) on {ten['n']}: under the "
-                           f"{rl['min_r_trade']:+.2f}R a trade minimum")
+    g = gate or {}
+    if g.get("ho_verdict") == "fail":                                   # owner, 2026-10-26: the 6-month check is a gate
+        return "archive", f"6-month check failed: {g.get('ho_r'):+.1f}R on {g.get('ho_n')} trades"
+    if ten["t"] > 0 and g.get("years") and g["years"] >= 5 and g.get("years_pos") is not None:
+        if g["years_pos"] < rl["min_years_pos_share"] * min(g["years"], 10):
+            return "archive", f"10Y: only {g['years_pos']} of {g['years']} years positive (under {rl['min_years_pos_share']:.0%})"
+        if g.get("best_share") is not None and g["best_share"] >= rl["max_year_share"]:
+            return "archive", (f"10Y: {g['best_year']} is {g['best_share']:.0%} of the total "
+                               f"(at {rl['max_year_share']:.0%} or more the profit rests on one year)")
+    cost = (g["stress_r"], g["stress_n"]) if g.get("stress_n") else (ten["t"], ten["n"])   # the bar is tested at 3x slippage
+    if 0 < cost[0] < rl["keep_total_r"] and cost[0] / cost[1] < rl["min_r_trade"]:   # owner, 2026-10-26: under +0.03R a trade goes
+        return "archive", (f"10Y{' at 3x slippage' if g.get('stress_n') else ''} {cost[0]:+.1f}R "
+                           f"({cost[0] / cost[1]:+.3f}R/tr) on {cost[1]}: under the {rl['min_r_trade']:+.2f}R a trade minimum")
+    if g.get("stress_n") and g["stress_r"] <= 0 < ten["t"]:
+        return "archive", f"10Y at 3x slippage {g['stress_r']:+.1f}R: the edge is eaten by costs"
     now = f"{per} {rec['t'] / rec['n']:+.3f}R/tr on {rec['n']}"
     overall = f"10Y {ten['t']:+.1f}R ({ten['m']:+.2f}R/tr) on {ten['n']}"
     works, earned = rec["t"] / rec["n"] > wr, ten["t"] > 0              # the exact mean, not the rounded one
@@ -336,20 +350,23 @@ def suggest(root: Path, today: date | None = None) -> dict[str, list[tuple[str, 
                     and str(res.get("why", "")).startswith("inconclusive")):
                 out["watch_formations"].append((p.stem, res["why"]))
     bf = root / "results" / "BACKFILL.md"
-    rows: dict[str, list[list[str]]] = {}                   # family -> one list of period cells per version
+    rows: dict[str, list[tuple[int, list[str]]]] = {}       # family -> (version, period cells) per version
     for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
         m = ROW.match(line)
         if m:
-            rows.setdefault(m["fam"], []).append([c.strip() for c in m["cells"].split("|")])
+            rows.setdefault(m["fam"], []).append((int(m["v"]), [c.strip() for c in m["cells"].split("|")]))
         elif line.startswith("## "):
             if rows:
                 break                                                    # only the first table
     rl, today = rule(root), today or date.today()
     live, iterating, watch = _live(root), _iterating(root), read_watch(root)
+    from .research.gate import read as read_gate
+    gates = read_gate(root)
     for fam, versions in rows.items():
         if not (root / "strategies" / fam).is_dir():
             continue
-        verdicts = [judge({p: _cell(c) for p, c in zip(PERIODS, cells)}, rl) for cells in versions]
+        verdicts = [judge({p: _cell(c) for p, c in zip(PERIODS, cells)}, rl, gates.get(f"{fam}@v{v}"))
+                    for v, cells in versions]
         kinds = {k for k, _ in verdicts}
         why = next(w for k, w in verdicts if k == ("archive" if kinds == {"archive"} else
                                                    "keep" if "keep" in kinds else

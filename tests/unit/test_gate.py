@@ -1,0 +1,46 @@
+import json
+
+from tradelab.research import gate
+
+
+def test_years_and_their_share():
+    st = gate.year_stats(gate.years_of([("2020-03-01T00:00:00Z", 10.0), ("2020-09-01T00:00:00Z", -2.0),
+                                        ("2021-01-01T00:00:00Z", 4.0), ("2022-01-01T00:00:00Z", -1.0)]))
+    assert st == {"years": 3, "years_pos": 2, "best_year": "2020", "best_share": round(8.0 / 11.0, 3)}
+
+
+def test_holdout_verdict():
+    assert gate.holdout_verdict(9, 5.0) == "few"
+    assert gate.holdout_verdict(10, 0.5) == "pass"
+    assert gate.holdout_verdict(30, 0.0) == "fail"
+
+
+def test_stress_and_yearly_read_what_the_lab_wrote(tmp_path):
+    jobs = tmp_path / "results" / "jobs"
+    jobs.mkdir(parents=True)
+    (jobs / "auto-stress-fam-v2.md").write_text(
+        "## By strategy and period (tracks pooled)\n| strategy | variant | period | N | R | m | note |\n|---|---|---|---|---|---|---|\n"
+        "| fam@v2 | base | 5Y | 100 | +5.0 | +0.05 ±0.1 |  |\n| fam@v2 | base | 10Y | 300 | -4.5 | -0.01 ±0.1 |  |\n\n## Runs\n",
+        encoding="utf-8")
+    assert gate.stress(tmp_path) == {"fam@v2": (300, -4.5)}
+    d = tmp_path / "data" / "research" / "backfill" / "fam" / "v2"
+    d.mkdir(parents=True)
+    (d / "EURUSD_H4_10Y.json").write_text(json.dumps({"trade_fields": ["open", "exit", "side", "r"], "trade_log": [
+        ["2020-01-01", "2020-01-02", "long", 3.0], ["2021-01-01", "2021-01-02", "long", -1.0]]}), encoding="utf-8")
+    assert gate.yearly(tmp_path / "data") == {"fam@v2": {"years": 2, "years_pos": 1, "best_year": "2020", "best_share": 1.5}}
+
+
+def test_csv_round_trip_and_enable(tmp_path):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text(
+        "families:\n  fam: {enabled: false}\n  other: {enabled: false}\n", encoding="utf-8")
+    rows = {"fam@v1": {"variant": "fam@v1", "ho_n": 30, "ho_r": 4.0, "ho_verdict": "pass", "ho_at": "2026-10-27"},
+            "fam@v2": {"variant": "fam@v2", "ho_n": 30, "ho_r": -1.0, "ho_verdict": "fail", "ho_at": "2026-10-27"},
+            "other@v1": {"variant": "other@v1", "ho_n": 3, "ho_r": 1.0, "ho_verdict": "few", "ho_at": "2026-10-27"}}
+    (tmp_path / "results" / "data").mkdir(parents=True)
+    (tmp_path / gate.CSV).write_text(gate.csv_text(rows), encoding="utf-8")
+    assert gate.read(tmp_path)["fam@v1"]["ho_r"] == 4.0
+    out = gate.enable(tmp_path)
+    text = (tmp_path / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert "fam: {" in text and "enabled: true" in text and "champion: v1" in text and "prune: [v2]" in text
+    assert "other: {enabled: false}" in text and len(out) == 2

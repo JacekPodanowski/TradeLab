@@ -22,6 +22,8 @@ archive:                                # the archive rule for families (owner 2
   working_r:     {value: 0.02, min: 0.0, max: 0.05}  # the recent period's R a trade above this = works now
   min_r_trade:   {value: 0.03, min: 0.03, max: 0.2}  # owner, 2026-10-26: a version under this R a trade over 10Y is archived
   keep_total_r:  {value: 30, min: 10, max: 200}       # owner, 2026-10-26: a version with this 10Y total R or more is kept even under min_r_trade
+  max_year_share: {value: 0.4, min: 0.2, max: 0.8}  # owner, 2026-10-26: the best calendar year's share of the 10Y total; at or above it the profit rests on one year
+  min_years_pos_share: {value: 0.6, min: 0.5, max: 0.9}  # owner, 2026-10-26: the share of years with a trade that must end positive (6 of 10)
   inventor_days: {value: 7, min: 3, max: 30}         # a family sent to the Inventor is archived after this, unless it acts
 
 small_sample:                           # the small-sample route to the demo (owner 2026-10-18; research/waiting.py, EVIDENCE.md §9):

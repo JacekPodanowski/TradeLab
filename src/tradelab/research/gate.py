@@ -1,0 +1,231 @@
+"""The gate (owner, 2026-10-26): three checks a version passes before the Lab keeps it and the demo trades it, written to
+results/data/gate.csv (read by archive.judge) and results/GATE.md:
+
+    years    the 10Y profit must not rest on one stretch: `best_share` = the best calendar year's R over the 10Y total,
+             `years_pos` of `years` = calendar years with a trade that ended above 0 (from the 10Y cells' trade logs,
+             data/research/backfill/). archive.judge: best_share under max_year_share, years_pos >= min_years_pos_share
+    stress   the 10Y total and trades at 3x the model's slippage (the auto-stress job, results/jobs/): the +0.03R a
+             trade bar is tested on this number when the job answered, else on the normal run
+    6months  the sealed holdout opened ONCE per version (Backfill.open_holdout; every opening is recorded): pass =
+             at least HO_MIN_TRADES trades and R above 0, fail = the same trades and R at or below 0, few = fewer
+             trades (inconclusive: not enabled, not archived)
+
+    years_of(trades) / holdout_verdict(n, r) / read(root) / write(root, data, backfill, now) / enable(root)
+`enable` sets `enabled: true` on a family whose version passed all three (the demo account only), pinning the
+passing versions and pruning the failed ones.
+"""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import logging
+import re
+from datetime import UTC, datetime
+from pathlib import Path
+
+CSV = "results/data/gate.csv"
+MD = "results/GATE.md"
+FIELDS = ["variant", "years", "years_pos", "best_year", "best_share", "stress_n", "stress_r",
+          "ho_n", "ho_r", "ho_verdict", "ho_at"]
+HO_MIN_TRADES = 10
+OPEN_PER_CYCLE = 2                  # versions whose holdout opens in one research cycle
+STRESS_ROW = re.compile(r"^\| (?P<v>[a-z0-9_]+@v\d+) \| base \| 10Y \| (?P<n>\d+) \| (?P<r>[+-]\d+\.\d+) \|")
+log = logging.getLogger("tradelab.gate")
+
+
+def years_of(trades: list[tuple[str, float]]) -> dict[str, float]:
+    """{calendar year: R} from (exit time ISO, R) pairs."""
+    out: dict[str, float] = {}
+    for t, r in trades:
+        out[t[:4]] = out.get(t[:4], 0.0) + float(r)
+    return out
+
+
+def year_stats(by_year: dict[str, float]) -> dict:
+    total = sum(by_year.values())
+    best = max(by_year, key=by_year.get) if by_year else ""
+    share = by_year[best] / total if best and total > 0 else ""
+    return {"years": len(by_year), "years_pos": sum(1 for r in by_year.values() if r > 0), "best_year": best,
+            "best_share": round(share, 3) if share != "" else ""}
+
+
+def yearly(data: Path) -> dict[str, dict]:
+    """{family@vN: year_stats} over the pooled trades of the version's 10Y cells."""
+    pooled: dict[str, list[tuple[str, float]]] = {}
+    for p in sorted((Path(data) / "research" / "backfill").glob("*/v*/*_10Y.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        f = d.get("trade_fields") or ["open", "exit", "side", "r"]
+        if not d.get("trade_log") or "exit" not in f or "r" not in f:
+            continue
+        ie, ir = f.index("exit"), f.index("r")
+        pooled.setdefault(f"{p.parts[-3]}@{p.parts[-2]}", []).extend((t[ie], t[ir]) for t in d["trade_log"])
+    return {k: year_stats(years_of(v)) for k, v in pooled.items()}
+
+
+def stress(root: Path) -> dict[str, tuple[int, float]]:
+    """{family@vN: (trades, R)} over 10Y at 3x slippage, from the auto-stress jobs' answers."""
+    out = {}
+    for p in sorted((Path(root) / "results" / "jobs").glob("auto-stress-*.md")):
+        section = p.read_text(encoding="utf-8").split("## By strategy and period", 1)[-1].split("\n## ", 1)[0]
+        for line in section.splitlines():
+            m = STRESS_ROW.match(line)
+            if m:
+                out[m["v"]] = (int(m["n"]), float(m["r"]))
+    return out
+
+
+def holdout_verdict(n: int, r: float) -> str:
+    if n < HO_MIN_TRADES:
+        return "few"
+    return "pass" if r > 0 else "fail"
+
+
+def read(root: Path) -> dict[str, dict]:
+    """{variant: row} from results/data/gate.csv; numbers as numbers, empty cells as None."""
+    out = {}
+    try:
+        text = (Path(root) / CSV).read_text(encoding="utf-8")
+    except OSError:
+        return out
+    for row in csv.DictReader(io.StringIO(text)):
+        d = {}
+        for k, v in row.items():
+            if v in ("", None):
+                d[k] = None
+            elif k in ("years", "years_pos", "stress_n", "ho_n"):
+                d[k] = int(v)
+            elif k in ("best_share", "stress_r", "ho_r"):
+                d[k] = float(v)
+            else:
+                d[k] = v
+        out[row["variant"]] = d
+    return out
+
+
+def _eligible(root: Path, rows: dict[str, dict]) -> list[str]:
+    """Candidates (profitable in all four periods) that archive.judge still keeps, with the years and the stress."""
+    from ..archive import CELL, PERIODS, ROW, _cell, judge, rule
+    from .candidates import candidates
+    rl, out = rule(root), []
+    cells = {}
+    for line in (Path(root) / "results" / "BACKFILL.md").read_text(encoding="utf-8").splitlines():
+        m = ROW.match(line)
+        if m:
+            cells[f"{m['fam']}@v{m['v']}"] = {p: _cell(c) for p, c in zip(PERIODS, m["cells"].split("|"))}
+    for name in candidates(root):
+        if name in cells and judge(cells[name], rl, rows.get(name))[0] == "keep":
+            out.append(name)
+    return out
+
+
+def open_pending(root: Path, backfill, rows: dict[str, dict], limit: int = OPEN_PER_CYCLE) -> list[str]:
+    """Open the holdout of up to `limit` eligible versions never opened (rows is updated in place)."""
+    done = []
+    for name in _eligible(root, rows):
+        if len(done) >= limit:
+            break
+        row = rows.setdefault(name, {"variant": name})
+        if row.get("ho_at"):
+            continue
+        res = backfill.open_holdout(name)
+        cells = [c for c in res["cells"].values() if c["state"] == "done" and c.get("summary")]
+        if len(cells) != len(res["cells"]):
+            log.warning("gate: %s holdout not finished (%s)", name, ", ".join(c["state"] for c in res["cells"].values()))
+            backfill_state = {c["state"] for c in res["cells"].values()}
+            if backfill_state == {"no-source"} or "failed" in backfill_state:
+                continue
+            continue
+        n = sum(int(c["summary"].get("trades") or 0) for c in cells)
+        r = round(sum(float(c["summary"].get("r") or 0) for c in cells), 2)
+        row.update(ho_n=n, ho_r=r, ho_verdict=holdout_verdict(n, r), ho_at=datetime.now(UTC).strftime("%Y-%m-%d"))
+        done.append(name)
+    return done
+
+
+def _num(v):
+    return "" if v is None else v
+
+
+def csv_text(rows: dict[str, dict]) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(FIELDS)
+    for k in sorted(rows):
+        w.writerow([_num(rows[k].get(f)) for f in FIELDS])
+    return buf.getvalue()
+
+
+def write(root: Path, data: Path, backfill=None, now: datetime | None = None) -> bool:
+    """Refresh results/data/gate.csv (years, stress, new holdouts) and results/GATE.md; True when a file changed."""
+    root, now = Path(root), now or datetime.now(UTC)
+    rows = read(root)
+    for k, v in yearly(data).items():
+        rows.setdefault(k, {"variant": k}).update(v)
+    for k, (n, r) in stress(root).items():
+        rows.setdefault(k, {"variant": k}).update(stress_n=n, stress_r=r)
+    if backfill is not None:
+        for name in open_pending(root, backfill, rows):
+            log.info("gate: 6-month check of %s: %s", name, rows[name]["ho_verdict"])
+    text = csv_text(rows)
+    pc = root / CSV
+    try:
+        old = pc.read_text(encoding="utf-8")
+    except OSError:
+        old = ""
+    changed = text != old
+    if changed:
+        pc.parent.mkdir(parents=True, exist_ok=True)
+        pc.write_text(text, encoding="utf-8", newline="\n")
+    md = _report(rows, now)
+    pm = root / MD
+    if not pm.exists() or pm.read_text(encoding="utf-8").split("\n", 1)[1:] != md.split("\n", 1)[1:]:
+        pm.write_text(md, encoding="utf-8", newline="\n")
+        changed = True
+    return changed
+
+
+def _report(rows: dict[str, dict], now: datetime) -> str:
+    lines = [f"# GATE  {now:%Y-%m-%d %H:%M} UTC",
+             "the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): "
+             "**years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three "
+             "times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).", "",
+             "| version | best year | positive years | 10Y at 3x slip | 6 months | result |", "|---|---|---|---|---|---|"]
+    for k in sorted(rows):
+        r = rows[k]
+        if not r.get("ho_at") and r.get("stress_n") is None:
+            continue
+        yrs = f"{r['best_year']} {r['best_share']:.0%}" if r.get("best_share") not in (None, "") else "-"
+        pos = f"{r['years_pos']} of {r['years']}" if r.get("years") else "-"
+        st = f"{r['stress_r']:+.1f}R {r['stress_n']}tr" if r.get("stress_n") is not None else "-"
+        ho = f"{r['ho_r']:+.1f}R {r['ho_n']}tr" if r.get("ho_at") else "not opened"
+        lines.append(f"| {k} | {yrs} | {pos} | {st} | {ho} | {r.get('ho_verdict') or '-'} |")
+    return "\n".join(lines) + "\n"
+
+
+def enable(root: Path) -> list[str]:
+    """Enable (demo) every family with a version that passed the 6-month check: the best passing version becomes its
+    champion (one trading version per family), the versions that failed are pruned. Returns what was changed."""
+    from ..evolver import portfolio
+    rows, done = read(root), []
+    fams: dict[str, dict[str, list[tuple[float, int]]]] = {}
+    for name, r in rows.items():
+        fam, v = name.split("@v")
+        if r.get("ho_verdict") in ("pass", "fail"):
+            fams.setdefault(fam, {"pass": [], "fail": []})[r["ho_verdict"]].append((r.get("ho_r") or 0.0, int(v)))
+    for fam, d in sorted(fams.items()):
+        try:
+            for _, v in d["fail"]:
+                portfolio.write(root, fam, "prune", v)
+                done.append(f"{fam}@v{v}: pruned (6-month check failed)")
+            if d["pass"]:
+                best = max(d["pass"])[1]
+                portfolio.write(root, fam, "promote", best)
+                portfolio._rewrite(root, fam, lambda e: {**e, "enabled": True})
+                done.append(f"{fam}@v{best}: champion, family enabled (6-month check passed)")
+        except portfolio.PortfolioError as err:
+            done.append(f"{fam}: left as it is ({err})")
+    return done

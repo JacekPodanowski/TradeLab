@@ -219,3 +219,13 @@ def test_each_version_carries_its_own_status_and_results_for_the_version_switch(
     assert v1["live"]["n"] == 10 and v2["bt"]["3Y"]["r"] == 9.0
     off = strategy_rows(fams, board, bt, {"st": False})[0]["version_rows"][0]
     assert off["state"] == "backtest only" and not off["replaced"]          # a backtest-only family is not crossed out
+
+
+def test_versions_carry_their_6_month_check():
+    from tradelab.dashboard.api import strategy_rows
+    fams = [{"id": "st", "versions": [{"v": "v1", "status": "retired"}, {"v": "v2", "status": "champion"}]}]
+    gate = {"st@v2": {"ho_at": "2026-10-27", "ho_r": 4.5, "ho_n": 31, "ho_verdict": "pass"}}
+    row = strategy_rows(fams, [], {}, {"st": True}, None, gate)[0]
+    v1, v2 = row["version_rows"]
+    assert v1["ho"] is None and v2["ho"] == {"r": 4.5, "n": 31, "verdict": "pass", "at": "2026-10-27"}
+    assert row["ho"] == v2["ho"]                                  # the row shows the version it shows

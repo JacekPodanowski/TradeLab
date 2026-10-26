@@ -239,6 +239,12 @@ class ResearchWorker:
                 log.info("strategies from formations: %s", ", ".join(f"{k} -> {v}" for k, v in made.items()))
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("formations to strategies: %s", e)
+        try:                                             # years, 3x-slippage 10Y and the 6-month check of the versions
+            from .gate import write as gate              # that pass the rules (owner, 2026-10-26): results/GATE.md
+            if gate(self.root, self.data, self.backfill, now):
+                log.info("gate: results/GATE.md written")
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("gate: %s", e)
         try:                                             # what failed leaves the live folders by itself
             from ..archive import auto                   # (owner, 2026-10-09; CLAUDE.md task F)
             done = auto(self.root)["archived"]

@@ -66,6 +66,15 @@ def test_the_archive_rule_judges_now_and_overall():
     assert ar.judge({"3Y": flat, "10Y": c(80.0, 2000, 0.04, 0.02)}, rl)[0] == "inventor"   # an edge that faded?
     assert ar.judge({"3Y": win, "10Y": c(20.0, 900, 0.02, 0.02)}, rl)[0] == "archive"      # 10Y under +0.03R a trade
     assert ar.judge({"3Y": win, "10Y": c(40.0, 2000, 0.02, 0.02)}, rl)[0] == "keep"         # +30R or more over 10Y: the total is proof enough
+    ten = c(90.0, 2000, 0.05, 0.03)
+    g = {"years": 11, "years_pos": 7, "best_year": "2022", "best_share": 0.2, "stress_n": 2000, "stress_r": 80.0}
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, g)[0] == "keep"
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "years_pos": 5})[0] == "archive"        # under 6 of 10 years positive
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "best_share": 0.55})[0] == "archive"    # one year is the profit
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "stress_r": 20.0})[0] == "archive"      # 0.01R a trade at 3x slippage
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "stress_r": -3.0})[0] == "archive"      # costs eat the edge
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "ho_verdict": "fail", "ho_r": -2.0, "ho_n": 30})[0] == "archive"
+    assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "ho_verdict": "pass", "ho_r": 4.0, "ho_n": 30})[0] == "keep"
     assert ar.judge({"3Y": c(-30.0, 600, -0.05, 0.03)}, rl)[0] == "archive"         # loses now: no need to wait
     assert ar.judge({"3Y": flat, "10Y": None}, rl)[0] == "wait"                     # 10Y not finished
     assert ar.judge({"1Y": c(-5.0, 150, -0.03, 0.1), "3Y": win, "10Y": c(90.0, 2000, 0.05, 0.03)}, rl)[0] == "keep"
@@ -95,7 +104,7 @@ def test_the_rule_numbers_come_from_evidence_yaml_inside_the_owners_bounds(tmp_p
     (tmp_path / "control" / "evidence.yaml").write_text("archive:\n  working_r: {value: 0.09, min: 0.0, max: 0.05}\n")
     with pytest.raises(ar.ArchiveError):
         ar.rule(tmp_path)
-    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30}
+    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30, "max_year_share": 0.4, "min_years_pos_share": 0.6}
 
 
 def test_suggest_watches_a_formation_inconclusive_on_the_full_period(tmp_path):

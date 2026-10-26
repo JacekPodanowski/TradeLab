@@ -93,6 +93,20 @@ Opus. Small. Owner order (2026-10-25): the report tells the current balance of t
 
 ## Later
 
+### The 6-month gate (owner, 2026-10-26)
+
+#### Enable the families that passed the 6-month check (T-209)
+Sonnet. Small. **Blocked by:** the Lab running research/gate.py on the new code (it opens the sealed 6 months once per candidate, 2 a cycle, and writes results/data/gate.csv and results/GATE.md). Then run `from tradelab.research.gate import enable; enable(root)`: it makes the best passing version of each family its champion, enables the family (demo only) and prunes the failed versions. Check results/GATE.md first and tell the owner which families it enables and how to undo (`enabled: false` in control/portfolio.yaml). A version that failed is archived by `archive auto` by itself.
+
+#### Check the new rules on the Lab's numbers (T-210)
+Sonnet. Small. **Blocked by:** T-209 (gate.csv has every version's years and 3x-slippage 10Y). Read what archive auto archived under the best-year (under 40%), positive-years (6 of 10) and 0.03R-at-3x-slippage rules and list any family that looks wrong; the numbers are control/evidence.yaml → archive. Only 61 of the versions had trade logs on the PC, so the full effect is not known yet.
+
+#### Stress-test every kept version, not only the candidates (T-211)
+Sonnet. Medium. research/candidates.py writes the 3x-slippage job only for versions profitable in all four periods; a kept version without it is judged on the normal run. Write the job for every version archive.judge keeps.
+
+#### Start new versions at a quarter of the risk until 100 trades (T-212)
+Opus. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. Needs the owner's yes on the sizing change first (IDEAS.md).
+
 ### The event calendar's other kinds
 
 #### Enter the PCE, GDP, ECB, BoE and BoJ dates 2016-2026 (T-208)
