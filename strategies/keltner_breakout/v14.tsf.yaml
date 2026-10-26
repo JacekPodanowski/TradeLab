@@ -1,0 +1,128 @@
+# Inventor, 2026-10-18. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_breakout
+  version: 14
+  name: Keltner Channel Breakout v14, v13 only when kama's efficiency ratio is above 0.3
+  author: inventor
+  created: '2026-10-26'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 H1 and H4. Long only. v6 (the upper band at 2.5
+    ATR) and one change: no entry while the daily close is at or below its level of 252 days ago (the 12-month return). v13:
+    v9 and one change: the gate asks the 12-month rise to exceed half of the year''s own volatility (ATR(63 days) x √252),
+    not 0. v14: v13 and one change: an entry only while kama''s efficiency ratio (length 10) is above 0.3.'
+  tags:
+  - trend
+  - breakout
+  - volatility
+  - d1-gate
+  - invented
+  lineage:
+    parent: keltner_breakout@v13
+    origin: lab
+    changes:
+    - path: open.long.trigger
+      from: cross_above(close, kc.upper)
+      to: cross_above(close, kc.upper) and te_k.er > 0.3
+    evidence:
+      why: 'The job trend-efficiency-keltner2 (results/jobs/trend-efficiency-keltner2.md, 2026-10-26) on v13: the +er03 filter (kama efficiency ratio > 0.3) keeps 10Y +0.194 ±0.070 on 1,695, 5Y +0.210 on 1,009, 3Y +0.233 on 824, swing score 4.02 / 3.42 / 3.31 against v13''s 3.87 / 3.31 / 3.24; the trades it removes lose: 10Y -0.107 on 77, 5Y -0.039 on 40. er05 scored below v13. Proves: a higher score than v13 on 3Y and 5Y with a 10Y paired gain; kills: a lower score or 3Y under 100 trades. Parent chain: v13 came from the job trend-mom12-volscaled (results/jobs/trend-mom12-volscaled.md, 2026-10-17) on v9''s own trades: the breaks
+        in a year that rose more than 0.5 of its own volatility keep 5Y +0.207 ±0.096 on 937 and 10Y +0.185 ±0.069 on 1,721,
+        swing score 3.21 / 3.87 against v9''s 2.68 / 2.98; the breaks it removes lose: 5Y -0.053 on 281, 10Y -0.109 on 491
+        (the cut the filter lesson asks for). Against v11 (the % gate at +25%: 3.41 / 3.71 on 617 / 1,145) it keeps 50% more
+        trades and a higher 10Y score. Mechanism: the trend books size by the signal in units of volatility (return ÷ vol),
+        so their buying is where the year''s move is large against its own swing; the % gate was not scale-free (GER40 kept
+        110 of 427). The indicator mom_atr (ATR 63 on D1) is the yardstick, not a second idea. Proves: a higher score than
+        v9 on 3Y and 5Y and a 10Y paired gain; kills: a lower score or 3Y under 100 trades.'
+  source: explore-20261012-1233#1
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - XTIUSD
+  - GER40
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 168h
+params:
+  kc_len: 20
+  kc_mult: 2.5
+  sl_atr: 1.5
+  be_at_r: 1.5
+indicators:
+  kc:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+  atr:
+    fn: atr
+    length: 14
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+  mom_atr:
+    fn: atr
+    length: 63
+    tf: D1
+  te_k:
+    fn: kama
+    length: 10
+filters:
+- name: mom12_up
+  when: mom_d * close > 0.5 * 1587 * mom_atr
+open:
+  long:
+    trigger: cross_above(close, kc.upper) and te_k.er > 0.3
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(close, kc.mid)
+  break_even:
+    at_r: $be_at_r
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+    be_at_r:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+risk:
+  size: default
