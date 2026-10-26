@@ -215,3 +215,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-26 · **xauusd_d1_regime_pullback** · owner cleanup 2026-10-26: best version 10Y +3.7R on 526 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - 2026-10-26 · **xrp_d1_adx_directional** · owner cleanup 2026-10-26: best version 10Y +31.6R on 59 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **vwap_mean_reversion** · owner cleanup 2026-10-26: 10Y -24824R on 46586 trades (-0.53R/tr), loses in every period
+- 2026-10-26 · **xrp_d1_adx_directional** · restored
+- 2026-10-26 · **xrp_d1_bb_breakout** · restored

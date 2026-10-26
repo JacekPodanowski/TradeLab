@@ -391,6 +391,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **xauusd_d1_regime_pullback** · strategy xauusd_d1_regime_pullback → archived by the owner's cleanup: best version under +10R over 10Y, or 3Y/5Y not positive, or under 100 trades (2026-10-26)
 - **xrp_d1_adx_directional** · strategy xrp_d1_adx_directional → archived by the owner's cleanup: best version under +10R over 10Y, or 3Y/5Y not positive, or under 100 trades (2026-10-26)
 - **xrp_d1_bb_breakout** · strategy xrp_d1_bb_breakout → archived by the owner's cleanup: best version under +10R over 10Y, or 3Y/5Y not positive, or under 100 trades (2026-10-26)
+- **vwap_mean_reversion** · strategy vwap_mean_reversion → archived by the owner: 10Y -24824R on 46586 trades, loses in every period (2026-10-26)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
