@@ -12,21 +12,20 @@ Research queue: empty: the cores are free.
 - job answers: 3 new → results/jobs/<name>.md: auto-placebo-index_orb-v6, auto-stress-index_orb-v6, trend-efficiency-keltner
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
-- archived: 17 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 27 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **btc_asia_drift_us_open** · owner cleanup 2026-10-26: best version 10Y -5.8R on 481 trades, under the +10R bar (or
   - 2026-10-26 · **crypto_donchian_sma_trail_h4** · owner cleanup 2026-10-26: best version 10Y +11.0R on 244 trades, under the +10R 
-  - … 15 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 4
+  - … 25 more
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 3
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12'] (was ['v13
-  - golden_master: pin -, prune ['v2', 'v3', 'v6', 'v9'] (was -, ['v2', 'v3'])
+  - golden_master: pin -, prune ['v2', 'v3', 'v5', 'v6', 'v9'] (was -, ['v2', 'v3'])
 - nothing new: formation verdicts, imports, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (81 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: band_ibs_daily_reversion@v1 (tests: none yet); chandelier_exit_trend@v1 (tests: none yet); crypto_donchian_trend@v2 (tests: none yet) … (90 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.3 days old, limit 25 h)
-- harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
+- harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): w52wh_long, xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, crypto_donchian_trend …
 - 'looks broken' items: none
-- with the Inventor (7 days): crypto_multi_lookback_trend
 - worked.md entries marked why TODO: 1 (ger40_four_ema_long v2 over v1 · 2026-10-26) → knowledge/worked.md
 
 ## Inventor: since its last run (2026-10-25 23:07, 57564ab)
@@ -41,17 +40,17 @@ Decisions left for the Executor:
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
-- archived: 23 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 33 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none over
   - 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
-  - … 21 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 6
+  - … 31 more
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 4
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12'] (was ['v13
-  - golden_master: pin -, prune ['v2', 'v3', 'v6', 'v9'] (was -, ['v2', 'v3'])
+  - golden_master: pin -, prune ['v2', 'v3', 'v5', 'v6', 'v9'] (was -, ['v2', 'v3'])
 - nothing new: strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): crypto_multi_lookback_trend
+- nothing waiting for the Inventor in the archive rule
 
 ## Researcher: since its last run (2026-10-26 04:04, 42e9090)
 - nothing new: answers to the Researcher's tests
