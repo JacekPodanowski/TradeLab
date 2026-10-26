@@ -1,4 +1,4 @@
-# GATE  2026-10-26 19:47 UTC
+# GATE  2026-10-26 20:08 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -35,10 +35,10 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | - | +0.1R 21tr | pass |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - |
 | index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | not opened | - |
-| index_orb@v3 | 2018 29% | 9 of 11 | +93.0R 1675tr | not opened | - |
-| index_orb@v4 | 2018 27% | 9 of 11 | +87.6R 1676tr | not opened | - |
-| index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | not opened | - |
-| index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | not opened | - |
+| index_orb@v3 | 2018 29% | 9 of 11 | +93.0R 1675tr | -1.5R 93tr | fail |
+| index_orb@v4 | 2018 27% | 9 of 11 | +87.6R 1676tr | +0.9R 93tr | pass |
+| index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass |
+| index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | fail |
 | keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | not opened | - |
 | keltner_breakout@v12 | 2024 26% | 7 of 10 | +177.4R 1620tr | not opened | - |
 | keltner_breakout@v2 | 2020 55% | 6 of 11 | -32.0R 2927tr | not opened | - |

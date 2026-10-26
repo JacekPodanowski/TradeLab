@@ -9,7 +9,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_breakout@v14 (new): 3Y +0.23R/tr ±0.10 on 824 · 5Y +0.21R/tr ±0.09 on 1009 · 10Y +0.19R/tr ±0.07 on 1695
   - index_orb@v6 (new): 3Y +0.35R/tr ±0.23 on 257 · 5Y +0.32R/tr ±0.18 on 400 · 10Y +0.32R/tr ±0.15 on 706
   - eu_close_selloff_continuation_f@v5 (new): 3Y +0.25R/tr ±0.25 on 62 · 5Y +0.22R/tr ±0.17 on 140 · 10Y +0.25R/tr ±0.13 on 237
-- job answers: 28 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
+- job answers: 29 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 20 archived
@@ -39,7 +39,7 @@ Decisions left for the Executor:
   - … 1 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 34 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
+- job answers: 35 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 22 archived, 2 imported
