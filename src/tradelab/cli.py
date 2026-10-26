@@ -980,6 +980,69 @@ def _knowledge_results(args) -> int:
     return 0
 
 
+def _events(args) -> int:
+    """tradelab events check | show | derive | add: the event calendar (config/events/, docs/EVENTS.md)."""
+    from datetime import date
+
+    from . import events as ev
+    from . import eventscheck as evc
+    from .paths import repo_root
+    root = repo_root()
+    years = [args.year] if getattr(args, "year", None) else None
+    if args.action == "derive":
+        todo = years or list(range(ev.FIRST_YEAR, date.today().year + 1))
+        if not args.write:
+            for y in todo:
+                got = ev.derive_year(y)
+                print(f"{y}: {len(got)} derived events")
+                for e in got:
+                    print(f"  {e.label}")
+            print("nothing written (--write writes the derived kinds into config/events/<year>.yaml)")
+            return 0
+        for p in ev.derive_into_files(todo, root):
+            print(f"written: {p.relative_to(root)}")
+        return 0
+    if args.action == "add":
+        text = Path(args.file).read_text(encoding="utf-8", errors="replace") if args.file else sys.stdin.read()
+        days, problems, path = evc.add(args.kind, args.year, text, args.source, args.time, root, args.force)
+        print(f"{args.kind} {args.year}: {len(days)} dates read" + (f" ({days[0]} … {days[-1]})" if days else ""))
+        for p in problems:
+            print(f"  {p}")
+        if path is None:
+            print("nothing written: fix the paste, or --force when the schedule really is like that")
+            return 2
+        print(f"written: {path.relative_to(root)} (source: {args.source})")
+        return 0
+    if args.action == "show":
+        missing = [y for y in (years or ev.known_years(root)) if not ev.year_file(y, root).exists()]
+        if missing:
+            print(f"no config/events/{missing[0]}.yaml (the years there: "
+                  f"{', '.join(str(y) for y in ev.known_years(root)) or 'none'})")
+            return 2
+        try:
+            cal = ev.load_calendar(years, root)
+        except (OSError, ValueError) as exc:
+            print(f"the calendar does not load: {exc}\nrun `tradelab events check`")
+            return 2
+        kinds = (args.kind,) if args.kind else None
+        shown = [e for e in cal.events if kinds is None or e.kind in kinds]
+        print(f"{len(shown)} events, {len(cal.years())} years ({', '.join(str(y) for y in cal.years())})")
+        for e in shown[:args.limit]:
+            print(f"  {e.label}")
+        if len(shown) > args.limit:
+            print(f"  … {len(shown) - args.limit} more (--limit)")
+        return 0
+    errors, notes, coverage = evc.check(years, root)
+    for line in evc.coverage_table(coverage):
+        print(line)
+    for e in errors:
+        print(f"ERROR {e}")
+    for n in notes:
+        print(f"note  {n}")
+    print(f"events: {len(errors)} errors, {len(notes)} notes over {len(coverage)} years")
+    return 2 if errors or (notes and args.strict) else 0
+
+
 def _sizing(args) -> int:
     """tradelab sizing show | update: control/sizing.yaml (research/sizing.py)."""
     import yaml
@@ -1360,7 +1423,8 @@ def _todo(args) -> int:
 
 
 def _check(args) -> int:
-    """`tradelab check` (check.py): TODO.md's shape, PLAN.md's limits, stale WORKING slots, the Day plan's built files."""
+    """`tradelab check` (check.py): TODO.md's shape, PLAN.md's limits, stale WORKING slots, the Day plan's built files,
+    the event calendar's errors."""
     from . import check
     from .paths import repo_root
     return check.main(repo_root())
@@ -1423,7 +1487,7 @@ def build_parser() -> argparse.ArgumentParser:
     pt.add_parser("check", help="list each problem (exit 0 clean, 2 a problem)").set_defaults(fn=_todo)
 
     sub.add_parser("check", help="the check before every commit: TODO.md's shape, PLAN.md's limits, stale WORKING slots, "
-                   "the Day plan's built files (exit 0 all pass, 2 any fail)").set_defaults(fn=_check)
+                   "the Day plan's built files, the event calendar (exit 0 all pass, 2 any fail)").set_defaults(fn=_check)
 
     pp = sub.add_parser("plan", help="PLAN.md's Day plan: each bet's files built and answered, Sent against git"
                         ).add_subparsers(dest="action", required=True)
@@ -1617,6 +1681,32 @@ def build_parser() -> argparse.ArgumentParser:
     kn = sub.add_parser("knowledge", help="the knowledge rules (under_test.md, worked.md) and their tests").add_subparsers(dest="action", required=True)
     kn.add_parser("check", help="every rule names its test; what to move to Proven or failed.md").set_defaults(fn=_knowledge_check)
     kn.add_parser("results", help="write every named test's current answer into its rules").set_defaults(fn=_knowledge_results)
+    from .events import KINDS as _EVENT_KINDS
+    evp = sub.add_parser("events", help="the event calendar (config/events/): the scheduled events we trade or "
+                                        "avoid (docs/EVENTS.md)").add_subparsers(dest="action", required=True)
+    p = evp.add_parser("check", help="every year's file: errors (a wrong file) and notes (unusual or not yet entered)")
+    p.add_argument("--year", type=int, help="one year (default: every file)")
+    p.add_argument("--strict", action="store_true", help="fail on the notes too (a year must be fully entered)")
+    p.set_defaults(fn=_events)
+    p = evp.add_parser("show", help="the events themselves")
+    p.add_argument("--year", type=int)
+    p.add_argument("--kind", choices=sorted(_EVENT_KINDS))
+    p.add_argument("--limit", type=int, default=40)
+    p.set_defaults(fn=_events)
+    p = evp.add_parser("derive", help="the rule-written kinds (US holidays and half days, the expiries): print, "
+                                      "or --write them into config/events/<year>.yaml")
+    p.add_argument("--year", type=int, help="one year (default: 2016 to this year)")
+    p.add_argument("--write", action="store_true")
+    p.set_defaults(fn=_events)
+    p = evp.add_parser("add", help="enter one kind's dates for one year from the text of its official schedule "
+                                   "(--file, or on stdin)")
+    p.add_argument("--kind", required=True, choices=sorted(_EVENT_KINDS))
+    p.add_argument("--year", type=int, required=True)
+    p.add_argument("--source", required=True, help="the URL of the official schedule the dates come from")
+    p.add_argument("--file", help="the saved page or paste (default: stdin)")
+    p.add_argument("--time", help="the published local time HH:MM (needed where it varies: ECB, BOJ)")
+    p.add_argument("--force", action="store_true", help="write although the dates look unusual")
+    p.set_defaults(fn=_events)
     sz = sub.add_parser("sizing", help="equal-swing sizing: each family's risk multiplier (control/sizing.yaml)")
     sz.add_argument("action", choices=("show", "update"), nargs="?", default="show")
     sz.add_argument("--force", action="store_true", help="update: recompute even if this month's is done")

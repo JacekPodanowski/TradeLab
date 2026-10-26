@@ -35,3 +35,13 @@ def test_a_built_file_must_exist_in_place_or_in_an_archive(tmp_path):
     text = HEAD + "· 03:10 Executor: built formations/a.yaml and formations/b.yaml\n· 04:00 read formations/c.yaml\n"
     bad = check.missing_built(tmp_path, text)
     assert bad == ["the Day plan says `formations/a.yaml` was built, but it does not exist"]
+
+
+def test_the_event_calendar_is_checked_only_where_there_is_one(tmp_path):
+    from tradelab import events
+    assert check.event_problems(tmp_path) == []                             # no config/events/: nothing to say
+    events.write_year(2026, events.derive_year(2026), {k: "https://x" for k in events.DERIVED}, tmp_path)
+    assert check.event_problems(tmp_path) == []
+    path = tmp_path / "config" / "events" / "2026.yaml"
+    path.write_text(path.read_text(encoding="utf-8").replace('time: "16:00"', 'time: "15:00"'), encoding="utf-8")
+    assert any("the rule says OPEX" in p for p in check.event_problems(tmp_path))

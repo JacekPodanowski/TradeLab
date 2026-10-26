@@ -39,6 +39,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-26 14:50 UTC · the Event Lab part 1 of 4 (T-204): config/events/<year>.yaml 2016-2026, `events.py` (one `Calendar`: minutes_to / minutes_since / on_day, local times) and `eventscheck.py` (`tradelab events check / derive / add`), docs/EVENTS.md · tested: 55 new tests, the derived US holidays, half days and expiries match `exchange_calendars` XNYS one for one (105 closures, 23 early closes), the full suite passes · left: no release date is in (every official source is blocked from the cloud) → T-206 PC only; part 2 (the engine) is T-207
 - Executor (Sonnet 5.5) · 2026-10-26 07:50 UTC · Lab not checked (Keeper's) · built the day plan (5 files: 3 jobs, eu_close v4 long mirror, the efficient-move formation; 5 of 12), inbox 2 files cleaned (both drafts already archived by the Lab), 0 on the 3-day list; T-174 done (tolerance 0.05 in the switch gate) · waits on the plan's answers
 - Inventor (Opus 5.5) · 2026-10-25 23:20 UTC · the plan: 3 bets, budget 12 (kama.er gate on keltner and four other trends; eu_close efficiency filter and long mirror v4; the efficient-move formation on FX, oil and non-US indices) · read: supertrend v15 (er > 0.3) 4.14 / 4.09 / 4.32, placebo and 3x pass (the Lab's switch); eu_close v2/v3 and the GER40/JP225 closes dead; pgo_exact needs more data
 - Executor (Sonnet 5.5) · 2026-10-25 17:10 UTC · Lab not checked (Keeper's) · read the trend-efficiency answers: supertrend +er03 wins, built supertrend v15; keltner job refused again (budget 9 of 9 spent, handed over); inbox empty, 0 on the 3-day list; no Sonnet task doable (T-174 stopped, T-200 blocked) · waits on supertrend v15's backfill
@@ -46,7 +47,6 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Executor (Sonnet 5.5) · 2026-10-25 12:10 UTC · Lab not checked (Keeper's) · read the day plan's answers (eu_close v2/v3 neither wins, close formations rejected, pgo_exact needs more data), resent the refused trend-efficiency job as two · waits on the two jobs
 - Executor (Sonnet 5.5) · 2026-10-25 09:10 UTC · Lab not checked (Keeper's) · built the new day plan (7 files: eu_close v2/v3, 2 close formations, pgo_exact, the trend-efficiency job; vwap_mean_reversion v2 without the faulty filters list); inbox 1 file cleaned, 0 on the 3-day list; no Sonnet task doable (T-174 stopped) · waits on the plan's answers
 - Researcher (Sonnet 5.5) · 2026-10-26 05:00 UTC · quiet edition, no new data since Friday (CNN 21, crypto 54), K-mass-007 at nine closes; no new law, no new test
-- Researcher (Sonnet 5.5) · 2026-10-25 04:30 UTC · quiet edition, extreme fear unchanged (CNN 21, crypto 51), K-mass-007 at eight closes; Book decision: hrp sizes the gold pair as one bet; no new law, no new test
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
@@ -96,7 +96,7 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 - (Developer) The VIX signal (T-153 part b): the broker lists no VIX-like symbol (178 searched, 2026-10-25), so it needs an outside source (the free agents' topic `vix-free-daily-history-source`).
-- (Developer) The Event Lab (owner-approved 2026-10-25, IDEAS.md D-02, T-204): the calendar of scheduled market events first, then the engine, the formations and filter jobs, the Trader's bundle. Why: it lets us trade (pre-FOMC drift) or avoid (news-minute costs) the biggest scheduled moves.
+- (Developer) The Event Lab part 2 (IDEAS.md D-02, T-207): `minutes_to("FOMC")`, `minutes_since("CPI")` and `event("US_HOLIDAY")` in the engine, unknown (not false) where the calendar is silent. Why: part 1 (the calendar, 2026-10-26) is on `main`, and nothing can read it yet; the US holidays and expiries are already in, so part 2 does not wait for the release dates (T-206, PC only).
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.

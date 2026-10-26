@@ -183,6 +183,7 @@ Z_Communication/   every partner message: tradelab/ ours · trading_bot/ theirs 
 src/tradelab/  the code: see the Code map below
 tests/     unit/ node/ dashboard/ live/     (a module's tests: grep -rl <module> tests; live/ = real broker, opt-in)
 config/    costs.yaml (spread by hour, commission, slippage, swaps per symbol)  brokers/<name>.yaml  symbol_groups.yaml
+           events/<year>.yaml (the event calendar: FOMC, CPI, NFP, ECB ..., the US market's holidays and expiries; times only, docs/EVENTS.md)
 scripts/   test_changed.py (the tests your change reaches)  history_download.py  trader_memory.py (what a portfolio costs the Trader's memory)  trader_autodeploy.py (the Trader updates itself;
            its worktree: data/trader-build/)  lab_ops.py (ops files, VPS.md, ERRORS.md)  lab_watchdog.py (restarts a crashed Lab
            service, rollback)  pc_load.py (the PC's load for the helper's back-off)  build_panel_fixtures.py
@@ -201,7 +202,8 @@ Signposts, so you open the right file first. Each module's docstring says the re
 - **Deciding what's real:** `evidence/` (gates by name: `gate("screen.job")`; numbers in control/evidence.yaml via `config.py`; methods in `methods/`; every test ever run in `ledger.py`; the holdout exam `exam.py`; pure statistics in `stats.py`) · the evolver's own in `evolver/stats.py`.
 - **The panel:** `dashboard/app.py` (FastAPI pages, `/api`) reads `dashboard/api.py` (the analyzer's tables) and `lab_pages.py` (live Lab state; its `CALLS` are the functions the pages use); the owner's Review buttons write control/portfolio.yaml through `dashboard/portfolio.py`. **The VPS's panel is the only one** (owner, 2026-10-17): it reads the Lab's files directly (`LAB_MODE=vps` builds no client). `dashboard/remote.py` (a panel elsewhere reading the VPS through `labapi.py`, the token-protected `lab-api` service, wire format `labrpc.py`) stays for development and the CLI (docs/VPS.md).
 - **The free agents' drafts:** `research/harvester.py` (topics in, inbox out) → `intake.py` (each draft validated, dry-run by `dryrun.py` on real bars, imported into strategies/ or formations/, logged in research/intake.jsonl); `draftcheck.py` is the agents' own check in their container; `convert.py` the one-time backlog converter.
-- **Checks from the cloud:** `doctor.py` (`tradelab doctor`), `todocheck.py` (`tradelab todo check`: TODO.md's shape, a line in the doctor), `check.py` (`tradelab check`: the check before every commit: todocheck, PLAN.md's limits, stale WORKING slots, the Day plan's built files), `planstatus.py` (`tradelab plan status`: the Day plan's files built and answered, `Sent:` against git), `vpsinfo.py` (results/VPS.md) and `errorlog.py` (results/ERRORS.md), both written by `scripts/lab_ops.py` (cron run records in data/lab/cron/); `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, `scripts/lab_ops.py` the Docker / git / .env kinds); `opsask.py` (`tradelab ops ask | show | clean`); `gitsync.fast` (the minute loop: ops files in, answers out); `rollback.py` (run by `scripts/lab_watchdog.py`, which also writes data/lab/containers.json for HEALTH.md's LAB block).
+- **Checks from the cloud:** `doctor.py` (`tradelab doctor`), `todocheck.py` (`tradelab todo check`: TODO.md's shape, a line in the doctor), `check.py` (`tradelab check`: the check before every commit: todocheck, PLAN.md's limits, stale WORKING slots, the Day plan's built files, the event calendar's errors), `planstatus.py` (`tradelab plan status`: the Day plan's files built and answered, `Sent:` against git), `vpsinfo.py` (results/VPS.md) and `errorlog.py` (results/ERRORS.md), both written by `scripts/lab_ops.py` (cron run records in data/lab/cron/); `ops.py` (`control/ops/<id>.yaml` → `results/ops/<id>.md`; the `research` worker runs the container kinds, `scripts/lab_ops.py` the Docker / git / .env kinds); `opsask.py` (`tradelab ops ask | show | clean`); `gitsync.fast` (the minute loop: ops files in, answers out); `rollback.py` (run by `scripts/lab_watchdog.py`, which also writes data/lab/containers.json for HEALTH.md's LAB block).
+- **The event calendar** (the Event Lab, D-02): `events.py` (config/events/<year>.yaml → one `Calendar`: the kinds, the loader, `minutes_to` / `minutes_since` / `on_day`, and the derived US market holidays, half days and expiries), `eventscheck.py` (`tradelab events check / add`: the errors and notes, and the paste of an official schedule).
 - **Git and the outside:** `gitsync.py` (the Lab commits its own paths, pushes results/, pulls `main`), `codeversion.py` (workers restart on new code), `partner.py` (Z_Communication/).
 
 **To change … go to:**
@@ -232,6 +234,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | What the agents read first (results/SINCE.md) | `research/since.py` | AI_TEAM.md |
 | A strategy's parameters: roles, ranges, constraints | `strategy/params.py` | STRATEGY_FORMAT.md §3.11 |
 | An ops kind, VPS.md, ERRORS.md | `ops.py`, `opsask.py`, `vpsinfo.py`, `errorlog.py`, `scripts/lab_ops.py` | VPS.md → Checks from the cloud |
+| A scheduled event, the calendar's kinds (FOMC, CPI, NFP, ECB, the US market's holidays, OPEX) | `config/events/<year>.yaml`, `events.py`, `eventscheck.py` (`tradelab events check / add / derive`) | EVENTS.md |
 | A CLI command | `cli.py` (every `tradelab …` command starts here) | COMMANDS.md |
 
 **Where the state lives:** the repo holds what the owner and the agents steer (`control/`, `strategies/`, `formations/`, `knowledge/`, `research/`) and what the Lab publishes (`results/`). `data/` (on the VPS only) holds the bar cache, the backfill cells, `data/research/jobs/state.json`, `data/evolver/`, `data/evidence/ledger.jsonl` and the Lab's database; a cloud session reads its summaries in `results/` (`results/data/*.csv` for numbers).
@@ -251,6 +254,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | APIs (the Trader, the panel) | [docs/API.md](docs/API.md) |
 | The web panel (the real panel is the source of truth) | [docs/FRONTEND.md](docs/FRONTEND.md) |
 | Commands / Docker | [docs/COMMANDS.md](docs/COMMANDS.md) / [docs/DOCKER.md](docs/DOCKER.md) |
+| The event calendar: the scheduled events we trade or avoid, how a year is entered | [docs/EVENTS.md](docs/EVENTS.md) |
 | The VPS: the Lab 24/7, `LAB_MODE`, cores / RAM / disk limits, the panel on the VPS, `lab-api`, ops files, the PC helper | [docs/VPS.md](docs/VPS.md) |
 | Brokers (who logs in, tokens, fixes) / GitHub | [docs/BROKER.md](docs/BROKER.md) / [docs/GITHUB.md](docs/GITHUB.md) |
 | Partner / tests | [docs/PARTNER.md](docs/PARTNER.md), [docs/COMMUNICATION.md](docs/COMMUNICATION.md) / [tests/README.md](tests/README.md) |

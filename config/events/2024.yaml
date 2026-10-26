@@ -1,0 +1,41 @@
+# The event calendar for 2024 (the Event Lab, docs/EVENTS.md). Times only, never a forecast or a value.
+#
+# The derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2024 --write`;
+# every other kind is entered from its official schedule with `tradelab events add` and keeps its URL in `sources:`.
+# `tradelab events check` must stay clean: it is the guard against a wrong event time, which is a wrong test.
+year: 2024
+sources:
+  INDEX_REBALANCE: https://www.nyse.com/markets/hours-calendars
+  OPEX: https://www.nyse.com/markets/hours-calendars
+  US_HALF_DAY: https://www.nyse.com/markets/hours-calendars
+  US_HOLIDAY: https://www.nyse.com/markets/hours-calendars
+events:
+  - {kind: US_HOLIDAY, date: 2024-01-01, time: "00:00", name: "New Year's Day"}
+  - {kind: US_HOLIDAY, date: 2024-01-15, time: "00:00", name: "Martin Luther King Jr. Day"}
+  - {kind: OPEX, date: 2024-01-19, time: "16:00"}
+  - {kind: OPEX, date: 2024-02-16, time: "16:00"}
+  - {kind: US_HOLIDAY, date: 2024-02-19, time: "00:00", name: "Washington's Birthday"}
+  - {kind: INDEX_REBALANCE, date: 2024-03-15, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
+  - {kind: OPEX, date: 2024-03-15, time: "16:00"}
+  - {kind: US_HOLIDAY, date: 2024-03-29, time: "00:00", name: "Good Friday"}
+  - {kind: OPEX, date: 2024-04-19, time: "16:00"}
+  - {kind: OPEX, date: 2024-05-17, time: "16:00"}
+  - {kind: US_HOLIDAY, date: 2024-05-27, time: "00:00", name: "Memorial Day"}
+  - {kind: US_HOLIDAY, date: 2024-06-19, time: "00:00", name: "Juneteenth"}
+  - {kind: INDEX_REBALANCE, date: 2024-06-21, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
+  - {kind: OPEX, date: 2024-06-21, time: "16:00"}
+  - {kind: US_HALF_DAY, date: 2024-07-03, time: "13:00", name: "the eve of Independence Day"}
+  - {kind: US_HOLIDAY, date: 2024-07-04, time: "00:00", name: "Independence Day"}
+  - {kind: OPEX, date: 2024-07-19, time: "16:00"}
+  - {kind: OPEX, date: 2024-08-16, time: "16:00"}
+  - {kind: US_HOLIDAY, date: 2024-09-02, time: "00:00", name: "Labor Day"}
+  - {kind: INDEX_REBALANCE, date: 2024-09-20, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
+  - {kind: OPEX, date: 2024-09-20, time: "16:00"}
+  - {kind: OPEX, date: 2024-10-18, time: "16:00"}
+  - {kind: OPEX, date: 2024-11-15, time: "16:00"}
+  - {kind: US_HOLIDAY, date: 2024-11-28, time: "00:00", name: "Thanksgiving"}
+  - {kind: US_HALF_DAY, date: 2024-11-29, time: "13:00", name: "the day after Thanksgiving"}
+  - {kind: INDEX_REBALANCE, date: 2024-12-20, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
+  - {kind: OPEX, date: 2024-12-20, time: "16:00"}
+  - {kind: US_HALF_DAY, date: 2024-12-24, time: "13:00", name: "Christmas Eve"}
+  - {kind: US_HOLIDAY, date: 2024-12-25, time: "00:00", name: "Christmas"}

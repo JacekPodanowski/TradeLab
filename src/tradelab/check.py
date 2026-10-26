@@ -1,8 +1,9 @@
 """`tradelab check`: the one check every routine runs before its commit (T-182).
 
-Four checks, each a pass / fail line: TODO.md's shape (`todocheck`), PLAN.md's limits (200 lines without the Day plan, the Day
-plan at most 45, a handoff at most 3 lines), no TODO.md slot `· WORKING` for more than 6 hours (git blame of its heading), and
-every file a Day plan log line says was `built` still exists (archived files count). Exit 0 all pass, 2 any fail.
+Five checks, each a pass / fail line: TODO.md's shape (`todocheck`), PLAN.md's limits (200 lines without the Day plan, the Day
+plan at most 45, a handoff at most 3 lines), no TODO.md slot `· WORKING` for more than 6 hours (git blame of its heading),
+every file a Day plan log line says was `built` still exists (archived files count), and the event calendar's errors
+(`eventscheck`, only when config/events/ is there: a wrong event time is a wrong test). Exit 0 all pass, 2 any fail.
 `plan_problems`, `stale_locks` and `missing_built` are pure (the clock and the blame are passed in); `main` prints.
 """
 from __future__ import annotations
@@ -13,7 +14,7 @@ import time
 from pathlib import Path
 from typing import Callable
 
-from . import planstatus, todocheck
+from . import eventscheck, planstatus, todocheck
 
 PLAN_MAX = 200
 DAY_PLAN_MAX = 45
@@ -108,6 +109,12 @@ def missing_built(root: Path, text: str) -> list[str]:
     return problems
 
 
+def event_problems(root: Path) -> list[str]:
+    """The event calendar's errors (config/events/, docs/EVENTS.md); nothing to say where there is no calendar."""
+    from . import events
+    return eventscheck.check(root=root)[0] if events.known_years(root) else []
+
+
 def main(root: Path, now: float | None = None) -> int:
     results: list[tuple[str, list[str]]] = []
     todo, plan = root / "TODO.md", root / "PLAN.md"
@@ -118,6 +125,7 @@ def main(root: Path, now: float | None = None) -> int:
     results.append(("no stale WORKING slot", stale_locks(todo_text, lambda n: _blame_time(root, n), now or time.time())
                     if todo_text else []))
     results.append(("the Day plan's built files exist", missing_built(root, plan_text) if plan_text else []))
+    results.append(("the event calendar", event_problems(root)))
     for name, bad in results:
         print(f"{'pass' if not bad else 'FAIL'}  {name}")
         for b in bad:
