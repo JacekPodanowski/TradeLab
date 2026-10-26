@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **usdjpy_spx_selloff_rebound**: 6-month check failed: -7.1R on 31 trades
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
@@ -19,6 +19,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-26 · **vwap_trend_pullback** · 10Y: 2024 is 61% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **vwap_mean_reversion** · owner cleanup 2026-10-26: 10Y -24824R on 46586 trades (-0.53R/tr), loses in every period
 - strategy: 2026-10-26 · **volatility_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +3.9R on 689 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- strategy: 2026-10-26 · **usdjpy_spx_selloff_rebound** · 6-month check failed: -7.1R on 31 trades
 - strategy: 2026-10-26 · **usd_month_end_hedge_flow** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
 - strategy: 2026-10-26 · **three_red_vol_reversion** · 10Y: 2021 is 87% of the total (at 40% or more the profit rests on one year)

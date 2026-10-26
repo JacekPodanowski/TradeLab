@@ -12,19 +12,19 @@ Research queue: empty: the cores are free.
 - job answers: 41 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 20 archived
-- archived: 51 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 21 archived
+- archived: 52 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **btc_asia_drift_us_open** · owner cleanup 2026-10-26: best version 10Y -5.8R on 481 trades, under the +10R bar (or
   - 2026-10-26 · **crypto_donchian_sma_trail_h4** · owner cleanup 2026-10-26: best version 10Y +11.0R on 244 trades, under the +10R 
-  - … 49 more
+  - … 50 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 3
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12'] (was ['v13
   - golden_master: pin -, prune ['v2', 'v3', 'v5', 'v6', 'v9'] (was -, ['v2', 'v3'])
 - nothing new: formation verdicts, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.4 days old, limit 25 h)
+- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.5 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): w52wh_long, xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, crypto_donchian_trend …
 - 'looks broken' items: none
 - trading on the demo, the rule would archive (for the owner): ger40_h1_dual_ma_long_trend, xauusd_h4_breakout_ema, xauusd_h4_donchian
@@ -42,11 +42,11 @@ Decisions left for the Executor:
 - job answers: 47 new → results/jobs/<name>.md: auto-placebo-band_ibs_daily_reversion-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_donchian_trend-v2 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - eu_close_selloff_continuation_f: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 22 archived, 2 imported
-- archived: 57 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 23 archived, 2 imported
+- archived: 58 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none over
   - 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
-  - … 55 more
+  - … 56 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 4
   - supertrend_ema200_trend: pin ['v13'], prune ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12'] (was ['v13
   - golden_master: pin -, prune ['v2', 'v3', 'v5', 'v6', 'v9'] (was -, ['v2', 'v3'])

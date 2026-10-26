@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-26 19:36 UTC)
+# Strategies against their yardsticks (2026-10-26 21:40 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -36,7 +36,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
-| usdjpy_spx_selloff_rebound@v1 | drift |  | mixed: 1 (tracks) | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | w52wh_long@v1 | drift |  | under 50 trades | +0.120 vs +0.043, p 0.132 · +0.083 vs +0.002, p 0.035 | mixed | not measured yet |
 | xauusd_h4_donchian@v7 | drift |  | beats holding: 1 (tracks) | +0.526 vs +0.188, p 0.001 · +0.312 vs +0.153, p 0.024 | beats random entries | not measured yet |
 
@@ -179,13 +178,6 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XTIUSD H4 | 11 · 20 · 58 | 1.27 / 0.20 · dd -4 / -25 · trend 0.42 | 0.76 / 0.30 · dd -18 / -40 · trend 0.44 | -0.08 · history from 2017-07-16 | under 50 trades |
 | whole version | 981 · 1212 · 2205 | 3.13 · dd -13 | 2.68 · dd -30 | 2.98 · dd -33 | no single yardstick |
 
-### usdjpy_spx_selloff_rebound@v1
-
-| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
-|---|---|---|---|---|---|
-| USDJPY H1 | 179 · 311 · 593 | 1.27 / 1.01 · dd -16 / -24 · trend 0.51 | 0.87 / 1.53 · dd -36 / -26 · trend 1.12 | 1.36 / 1.25 · dd -46 / -30 · trend 1.06 | mixed |
-| whole version | 179 · 311 · 593 | 1.27 · dd -16 | 0.87 · dd -36 | 1.36 · dd -46 | no single yardstick |
-
 ### w52wh_long@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
@@ -257,7 +249,5 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | tokyo_fix_gotobi@v3 | 10Y | 1755 | +0.136 | 1.00 · 0.96 (207 · 16136) | 0.210 · 0.038 (538 · 33) | mixed |
 | tokyo_fix_gotobi@v4 | 5Y | 813 | +0.175 | 0.99 · 0.85 (209 · 16138) | 0.398 · 0.062 (560 · 33) | mixed |
 | tokyo_fix_gotobi@v4 | 10Y | 1629 | +0.099 | 0.89 · 0.50 (207 · 16136) | 0.728 · 0.092 (538 · 33) | luck can explain it |
-| usdjpy_spx_selloff_rebound@v1 | 5Y | 311 | +0.050 | 0.03 · 0.00 (209 · 16138) | 1.000 · 0.210 (560 · 1) | luck can explain it |
-| usdjpy_spx_selloff_rebound@v1 | 10Y | 593 | +0.056 | 0.07 · 0.00 (207 · 16136) | 0.998 · 0.091 (538 · 1) | luck can explain it |
 
 Numbers: results/data/compare.csv (one row per version × track × period). How a drift book and a day-trading book are scored together is the owner's (I-023; direction 9 part 4).

@@ -359,12 +359,6 @@ tokyo_fix_gotobi@v4,trading,False,USDJPY,M5,10Y,2016-04-01,543,3.3854,-21.0,,,,,
 tokyo_fix_gotobi@v4,trading,False,ALL,ALL,3Y,2023-04-01,492,2.3239,-22.9,,,,,,
 tokyo_fix_gotobi@v4,trading,False,ALL,ALL,5Y,2021-04-01,813,3.0442,-25.3,,,,,,
 tokyo_fix_gotobi@v4,trading,False,ALL,ALL,10Y,2016-04-01,1629,2.4706,-34.5,,,,,,
-usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,3Y,2023-04-01,179,1.2705,-15.6,1.014,-23.5,sma200,0.511,0.256,
-usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,5Y,2021-04-01,311,0.8731,-35.9,1.526,-25.5,sma200,1.125,-0.653,
-usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,10Y,2016-04-01,593,1.3646,-46.5,1.245,-30.1,mom12v,1.061,0.12,
-usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,3Y,2023-04-01,179,1.2705,-15.6,,,,,,
-usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,5Y,2021-04-01,311,0.8731,-35.9,,,,,,
-usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,10Y,2016-04-01,593,1.3646,-46.5,,,,,,
 w52wh_long@v1,drift,False,EURUSD,H4,3Y,2023-04-01,21,0.0849,-12.2,-0.039,-28.4,mom12,-0.053,0.124,n<50
 w52wh_long@v1,drift,False,EURUSD,H4,5Y,2021-04-01,28,-0.0221,-14.6,-0.803,-57.9,sma200,-0.263,0.781,n<50
 w52wh_long@v1,drift,False,EURUSD,H4,10Y,2016-04-01,62,0.3827,-28.8,-0.924,-80.5,sma200,-0.002,1.307,

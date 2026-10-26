@@ -1,4 +1,4 @@
-# GATE  2026-10-26 21:20 UTC
+# GATE  2026-10-26 21:40 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -70,14 +70,14 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | supertrend_ema200_trend@v5 | 2020 20% | 10 of 11 | +118.0R 845tr | +32.7R 58tr | pass |
 | supertrend_ema200_trend@v6 | 2025 21% | 10 of 11 | +149.6R 1033tr | +12.2R 69tr | pass |
 | supertrend_ema200_trend@v7 | 2017 18% | 10 of 11 | +178.6R 1312tr | +26.1R 89tr | pass |
-| supertrend_ema200_trend@v8 | 2023 22% | 10 of 11 | +181.3R 1312tr | not opened | - |
-| supertrend_ema200_trend@v9 | 2023 22% | 11 of 11 | +170.5R 2135tr | not opened | - |
+| supertrend_ema200_trend@v8 | 2023 22% | 10 of 11 | +181.3R 1312tr | +32.6R 89tr | pass |
+| supertrend_ema200_trend@v9 | 2023 22% | 11 of 11 | +170.5R 2135tr | +31.7R 135tr | pass |
 | tokyo_fix_gotobi@v1 | 2025 43% | 7 of 11 | +42.5R 1629tr | not opened | - |
 | tokyo_fix_gotobi@v2 | 2016 53% | 7 of 11 | +164.9R 2139tr | not opened | - |
 | tokyo_fix_gotobi@v3 | 2025 45% | 7 of 11 | +45.0R 1755tr | not opened | - |
 | tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | not opened | - |
-| tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | not opened | - |
-| usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | not opened | - |
+| tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass |
+| usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | fail |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | not opened | - |

@@ -252,3 +252,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-26 · **xrp_d1_adx_directional_wide** · 10Y: 2024 is 57% of the total (at 40% or more the profit rests on one year)
 - 2026-10-26 · **xrp_d1_bb_breakout** · 10Y: 2024 is 51% of the total (at 40% or more the profit rests on one year)
 - 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
+- 2026-10-26 · **usdjpy_spx_selloff_rebound** · 6-month check failed: -7.1R on 31 trades
