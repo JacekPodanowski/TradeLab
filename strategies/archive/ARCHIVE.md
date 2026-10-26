@@ -201,3 +201,17 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
 - 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
+- 2026-10-26 · **btc_asia_drift_us_open** · owner cleanup 2026-10-26: best version 10Y -5.8R on 481 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **crypto_donchian_sma_trail_h4** · owner cleanup 2026-10-26: best version 10Y +11.0R on 244 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **disc_nas100_h1_252699_up06_f** · owner cleanup 2026-10-26: best version 10Y +9.1R on 840 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **ftse_rebalance_auction_short** · owner cleanup 2026-10-26: best version 10Y +3.6R on 40 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **gold_treasury_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +1.2R on 15 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **golden_cross_h1_gold** · owner cleanup 2026-10-26: best version 10Y +6.0R on 178 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **index_tom_quarter_end** · owner cleanup 2026-10-26: best version 10Y +13.5R on 144 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **rsi2_index_cfd_dip** · owner cleanup 2026-10-26: best version 10Y +8.0R on 212 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **three_down_close_50sma** · owner cleanup 2026-10-26: best version 10Y +5.9R on 136 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **volatility_regime_momentum** · owner cleanup 2026-10-26: best version 10Y +3.9R on 689 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **xagusd_h1_ema_cross** · owner cleanup 2026-10-26: best version 10Y +5.1R on 28 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **xauusd_d1_regime_pullback** · owner cleanup 2026-10-26: best version 10Y +3.7R on 526 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **xrp_d1_adx_directional** · owner cleanup 2026-10-26: best version 10Y +31.6R on 59 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
+- 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)

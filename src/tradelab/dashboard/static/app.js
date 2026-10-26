@@ -39,6 +39,8 @@ const shownIn = cell => [...cell.children].find(x => x.classList.contains("vv") 
 const textsOf = el => { const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.trim()) out.push(n); return out; };
 main.addEventListener("click", e => {
+  const more = e.target.closest(".srow .vmore");
+  if (more) { e.preventDefault(); const row = more.closest(".srow"); row.classList.toggle("show-old"); row.dataset.userOld = row.classList.contains("show-old") ? "1" : ""; return; }
   const chip = e.target.closest(".srow .vchip[data-v]");
   if (!chip) return;
   e.preventDefault();                                          // the chip sits in <summary>: no open / close
@@ -111,6 +113,7 @@ function morph(target, html, style) {
       if (old.nodeType === 1 && old.dataset && old.dataset.userSel && old.classList.contains("srow")) {
         nu.dataset.sel = old.dataset.sel; nu.dataset.userSel = "1";       // the version the owner picked stays
       }
+      if (old.nodeType === 1 && old.classList && old.classList.contains("srow") && old.classList.contains("show-old")) nu.classList.add("show-old");
       if (old.nodeType === 3) { if (old.nodeValue !== nu.nodeValue) texts.push([old, old.nodeValue, nu.nodeValue]); return true; }
       if (old.nodeType === 1 && old.hasAttribute("data-chart")) { // drawn here: keep the drawing unless its data changed
         const same = old.attributes.length === nu.attributes.length && [...nu.attributes].every(x => old.getAttribute(x.name) === x.value);

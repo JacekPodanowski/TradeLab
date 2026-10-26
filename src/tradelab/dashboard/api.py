@@ -514,7 +514,7 @@ def strategy_rows(families: list[dict], board: list[dict], backtests: dict, trad
             # replaced = pruned in a family that trades (the analyzer's "retired" also covers a backtest-only family)
             replaced = trading.get(fam) is True and v.get("status") == "retired"
             versions.append({**v, "key": key, "live": lv, "bt": backtests.get(key) or {}, "state": state,
-                             "replaced": replaced})
+                             "replaced": replaced, "old": v.get("status") == "retired"})
         newest = next((x for x in reversed(versions) if x["bt"]), versions[-1] if versions else None)
         # the version shown first (owner, 2026-10-07): the one that trades (the newest of them), else the newest tested
         sel = next((x for x in reversed(versions) if x["state"] == "trading"), newest)
