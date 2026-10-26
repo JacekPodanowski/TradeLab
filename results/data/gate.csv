@@ -217,12 +217,12 @@ supertrend_ema200_trend@v10,11,8,2023,0.271,1635,172.4,113,8.72,pass,2026-10-26
 supertrend_ema200_trend@v11,11,9,2023,0.337,707,114.8,52,12.28,pass,2026-10-26
 supertrend_ema200_trend@v12,10,8,2020,0.259,1114,170.6,57,8.06,pass,2026-10-26
 supertrend_ema200_trend@v13,10,8,2020,0.24,815,195.1,56,9.08,pass,2026-10-26
-supertrend_ema200_trend@v14,10,9,2025,0.248,717,170.6,,,,
-supertrend_ema200_trend@v15,10,7,2023,0.238,440,181.7,,,,
+supertrend_ema200_trend@v14,10,9,2025,0.248,717,170.6,44,14.43,pass,2026-10-26
+supertrend_ema200_trend@v15,10,7,2023,0.238,440,181.7,32,8.24,pass,2026-10-26
 supertrend_ema200_trend@v2,11,8,2017,0.19,1312,70.4,,,,
 supertrend_ema200_trend@v3,11,7,2023,0.368,0,0.0,,,,
-supertrend_ema200_trend@v4,11,10,2017,0.184,1312,177.1,,,,
-supertrend_ema200_trend@v5,11,10,2020,0.2,845,118.0,,,,
+supertrend_ema200_trend@v4,11,10,2017,0.184,1312,177.1,89,26.14,pass,2026-10-26
+supertrend_ema200_trend@v5,11,10,2020,0.2,845,118.0,58,32.71,pass,2026-10-26
 supertrend_ema200_trend@v6,11,10,2025,0.214,1033,149.6,,,,
 supertrend_ema200_trend@v7,11,10,2017,0.183,1312,178.6,,,,
 supertrend_ema200_trend@v8,11,10,2023,0.219,1312,181.3,,,,

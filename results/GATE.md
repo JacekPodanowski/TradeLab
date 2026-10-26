@@ -1,4 +1,4 @@
-# GATE  2026-10-26 20:49 UTC
+# GATE  2026-10-26 21:09 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -62,12 +62,12 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | supertrend_ema200_trend@v11 | 2023 34% | 9 of 11 | +114.8R 707tr | +12.3R 52tr | pass |
 | supertrend_ema200_trend@v12 | 2020 26% | 8 of 10 | +170.6R 1114tr | +8.1R 57tr | pass |
 | supertrend_ema200_trend@v13 | 2020 24% | 8 of 10 | +195.1R 815tr | +9.1R 56tr | pass |
-| supertrend_ema200_trend@v14 | 2025 25% | 9 of 10 | +170.6R 717tr | not opened | - |
-| supertrend_ema200_trend@v15 | 2023 24% | 7 of 10 | +181.7R 440tr | not opened | - |
+| supertrend_ema200_trend@v14 | 2025 25% | 9 of 10 | +170.6R 717tr | +14.4R 44tr | pass |
+| supertrend_ema200_trend@v15 | 2023 24% | 7 of 10 | +181.7R 440tr | +8.2R 32tr | pass |
 | supertrend_ema200_trend@v2 | 2017 19% | 8 of 11 | +70.4R 1312tr | not opened | - |
 | supertrend_ema200_trend@v3 | 2023 37% | 7 of 11 | +0.0R 0tr | not opened | - |
-| supertrend_ema200_trend@v4 | 2017 18% | 10 of 11 | +177.1R 1312tr | not opened | - |
-| supertrend_ema200_trend@v5 | 2020 20% | 10 of 11 | +118.0R 845tr | not opened | - |
+| supertrend_ema200_trend@v4 | 2017 18% | 10 of 11 | +177.1R 1312tr | +26.1R 89tr | pass |
+| supertrend_ema200_trend@v5 | 2020 20% | 10 of 11 | +118.0R 845tr | +32.7R 58tr | pass |
 | supertrend_ema200_trend@v6 | 2025 21% | 10 of 11 | +149.6R 1033tr | not opened | - |
 | supertrend_ema200_trend@v7 | 2017 18% | 10 of 11 | +178.6R 1312tr | not opened | - |
 | supertrend_ema200_trend@v8 | 2023 22% | 10 of 11 | +181.3R 1312tr | not opened | - |
