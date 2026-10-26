@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **efficient_move_continuation**: rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0

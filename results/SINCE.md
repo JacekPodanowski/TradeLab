@@ -9,13 +9,15 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 2 new → results/jobs/<name>.md: eu-close-efficiency, trend-efficiency-keltner
+- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - ger40_four_ema_long: pin ['v2'], prune ['v1'] (was -, -)
   - worked.md entry ger40_four_ema_long v2 over v1 · 2026-10-26
-- nothing new: evolver searches, imports, strategies from formations
+- nothing new: imports, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (82 in all) → results/BACKFILL.md, results/jobs/
@@ -31,7 +33,9 @@ Decisions left for the Executor:
   - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
-- job answers: 2 new → results/jobs/<name>.md: eu-close-efficiency, trend-efficiency-keltner
+- job answers: 5 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
 - drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
 - archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none over
@@ -40,7 +44,7 @@ Decisions left for the Executor:
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
   - ger40_four_ema_long: pin ['v2'], prune ['v1'] (was -, -)
   - worked.md entry ger40_four_ema_long v2 over v1 · 2026-10-26
-- nothing new: evolver searches, strategies from formations
+- nothing new: strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …
