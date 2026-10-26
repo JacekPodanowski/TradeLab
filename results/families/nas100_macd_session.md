@@ -1,4 +1,4 @@
-# FAMILY nas100_macd_session | GENERAL | versions 4/10
+# FAMILY nas100_macd_session | GENERAL | versions 3/10
 [GENERAL] Works on: NAS100 H1. v1 (the MACD histogram crossing zero, 14:00-20:00 UTC, 2.5 ATR stop, 3 ATR target, 48 bars) and one change: a long only while the daily close is above its level of 252 days ago, a short only while it is below (the 12-month return, K-trends-009). v4: v2 and one change: 
 
 ## LINEAGE (live)

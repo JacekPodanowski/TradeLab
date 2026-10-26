@@ -1,4 +1,4 @@
-# FAMILY golden_master | GENERAL | versions 8/10
+# FAMILY golden_master | GENERAL | versions 5/10
 [GENERAL] Works on: XAUUSD H1. Long only. v7 (MACD crossing up below zero in an EMA 200 uptrend, stop the 4-bar low, break-even at 1.5R, 4R target) and one change: no entry while the close is below the daily (D1) SMA 200.
 
 ## LINEAGE (live)
