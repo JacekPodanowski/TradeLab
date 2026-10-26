@@ -1,0 +1,30 @@
+# Inventor 2026-10-26 (bet 3, directions 1, 2, 11), built by the Executor. A large order worked over hours leaves an efficient path (net move ~ path walked).
+formation: '1'
+id: efficient_move_continuation
+name: A one-way, efficient H1 path keeps going (a large order worked over hours)
+kind: continuation
+source:
+  type: lead
+  ref: 'Inventor 2026-10-26: order slicing leaves an efficient path'
+  summary: 'A fund that must buy or sell a large position slices it over hours; the price walks one way with few retracements until the parent order is done. kama.er sees the slicing (net move close to the path walked) before the order ends.'
+description: 'The kama efficiency ratio (length 10) crosses above 0.6 and the close is beyond the close 10 bars ago: the move so far is one-way. The claim: it continues for 12 more bars by at least 1 ATR, on FX, oil and the non-US indices.'
+market:
+  symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, GER40, UK100, JP225, XTIUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: Europe/London
+  windows:
+  - ['07:00', '20:00']
+params:
+  er_min: 0.6
+indicators:
+  te: {fn: kama, length: 10}
+  atr: {fn: atr, length: 14}
+detect:
+  long: te.er > $er_min and te.er[1] <= $er_min and close > close[10]
+  short: te.er > $er_min and te.er[1] <= $er_min and close < close[10]
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: untested

@@ -21,7 +21,7 @@ counts. Nothing is ever rewritten: a job file stays as the record of what was as
 switch_better (owner, 2026-10-09; CLAUDE.md task F): once a newer version's two jobs have answered, the Lab applies
 "a better version replaces the older one" itself: pin the newer, prune the older, and a draft entry in
 knowledge/worked.md -> Improvements that worked (the Executor adds only the why). "Better" is the swing score
-(T-120, owner 2026-10-12: on at once, no shadow step; the gate decide.switch_better): a higher score in 3Y and 5Y,
+(T-120, owner 2026-10-12: on at once, no shadow step; the gate decide.switch_better): a score in 3Y and 5Y not lower by more than tol (0.05),
 a 10Y paired gain at equal swing >= 1.3 se, >= 100 trades, total > 0 and the cost guard in each, from the versions'
 daily R (the backfill cells' trade logs in data/research/backfill/); `objective: total` in control/evolution.yaml
 = the old rule (`better`: a higher total in 3Y, 5Y and 10Y, R a trade not lower on 10Y).
