@@ -1,14 +1,16 @@
-# GATE  2026-10-26 20:08 UTC
+# GATE  2026-10-26 20:18 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
 |---|---|---|---|---|---|
-| band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | - | +1.0R 7tr | few |
+| band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | +9.4R 289tr | +1.0R 7tr | few |
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - |
-| crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | - | +5.0R 8tr | few |
+| crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few |
+| crypto_donchian_trend@v4 | 2021 40% | 7 of 10 | +50.0R 163tr | not opened | - |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - |
+| eu_close_selloff_continuation_f@v1 | 2018 42% | 7 of 11 | +52.3R 313tr | not opened | - |
 | eu_close_selloff_continuation_f@v2 | 2018 47% | 7 of 11 | +12.1R 881tr | not opened | - |
 | eu_close_selloff_continuation_f@v4 | 2018 47% | 5 of 11 | +59.8R 575tr | not opened | - |
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | - | +1.6R 9tr | few |
@@ -39,8 +41,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v4 | 2018 27% | 9 of 11 | +87.6R 1676tr | +0.9R 93tr | pass |
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | fail |
-| keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | not opened | - |
-| keltner_breakout@v12 | 2024 26% | 7 of 10 | +177.4R 1620tr | not opened | - |
+| keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | +18.8R 171tr | pass |
+| keltner_breakout@v12 | 2024 26% | 7 of 10 | +177.4R 1620tr | +2.9R 93tr | pass |
 | keltner_breakout@v2 | 2020 55% | 6 of 11 | -32.0R 2927tr | not opened | - |
 | keltner_breakout@v3 | 2020 39% | 7 of 11 | -25.6R 5209tr | not opened | - |
 | keltner_breakout@v4 | 2020 37% | 7 of 11 | -15.1R 5221tr | not opened | - |
