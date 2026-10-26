@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
 - strategy: 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
 - strategy: 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
 - strategy: 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades

@@ -1,4 +1,4 @@
-# BACKFILL  2026-10-26 00:09 UTC
+# BACKFILL  2026-10-26 00:30 UTC
 cells 1616: done 1616
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
@@ -84,7 +84,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | pgo_breakout_f@v1 | -24.5R 93tr (-0.26R/tr ±0.22) score -1.88 n<100 | +11.9R 275tr (+0.04R/tr ±0.14) score +0.51 | +50.4R 459tr (+0.11R/tr ±0.11) score +1.63 | +80.7R 831tr (+0.10R/tr ±0.08) score +1.93 ! |
 | pgo_exact_f@v1 | -8.4R 117tr (-0.07R/tr ±0.20) score -0.62 | +18.3R 349tr (+0.05R/tr ±0.12) score +0.73 | +39.8R 578tr (+0.07R/tr ±0.10) score +1.20 | +71.2R 1077tr (+0.07R/tr ±0.07) score +1.53 ! |
 | rsi2_index_cfd_dip@v1 | +8.3R 24tr (+0.34R/tr ±0.23) score +1.97 n<100 | +11.6R 89tr (+0.13R/tr ±0.13) score +1.38 n<100 | +10.6R 117tr (+0.09R/tr ±0.12) score +1.06 | +8.0R 212tr (+0.04R/tr ±0.09) score +0.54 |
-| session_reopen@v1 | +0.7R 205tr (+0.00R/tr ±0.06) score +0.10 | +9.0R 617tr (+0.01R/tr ±0.03) score +0.74 | +13.6R 1032tr (+0.01R/tr ±0.02) score +0.93 | -12.3R 2065tr (-0.01R/tr ±0.02) score -0.59 |
 | stoch_daily_breakout_xauusd_h1@v1 | +17.9R 98tr (+0.18R/tr ±0.15) score +2.16 n<100 | +20.7R 229tr (+0.09R/tr ±0.09) score +1.80 | +18.4R 344tr (+0.05R/tr ±0.07) score +1.33 | +10.1R 659tr (+0.02R/tr ±0.05) score +0.55 |
 | stoch_oversold_gold_h4@v1 | +22.6R 25tr (+0.90R/tr ±0.67) score +2.06 n<100 | +29.9R 60tr (+0.50R/tr ±0.37) score +2.16 n<100 | +27.1R 106tr (+0.26R/tr ±0.26) score +1.60 | +25.4R 209tr (+0.12R/tr ±0.17) score +1.15 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
@@ -109,6 +108,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
 | tokyo_fix_gotobi@v4 | +20.5R 162tr (+0.13R/tr ±0.09) score +1.39 | +67.3R 492tr (+0.14R/tr ±0.06) score +2.32 | +102.9R 813tr (+0.13R/tr ±0.04) score +3.04 | +107.5R 1629tr (+0.07R/tr ±0.03) score +2.47 |
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
+| us500_lunch_effect@v1 | -15.1R 516tr (-0.03R/tr ±0.03) score -1.59 | -68.7R 1544tr (-0.04R/tr ±0.02) score -3.94 | -129.8R 2578tr (-0.05R/tr ±0.01) score -5.92 | -377.8R 5156tr (-0.07R/tr ±0.01) score -12.20 |
 | usd_month_end_hedge_flow@v1 | -3.0R 44tr (-0.07R/tr ±0.15) score -0.42 n<100 | +20.5R 140tr (+0.15R/tr ±0.08) score +1.61 | +0.6R 232tr (+0.00R/tr ±0.07) score +0.04 | +14.4R 452tr (+0.03R/tr ±0.05) score +0.62 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | volatility_regime_momentum@v1 | +10.0R 92tr (+0.11R/tr ±0.08) score +2.03 n<100 | +14.4R 267tr (+0.05R/tr ±0.05) score +1.78 | +16.3R 375tr (+0.04R/tr ±0.04) score +1.71 | +3.9R 689tr (+0.01R/tr ±0.03) score +0.30 ! |
