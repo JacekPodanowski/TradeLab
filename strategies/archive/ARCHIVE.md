@@ -180,3 +180,24 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-10-22 · **wvf_fear_regime** · 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0
 - 2026-10-22 · **xauusd_orb_m15ny** · 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0
+- 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
+- 2026-10-23 · **index_tiny_gap_fade** · 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-23 · **xauusd_cme_reopen_drift** · 3Y +0.021R/tr on 609 works now, but 10Y -69.4R (-0.03R/tr) on 2046: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-10-23 · **ny_orb_xauusd** · 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on 1755: none overall
+- 2026-10-24 · **engulfing_zone_retest** · 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0
+- 2026-10-25 · **vol_squeeze_breakout** · 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0
+- 2026-10-25 · **crypto_xsec_momentum_2w2w** · 10Y -0.042R/tr on 94 trades, every period negative and too few to ever conclude
+- 2026-10-25 · **crypto_xsec_momentum_top_30d_7d** · 10Y -0.016R/tr on 28 trades, too few to ever conclude
+- 2026-10-25 · **index_event_day_ftse_uk100** · 3Y -0.136, 5Y -0.203, 10Y -0.156R/tr on 80 trades: loses in every period
+- 2026-10-25 · **liquidity_sweep_mtf_xauusd** · 10Y -1.40R/tr on 35 trades: loses in every period
+- 2026-10-25 · **m15_exhaustion_reversal_wide** · 3Y -0.16, 5Y -0.215, 10Y -0.307R/tr on 369 trades: loses in every period
+- 2026-10-25 · **m15_exhaustion_reversal** · 10Y +0.13R/tr on 17 trades only, its wide copy loses in every period
+- 2026-10-25 · **ftse_rebalance_auction_short_wide** · 10Y -0.076R/tr on 80 trades, 3Y/5Y near zero
+- 2026-10-25 · **ict_nas_prebos_retest** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **vortex_approx_15m** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xauusd_friday_long** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xauusd_rsi_mr_scalp** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-25 · **xtiusd_monday_short** · 0 trades in 3Y, 5Y and 10Y: the file never trades
+- 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none overall
+- 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0

@@ -1,0 +1,15 @@
+# Inventor 2026-10-25 (bet 3, direction 1), built by the Executor (split in two 2026-10-25: the first was refused at 378 runs, limit 200). A breakout in a choppy, inefficient market is the one that fails:
+# kama.er (net move / path walked) and chop (Choppiness Index) as filters on the two proven trend families.
+# A - a `+` filter with a score above base on 3Y, 5Y and 10Y, its `-` below base, >= 100 trades each -> next version of that family.
+job: filter
+question: "Do kama's efficiency ratio or the Choppiness Index remove losing breakouts from keltner_breakout v13?"
+strategies: [keltner_breakout@v13]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_k: {fn: kama, length: 10}
+  te_c: {fn: chop, length: 14}
+filters:
+  er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}
+  er05: {long: "te_k.er > 0.5", short: "te_k.er > 0.5"}
+  chop50: {long: "te_c < 50", short: "te_c < 50"}
+  chop618: {long: "te_c < 61.8", short: "te_c < 61.8"}

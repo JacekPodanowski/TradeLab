@@ -1,0 +1,69 @@
+# Executor 2026-10-25 from the Inventor's day plan (bet 4): pgo_breakout with the native pgo indicator.
+formation: '1'
+id: pgo_exact
+name: Pretty Good Oscillator breakout (exact pgo)
+kind: breakout
+source:
+  type: practitioner
+  ref: Mark Johnson, Pretty Good Oscillator (via pandas-ta-classic pgo)
+  link: https://library.tradingtechnologies.com/trade/chrt-ti-pretty-good-oscillator.html
+  summary: 'Johnson''s rule: long when PGO is above +3.0, short when below -3.0, as a longer-term breakout system. PGO = (close
+    - SMA(close, length)) / EMA(ATR(high, low, close, length), length), default length 14.
+
+    '
+  harvest: indicator-libraries-open-source-catalogue#5
+description: 'The close is more than trigger x ATR away from its own SMA. A large positive PGO marks an upward breakout, a
+  large negative PGO a downward one.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - USDJPY
+  - BTCUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  length: 14
+  up_level: 3.0
+  dn_level: -3.0
+indicators:
+  pgo:
+    fn: pgo
+    length: 14
+detect:
+  long: cross_above(pgo, 3)
+  short: cross_below(pgo, -3)
+claim:
+  horizon_bars: 50
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-25'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 751
+  excess_r: 0.108
+  ci: [0.045, 0.17]
+  p: 0.00465
+  q: 0.0674
+  hit: 0.55
+  baseline_hit: 0.499
+  backtest:
+    trades: 1329
+    e_r: 0.001
+    ci: [-0.045, 0.048]
+    pf: 1.0
+    total_r: 1.9
+    cost_atr: 0.068
+    bracket: not needed
+  why: edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0
+  report: results/formations/pgo_exact.md

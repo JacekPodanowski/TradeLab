@@ -1515,19 +1515,41 @@
    "from_cells": 2
   },
   "eu_close_selloff_continuation_f": {
-   "key": "eu_close_selloff_continuation_f@v1|costs_v3|climb4",
-   "at": "2026-10-22T01:04:58+00:00",
-   "outcome": "too_few",
-   "why": "too few trades to check (each evolution under 100 on check)",
-   "search": "C-0323",
-   "duration_s": 317.2,
-   "backtest_s": 482.8,
-   "backtests": 212,
+   "key": "eu_close_selloff_continuation_f@v4|costs_v3|climb4",
+   "at": "2026-10-26T08:00:24+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0326",
+   "duration_s": 1397.2,
+   "backtest_s": 303.1,
+   "backtests": 214,
    "from_cells": 4
+  },
+  "xauusd_forecast_to_fill": {
+   "key": "xauusd_forecast_to_fill@v1|costs_v3|climb4",
+   "at": "2026-10-23T01:25:39+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p \u2265 0.030 > 0.02",
+   "search": "C-0324",
+   "duration_s": 3463.8,
+   "backtest_s": 7120.1,
+   "backtests": 1216,
+   "from_cells": 2
+  },
+  "pgo_exact_f": {
+   "key": "pgo_exact_f@v1|costs_v3|climb4",
+   "at": "2026-10-25T07:49:06+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p \u2265 0.030 > 0.02",
+   "search": "C-0325",
+   "duration_s": 1555.9,
+   "backtest_s": 1567.1,
+   "backtests": 779,
+   "from_cells": 10
   }
  },
- "seq": 323,
- "lifecycle_day": "2026-10-22",
+ "seq": 326,
+ "lifecycle_day": "2026-10-26",
  "noise_done": [
   "C-0141"
  ]

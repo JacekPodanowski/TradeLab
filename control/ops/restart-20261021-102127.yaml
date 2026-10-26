@@ -1,3 +1,0 @@
-kind: restart
-service: harvester
-note: "Keeper: harvester ping NO ANSWER and topics timing out (gave no result, timeout)"

@@ -1,0 +1,10 @@
+# Inventor 2026-10-26 (bet 1, direction 1), built by the Executor. kama.er > 0.3 on the other trend rules; refused over 200 runs -> one strategy a job.
+# A - per strategy: a `+` filter above base on 3Y, 5Y and 10Y, its `-` below base, >= 100 trades each -> that family's next version (+ te_k and `te_k.er > 0.3` on each open trigger).
+job: filter
+question: "Does kama's efficiency ratio > 0.3 remove losing entries from the other trend rules?"
+strategies: [ger40_h1_dual_ma_long_trend@v6, keltner_d1_trend@v1, golden_master@v10, index_orb@v5]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_k: {fn: kama, length: 10}
+filters:
+  er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}

@@ -182,7 +182,7 @@ session:
   max_hold: null                      # optional hard limit even when not flattening, e.g. "16h" (or max_hold_bars: N)
 ```
 
-If `before_weekend: true` is set without `at`, positions are closed 15 minutes before the symbol's last session of the week ends.
+If `before_weekend: true` is set without `at`, positions are closed on the last bar that closes by Friday 16:45 New York (15 minutes before the FX week ends), or 15 minutes before the symbol's measured Friday close when it is earlier (`WEEK_CLOSE_NY` in src/tradelab/symbols.py, from results/DATA.md: tools audit A-07). A holiday's early close is not known in advance: on such a Friday a short track may still hold over the weekend.
 A flatten time fires on the **last bar that closes at or before it**: `at: "16:45"` closes an M30 track at the 16:30 close and an H1 track at the 16:00 close, never at 17:00 when the market may already be shut. The validator warns (`W_FLATTEN_EARLY`) when `at` isn't a bar close on a timeframe.
 `flatten` is **per strategy**: some strategies go flat every day, others hold overnight. A strategy that holds overnight must set `max_hold` or `before_weekend`, so that nothing is held forever.
 

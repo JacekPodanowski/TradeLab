@@ -1,0 +1,73 @@
+# Harvested from explore-20261025-2347#1 by the free research agents (2026-10-26); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: session_reopen
+  version: 1
+  name: CME Gold Reopen
+  author: webharvester
+  created: '2026-10-26'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. CME daily maintenance break reopen; buy first hour after reopen (Tue-Fri). Source:
+    https://www.mql5.com/en/code/77060
+
+    '
+  tags:
+  - reopen
+  - cme
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-2347#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 01:00
+    - 01:10
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  sl_atr_mult: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: time_in('01:00', '01:10')
+    order:
+      type: market
+  short:
+    trigger: 'false'
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr_mult
+  time_exit_bars: 2
+evolution:
+  tune:
+    sl_atr_mult:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

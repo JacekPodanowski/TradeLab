@@ -1,4 +1,0 @@
-kind: logs
-service: trader
-lines: 120
-note: "Keeper check: Trader not reporting to the Lab"

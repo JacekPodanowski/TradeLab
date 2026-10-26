@@ -198,3 +198,12 @@ def test_researcher_section_lists_its_rules_answers_since_its_last_run(tmp_path)
     assert "K-x-001: formation aaa answered" in res and "old-job" not in res.split("Decisions")[0]
     assert "other-job" not in res and "K-x-002" not in res
     assert "every test has answered" in res and "K-x-001" in res.split("Decisions")[1]
+
+
+def test_a_stalled_routine_is_a_decision_line_for_the_executor(tmp_path):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "agents.yaml").write_text('inventor:\n  routine: "0 23 * * *"\n')
+    (tmp_path / "RAPORT.md").write_text("## Inventor\n\n- 2026-01-01 23:20 UTC · old\n")
+    assert "routine stopped" in since.stalled_routines(tmp_path)[0] and "Inventor" in since.stalled_routines(tmp_path)[0]
+    (tmp_path / "RAPORT.md").write_text(f"## Inventor\n\n- {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · now\n")
+    assert since.stalled_routines(tmp_path) == []

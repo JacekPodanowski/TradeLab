@@ -65,3 +65,61 @@ def test_the_worker_runs_it_weekly(tmp_path, monkeypatch):
     msg = D.step(root, data, now=datetime(2026, 10, 2, tzinfo=UTC))
     assert msg.startswith("data check: 1 months, 0 suspect") and (root / "results" / "DATA.md").exists()
     assert D.step(root, data, now=datetime(2026, 10, 3, tzinfo=UTC)) is None
+
+
+def friday(close_utc_h, day=6, minutes=120):
+    """M1 bars of Friday 2026-03-<day> ending at close_utc_h UTC (New York is UTC-5 then, UTC-4 from 2026-03-08)."""
+    end = int(datetime(2026, 3, day, close_utc_h, tzinfo=UTC).timestamp())
+    return [(end - 60 * (minutes - i), 1.1, 1.1001, 1.0999, 1.1) for i in range(minutes)]
+
+
+def test_each_friday_keeps_its_last_close_in_new_york_time():
+    assert D.fridays(friday(21)) == {"2026-03-06": 16 * 60}                 # 21:00 UTC = 16:00 New York (EST)
+    assert D.fridays(friday(21, day=13)) == {"2026-03-13": 17 * 60}         # after the US clock change: 17:00
+    assert D.fridays(friday(5, day=7)) == {"2026-03-06": 24 * 60}           # crypto: Friday's last minute, Saturday UTC
+    assert D.fridays(quiet()) == {}                                         # a Monday
+
+
+def test_the_weekend_cutoff_misses_short_tracks_on_an_early_close():
+    miss = D.weekend_misses([16 * 60] * 3 + [17 * 60], 16 * 60 + 45)        # three 16:00 closes, one 17:00
+    assert miss == {"M1": 0.75, "M5": 0.75, "M15": 0.75, "M30": 0.75, "H1": 0.0}   # H1's 15:00-16:00 bar closes > 15:45
+    assert D.weekend_misses([24 * 60], 16 * 60 + 45) == {tf: 0.0 for tf, _ in D.WEEKEND_TFS}
+    assert D.weekend_misses([], 16 * 60 + 45)["M5"] == 0.0
+
+
+def test_data_md_names_the_symbols_held_over_the_weekend(tmp_path):
+    bars, data = tmp_path / "bars" / "icm", tmp_path / "data"
+    month(bars / "GER40" / "M1" / "2026-03.csv.gz", friday(21) + friday(21, day=20) + friday(20, day=27))
+    month(bars / "XAUUSD" / "M1" / "2026-03.csv.gz", friday(22) + friday(21, day=20))
+    now = datetime(2026, 10, 2, tzinfo=UTC)
+    text = D.report(D.run(data, bars, now), now)
+    # 16:00 EST, 17:00 and 16:00 EDT: two of three Fridays end before the cutoff
+    assert "| GER40 | 3 | 16:00 | 16:00 | 17:00 | 16:45 | 67% | 67% | 67% | 67% | 0% |" in text
+    assert "on most Fridays:** GER40 (M1, M5, M15, M30)." in text
+    assert "| XAUUSD | 2 | 17:00 | 17:00 | 17:00 | 16:45 | 0% | 0% | 0% | 0% | 0% |" in text
+    assert '"GER40": 16 * 60,   # 16:00 New York: median of 3 Fridays, results/DATA.md' in text   # the line to add
+    month(bars / "UK100" / "M1" / "2026-03.csv.gz", friday(21) + friday(20, day=20))   # 16:00 both
+    text = D.report(D.run(data, bars, now + timedelta(days=7)), now)
+    assert "**Held over the weekend on most Fridays:** GER40 (M1, M5, M15, M30); UK100 (M1, M5, M15, M30)." in text
+
+
+def test_months_checked_before_the_friday_closes_are_read_once_more(tmp_path):
+    bars, data = tmp_path / "bars" / "icm", tmp_path / "data"
+    month(bars / "GER40" / "M1" / "2026-03.csv.gz", friday(21))
+    now = datetime(2026, 10, 2, tzinfo=UTC)
+    st = D.run(data, bars, now)
+    del st["months"]["GER40/2026-03"]["fridays"]                             # a month from the older check
+    D._save(data, st)
+    st = D.run(data, bars, now + timedelta(days=7))
+    assert st["months"]["GER40/2026-03"]["fridays"] == {"2026-03-06": 960}
+
+
+def test_a_listed_close_moves_the_cutoff_and_the_symbol_is_no_longer_held(tmp_path, monkeypatch):
+    from tradelab import symbols
+    monkeypatch.setitem(symbols.WEEK_CLOSE_NY, "GER40", 16 * 60)
+    bars, data = tmp_path / "bars" / "icm", tmp_path / "data"
+    month(bars / "GER40" / "M1" / "2026-03.csv.gz", friday(21) + friday(21, day=20) + friday(20, day=27))
+    now = datetime(2026, 10, 2, tzinfo=UTC)
+    text = D.report(D.run(data, bars, now), now)
+    assert "| GER40 | 3 | 16:00 | 16:00 | 17:00 | 15:45 | 0% | 0% | 0% | 0% | 0% |" in text
+    assert "Every timeframe fires the cutoff on most Fridays." in text and "WEEK_CLOSE_NY` in src" not in text

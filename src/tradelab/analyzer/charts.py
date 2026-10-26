@@ -99,7 +99,9 @@ def hours(fam: str, trades: list[dict]) -> str | None:
 
 
 def write(results: Path, families: dict[str, list[dict]]) -> list[str]:
-    """`families` = {family: its live trades in time order}; writes both charts per family, removes old ones."""
+    """`families` = {family: its live trades in time order}; writes both charts per family, removes its own old ones
+    (`*_equity.svg`, `*_hours.svg`): other writers' charts in results/charts/ (a discovered formation's
+    `<id>_shape.svg`, formations/discover.py) are left alone."""
     out = results / "charts"
     out.mkdir(parents=True, exist_ok=True)
     written = set()
@@ -111,7 +113,7 @@ def write(results: Path, families: dict[str, list[dict]]) -> list[str]:
             if svg:
                 (out / name).write_text(svg, encoding="utf-8")
                 written.add(name)
-    for p in out.glob("*.svg"):
+    for p in [*out.glob("*_equity.svg"), *out.glob("*_hours.svg")]:
         if p.name not in written:
             p.unlink()
     return sorted(written)

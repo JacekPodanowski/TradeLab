@@ -1,0 +1,11 @@
+# Inventor 2026-10-26 (bet 2, directions 1 and 11), built by the Executor. If the eu_close fall is European desks working sell orders, their path is steady: kama.er on M15 should sort it.
+# A - a `+` filter with a higher 10Y and 5Y score than base and its `-` below base -> eu_close_selloff_continuation_f v5 = v1 + that filter on the short trigger.
+job: filter
+question: "Does an efficient (orderly) morning fall carry the eu_close sell-off continuation?"
+strategies: [eu_close_selloff_continuation_f@v1]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_k: {fn: kama, length: 10}
+filters:
+  er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}
+  er05: {long: "te_k.er > 0.5", short: "te_k.er > 0.5"}

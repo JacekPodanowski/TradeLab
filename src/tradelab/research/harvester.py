@@ -45,6 +45,7 @@ log = logging.getLogger("tradelab.harvester")
 UTC = timezone.utc
 RUN_TIMEOUT_S = 90 * 60          # the longest one agent run may go (one model, so one run is the whole attempt): the attempt's own
                                  # limit below is what cuts it, and no attempt is longer than this
+STALL_S = 15 * 60                # an agent with 0 searches or page reads this long is stuck (owner, 2026-10-24): killed, "stalled"
 ATTEMPT_LIMITS_S = (60 * 60, 90 * 60)  # one attempt at a topic, by attempt number: the first 60 min, the second 90 min
                                  # (owner, 2026-10-22), then failed (owner, 2026-10-07: a topic stuck for 12 h cycling through
                                  # the free models was a bug); no result -> the container restarts and the topic runs again
@@ -173,30 +174,43 @@ def paused(work: Path) -> bool:
     return (Path(work) / PAUSED).exists()
 
 
-def _agent(cmd: list[str], work: Path, timeout_s: int) -> str:
-    """One `opencode run`: its output; stopped (Paused) when the `paused` flag appears, TimeoutExpired past
-    timeout_s. Meanwhile live.json says how it is going (progress_line), for the panel."""
+class Stalled(Exception):
+    """The agent made no web search or page read in STALL_S (its container may need a restart)."""
+
+
+def _agent(cmd: list[str], work: Path, timeout_s: int, info: dict | None = None) -> str:
+    """One `opencode run`: its output (the exit code into `info["exit"]`); stopped (Paused) when the `paused` flag
+    appears, TimeoutExpired past timeout_s, Stalled when it has searched nothing in STALL_S. Meanwhile live.json says how it is going (progress_line), for the panel."""
     _write_live(work, "starting up")
     with tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace") as out:
         p = subprocess.Popen(cmd, cwd=work, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
         #                     stdin closed: an open one makes `opencode run` wait for it forever (2026-10-09)
-        end, seen = time.monotonic() + timeout_s, None
+        start = time.monotonic()
+        end, seen = start + timeout_s, None
         while True:
             try:
                 p.wait(timeout=POLL_S)
+                if info is not None:
+                    info["exit"] = p.returncode
                 out.seek(0)
                 return out.read()
             except subprocess.TimeoutExpired:
                 out.seek(0)
-                line = progress_line(out.read())
+                text = out.read()
+                line = progress_line(text)
                 if line != seen:
                     _write_live(work, line)
                     seen = line
-                if paused(work) or time.monotonic() > end:
+                stalled = time.monotonic() - start > STALL_S and count_searches(text) == 0
+                if paused(work) or stalled or time.monotonic() > end:
                     p.kill()
                     p.wait()
                     if paused(work):
                         raise Paused() from None
+                    if stalled:
+                        if info is not None:
+                            info["text"] = text
+                        raise Stalled() from None
                     raise
 
 
@@ -211,12 +225,21 @@ def quota_hit(text: str) -> tuple[str, timedelta] | None:
     return None
 
 
+def _attempt(m: str, t0: str, secs: float, reason: str, used: int, text: str, exit_code: int | None) -> dict:
+    """One attempt's record (T-198): why it failed (timeout | stalled | free_limit | no_answer | error), for the status file."""
+    lines = [re.sub(r"\x1b\[[0-9;]*m", "", l) for l in text.strip().splitlines()[-20:]]
+    return {"model": m, "start": t0, "secs": round(secs), "exit": exit_code, "reason": reason, "searches": used,
+            "tail": " | ".join(lines)[-ATTEMPT_TAIL:]}
+
+
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
               timeout_s: int = RUN_TIMEOUT_S, limit_s: int = ATTEMPT_LIMITS_S[0], prompt: str | None = None,
-              min_bytes: int = MIN_RESULT_BYTES, signal: dict | None = None) -> tuple[str | None, int]:
+              min_bytes: int = MIN_RESULT_BYTES, signal: dict | None = None,
+              attempts: list | None = None) -> tuple[str | None, int]:
     """Try each model until results/<tid>.md appears, for at most limit_s in all. Returns (the model that answered
     or None, the searches used over every attempt). Raises Paused when research went to sleep meanwhile. A failed
-    attempt whose output names the free limit (quota_hit) fills `signal` (message, wait) and stops the models."""
+    attempt whose output names the free limit (quota_hit) fills `signal` (message, wait) and stops the models.
+    Each attempt that gave no result is appended to `attempts` (its reason, time, exit code, last lines)."""
     out = work / "results" / f"{tid}.md"
     used = 0
     t0 = time.monotonic()
@@ -228,24 +251,37 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
             log.warning("harvester: %s gave no result in %d min over the models: to the back of the queue",
                         tid, limit_s // 60)
             break
+        t_start, m0, text, info, reason, n = now_iso(), time.monotonic(), "", {}, "no_answer", 0
         try:
-            text = _agent([opencode, "run", "-m", m, prompt or PROMPT.format(id=tid)], work, min(timeout_s, int(left)))
-            used += count_searches(text)
+            text = _agent([opencode, "run", "-m", m, prompt or PROMPT.format(id=tid)], work, min(timeout_s, int(left)),
+                          info)
+            n = count_searches(text)
+            used += n
             tail = text[-300:].strip().replace("\n", " ")
             hit = quota_hit(text)
             if hit and signal is not None and not (out.exists() and out.stat().st_size >= min_bytes):
+                if attempts is not None:
+                    attempts.append(_attempt(m, t_start, time.monotonic() - m0, "free_limit", n, text, info.get("exit")))
                 signal.update(message=hit[0], wait=hit[1])
                 log.warning("harvester: %s on %s hit the free limit: %s; last lines: %s", tid, m, hit[0],
                             " | ".join(text.strip().splitlines()[-20:])[-1500:])
                 break
         except subprocess.TimeoutExpired:
-            tail = "timeout"
+            tail, reason = "timeout", "timeout"
+        except Stalled:
+            text, tail, reason = info.get("text", ""), f"stalled: 0 searches in {STALL_S // 60} min", "stalled"
         except OSError as e:
-            tail = str(e)
+            tail, reason = str(e), "error"
         if out.exists() and out.stat().st_size >= min_bytes:
             return m, used
+        if attempts is not None:
+            attempts.append(_attempt(m, t_start, time.monotonic() - m0, reason, n, text or tail, info.get("exit")))
         log.info("harvester: %s on %s gave no result (%s)", tid, m, tail[-160:])
     return None, used
+
+
+ATTEMPT_TAIL = 1500                                      # characters of an attempt's last 20 lines kept (T-198)
+ATTEMPTS_KEPT = 5                                        # attempts kept per topic in the status
 
 
 PING_PROMPT = "Reply with exactly one word and nothing else: pong"
@@ -368,14 +404,19 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
     try:
         hit: dict = {}
+        tried: list = []
         model, used = run_topic(work, tid, models or free_models(opencode), opencode, limit_s=limit, prompt=prompt,
-                                min_bytes=min_bytes, signal=hit)
+                                min_bytes=min_bytes, signal=hit, attempts=tried)
     except Paused:                                       # research asleep: the topic waits, nothing counted
         st["running"] = None
         _write_state(work, st)
         log.info("harvester: %s stopped, research is asleep", tid)
         return "paused"
+    def keep(rec_t: dict) -> None:                       # the last attempts, with why each failed
+        rec_t["attempts"] = (rec_t.get("attempts", []) + tried)[-ATTEMPTS_KEPT:]
+
     if hit and not model:                                # the limit named by OpenCode: wait at once, the topic is not counted
+        keep(rec.setdefault(key, {}))
         st.update(running=None, limited_until=(now + hit["wait"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
                   limited_message=hit["message"])
         _write_state(work, st)
@@ -386,6 +427,7 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     if budget:
         t["budget"] = int(budget[1])
     t["last"] = now_iso()
+    keep(t)
     st["running"] = None
     if model:
         t.update(status="done", model=model)
@@ -902,7 +944,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             "live": read_live(work) if st.get("running") else None,
             "limited_until": st.get("limited_until"), "limited_message": st.get("limited_message"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
-            "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model") if x in v}
+            "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model", "attempts") if x in v}
                        for k, v in (st.get("topics") or {}).items()}}
     _write_if_changed(ledger_p.with_name("harvester_status.json"), json.dumps(snap, indent=1))
     return {"ok": True, "collected": collected, "queued": queued}
@@ -934,6 +976,10 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
         else:
             what = "queued" + (f" (retry {s['tries']})" if s.get("tries") else "")
         rows.append(f"| `{tid}` | {what} |")
+        for a in (s.get("attempts") or [])[-ATTEMPTS_KEPT:]:       # why each failed attempt failed (T-198)
+            rows.append(f"| ↳ {a.get('start', '?')[:16]} | {a.get('reason', '?')} on `{a.get('model', '?')}`, "
+                        f"{a.get('secs', 0) // 60} min, exit {a.get('exit')}, {a.get('searches', 0)} searches"
+                        + (f": {a['tail'][-160:].replace('|', '/')}" if a.get("tail") else "") + " |")
     return "\n".join([
         "# HARVESTER: the free research agents", "",
         "The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). "

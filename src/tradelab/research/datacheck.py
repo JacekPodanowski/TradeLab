@@ -6,6 +6,12 @@ that reads it, so the Executor reads the suspects and decides (a month can be fe
 - **spikes**: a bar whose range is over SPIKE_X times the month's median M1 range; a *wick* spike (body under a
   fifth of the range) is the typical bad tick, a big body is usually real news;
 - **jumps**: two consecutive minutes whose open and previous close differ by over JUMP_X median ranges.
+Beside the checks, each Friday's last M1 close in New York time (tools audit A-07): `flatten.before_weekend` without
+`flatten.at` closes on the last bar that closes by the symbol's cutoff (symbols.weekend_cutoff: 16:45 New York, or 15
+minutes before the measured close listed in symbols.WEEK_CLOSE_NY), so on a symbol whose week ends earlier (the
+European indices at ~16:00) and isn't listed a track whose last Friday bar closes too early never fires and holds
+over the weekend. The report shows, per symbol over its last FRIDAYS Fridays, its cutoff, how often each timeframe
+misses it, and the WEEK_CLOSE_NY line that would fix a symbol held over the weekend.
 Months are re-checked only when their file changed (data/research/datacheck.json), so a weekly pass after the
 first one reads only the new month.
 """
@@ -24,6 +30,8 @@ EVERY_DAYS = 7
 SPIKE_X = 40.0
 JUMP_X = 40.0
 EXAMPLES = 5
+FRIDAYS = 52                                  # the weekend cutoff is read over the last year's Fridays (hours change)
+WEEKEND_TFS = (("M1", 1), ("M5", 5), ("M15", 15), ("M30", 30), ("H1", 60))   # H4 is UTC-aligned: not judged here
 
 
 def state_path(data: Path) -> Path:
@@ -87,6 +95,28 @@ def check_month(rows: list[tuple]) -> dict:
             out["examples"].append(f"{_iso(t)} {why}")
         prev = (t, o, h, lo, c)
     out["median_range"] = med
+    out["fridays"] = fridays(rows)
+    return out
+
+
+def fridays(rows: list[tuple]) -> dict[str, int]:
+    """Each Friday (New York date) → the minute of day its last M1 bar closes, New York time (1440 = midnight)."""
+    from zoneinfo import ZoneInfo
+    ny, out = ZoneInfo("America/New_York"), {}
+    for t, *_ in rows:
+        d = datetime.fromtimestamp(t, UTC).astimezone(ny)       # the bar's open, so a bar closing at 00:00 stays Friday's
+        if d.weekday() == 4:
+            out[d.strftime("%Y-%m-%d")] = d.hour * 60 + d.minute + 1
+    return out
+
+
+def weekend_misses(closes: list[int], cutoff: int) -> dict[str, float]:
+    """Per timeframe, the share of these Fridays on which no bar fires the weekend cutoff: the bar holding the last
+    minute closes at the next multiple of the timeframe, and fires only when that close + the timeframe > cutoff."""
+    out = {}
+    for tf, m in WEEKEND_TFS:
+        miss = sum(1 for c in closes if -(-c // m) * m + m <= cutoff)
+        out[tf] = miss / len(closes) if closes else 0.0
     return out
 
 
@@ -113,12 +143,13 @@ def run(data: Path, bars: Path, now: datetime | None = None, stop=None) -> dict:
             raise
         key = f"{p.parent.parent.name}/{p.name[:7]}"
         stamp = p.stat().st_mtime_ns
-        if (months.get(key) or {}).get("stamp") == stamp:
+        old = months.get(key) or {}
+        if old.get("stamp") == stamp and ("fridays" in old or old.get("error")):
             continue
         try:
             res = check_month(_read(p))
         except (OSError, ValueError, EOFError) as e:
-            res = {"bars": 0, "broken": 0, "spikes": 0, "wick_spikes": 0, "jumps": 0, "examples": [],
+            res = {"bars": 0, "broken": 0, "spikes": 0, "wick_spikes": 0, "jumps": 0, "examples": [], "fridays": {},
                    "error": f"{type(e).__name__}: {e}"[:200]}
         months[key] = {**res, "stamp": stamp}
     else:
@@ -159,7 +190,55 @@ def report(st: dict, now: datetime | None = None) -> str:
                          + "".join(f"\n  - {x}" for x in m.get("examples") or []))
     else:
         lines += ["", "No suspect month."]
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines + weekend(st)) + "\n"
+
+
+def _hm(m: int) -> str:
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
+def weekend(st: dict) -> list[str]:
+    """DATA.md's weekend section: each symbol's Friday close and the timeframes its weekend cutoff misses."""
+    from ..symbols import WEEK_CLOSE_NY, WEEKEND_MARGIN, WEEKEND_NY, weekend_cutoff
+    by_sym: dict[str, dict[str, int]] = {}
+    for key, m in (st.get("months") or {}).items():
+        days = by_sym.setdefault(key.split("/")[0], {})
+        for d, c in (m.get("fridays") or {}).items():       # a Friday evening in New York can open the next UTC month
+            days[d] = max(days.get(d, 0), int(c))
+    if not any(by_sym.values()):
+        return []
+    tfs = [tf for tf, _ in WEEKEND_TFS]
+    lines = ["", "## The Friday close and the weekend flatten (tools audit A-07)", "",
+             f"`flatten.before_weekend` without `flatten.at` closes on the last bar that closes by the symbol's cutoff: "
+             f"{_hm(WEEKEND_NY)} New York, or 15 minutes before its measured close in `WEEK_CLOSE_NY` "
+             f"(src/tradelab/symbols.py). Each symbol's last M1 close on its last {FRIDAYS} Fridays (New York time; a "
+             "holiday's early close counts) and the share of them on which a track of that timeframe never fires and "
+             "holds over the weekend.",
+             "", "| symbol | Fridays | close: median | earliest | latest | cutoff | "
+             + " | ".join(f"misses {tf}" for tf in tfs) + " |",
+             "|---|---|---|---|---|---|" + "---|" * len(tfs)]
+    late, add = [], []
+    for sym, days in sorted(by_sym.items()):
+        closes = [days[d] for d in sorted(days)[-FRIDAYS:]]
+        if not closes:
+            continue
+        median, cut = int(statistics.median(closes)), weekend_cutoff(sym)
+        miss = weekend_misses(closes, cut)
+        lines.append(f"| {sym} | {len(closes)} | {_hm(median)} | {_hm(min(closes))} | {_hm(max(closes))} | {_hm(cut)} | "
+                     + " | ".join(f"{miss[tf]:.0%}" for tf in tfs) + " |")
+        bad = [tf for tf in tfs if miss[tf] >= 0.5]
+        if bad:
+            late.append(f"{sym} ({', '.join(bad)})")
+            if sym not in WEEK_CLOSE_NY and median - WEEKEND_MARGIN < WEEKEND_NY:
+                add.append(f'"{sym}": {median // 60} * 60' + (f" + {median % 60}" if median % 60 else "")
+                           + f",   # {_hm(median)} New York: median of {len(closes)} Fridays, results/DATA.md")
+    lines += ["", ("**Held over the weekend on most Fridays:** " + "; ".join(late) + ". A strategy there needs "
+                   "`flatten.at` before the close, or the symbol's measured close in `WEEK_CLOSE_NY` (A-07, T-200).")
+              if late else "Every timeframe fires the cutoff on most Fridays."]
+    if add:
+        lines += ["", "The lines for `WEEK_CLOSE_NY` in src/tradelab/symbols.py (then a backfill of every family using "
+                      "`before_weekend` on them):", "", "```python", *add, "```"]
+    return lines
 
 
 def step(root: Path, data: Path, stop=None, now: datetime | None = None) -> str | None:

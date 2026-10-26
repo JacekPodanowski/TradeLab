@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-22
+# EVOLVER · 2026-10-26
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -35,7 +35,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XAUUSD | ema_pullback@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:34 | refused | 0.15 | 51 | 0 | no finding: best swing_bars 5→8: d +0.02R < 0.10 p=0.0789 (159 tried in the family) |
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 116 | 0 | no evolution: no step better on train, at full and half steps |
-| eu_close_selloff_continuation_f | eu_close_selloff_continuation_f@v1 · costs_v3 · climb4 | 2026-10-22T01:04 | too_few | 0.09 | 212 | 4 | too few trades to check (each evolution under 100 on check) |
+| eu_close_selloff_continuation_f | eu_close_selloff_continuation_f@v4 · costs_v3 · climb4 | 2026-10-26T08:00 | nothing | 0.39 | 214 | 4 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | fx_carry_calm | fx_carry_calm@v1 · costs_v3 · climb4 | 2026-10-16T07:30 | too_few | 0.16 | 252 | 8 | too few trades to check (each evolution under 100 on check) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.15 | 223 | 2 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.02 | 115 | 0 | no evolution: no step better on train, at full and half steps |
@@ -85,6 +85,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | pdh_pdl_sweep>XAUUSD | pdh_pdl_sweep@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:21 | refused | 0.11 | 34 | 0 | no finding: best +rsi_div_l: d +0.00R < 0.10 p=0.16 (96 tried in the family) |
 | pension_rebalance_month_end | pension_rebalance_month_end@v1 · costs_v3 · climb4 | 2026-10-15T14:11 | too_few | 0.06 | 267 | 10 | too few trades to check (each evolution under 100 on check) |
 | pgo_breakout_f | pgo_breakout_f@v1 · costs_v3 · climb4 | 2026-10-16T02:35 | noise | 0.32 | 937 | 10 | the climb finds as much on shuffled prices: gain +0.806R a trade; 2 of 2 shuffled paths at least as good (best +4.010), p ≥ 0.030 > 0.02 |
+| pgo_exact_f | pgo_exact_f@v1 · costs_v3 · climb4 | 2026-10-25T07:49 | noise | 0.43 | 779 | 10 | the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02 |
 | pwh_pwl_sweep_reversal_eurusd_wide_f | pwh_pwl_sweep_reversal_eurusd_wide_f@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-09T12:58 | refused | 0.01 | 30 | 4 | no finding: best tp_atr 1.5→1.95: d +0.02R < 0.10 p=0.205 (10 tried in the family) |
 | rsi2_index_cfd_dip | rsi2_index_cfd_dip@v1 · costs_v3 · climb4 | 2026-10-15T04:43 | nothing | 0.01 | 74 | 0 | no evolution: no step better on train, at full and half steps |
 | rsi2_reversion | rsi2_reversion@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:16 | refused | 0.45 | 172 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0329 (81 tried in the family) |
@@ -128,6 +129,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | williams_r_trend_pullback | williams_r_trend_pullback@v1 · costs_v3 · climb4 | 2026-10-16T02:50 | too_few | 0.09 | 294 | 0 | too few trades to check (each evolution under 100 on check) |
 | xauusd_asia_drift | xauusd_asia_drift@v1 · costs_v3 · climb4 | 2026-10-15T06:55 | nothing | 0.04 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | xauusd_d1_regime_pullback | xauusd_d1_regime_pullback@v1 · costs_v3 · climb4 | 2026-10-15T04:48 | nothing | 0.01 | 60 | 0 | no evolution: no step better on train, at full and half steps |
+| xauusd_forecast_to_fill | xauusd_forecast_to_fill@v1 · costs_v3 · climb4 | 2026-10-23T01:25 | noise | 0.96 | 1216 | 2 | the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02 |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v4 · costs_v3 · climb4 | 2026-10-19T01:42 | refused | 0.00 | 1 | 1 | the base on train: 83 trades < 100 |
 | xauusd_h4_donchian | xauusd_h4_donchian@v8 · costs_v3 · climb4 | 2026-10-19T07:24 | refused | 0.00 | 1 | 1 | the base on train: 77 trades < 100 |
 | xrp_d1_adx_directional_wide | xrp_d1_adx_directional_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:42 | too_few | 0.04 | 292 | 8 | too few trades to check (each evolution under 100 on check) |
@@ -136,12 +138,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-18T10:39 SEARCH concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: climb (10Y +95.1R on 316): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
-- 2026-10-18T10:44 REFUSED concretum_donchian_trend_wide variant=concretum_donchian_trend_wide@v1 search=C-0309: no evolution: no step better on train, at full and half steps
-- 2026-10-18T10:44 SEARCH apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: climb (10Y +91.3R on 348): train 2016-04-01..2023-04-01, check ..2026-04-01, 12 tracks
-- 2026-10-18T11:38 REFUSED apex_180d_breakout_wide variant=apex_180d_breakout_wide@v1 search=C-0310: no evolution holds on check: at least the base's score there, on a total above 0
-- 2026-10-18T11:38 SEARCH xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: climb (10Y +57.7R on 235): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
-- 2026-10-18T11:40 REFUSED xrp_d1_bb_breakout_wide variant=xrp_d1_bb_breakout_wide@v1 search=C-0311: no evolution: no step better on train, at full and half steps
 - 2026-10-18T11:40 SEARCH xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: climb (10Y +38.9R on 220): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
 - 2026-10-18T11:42 REFUSED xrp_d1_adx_directional_wide variant=xrp_d1_adx_directional_wide@v1 search=C-0312: too few trades to check (each evolution under 100 on check)
 - 2026-10-19T01:22 SEARCH index_orb variant=index_orb@v5 search=C-0313: climb (10Y +247.6R on 1116): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -166,3 +162,9 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
 - 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
+- 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-23T01:25 REFUSED xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02
+- 2026-10-25T07:23 SEARCH pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: climb (10Y +71.2R on 1077): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
+- 2026-10-25T07:49 REFUSED pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02
+- 2026-10-26T07:36 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: climb (10Y +82.5R on 575): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-26T08:00 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: no evolution holds on check: at least the base's score there, on a total above 0

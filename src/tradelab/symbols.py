@@ -56,3 +56,21 @@ def trading_day(symbol: str, root: Path | None = None) -> tuple[int, str]:
         pass
     h, m = close.split(":")
     return int(h) * 60 + int(m), tz
+
+
+# ---------------- the weekend cutoff (tools audit A-07, T-200) ----------------
+# `flatten.before_weekend` without `flatten.at` closes on the last bar that closes by the symbol's cutoff on Friday
+# (New York): 16:45, 15 minutes before the FX week ends, unless the symbol's week ends earlier. WEEK_CLOSE_NY holds
+# those symbols' measured Friday close (minute of the day, New York; the median of results/DATA.md → "The Friday
+# close and the weekend flatten", which names the symbols held over the weekend and the line to add here), one
+# line each with its source; a symbol not listed keeps 16:45. Code, not config: the Trader and the backtest read it alike.
+WEEKEND_NY = 16 * 60 + 45
+WEEKEND_MARGIN = 15
+WEEK_CLOSE_NY: dict[str, int] = {}
+
+
+def weekend_cutoff(symbol: str) -> int:
+    """The minute of Friday (New York) by which a `before_weekend` track has flattened: the earlier of 16:45 and
+    the symbol's measured Friday close minus 15 minutes."""
+    close = WEEK_CLOSE_NY.get(symbol)
+    return WEEKEND_NY if close is None else min(WEEKEND_NY, close - WEEKEND_MARGIN)

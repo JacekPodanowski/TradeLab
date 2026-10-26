@@ -4,6 +4,9 @@
 The draft's entry triggers (a strategy) or its detection (a formation) run on the last DAYS of our real bars, on the
 first of its symbols and timeframes that has them. Refused, with the reason the agents read in brief/known.md:
 - it never fires (a condition that can't be true);
+- its trigger fires but its side's `filters` never pass with it (2026-10-25: vwap_mean_reversion was imported with
+  a `filters:` list holding a long and a short condition; a list applies to both sides, so every entry was blocked
+  and it backfilled 0 trades on 9 tracks). A filter that reads the position (not static) counts as passing here, never a false refusal;
 - a formation is a state, not an event: more than MAX_RUN of its true bars follow a true bar (the event study
   needs the bar it happens on). Measured 2026-10-09 on every formation we have: the honest ones 0-0.49 (most
   under 0.2; a once-a-day session window counts as events), the converted head-and-shoulders drafts 0.65-0.66.
@@ -26,9 +29,10 @@ MAX_RUN = 0.6            # a formation whose true bars mostly follow a true bar 
 MIN_BARS = 200           # fewer bars in the year: no verdict
 
 
-def fires(doc: dict, kind: str, cache, end: datetime | None = None) -> tuple[int, int, float, str] | None:
-    """(bars in the session, bars a trigger is true, the share of those right after a true bar, "SYMBOL TF") on
-    the first track with bars, the side that fires most; None: no verdict."""
+def fires(doc: dict, kind: str, cache, end: datetime | None = None) -> tuple[int, int, float, str, int, str] | None:
+    """(bars in the session, bars a trigger is true, the share of those right after a true bar, "SYMBOL TF", bars a
+    trigger and every filter of its side are true, the blocking filter "side name" when that is 0, else "") on the
+    first track with bars; the side that fires most; None: no verdict."""
     from ..formations import data as bars
     from ..formations.spec import detect_doc
     from ..formations.study import session_mask
@@ -56,8 +60,8 @@ def fires(doc: dict, kind: str, cache, end: datetime | None = None) -> tuple[int
             track = Track(tsf, sym, tf, point=point, pip=pip, digits=digits)
             track.prepare(series)
             live = session_mask(track) & track._ready & (main.close_time >= start.timestamp())
-            n, hits, run, seen = int(live.sum()), 0, 0.0, False
-            for side in track.sides.values():
+            n, hits, run, seen, entries, blocker = int(live.sum()), 0, 0.0, False, 0, ""
+            for name, side in track.sides.items():
                 if side.get("trigger") is None:
                     continue
                 seen = True
@@ -65,9 +69,22 @@ def fires(doc: dict, kind: str, cache, end: datetime | None = None) -> tuple[int
                 h = int(trig.sum())
                 if h > hits:
                     hits, run = h, float((trig[1:] & trig[:-1]).sum()) / h
+                ok, cut = trig, ""
+                for fname, node in track.filters.get(name) or []:
+                    if not node.static:
+                        continue
+                    passed = ok & (truth(_full(track.env, node)) == 1)
+                    if ok.any() and not passed.any() and not cut:
+                        cut = f"{name} {fname}"
+                    ok = passed
+                e = int(ok.sum())
+                if e > entries:
+                    entries = e
+                elif not entries and cut and not blocker:
+                    blocker = cut
             if not seen or n < MIN_BARS:
                 return None
-            return n, hits, run, f"{sym} {tf}"
+            return n, hits, run, f"{sym} {tf}", entries, "" if entries else blocker
     return None
 
 
@@ -79,10 +96,16 @@ def check(doc: dict, kind: str, cache, end: datetime | None = None) -> str | Non
         return None
     if r is None:
         return None
-    n, hits, run, where = r
+    n, hits, run, where, entries, blocker = r
     if hits == 0:
         return (f"never fires: true on 0 of {n} {where} bars in the last year (a condition that can't be true? "
                 "sr_levels' support is always below the close and resistance above: a break is `close < sr.support[1]`)")
+    if entries == 0 and blocker:
+        side, name = blocker.split(" ", 1)
+        return (f"never enters: the trigger is true on {hits} of {n} {where} bars in the last year, but the filter "
+                f"`{name}` is false on every one of them for the {side} side (a `filters:` list applies to both sides: "
+                "give each side its own, `filters: {long: [...], short: [...]}`, or leave out a filter that repeats "
+                "the trigger)")
     if kind == "formation" and run > MAX_RUN:
         return (f"a state, not a one-bar event: {run:.0%} of its {hits} true {where} bars in the last year follow a "
                 "true bar (use cross_above / cross_below, or a structure indicator's bos)")

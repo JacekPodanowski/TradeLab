@@ -1,0 +1,91 @@
+# Harvested from explore-20261018-1057#1 by the free research agents (2026-10-24); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: engulfing_zone_retest
+  version: 1
+  name: Engulfing zone retest (price-action)
+  author: webharvester
+  created: '2026-10-24'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Pure price-action on M5: in uptrend (HH/HL structure) first bullish engulfing
+    at swing low creates a demand zone (no trade). After price leaves the zone, a second bullish engulfing forming inside
+    the zone during retest triggers a long on next candle. SL beyond zone low with buffer, TP at 1:1. One position max. Source:
+    https://github.com/vatsasr8846/PriceAction-EngulfingZone-EA
+
+    '
+  tags:
+  - price-action
+  - engulfing
+  - zone
+  - retest
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1057#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 240m
+params:
+  sl_atr: 1.5
+  rr_tp: 1.0
+  min_break_pts: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: structure
+filters:
+- name: uptrend
+  when: st.dir == 1
+open:
+  long:
+    trigger: close > open and open[1] > close[1] and close >= open[1] and open <= close[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+  time_exit: 240m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    rr_tp:
+      role: exit
+      min: 1.0
+      max: 1.5
+      step: 0.1
+  constraints:
+  - rr_tp >= 1.0
+risk:
+  size: default

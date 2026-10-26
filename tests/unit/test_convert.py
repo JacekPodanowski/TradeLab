@@ -65,7 +65,7 @@ def test_the_harvester_runs_convert_jobs_before_any_topic(tmp_path, monkeypatch)
         (work / "convert" / f"{tid}.md").write_text("job")
     calls = []
 
-    def agent(cmd, w, limit):
+    def agent(cmd, w, limit, info=None):
         prompt = cmd[-1]
         calls.append(prompt.split("convert/")[1].split(".md")[0] if "convert/" in prompt else "topic")
         if "convert/a-report" in prompt:

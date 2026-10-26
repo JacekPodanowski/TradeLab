@@ -1,0 +1,52 @@
+# Executor 2026-10-25 from the Inventor's day plan (bet 1): one change from v1.
+# The formation's report: results/formations/eu_close_selloff_continuation.md
+tsf: '1.1'
+meta:
+  id: eu_close_selloff_continuation_f
+  version: 3
+  name: European-close sell-off continues into the US afternoon (as a strategy)
+  author: lab
+  created: '2026-10-25'
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500.
+
+    From formation eu_close_selloff_continuation, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: eu_close_selloff_continuation_f@v1
+    origin: lab
+    changes:
+    - path: params.decline_high
+      from: 2.0
+      to: 3.0
+    evidence:
+      why: 'The deeper sell-offs too: the event study high-vol third carried the edge (+0.215 on 221); one change.'
+  source: formation eu_close_selloff_continuation
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M15]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['09:30', '16:00']
+  max_hold_bars: 18
+params: {decline_low: 1.0, decline_high: 3.0, detect_at: '11:30', detect_until: '11:45', sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  sr: {fn: session_range, start: '09:30', end: '16:00'}
+  atr: {fn: atr, length: 14}
+open:
+  short:
+    trigger: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open
+      * (1 - $decline_high / 100)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 18
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

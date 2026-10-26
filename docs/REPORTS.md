@@ -45,7 +45,7 @@ results/
 │                         `manager:` / `inventor:` commit (PLAN.md → Last runs as the fallback), the decisions left for it, one card
 │                         per inbox file; ≤ 80 lines, each names the report to open; a source not built yet says so (T-70); the Inventor's
 │                         decisions flag a version whose backfill equals its parent's to the cent (the change didn't bite)
-├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps)
+├── DATA.md               the research worker, weekly: suspect M1 bars per symbol (broken, wick spikes, jumps); each symbol's Friday close and where the weekend flatten misses
 ├── BASELINES.md          the research worker, weekly (research/baselines.py; PLAN.md direction 9): per active symbol, buy and
 │                         hold and two long-only trend rules (above the 200-day average; up over 12 months) on 3Y/5Y/10Y after
 │                         costs and swaps: total % · swing score · worst drawdown in days of swing; the long-only yardstick
@@ -59,7 +59,8 @@ results/
 │                         its seven indicators' scores, the crypto Fear & Greed; for the Researcher (RESEARCHER.md)
 ├── families/
 │   └── london_breakout.md   lineage, variant comparison, best/worst segments, MFE/MAE, skips
-├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday); SVG, dark theme
+├── charts/               <family>_equity.svg (cumulative R per variant), <family>_hours.svg (E by hour × weekday) by the analyzer, which removes only those two kinds;
+│                         disc_*_shape.svg (a discovered formation's shape, formations/discover.py); SVG, dark theme
 ├── jobs/<job-id>.md      answers to research jobs from control/jobs/
 ├── data/
 │   ├── trades.csv        one row per trade, compact columns (for deep dives)
@@ -166,8 +167,9 @@ trades 212 | E +0.07 | P/L +1,480 | best day +14.2R | worst -9.8R | gaps 3 (tota
 config/costs.yaml's figure for the same order type and hour (backtest/fills.py's reading: a stop entry and a stop exit
 pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and a take-profit nothing; the spread is
 `spread` x the local hour's `spread_by_hour` factor).
-- **Samples:** entry slippage from the `open` rows (a market order against the quote it took; a stop or limit entry
-  against its order price, `order_type`), exit slippage from the `trade` rows (SL / BE / TRAIL against the stop it
+- **Samples:** entry slippage from the `open` rows (a market order against the bar close's quote, the price the
+  backtest fills at: its `slippage` against the fresh quote + the `drift` its `order` row records, A-25, every order
+  that recorded one, not only the last 30 days; a stop or limit entry against its order price, `order_type`), exit slippage from the `trade` rows (SL / BE / TRAIL against the stop it
   left on, TP against its target; `OFFLINE_*` closes are no fills), the spread from the `open` rows at the signal
   bar's close. + = worse for us; price units; every fill since the start (one per position).
 - **Per symbol x order type** (and per local hour in results/data/costs_measured.csv): the count, the median and its
@@ -178,6 +180,13 @@ pay `slippage`, a market order `market_slippage` x `slippage`, a limit entry and
   good-hours figure x the median ratio). Fewer fills: `descriptive (n < 30)`. A limit or target filled better than
   the model's 0 is never credited. **Changing config/costs.yaml is the Executor's reviewed step** (it moves every
   backtest: the reason in its comment).
+- **The Trader's delay** (kind `drift` in the csv): each symbol's market-entry drift alone and its share of the
+  market entry's cost; never a proposal (a delay is fixed in the Trader, not in config/costs.yaml).
+- **Swaps** (kind `swap`, A-02, 2026-10-25): each trade held over a rollover that recorded its `swap` (the Trader
+  writes it on its trade rows since 2026-10-25) gives the swap charged per unit and night in price units, as
+  config/costs.yaml writes it (negative = paid): swap x |entry - initial stop| / (risk at the fill x nights), the
+  nights counted as the backtester counts them (backtest/extra.py `nights`, the triple day three times). Per symbol x
+  side against the model's `swap.long` / `swap.short`; a proposal by the same ≥ 30 rule; a swap paid to us stays 0.
 - SUMMARY.md → COSTS stays the 30-day per-symbol view that feeds W-SLIP and W-COST.
 
 ## TWIN.md (nightly: each demo trade beside its backtest twin, T-155)

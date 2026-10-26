@@ -1,0 +1,72 @@
+# Harvested from explore-20261018-0043#1 by the free research agents (2026-10-23); imported untested (T-64).
+formation: '1'
+id: fx_weekend_gap_fill_settled
+name: FX weekend gap fill, measured after the reopen hour
+kind: reversal
+source:
+  type: practitioner
+  ref: 'FxBacktest, Weekend Gap Statistics: 835 Weekends, 20 Instruments'
+  link: https://fxbacktest.app/research/weekend-gap-statistics
+  summary: 'Over 835 weekends of Dukascopy bid H1 data (2010-07 to 2026-07), EUR/USD, GBP/USD and USD/JPY weekend gaps closed
+    back through Friday''s close within 24 hours in 85.0%, 85.4% and 81.6% of cases when the gap was measured from the close
+    of the first reopen hour (settled), not from the reopen print. Median signed gaps at the reopen are contaminated by the
+    Sunday spread; the settled fill rates survive the correction.
+
+    '
+  harvest: explore-20261018-0043#1
+description: 'The first H1 bar after the weekend closes away from Friday''s close by at least min_gap_atr ATRs. The gap is
+  measured Friday close to the close of that first reopen H1 bar, so the wide Sunday reopen spread is excluded. The claim
+  is that price trades back through Friday''s close within 24 H1 bars.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - H1
+session:
+  timezone: Asia/Tokyo
+  windows:
+  - - 05:00
+    - 09:00
+params:
+  min_gap_atr: 0.5
+  max_gap_atr: 8.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (weekday_in(mon) or weekday_in(sun)) and cross_below(close, close[1] - $min_gap_atr * atr) and close > close[1] -
+    $max_gap_atr * atr
+  short: (weekday_in(mon) or weekday_in(sun)) and cross_above(close, close[1] + $min_gap_atr * atr) and close < close[1] +
+    $max_gap_atr * atr
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-23'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1122
+  excess_r: 0.035
+  ci: [-0.018, 0.087]
+  p: 0.27737
+  q: 0.6858
+  hit: 0.521
+  baseline_hit: 0.504
+  backtest:
+    trades: 1061
+    e_r: -0.05
+    ci: [-0.104, 0.004]
+    pf: 0.9
+    total_r: -53.2
+    cost_atr: 0.095
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.09 < 0.1; as a trade -0.05R after costs on 1061'
+  report: results/formations/fx_weekend_gap_fill_settled.md

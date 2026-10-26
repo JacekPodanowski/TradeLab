@@ -39,56 +39,54 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
-- Executor (Sonnet 5.5) · 2026-10-22 07:30 UTC · Lab not checked (Keeper's) · day plan built in full (4 of 4 sent: two fix_hedge formations, two index-dip jobs; tokyo v6/v7 archived); inbox 6 files cleaned, 0 on the 3-day list; no Sonnet task was doable (Sonnet 1's is stopped on a statistics rule) · waits on the 2 formations and 2 jobs
-- Developer (Opus 5.5) · 2026-10-22 02:40 UTC · Test the indicator sources, part 1: the six indicators (T-153): done · aroon, willr, vortex, kama (+ er) equal TA-Lib's to 1e-8 from their first value, chop and pgo on worked bars, no-lookahead test, an engine run on a draft using all six · left: their verdicts (For the Inventor), the VIX waits on T-178 (now in Haiku 1); T-197 closed as T-188's duplicate
-- Inventor (Opus 5.5) · 2026-10-21 23:20 UTC · the plan: 3 bets, budget 4 (tokyo's answer recorded; invention: the hedgers' dollar into the month-end fix, two formations; band_ibs and three_red on GER40/UK100/JP225, two jobs) · read: tokyo v6/v7 lose every period (the gotobi settlement is the edge), coin rotation dead, the narrower band no better
-- Executor (Sonnet 5.5) · 2026-10-21 17:20 UTC · Lab not checked (Keeper's) · day plan: tokyo v6/v7 and coin rotation v1 still unanswered (4 of 6 sent), nothing to build; inbox empty, 6 topics waiting, 0 on the 3-day list; one stale line cut from For the Executor · waits on tokyo v6/v7 and coin rotation v1
-- Developer (Opus 5.5) · 2026-10-21 14:30 UTC · Find the shared state behind the nightly test reds (T-188): done · the reds were the Lab container's own LAB_MODE=vps and /harvester leaking into tests (tests/conftest.py now hides them), a real Sleep-button bug on newer FastAPI (the panel woke the PC instead), and a clock-bound top-up test; reproduced both nightly reds under a simulated Lab env, full suite green there (2556 passed) · left: the Keeper reads the next nightly (T-194)
-- Executor (Sonnet 5.5) · 2026-10-21 12:20 UTC · Lab not checked (Keeper's) · day plan: nothing new (tokyo v6/v7 unanswered, 4 of 6 sent); inbox empty; 3-day list not run (tools install timed out) · waits on tokyo v6/v7
-- Keeper (Haiku 5.5) · 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (login works per auth_status; the choice of model is the owner's) · T-184 and T-191 checked and done, T-193 part-checked (dashboard version open); the nightly reds stay with T-188; left the harvester and the bar top-up warnings for the Executor
-- Researcher (Sonnet 5.5) · 2026-10-22 05:00 UTC · plain fear 27 → 31, crypto greed 68, Europe's French-fiscal risk and the 28-30 Oct central banks; K-mass-009 (fear filter for trend entries) decided: right sign for 6 of 9 rules but all intervals overlap and swing scores fall → failed.md; no new test (the Book needs a new kind of edge; the Inventor's bets test it); compendium edition and the 21 Oct state saved
-- Researcher (Sonnet 5.5) · 2026-10-21 05:00 UTC · fear eases 23 → 27 (plain fear), Europe's French-fiscal risk and the 28-30 Oct central banks; K-mass-009 first job undecided (2 of 3 right sign, all intervals overlap) → retest job law-fear-trend-regime-2; Book law updated from v3 (demo book proven vs placebo; hrp only for the wide book)
+- Executor (Sonnet 5.5) · 2026-10-26 07:50 UTC · Lab not checked (Keeper's) · built the day plan (5 files: 3 jobs, eu_close v4 long mirror, the efficient-move formation; 5 of 12), inbox 2 files cleaned (both drafts already archived by the Lab), 0 on the 3-day list; T-174 done (tolerance 0.05 in the switch gate) · waits on the plan's answers
+- Inventor (Opus 5.5) · 2026-10-25 23:20 UTC · the plan: 3 bets, budget 12 (kama.er gate on keltner and four other trends; eu_close efficiency filter and long mirror v4; the efficient-move formation on FX, oil and non-US indices) · read: supertrend v15 (er > 0.3) 4.14 / 4.09 / 4.32, placebo and 3x pass (the Lab's switch); eu_close v2/v3 and the GER40/JP225 closes dead; pgo_exact needs more data
+- Executor (Sonnet 5.5) · 2026-10-25 17:10 UTC · Lab not checked (Keeper's) · read the trend-efficiency answers: supertrend +er03 wins, built supertrend v15; keltner job refused again (budget 9 of 9 spent, handed over); inbox empty, 0 on the 3-day list; no Sonnet task doable (T-174 stopped, T-200 blocked) · waits on supertrend v15's backfill
+- Developer (Opus 5.5) · 2026-10-25 14:07 UTC · invent: no build was ready (For the Developer's two wait for a rule that proves out, T-160 and T-144 part 2 blocked); built the demo's swaps in COSTS.md (TOOLS_AUDIT A-02 high: the Trader records each trade's swap, COSTS.md → Swaps per unit and night against config/costs.yaml; 4 new tests, 320 reached and the full suite pass); T-203 the Keeper's first read; no new big development (D-02 waits) · AI team: I-028 still waits for the owner
+- Executor (Sonnet 5.5) · 2026-10-25 12:10 UTC · Lab not checked (Keeper's) · read the day plan's answers (eu_close v2/v3 neither wins, close formations rejected, pgo_exact needs more data), resent the refused trend-efficiency job as two · waits on the two jobs
+- Executor (Sonnet 5.5) · 2026-10-25 09:10 UTC · Lab not checked (Keeper's) · built the new day plan (7 files: eu_close v2/v3, 2 close formations, pgo_exact, the trend-efficiency job; vwap_mean_reversion v2 without the faulty filters list); inbox 1 file cleaned, 0 on the 3-day list; no Sonnet task doable (T-174 stopped) · waits on the plan's answers
+- Researcher (Sonnet 5.5) · 2026-10-26 05:00 UTC · quiet edition, no new data since Friday (CNN 21, crypto 54), K-mass-007 at nine closes; no new law, no new test
+- Researcher (Sonnet 5.5) · 2026-10-25 04:30 UTC · quiet edition, extreme fear unchanged (CNN 21, crypto 51), K-mass-007 at eight closes; Book decision: hrp sizes the gold pair as one bet; no new law, no new test
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-10-22 (Inventor, Opus 5.5) · budget 4 · Sent: 4 of 4
-Every new formation `status: untested`, every job copied exactly; `python -m tradelab.research.draftcheck <file>` / `tradelab validate` clean. Budget low on purpose: the Book wants new kinds of edge (not gold, not NAS100 trend), not more variants; the free agents are down (no new drafts), so the cores have room for these.
-### Bet 1 · Tokyo answered: the gotobi settlement is the edge (direction 1; no budget)
-Read: v6 (every weekday) 10Y -0.02 ±0.01 on 7,770, v7 (the other weekdays only) 10Y -0.04 ±0.01 on 6,141, every period below 0. The fix's unwind is not daily: the importers' gotobi settlement is the mechanism; v5 stays on the demo.
-- build now: knowledge/worked.md, under K-fx-001, one line: "2026-10-22: the other weekdays lose (v7: 10Y -0.04R/tr ±0.01 on 6,141; every weekday, v6: -0.02 on 7,770): the gotobi settlement is the edge, not the daily fix."
-- build now: archive tokyo_fix_gotobi v6 and v7 as worse than v5 in every period (EXECUTOR.md 2c; `prune: [v1, v6, v7]` on its portfolio line, pin stays v5); failed.md: "Tokyo's fix on every weekday / on the non-gotobi days: below 0 in every period (v6, v7)".
-· 07:30 built worked.md line, archived tokyo v6/v7 (prune, failed.md); pin stays v5. Sent 0.
-### Bet 2 · Invention: the hedgers' dollar into the month-end fix (directions 1, 11)
-Why: foreign holders of US stocks hedge their dollar and re-balance the hedge at the London 4 pm fix on the month's last day; after a month the US market rose, their dollar exposure grew, so they sell dollars into the fix (Melvin & Prins 2015, J. Financial Markets 22; Evans 2018). The flow is forced (mandated hedge ratios, benchmarked to the fix) and predictable from a public sign, yet one day a month is too rare for most desks. FX flow like tokyo: the Book's kind. Not a repeat: month_end_fix_reversal and london_fix_reversal faded the pre-fix move with no reference to the stocks' month (failed.md K-algo-002).
-- build now: formations/fix_hedge_usd_quote.yaml (the form of formations/archive/month_end_fix_reversal.yaml; kind: flow; source the two papers): market {symbols: [EURUSD, GBPUSD, AUDUSD, NZDUSD], timeframes: [M15]}; session {timezone: Europe/London, windows: [["14:00", "14:00"]]}; indicators `atr: {fn: atr, length: 14}`, `us_mom: {fn: roc, length: 20, tf: D1, symbol: US500}`; detect long `trading_days_to_month_end() == 0 and time_is("14:00") and us_mom > 0`, short `… and us_mom < 0` (US stocks up → the dollar sold → these pairs rise); claim {horizon: "2h", direction: with, move_atr: 0.5} (14:00 → the 16:00 fix).
-- build now: formations/fix_hedge_usd_base.yaml: the same with symbols [USDJPY, USDCAD, USDCHF] and the sides swapped (long `… us_mom < 0`, short `… us_mom > 0`).
-- If the draft check refuses `symbol:` in a formation: hand back (For the Inventor), build nothing else for this bet.
-- when each answers: a good verdict → the Lab makes the strategy by itself (to_strategy); log it, For the Inventor. Inconclusive → the Lab's `_wide` copy runs by itself, nothing to build. Rejected → failed.md: "the US stocks' month doesn't move the dollar into the month-end fix after costs (<the verdict line>)"; both rejected → the idea is dead.
-· 07:30 built fix_hedge_usd_quote and fix_hedge_usd_base (draftcheck OK, `symbol:` accepted). Sent 2.
-### Bet 3 · Index dip-buying beyond the US: the Book's missing reversion (directions 2, 11)
-Why: band_ibs_daily_reversion (5Y +0.06 [+0.004, +0.11] on 159, 10Y +0.04 ±0.03 on 289) and three_red_vol_reversion (10Y +0.09 ±0.15 on 114) buy short-term index losers that dealers and volatility-targeting funds sold; a reversion earns when the trend book doesn't (the Book: everything we prove moves with gold or NAS100 trend). Both are short of trades on 3Y: three more indices give them. New markets: a job first (INVENTOR.md).
-- build now: control/jobs/band-ibs-more-indices.yaml: `job: backtest`, question "Does band_ibs_daily_reversion@v1 (a daily close under the lower band with IBS under 0.3) earn on GER40, UK100, JP225 H4?", strategies [band_ibs_daily_reversion@v1], symbols [GER40, UK100, JP225], timeframes [H4], periods [3Y, 5Y, 10Y] (the header comment: the rule as written, its New York day boundary included).
-- build now: control/jobs/three-red-more-indices.yaml: the same for three_red_vol_reversion@v1, question "Does three_red_vol_reversion@v1 (buy after three red days in high volatility) earn on GER40, UK100, JP225 H4?".
-- when a job answers: the new indices pooled show a 90% interval above 0 on ≥ 100 trades on 5Y and 10Y → a new family `<family>_indices` v1 = the parent's file with symbols [NAS100, US500, GER40, UK100, JP225] (meta.lineage.origin: lab, parent `<family>@v1`, tags [invented, reversion]; `{enabled: false}  # under test`) → its backfill and the Lab's placebo decide; For the Inventor. Means above 0 but intervals touching 0 → stop, log; the parent stays with the Lab's tests. 10Y mean ≤ 0 → stop, failed.md: "<family>'s dip-buying is a US index effect: GER40 / UK100 / JP225 lose (<10Y R/tr on N>)".
-· 07:30 built band-ibs-more-indices and three-red-more-indices (D1 context not needed; H4). Sent 2.
+## Day plan · 2026-10-26 (Inventor, Opus 5.5) · budget 12 · Sent: 5 of 12
+Every job copied exactly; every new formation `status: untested` and `python -m tradelab.research.draftcheck <file>` clean; versions `tradelab validate` clean. The queue is empty (LAB.md): room for 12. **supertrend v15 (kama.er > 0.3) passed its own placebo (p 0.001 / 0.001, timing 0.001) and 3x slippage (10Y +0.413)**: the Lab's switch decides v13 → v15; nothing to build for it.
+### Bet 1 · The efficiency gate on the other working trends (direction 1; the kind that just worked on supertrend)
+Why: a breakout or trend entry in a choppy path fails; supertrend's +er03 removed trades earning ~+0.05 and lifted every score (4.14 / 4.09 / 4.32 vs 3.70 / 3.65 / 3.94). worked.md: a proven kind of change is tried on the others first.
+- build now: control/jobs/trend-efficiency-keltner2.yaml = control/jobs/trend-efficiency-keltner.yaml with only filters `er03` and `er05` (drop chop50, chop618 and the `te_c` indicator); question "Does kama's efficiency ratio remove losing breakouts from keltner_breakout v13?" (5 variants, ~150 runs: under 200).
+- build now: control/jobs/trend-efficiency-others.yaml: `job: filter`, question "Does kama's efficiency ratio > 0.3 remove losing entries from the other trend rules?", strategies [ger40_h1_dual_ma_long_trend@v6, keltner_d1_trend@v1, golden_master@v10, index_orb@v5], periods [3Y, 5Y, 10Y], indicators {`te_k: {fn: kama, length: 10}`}, filters {`er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}`}. Refused over 200 runs → split it one strategy a job, the same filter (each counts 1 of the budget).
+- when each answers (per strategy): `+` filter score above base on 3Y, 5Y and 10Y, its `-` below base, ≥ 100 trades each → that family's next version = its tested parent + the indicator `te_k: {fn: kama, length: 10}` and `and te_k.er > 0.3` (keltner: `er05` instead if it wins all three periods over er03) on each open trigger, one change, lineage parent the tested version, changes ["entry: kama.er > 0.3"]. Names: keltner_breakout v14, ger40_h1_dual_ma_long_trend v8, keltner_d1_trend v5, golden_master v11, index_orb v6 (take the next free number if one exists). Its backfill and the Lab's switch decide. None passes on a family → one line in failed.md: "trend efficiency (kama.er) doesn't sort <family>'s entries (<+er03 10Y score vs base>)".
+· 09:10 built control/jobs/trend-efficiency-keltner2.yaml and trend-efficiency-others.yaml (2 sent) → the rule waits for their answers.
+### Bet 2 · The European-close sell-off: an orderly fall is the forced one (directions 1, 11)
+Why: eu_close_selloff_continuation_f v1 (10Y +0.21 ±0.13 on 313, 3Y 85) shorts NAS100/US500 at 11:30 New York after a 1-2% fall; wider bands diluted it (v2, v3). If the edge is European desks working sell orders, their fall is a steady path, not a spike: kama.er on M15 should sort it. And the long side was never measured.
+- build now: control/jobs/eu-close-efficiency.yaml: `job: filter`, question "Does an efficient (orderly) morning fall carry the eu_close sell-off continuation?", strategies [eu_close_selloff_continuation_f@v1], periods [3Y, 5Y, 10Y], indicators {`te_k: {fn: kama, length: 10}`}, filters {`er03: {short: "te_k.er > 0.3"}`, `er05: {short: "te_k.er > 0.5"}`} (copy `long:` too if the job needs both keys: the same condition).
+- build now: strategies/eu_close_selloff_continuation_f/v4.tsf.yaml = v1 + the mirror long (the index 1-2% **above** its 09:30 open at 11:30-11:45 New York → long, the same stop, target and exit; lineage parent v1, origin lab, changes ["+ the long mirror: a 1-2% rise at the European close"]).
+- when the job answers: a `+` filter with a higher 10Y and 5Y score than base and its `-` below base → v5 = v1 + that filter on the short trigger (3Y may stay < 100: say so in the log); none → failed.md: "kama.er doesn't sort the eu_close sell-off".
+- when v4 answers: its longs (BACKFILL by side, or the 10Y total minus v1's) ≤ 0 → archive v4, failed.md: "the European-close rise doesn't continue: the effect is the sell-off only"; v4 score above v1 on 3Y and 5Y with ≥ 100 trades on each → the Lab's placebo and switch decide, For the Inventor.
+· 09:10 built control/jobs/eu-close-efficiency.yaml and strategies/eu_close_selloff_continuation_f/v4 (the long mirror), 2 sent → the rules wait for the answers.
+### Bet 3 · Invention: a large order worked over hours leaves an efficient path (directions 1, 2, 11)
+Why: a fund that must buy or sell a large position (a hedge, a rebalance, a liquidation) slices it over hours; the price walks one way with few retracements and keeps walking until the parent order is done. The efficiency ratio sees the slicing (net move ≈ path walked) before the order ends. Not a repeat: failed.md has no efficiency-ratio rule; the momentum rules we lost on enter on the size of a move, this enters on its shape. On FX, oil and the non-US indices: off the gold / NAS100 bet the Book wants out of. Costs: H1 ATR on the majors 10-20 pips vs a round trip under 1.5; JP225 and XTIUSD the mini-backtest decides.
+- build now: formations/efficient_move_continuation.yaml: kind continuation, name "A one-way, efficient H1 path keeps going (a large order worked over hours)", source {type: lab, ref: "Inventor 2026-10-26: order slicing leaves an efficient path"}, market {symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, GER40, UK100, JP225, XTIUSD], timeframes: [H1, H4]}, session {timezone: Europe/London, windows: [["07:00", "20:00"]]}, indicators {`te: {fn: kama, length: 10}`, `atr: {fn: atr, length: 14}`}, params {er_min: 0.6}, detect long: `te.er > $er_min and te.er[1] <= $er_min and close > close[10]`, short: `te.er > $er_min and te.er[1] <= $er_min and close < close[10]`, claim {horizon_bars: 12, direction: with, move_atr: 1.0}, status untested.
+- when it answers: edge or a good verdict → the Lab makes the strategy by itself (log it, For the Inventor); inconclusive → the Lab's `_wide`; rejected but its inverse moved (reversal) → For the Inventor with the inverse's line; both rejected → failed.md: "an efficient H1 path doesn't continue after costs (<the verdict line>): ER sorts trends we already hold, it doesn't start one".
+· 09:10 built formations/efficient_move_continuation.yaml (1 sent) → waits for its verdict.
 ### Also today (no budget)
-- stoch_oversold_gold_h4 v1 (new, 10Y +0.12 ±0.17 on 209): another gold long, one bet with the breakouts: no version from me; the Lab's tests and the Book's marginal test decide.
-- The 7-day list (btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …): no versions, no `# iterating`; the archive rule decides.
+- pgo_exact (needs_more_data) and pgo_exact_f (10Y +0.07 ±0.07 on 1,077; the climb: noise): nothing from me; the archive rule decides.
+- The 7-day list (btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …) and the inconclusive `_wide` formations: no versions, no `# iterating`; the archive rule decides.
 
 ## For the Inventor
 
 Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
 working strategy, code to build) and the Researcher's proven laws that could trade (`(Researcher)` lines, RESEARCHER.md 3), at most
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
-- (Executor 2026-10-22) Gold: xauusd_h4_breakout_ema@v4 and xauusd_h4_donchian@v8 are one bet (correlation +0.89, RISK.md) yet each sizes at 1.392 (equal swing, mode auto); the Book says donchian lowers the demo book (-0.33 se). Ask: keep both on the demo at this size, or size them as one cluster / switch one off?
-- (Developer 2026-10-22) Six new native indicators (T-153 part 1, STRATEGY_FORMAT.md §3.5): `aroon`, `willr`, `vortex`, `chop`, `kama` (`kama.er`, the efficiency ratio), `pgo` (exact, where formations/pgo_breakout approximates it with `atr`). Each needs its verdict before a strategy leans on it: chop and kama.er as a filter job on a breakout we trade, vortex against the DI rule, pgo's ±3 as a formation; aroon is archived (aroon_cross), willr = stoch shifted.
 
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
+- (Researcher 2026-10-25) The gold sizing question is decided: no switch, no strategy removed. Sizing is `mode: auto` and the risk book's verdict is hrp, which already gives xauusd_h4_donchian@v8 and breakout_ema@v4 the cluster weight; the Book exam (BOOK.md) shows hrp costs a little score (+7.44 vs +8.09) for a smaller fall (16 vs 22 sd). Nothing to apply; leave both on the demo.
 - (Keeper 2026-10-21 10:50) Free research still gives no answer: `harvester_ping` NO ANSWER before and after one restart (the 10-20 and 10-18 lines about an expired key are out of date: `auth_status` 10:29 says the OpenCode login works, no login failure in the log, so the free model is slow or down). Topics time out ("gave no result (timeout)", 09:39 UTC); failed twice: book-diversifiers-fx-rates-commodity-trend-after-costs, strong-year-trend-gate-time-series-momentum-evidence, repo-strategy-search-overfitting-controls, tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi. The choice of free model is the owner's.
 - (Keeper 2026-10-21 10:50) Bar top-up: four warnings at 04:16 UTC, `HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited` (GBPUSD, GER40, JP225, NAS100; research log). Bars stay fresh (doctor passes); watch whether it repeats. PLAN.md was 203 lines without the Day plan (limit 200): the Keeper cut its oldest Done block (2026-10-18 23:10, the dead items are in knowledge/failed.md and git).
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
@@ -97,6 +95,8 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+- (Developer) The VIX signal (T-153 part b): the broker lists no VIX-like symbol (178 searched, 2026-10-25), so it needs an outside source (the free agents' topic `vix-free-daily-history-source`).
+- (Developer) The Event Lab (owner-approved 2026-10-25, IDEAS.md D-02, T-204): the calendar of scheduled market events first, then the engine, the formations and filter jobs, the Trader's bundle. Why: it lets us trade (pre-FOMC drift) or avoid (news-minute costs) the biggest scheduled moves.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -111,7 +111,8 @@ what would prove or kill it, then `· <date>: <what was done, what's left>`; a s
 marked `works:`. A family still being worked on has `# iterating: <why>` on its control/portfolio.yaml line.
 
 1. **works: supertrend_ema200_trend.** BTCUSD, XAUUSD; **v13 (the 12-month gate at ±10%) on the demo**, 3.70 / 3.71 / 3.94, its shorts pay
-   (10Y +0.288 on 129); the Book's best diversifier (+2.23 se). Dead: entry filters, break-evens, other bands, calm vol, new markets, v12,
+   (10Y +0.288 on 129); the Book's best diversifier (+2.23 se). **v15 (+ kama.er > 0.3) 4.14 / 4.09 / 4.32**, 10Y +0.45 ±0.16 on 440,
+   placebo, timing p 0.001, 3x 10Y +0.41 (2026-10-25): the Lab's switch decides; the gate goes to the other trends (Day plan 10-26). Dead: entry filters, break-evens, other bands, calm vol, new markets, v12,
    v14 (vol gate), other stops (2-5 ATR, 10-19). **Lesson: a filter wins only when it removes ~0 or losing trades.**
 2. **works: index_orb.** **v5 (skip quiet years, K-trends-013) on the demo**, 1.50 / 2.19 / 3.21; cost-fragile (break-even ~2-3 points;
    the demo's measured NAS100 slippage is far above it: direction 10). Dead: entry filters, premarket trend, v3, v4, other opens (even in
@@ -156,13 +157,17 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    London fix, the dollar falls after a month US stocks rose (and rises after one they fell): foreign equity holders re-balance their
    hedges at the fix (Melvin & Prins 2015). Formations fix_hedge_usd_quote / _base; proof: a good verdict, then the strategy's placebo.
 
+29. **promising: eu_close_selloff_continuation_f** (2026-10-22, the Lab's strategy from a harvested formation; direction 11): short NAS100/US500 at
+   11:30 New York after a 1-2% fall from the open (European de-risking into their close). 10Y +0.21 ±0.13 on 313, 3Y 85. · 2026-10-25: v2 / v3 (wider bands) and the GER40 / JP225 closes dead: a US-afternoon effect in the 1-2% band. · 10-26: an ER filter, the long mirror v4.
+30. **The efficient path** (2026-10-26, invented): a large order sliced over hours leaves net move ≈ path walked (kama.er); formation efficient_move_continuation on FX, oil, non-US indices H1/H4.
+
 ## Waiting for the Lab
 
-- (Executor 2026-10-22 07:30) sent: formations fix_hedge_usd_quote, fix_hedge_usd_base; jobs band-ibs-more-indices, three-red-more-indices.
+- (Executor 2026-10-26 07:50) sent: trend-efficiency-keltner2, trend-efficiency-others, eu-close-efficiency (jobs); eu_close_selloff_continuation_f v4 (backfill); efficient_move_continuation (formation).
+- (Executor 2026-10-25 17:10) sent: supertrend_ema200_trend v15 backfill.
+- (Executor 2026-10-25 12:10) sent: trend-efficiency-keltner, trend-efficiency-supertrend (the first single job was refused at 378 runs).
+- (Executor 2026-10-22 12:10) nothing sent; all four of today's tests answered (both formations rejected, both jobs ≤ 0 on 10Y).
 - (Executor 2026-10-21 01:10) sent: tokyo_fix_gotobi v6 and v7 backfills, crypto_coin_rotation v1 backfill, xrp-wide-band-width.
-- (Executor 2026-10-20 09:10) nothing sent this run; the day plan's three tests all answered.
-- (Executor 2026-10-19 07:40) sent (v8 answered 17:10, on the demo): wide-breakouts-year-strength-apex and -concretum (the first was refused at 360 runs).
-- (Executor 2026-10-19 01:40) sent: xauusd_h4_breakout_ema v4 backfill, donchian-v7-target, placebo/stress-keltner-v13, wide-breakouts-year-strength, strong_year_pdl_reclaim, supertrend-v13-stop.
 
 ## Research plan
 
@@ -218,10 +223,8 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
-- 2026-10-21 23:20 · Dead: crypto_coin_rotation (the strongest coin doesn't keep winning: 10Y -11.2R on 339), the narrower daily band for xrp (no width beats 2.2), tokyo on every weekday or the non-gotobi days (v6, v7 below 0 everywhere).
-- 2026-10-21 14:30 · Fixed: the nightly test reds (T-188): tests no longer see the Lab container's environment; the panel's Sleep this PC buttons sleep again (they woke the PC on newer FastAPI).
-- 2026-10-21 02:30 · Built: the Book's panel card (direction 11 part 6): the Strategies page shows the demo and wide books, their exam, who raises the demo book and who is one bet; direction 11's six parts are built.
-- 2026-10-20 23:10 · Dead: the fear-regime filter on supertrend v13, keltner v13 and index_orb v5 (every +fear40 / +calm50 scores below base: the Researcher's K-mass-009). No version for the 7-day list (the archive rule decides) or gold_btc_dual_mom (a gold long: one bet).
-- 2026-10-20 14:40 · Built: the book's exam (direction 11 part 5): results/BOOK.md shows the demo and wide books' placebo, worst drawdown in days and score in the years the trend fell, at equal swing and hrp; the Researcher decides hrp from it.
-- 2026-10-20 07:10 · Dead: the strength gate on the coins' daily breaks (no gate keeps ≥ 100 trades on 3Y / 5Y), nikkei_tokyo_fix_dip and letf_big_day_close (both rejected).
+- 2026-10-25 23:20 · Dead: eu_close wider bands (v2, v3) and the close sell-off at GER40 / JP225 (failed.md). Built on: supertrend v15's efficiency gate → the other trends.
+- 2026-10-24 23:30 · Answered: the gold sizing question (breakout_ema v4 and donchian v8 are one bet) is the Book's, the Researcher's (direction 11: hrp caps a cluster at one strategy's swing); no switch from me.
+- 2026-10-22 12:10 · Dead: the hedgers' dollar into the month-end fix (both formations rejected), band_ibs and three_red on GER40 / UK100 / JP225 (dip-buying is a US index effect).
+- 2026-10-23 14:20 · Fixed: COSTS.md priced a market entry without the Trader's delay (A-25): it now pays slippage + drift, so its proposals can't make backtests cheaper than the open really costs.
 

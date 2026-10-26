@@ -1,0 +1,95 @@
+# Executor 2026-10-25: v1 without its `filters:` (a list applies to both sides and blocked every trade; the triggers already hold the same conditions).
+tsf: '1.2'
+meta:
+  id: vwap_mean_reversion
+  version: 2
+  name: VWAP Mean Reversion
+  author: webharvester
+  created: '2026-10-25'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, XAUUSD. Fade price away from VWAP back to VWAP. Designed for liquid indices/futures;  transfer
+    to CFD with cost calibration. Source: spagnola-analytics/intraday-strategies/vwap_mr
+
+    '
+  tags:
+  - mean_reversion
+  - vwap
+  - intraday
+  - mes
+  lineage:
+    parent: vwap_mean_reversion@v1
+    origin: lab
+    changes:
+    - path: filters
+      from: away_from_vwap_long, away_from_vwap_short
+      to: none
+    evidence:
+      why: v1 had 0 trades on 9 tracks; its filters list applied to both sides and blocked every long and every short, repeating the triggers.
+  source: explore-20261017-0929
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  timeframes:
+  - M1
+  - M5
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  entry_atr_mult: 0.5
+  sl_atr: 1.2
+  max_trades_per_day: 2
+indicators:
+  vwap:
+    fn: vwap
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close < vwap.value - atr * $entry_atr_mult
+    order:
+      type: market
+  short:
+    trigger: close > vwap.value + atr * $entry_atr_mult
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: 1.0
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.8
+      max: 1.8
+      step: 0.2
+    entry_atr_mult:
+      role: filter
+      min: 0.3
+      max: 0.8
+      step: 0.1
+  constraints: []
+risk:
+  size: default

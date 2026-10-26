@@ -1,2 +1,0 @@
-kind: pytest
-path: tests/dashboard/test_pages.py

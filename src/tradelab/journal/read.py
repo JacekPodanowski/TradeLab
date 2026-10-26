@@ -62,8 +62,8 @@ def decisions(engine: Engine, since: str | None = None, key: str | None = None, 
     return _rows(engine, _decisions, since, key=key, outcome=outcome, keep=(lambda d: "sl" in d) if signals else None)
 
 
-def orders(engine: Engine, since: str | None = None, key: str | None = None) -> list[dict]:
-    return _rows(engine, _orders, since, key=key)
+def orders(engine: Engine, since: str | None = None, key: str | None = None, keep=None) -> list[dict]:
+    return _rows(engine, _orders, since, keep=keep, key=key)
 
 
 def opens(engine: Engine, since: str | None = None, key: str | None = None) -> list[dict]:

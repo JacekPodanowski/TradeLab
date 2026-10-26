@@ -51,3 +51,33 @@ def test_a_state_is_refused_and_an_event_passes():
 def test_no_bars_no_verdict():
     bars.clear()
     assert dryrun.check(_formation("close > sr.resistance"), "formation", Cache(empty=True), END) is None
+
+
+def _strategy(filters) -> dict:
+    return {"tsf": "1.2", "meta": {"id": "x", "version": 1, "name": "x"},
+            "market": {"symbols": ["EURUSD"], "timeframes": ["H1"]},
+            "session": {"timezone": "UTC", "entry_windows": [["00:00", "23:59"]]},
+            "indicators": {"atr": {"fn": "atr", "length": 14}, "ma": {"fn": "ema", "length": 20}},
+            "filters": filters,
+            "open": {"long": {"trigger": "cross_below(close, ma - atr * 0.5)"},
+                     "short": {"trigger": "cross_above(close, ma + atr * 0.5)"}},
+            "close": {"stop_loss": {"atr": 1.0}, "take_profit": {"atr": 1.0}}}
+
+
+def test_filters_that_block_every_entry_are_refused_by_name():
+    bars.clear()
+    both = [{"name": "below", "when": "close < ma - atr * 0.5"}, {"name": "above", "when": "close > ma + atr * 0.5"}]
+    why = dryrun.check(_strategy(both), "strategy", Cache(), END)
+    assert why.startswith("never enters: the trigger is true on") and "`above`" in why and "long side" in why
+
+
+def test_each_side_its_own_filter_passes():
+    bars.clear()
+    sides = {"long": [{"name": "below", "when": "close < ma - atr * 0.5"}],
+             "short": [{"name": "above", "when": "close > ma + atr * 0.5"}]}
+    assert dryrun.check(_strategy(sides), "strategy", Cache(), END) is None
+
+
+def test_a_filter_that_reads_the_position_is_never_a_refusal():
+    bars.clear()
+    assert dryrun.check(_strategy([{"name": "flat", "when": "position == 0"}]), "strategy", Cache(), END) is None

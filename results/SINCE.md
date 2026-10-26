@@ -1,52 +1,56 @@
-# SINCE · 2026-10-22
+# SINCE · 2026-10-26
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-22 07:14, a0d3db2)
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - fix_hedge_usd_base: rejected (no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360)
-  - fix_hedge_usd_quote: rejected (no edge: excess -0.04 R, 90% CI top +0.04 < 0.1; as a trade -0.20R after costs on 480)
-- job answers: 2 new → results/jobs/<name>.md: band-ibs-more-indices, three-red-more-indices
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
-  - 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
-- nothing new: backfill, evolver searches, imports, version switches, strategies from formations
+## Executor: since its last run (2026-10-26 07:25, 10631ff)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
+- job answers: 7 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
+  - ger40_four_ema_long: pin ['v2'], prune ['v1'] (was -, -)
+  - worked.md entry ger40_four_ema_long v2 over v1 · 2026-10-26
+- nothing new: imports, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (78 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: bb_rsi_mean_reversion_h4@v1 (both tests answered); bb_rsi_mean_reversion_h4@v2 (both tests answered); envelope_reversion_index@v1 (both tests answered) … (82 in all) → results/BACKFILL.md, results/jobs/
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.0 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, nas100_macd_session, bb_rsi_mean_reversion_h4 …
-- 'looks broken' items: 10 → results/ARCHIVE.md: strategy crypto_xsec_momentum_2w2w: v1: 94 trades over 10Y (under 100); strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy ftse_rebalance_auction_short_wide: v1: 80 trades over 10Y (un …
-- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- 'looks broken' items: 5 → results/ARCHIVE.md: strategy ftse_rebalance_auction_short: v1: 40 trades over 10Y (under 1; strategy gold_treasury_regime_momentum: v1: 15 trades over 10Y (under ; strategy xagusd_h1_ema_cross: v1: 16 trades over 10Y (under 100): unte …
+- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, vol_control_relever_wide
+- worked.md entries marked why TODO: 1 (ger40_four_ema_long v2 over v1 · 2026-10-26) → knowledge/worked.md
 
-## Inventor: since its last run (2026-10-21 23:08, 186f7de)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eu_close_selloff_continuation_f@v1 (new): 3Y +0.17R/tr ±0.21 on 85 · 5Y +0.13R/tr ±0.15 on 183 · 10Y +0.21R/tr ±0.11 on 313
-  - vwap_mean_reversion@v1 (new): 3Y running · 5Y running · 10Y running
-  - xauusd_rsi_mr_scalp@v1 (new): 3Y running · 5Y running · 10Y running
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - eu_close_selloff_continuation: needs_more_data (edge +0.20 R (q 0.040), +0.05R/trade, CI spans 0)
-  - fix_hedge_usd_base: rejected (no edge: excess -0.07 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 360)
-  - … 1 more
-- job answers: 2 new → results/jobs/<name>.md: band-ibs-more-indices, three-red-more-indices
+## Inventor: since its last run (2026-10-25 23:07, 57564ab)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - eu_close_selloff_continuation_f@v4 (new): 3Y +0.08R/tr ±0.15 on 142 · 5Y +0.06R/tr ±0.10 on 329 · 10Y +0.14R/tr ±0.08 on 575
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - efficient_move_continuation: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.11R after costs on 21590)
+- job answers: 7 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v4, auto-regime-eu_close_selloff_continuation_f-v4, auto-stress-eu_close_selloff_continuation_f-v4 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - eu_close_selloff_continuation_f: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 6 archived, 7 imported
-- archived: 11 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or l
-  - 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge
-  - … 9 more
-- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
-  - tokyo_fix_gotobi: pin ['v5'], prune ['v1', 'v6', 'v7'] (was ['v5'], ['v1'])
-- strategies made from formations: eu_close_selloff_continuation_f → strategies/
+  - eu_close_selloff_continuation_f: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
+- drafts from the free agents → research/intake.jsonl: 2 archived, 2 imported
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-26 · **session_reopen** · 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2065: none over
+  - 2026-10-26 · **us500_lunch_effect** · 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0
+  - … 1 more
+- version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 2
+  - ger40_four_ema_long: pin ['v2'], prune ['v1'] (was -, -)
+  - worked.md entry ger40_four_ema_long v2 over v1 · 2026-10-26
+- nothing new: strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, crypto_weekend_monday_continuation_f, crypto_xsec_momentum_2w2w, ftse_rebalance_auction_short …
-- formations inconclusive on all 10 years: cta_month_turn_strong_year_wide, fear_index_extreme_fear_rebound_wide, fear_index_sharp_drop_rebound_wide, law_fear_recovery_confirmed_wide, trend_crash_rebound_wide …
+- with the Inventor (7 days): btc_asia_drift_us_open, crypto_multi_lookback_trend, ftse_rebalance_auction_short, gold_treasury_regime_momentum, xagusd_h1_ema_cross …
+- formations inconclusive on all 10 years: fear_index_extreme_fear_rebound_wide, vol_control_relever_wide
 
-## Researcher: since its last run (2026-10-22 04:05, b3fdeb5)
+## Researcher: since its last run (2026-10-26 04:04, 42e9090)
 - nothing new: answers to the Researcher's tests
 
 Decisions left for the Researcher:

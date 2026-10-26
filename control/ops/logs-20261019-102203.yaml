@@ -1,4 +1,0 @@
-kind: logs
-service: lab-sync
-lines: 200
-note: "Keeper check: the Trader's journal rows not collected since 07:32 UTC; lab-sync restarted at about then"

@@ -369,10 +369,22 @@ def archive_waiting(root: Path) -> list[str]:
     return out
 
 
+def stalled_routines(root: Path) -> list[str]:
+    """A routine that stopped running (doctor.routines, T-201): one line naming it, nothing when all ran on schedule."""
+    from .. import doctor
+    try:
+        c = doctor.routines(doctor.DirSource(root), datetime.now(UTC))
+    except Exception as e:
+        log.warning("SINCE.md routines: %s", e)
+        return []
+    return [f"- routine stopped (tradelab doctor): {c[0].evidence}"] if c and not c[0].ok else []
+
+
 def decisions(root: Path, agent: str) -> list[str]:
     lines = []
     if agent == "Executor":
         lines.append(candidates(root))
+        lines += stalled_routines(root)
         alive = harvested_survivors(root)
         lines.append("- harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): "
                      + (", ".join(alive[:5]) + (" …" if len(alive) > 5 else "") if alive else "none"))

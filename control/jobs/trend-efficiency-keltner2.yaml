@@ -1,0 +1,11 @@
+# Inventor 2026-10-26 (bet 1, direction 1), built by the Executor. The kind of change that just worked on supertrend (+er03): kama.er as a filter on keltner v13.
+# A - a `+` filter with a score above base on 3Y, 5Y and 10Y, its `-` below base, >= 100 trades each -> keltner_breakout v14 (er05 if it wins all three over er03).
+job: filter
+question: "Does kama's efficiency ratio remove losing breakouts from keltner_breakout v13?"
+strategies: [keltner_breakout@v13]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_k: {fn: kama, length: 10}
+filters:
+  er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}
+  er05: {long: "te_k.er > 0.5", short: "te_k.er > 0.5"}

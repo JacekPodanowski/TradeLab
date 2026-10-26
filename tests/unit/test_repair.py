@@ -49,6 +49,7 @@ def lab(tmp_path):
     true = {pid: close_figures({"side": "long", "entry": 1.1000, "initial_sl": 1.0980, "risk_money": 10.0}, d)
             for pid, d in DEALS.items()}
     p1 = true["p1"]
+    assert true["p3"]["swap"] == -1.5 and p1["swap"] == 0.0              # the swap kept apart too (COSTS.md, A-02)
     rows = [
         row("p1", p1["exit"], datetime.fromisoformat(p1["exit_time"]), p1["pnl"], p1["commission"]),   # right
         row("p2", 1.1030, T0 + timedelta(hours=2), 29.65),             # old bug: only the last closing deal

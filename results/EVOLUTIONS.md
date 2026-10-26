@@ -1,6 +1,52 @@
-# EVOLUTIONS · 2026-10-22
+# EVOLUTIONS · 2026-10-26
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## eu_close_selloff_continuation_f: C-0326 from eu_close_selloff_continuation_f@v4 · 2026-10-26 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +82.5R on 575; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 214 backtests (4 from backfill cells), 0.39 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +group jpy: USDJPY,EURJPY,GBPJPY (symbol) | +71.6R (+0.166R/tr, 433, score 2.47) | +79.6R (+0.171R/tr, 465, score 2.69) | 18 (invented: trend <= -3.524 (short), body <= 0.509 (long), vol <= 1.378 (long); 138 cuts made) | 1 | losers at +1R first 14%, winners' MFE 1.62R, TP 18%, stops back +1R 19% | yes |
+| 2 | e2 | - | +79.6R (+0.171R/tr, 465, score 2.69) | - | 17 (invented: trend <= -4.487 (short), body <= 0.518 (long), range20 <= 0.92 (long); 140 cuts made) | 0 | losers at +1R first 14%, winners' MFE 1.57R, TP 18%, stops back +1R 19% | no |
+| 3 (½ step) | e2 | - | +79.6R (+0.171R/tr, 465, score 2.69) | - | 4 | 0 | losers at +1R first 14%, winners' MFE 1.57R, TP 18%, stops back +1R 19% | no |
+
+Check (base: +10.8R (+0.076R/tr, 142, score 0.71)):
+
+- e1 (+group jpy: USDJPY,EURJPY,GBPJPY (symbol)): train +79.6R (+0.171R/tr, 465, score 2.69), check +8.0R (+0.054R/tr, 149, score 0.51): check score +0.71→+0.51, total +10.8→+8.0R: below the base
+
+## pgo_exact_f: C-0325 from pgo_exact_f@v1 · 2026-10-25 · **noise**
+
+the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02. Qualified by 10Y +71.2R on 1077; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 779 backtests (10 from backfill cells), 0.43 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_d1_short_min [invented: trend_d1 >= -3.877 (short)]; +inv_range20_short_max [invented: range20 <= 0.017 (short)] | +54.0R (+0.074R/tr, 727, score 1.38) | +80.1R (+0.198R/tr, 404, score 2.72) | 17 (invented: range20 <= 0.017 (short), trend_d1 >= -3.877 (short), trend_h4 >= -3.652 (short); 171 cuts made) | 3 | losers at +1R first 26%, winners' MFE 1.99R, TP 36%, stops back +1R 34% | yes |
+| 2 | e2 | - | +80.1R (+0.198R/tr, 404, score 2.72) | - | 16 | 0 | losers at +1R first 26%, winners' MFE 1.97R, TP 41%, stops back +1R 35% | no |
+| 3 (½ step) | e2 | - | +80.1R (+0.198R/tr, 404, score 2.72) | - | 4 | 0 | losers at +1R first 26%, winners' MFE 1.97R, TP 41%, stops back +1R 35% | no |
+
+Check (base: +17.2R (+0.049R/tr, 350, score 0.68)):
+
+- e1 (+inv_trend_d1_short_min [invented: trend_d1 >= -3.877 (short)]; +inv_range20_short_max [invented: range20 <= 0.017 (short)]): train +80.1R (+0.198R/tr, 404, score 2.72), check +23.4R (+0.113R/tr, 207, score 1.20): 207 trades; check score +0.68→+1.20, total +17.2→+23.4R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +1.343 in score; 2 of 2 paths at least as good (their best +4.867), p 0.0297, needs ≤ 0.02 on 100; 516 backtests on noise.
+
+## xauusd_forecast_to_fill: C-0324 from xauusd_forecast_to_fill@v1 · 2026-10-23 · **noise**
+
+the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02. Qualified by 10Y +32.0R on 835; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 1216 backtests (2 from backfill cells), 0.96 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_hour_max [invented: hour <= 5]; +inv_weekday_min [invented: weekday >= 3] | -12.2R (-0.024R/tr, 517, score -0.49) | +42.8R (+0.175R/tr, 245, score 2.00) | 29 (invented: hour <= 5, vol <= 0.898, weekday >= 3; 70 cuts made) | 3 | losers at +1R first 3%, winners' MFE 1.75R, TP 0%, stops back +1R 17% | yes |
+| 2 | e2 | - | +42.8R (+0.175R/tr, 245, score 2.00) | - | 28 | 0 | losers at +1R first 2%, winners' MFE 1.82R, TP 0%, stops back +1R 8% | no |
+| 3 (½ step) | e2 | - | +42.8R (+0.175R/tr, 245, score 2.00) | - | 8 | 0 | losers at +1R first 2%, winners' MFE 1.82R, TP 0%, stops back +1R 8% | no |
+
+Check (base: +44.2R (+0.139R/tr, 318, score 2.06)):
+
+- e1 (+inv_hour_max [invented: hour <= 5]; +inv_weekday_min [invented: weekday >= 3]): train +42.8R (+0.175R/tr, 245, score 2.00), check +36.7R (+0.248R/tr, 148, score 2.07): 148 trades; check score +2.06→+2.07, total +44.2→+36.7R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +2.489 in score; 2 of 9 paths at least as good (their best +4.140), p 0.0297, needs ≤ 0.02 on 100; 1093 backtests on noise.
 
 ## eu_close_selloff_continuation_f: C-0323 from eu_close_selloff_continuation_f@v1 · 2026-10-22 · **too_few**
 

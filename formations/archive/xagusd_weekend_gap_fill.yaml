@@ -1,0 +1,69 @@
+# Harvested from explore-20261018-0043#2 by the free research agents (2026-10-23); imported untested (T-64).
+formation: '1'
+id: xagusd_weekend_gap_fill
+name: Silver weekend gap fill, measured after the reopen hour
+kind: reversal
+source:
+  type: practitioner
+  ref: 'FxBacktest, Weekend Gap Statistics: 835 Weekends, 20 Instruments'
+  link: https://fxbacktest.app/research/weekend-gap-statistics
+  summary: 'Over 786 weekends of Dukascopy bid H1 data (2010-07 to 2026-07), silver weekend gaps closed back through Friday''s
+    close within 24 hours in 82.3% of cases on the settled definition (gap measured from the close of the first reopen hour;
+    fill search from the second hour). Median gap 31.0 pips, 6.2% of a normal day''s range; median fill time 3h.
+
+    '
+  harvest: explore-20261018-0043#2
+description: 'The first H1 bar after the weekend closes away from Friday''s close by at least min_gap_atr ATRs. The gap is
+  measured Friday close to the close of that first reopen H1 bar, so the wide reopen spread is excluded. The claim is a reversal
+  back toward Friday''s close within 24 H1 bars.
+
+  '
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - H1
+session:
+  timezone: Asia/Tokyo
+  windows:
+  - - 05:00
+    - 09:00
+params:
+  min_gap_atr: 0.5
+  max_gap_atr: 8.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (weekday_in(mon) or weekday_in(sun)) and cross_below(close, close[1] - $min_gap_atr * atr) and close > close[1] -
+    $max_gap_atr * atr
+  short: (weekday_in(mon) or weekday_in(sun)) and cross_above(close, close[1] + $min_gap_atr * atr) and close < close[1] +
+    $max_gap_atr * atr
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-23'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 244
+  excess_r: 0.067
+  ci: [-0.038, 0.173]
+  p: 0.29326
+  q: 0.701
+  hit: 0.541
+  baseline_hit: 0.507
+  backtest:
+    trades: 257
+    e_r: -0.287
+    ci: [-0.384, -0.191]
+    pf: 0.53
+    total_r: -73.8
+    cost_atr: 0.416
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.07 R (q 0.701), but as a trade -0.29R after costs, 90% CI top -0.19 < 0 on 257'
+  report: results/formations/xagusd_weekend_gap_fill.md

@@ -112,10 +112,23 @@ TESTS = (f"# TESTS\n\nWritten {NOW - timedelta(hours=9):%Y-%m-%d %H:%M} UTC, com
          "**Counts:** 10 passed, 0 failed, 0 errors, 0 skipped\n")
 
 
+AGENTS = "".join(f'{n}:\n  routine: "{c}"\n' for n, c in
+                 [("inventor", "0 23 * * *"), ("keeper", "0 10,22 * * *"), ("executor", "0 1,7,12,17 * * *")]) + "researcher:\n  model: sonnet\n"
+
+
+def raport(**last) -> str:
+    """RAPORT.md with one entry per section, `last` = hours ago (a str = the entry's own text)."""
+    out = ["# RAPORT"]
+    for who, ago in last.items():
+        at = ago if isinstance(ago, str) else f"{NOW - timedelta(hours=ago):%Y-%m-%d %H:%M}"
+        out += [f"## {who.title()}", "", f"- {at} UTC · did things", ""]
+    return "\n".join(out)
+
+
 def good_files(f: dict | None = None) -> dict[str, str]:
     return {"results/LAB.md": LAB, "results/BRIEF.md": "# BRIEF\n", "results/HEALTH.md": HEALTH,
             "results/HARVESTER.md": HARVESTER, "results/ERRORS.md": ERRORS,
-            "results/TESTS.md": TESTS,
+            "results/TESTS.md": TESTS, "control/agents.yaml": AGENTS, "RAPORT.md": raport(inventor=20, keeper=10, executor=5),
             vpsinfo.RESULT: vpsinfo.render(f or facts()),
             "results/ops/a.md": f"# ops a: stats\nOK (exit 0) | ran {NOW - timedelta(hours=2):%Y-%m-%d %H:%M} UTC on the VPS | 1 s\n",
             "results/ops/b.md": f"# ops b: rebuild service=research\nFAILED (refused) | ran {NOW - timedelta(hours=1):%Y-%m-%d %H:%M}"
@@ -131,7 +144,7 @@ def checks(files=None, times=None, lab_at=NOW - timedelta(minutes=10)) -> dict[s
 def test_all_pass_on_good_files():
     cs = checks()
     assert [n for n, c in cs.items() if not c.ok] == []
-    assert len(cs) == 22
+    assert len(cs) == 23
 
 
 def test_the_3_day_rule_fails_while_a_formation_waits_for_us():
@@ -338,3 +351,25 @@ def test_red_or_old_nightly_tests_fail():
     files = good_files()
     del files["results/TESTS.md"]
     assert not checks(files)["Nightly tests (TESTS.md)"].ok
+
+
+def routine_check(report: str, agents: str = AGENTS) -> doctor.Check:
+    return checks({**good_files(), "RAPORT.md": report, "control/agents.yaml": agents})["Every routine ran on schedule"]
+
+
+def test_a_stale_routine_fails_with_its_name_and_last_entry():
+    c = routine_check(raport(inventor=60, keeper=10, executor=5))
+    assert not c.ok and "Inventor last wrote" in c.evidence and "limit 49 h" in c.evidence and "Keeper" not in c.evidence
+    assert not routine_check(raport(inventor=1, keeper=26, executor=5)).ok          # twice a day: 25 h
+    assert routine_check(raport(inventor=48, keeper=24, executor=12)).ok
+
+
+def test_a_date_only_entry_counts_as_midnight():
+    assert routine_check(raport(inventor="2026-10-13", keeper=1, executor=1)).ok                   # 36 h before NOW
+    assert not routine_check(raport(inventor="2026-10-11", keeper=1, executor=1)).ok               # 60 h
+
+
+def test_a_missing_section_fails_and_an_unscheduled_routine_is_skipped():
+    c = routine_check(raport(inventor=1, keeper=1))
+    assert not c.ok and "Executor has no dated entry" in c.evidence and "Researcher" not in c.evidence
+    assert routine_check(raport(inventor=1, keeper=1), AGENTS.replace('"0 1,7,12,17 * * *"', '"0 1,7,12,17 * * *"\n  enabled: false')).ok

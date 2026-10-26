@@ -1,0 +1,56 @@
+# Executor 2026-10-26 from the Inventor's day plan (bet 2): v1 + the mirror long, one change.
+# The formation's report: results/formations/eu_close_selloff_continuation.md
+tsf: '1.1'
+meta:
+  id: eu_close_selloff_continuation_f
+  version: 4
+  name: European-close sell-off continues into the US afternoon (as a strategy)
+  author: lab
+  created: '2026-10-26'
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500.
+
+    From formation eu_close_selloff_continuation, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: eu_close_selloff_continuation_f@v1
+    origin: lab
+    changes:
+    - path: open.long
+      from: null
+      to: the mirror long (the index 1-2% above its 09:30 open at 11:30-11:45 New York)
+    evidence:
+      why: 'The long side was never measured: if the European close effect is symmetric, a 1-2% rise continues too; one change.'
+  source: formation eu_close_selloff_continuation
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M15]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['09:30', '16:00']
+  max_hold_bars: 18
+params: {decline_low: 1.0, decline_high: 2.0, detect_at: '11:30', detect_until: '11:45', sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  sr: {fn: session_range, start: '09:30', end: '16:00'}
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: time_in($detect_at, $detect_until) and close > sr.open * (1 + $decline_low / 100) and close < sr.open
+      * (1 + $decline_high / 100)
+    order: {type: market}
+  short:
+    trigger: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open
+      * (1 - $decline_high / 100)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 18
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

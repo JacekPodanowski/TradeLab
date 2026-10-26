@@ -631,7 +631,7 @@ class Trading:
                 "side": m["side"], "lots": m["lots"], "entry": m["entry"], "exit": fig["exit"], "initial_sl": m["initial_sl"],
                 "initial_tp": m["initial_tp"], "sl": m["sl"], "tp": m.get("tp"), "open_time": iso(float(m["open_bar"])),
                 "opened_at": m["opened_at"], "exit_time": fig["exit_time"], "pnl": fig["pnl"], "commission": fig["commission"],
-                "risk_money": round(risk, 2), "r": fig["r"], "price_r": fig["price_r"],
+                "swap": fig["swap"], "risk_money": round(risk, 2), "r": fig["r"], "price_r": fig["price_r"],
                 "exit_reason": reason, "spread_entry": m.get("spread"), "slippage": m.get("slippage"),
                 "reason": m.get("reason"), "context": m.get("context")}, ref=pid, time=fig["exit_time"])
             self.store.track_drop(pid)
@@ -660,7 +660,7 @@ class Trading:
 
 def close_figures(m: dict, deals) -> dict | None:
     """A closed position's figures from its broker deals: the exit price (lot-weighted over the closing deals), the
-    exit time (the last closing deal), P/L = profit + commission + swap of every deal, commission, R against
+    exit time (the last closing deal), P/L = profit + commission + swap of every deal, commission, swap, R against
     `risk_money` and price R against the initial stop. None while no closing deal is known. `m` needs side, entry,
     initial_sl and risk_money: the reconciler's tracked position, or a trade row (`trader repair-trades`, I-014)."""
     closing = [d for d in deals if d.closing]
@@ -673,7 +673,7 @@ def close_figures(m: dict, deals) -> dict | None:
     risk = float(m.get("risk_money") or 0) or math.nan
     dist = abs(float(m["entry"]) - float(m["initial_sl"])) or math.nan
     return {"exit": exit_px, "exit_t": exit_t, "exit_time": iso(exit_t), "pnl": round(pnl, 2),
-            "commission": round(sum(d.commission for d in deals), 2),
+            "commission": round(sum(d.commission for d in deals), 2), "swap": round(sum(d.swap for d in deals), 2),
             "r": round(pnl / risk, 4) if risk == risk else None,
             "price_r": round(SIGN[m["side"]] * (exit_px - float(m["entry"])) / dist, 4) if dist == dist else None}
 

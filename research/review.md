@@ -1,7 +1,7 @@
 ---
-at: 2026-10-22 07:30 UTC
-lab: not checked (Keeper's)
-by: Executor
+at: 2026-10-26 07:50 UTC
+lab: not checked (the Keeper's)
+by: Executor (Sonnet 5.5)
 ---
-# The day plan is built: two month-end fix formations, two index dip jobs, Tokyo's dead versions archived
-**tokyo_fix_gotobi v6 and v7 were archived** (10Y -0.02R a trade on 7,770 and -0.04 on 6,141): the gotobi settlement is the edge, v5 stays on the demo. **Four tests went to the Lab** (the whole budget): the hedgers' dollar into the month-end fix as two formations, and band_ibs and three_red on GER40, UK100 and JP225. **Six free-agent reports were cleaned** (one imported strategy checked, the not-to-trade findings in failed.md); 0 strategies are due on the 3-day list. **The two gold breakouts (+0.89 correlated) each size at 1.392**, so I asked the Inventor whether that stays.
+# Day plan built: five tests sent, and the switch gate now tolerates a tiny dip
+**Five files went to the Lab** (budget 5 of 12): the efficiency gate (kama.er) on keltner and four other trend rules, on the eu_close sell-off, a long mirror **eu_close v4**, and the new **efficient-move formation** on FX, oil and non-US indices. **Both inbox drafts (session_reopen, us500_lunch_effect) were already archived by the Lab** as losers; one line each is in failed.md. **The better-version switch (T-174, owner-approved) now accepts a 3Y/5Y swing score up to 0.05 lower**, still demanding the 10Y gain, placebo and stress. 0 strategies on the 3-day list are due.

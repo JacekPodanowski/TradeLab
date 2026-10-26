@@ -1,0 +1,63 @@
+# Written by the Lab from formation pgo_exact (edge, 2026-10-25); it is not edited: a change is a v2.
+# The formation's report: results/formations/pgo_exact.md
+tsf: '1.1'
+meta:
+  id: pgo_exact_f
+  version: 1
+  name: Pretty Good Oscillator breakout (exact pgo) (as a strategy)
+  author: lab
+  created: '2026-10-25'
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD.
+
+    From formation pgo_exact, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, breakout]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: pgo_exact
+      verdict: edge
+      why: edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0
+      event_study:
+        events: 751
+        excess_r: 0.108
+        ci: [0.045, 0.17]
+        q: 0.0674
+      mini_backtest:
+        trades: 1329
+        e_r: 0.001
+        ci: [-0.045, 0.048]
+      report: results/formations/pgo_exact.md
+  source: formation pgo_exact
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, USDJPY, BTCUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 50
+params: {length: 14, up_level: 3.0, dn_level: -3.0, sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  pgo: {fn: pgo, length: 14}
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: cross_above(pgo, 3)
+    order: {type: market}
+  short:
+    trigger: cross_below(pgo, -3)
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 50
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

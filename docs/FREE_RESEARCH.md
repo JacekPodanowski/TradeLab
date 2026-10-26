@@ -31,7 +31,7 @@ For the Executor and every agent session the WebHarvester is a **black box**: ne
    gets 60 minutes, the second 90** (owner, 2026-10-22: was an hour each; a topic once cycled 12 h through the free models). **The first failed attempt resets it**
    (owner, 2026-10-07): the runner exits, Docker restarts the container with a fresh OpenCode, and the same topic
    runs again; its second failed attempt → `failed/` (the Executor splits it into smaller topics, a new id each).
-   **The free limit named by OpenCode** (T-179: a quota, a rate limit or an expired key in a failed attempt's output, `quota_hit`) makes it wait at once, for 10 minutes flat, whatever reset time the message gives (owner, 2026-10-20: try again as often as we can), the topic not counted as a failure; the panel and results/HARVESTER.md say `free limit hit (message): waiting until ...`.
+   **The free limit named by OpenCode** (T-179: a quota, a rate limit or an expired key in a failed attempt's output, `quota_hit`) makes it wait at once, for 10 minutes flat, whatever reset time the message gives (owner, 2026-10-20: try again as often as we can), the topic not counted as a failure; the panel and results/HARVESTER.md say `free limit hit (message): waiting until ...`. **An agent with 0 searches or page reads after 15 minutes is killed as `stalled`** (owner, 2026-10-24; `STALL_S`; the attempt then counts like a timeout). **Every failed attempt is logged** (T-198): per topic the last 5 in data/research/harvester_status.json and under the topic in results/HARVESTER.md (`↳` lines: reason timeout / stalled / free_limit / no_answer / error, minutes, exit code, searches, last lines).
    **Two failures in a row = the free limit?** (the fallback for a failure with no known text) It waits
    1 hour (owner, 2026-10-07), then goes on. An empty queue: it looks again every minute. **While research is asleep** (the
    panel's Sleep, meditation) the Lab writes `paused` in the WebHarvester folder: no agent starts, a running one is
@@ -43,7 +43,7 @@ For the Executor and every agent session the WebHarvester is a **black box**: ne
    `research/intake.py`): every linked draft file (and every `# formations/<id>.yaml` or
    `# strategies/<family>/vN.tsf.yaml` block) is refused when over 20 KB, not YAML, with a `python:` block or a bad
    name; a duplicate when its rules (a fingerprint, not the name) match a file we have or archived or an earlier
-   draft, its title was dropped (research/dropped.jsonl), or failed.md names it; invalid on our validator's errors, or on its **dry run** (`research/dryrun.py`: on a year of our bars it never fires, or a formation's true bars mostly follow a true bar, a state, not an event; the reason reaches the agents' known.md);
+   draft, its title was dropped (research/dropped.jsonl), or failed.md names it; invalid on our validator's errors, or on its **dry run** (`research/dryrun.py`: on a year of our bars it never fires, or its trigger fires but its side's filters never pass with it, or a formation's true bars mostly follow a true bar, a state, not an event; the reason reaches the agents' known.md);
    otherwise **imported**: stamped (`meta.source: <topic>#<item>`, `author: webharvester`, `lineage.origin:
    harvester`; a formation's `source.harvest`), `h_<name>` on a clash, written to `strategies/<name>/v1.tsf.yaml`
    (+ `{enabled: false}  # harvested <topic> <date>` in control/portfolio.yaml) or `formations/<id>.yaml`

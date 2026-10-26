@@ -81,7 +81,8 @@ def climb_score(s, p, ctx) -> Step:
 def switch_score(s, p, ctx) -> Step:
     """CLAUDE.md task F by the swing score (T-120): ctx `periods` = {period: {"new": {n, total, cost_r, series},
     "old": {...}}} for 3Y, 5Y and 10Y. The newer version: the floors in each (>= `n` trades, total > 0, the cost
-    guard); a higher score in 3Y and 5Y (no margin: they sit inside 10Y); on 10Y a paired gain >= `z` se."""
+    guard); a score in 3Y and 5Y not lower than the old one's by more than `tol` (owner, 2026-10-25: a safe gate that
+    changes nothing recent may switch; they sit inside 10Y); on 10Y a paired gain >= `z` se."""
     from ...evolver.score import paired, score
     per = ctx.get("periods") or {}
     bad, num, said = [], {}, []
@@ -102,8 +103,9 @@ def switch_score(s, p, ctx) -> Step:
             bad.append(f"{name}: no daily series")
             continue
         said.append(f"{name} score {sb:.2f}→{sa:.2f}")
-        if name != "10Y" and not sa > sb:
-            bad.append(f"{name} score not higher ({sb:.2f}→{sa:.2f})")
+        tol = float(p.get("tol", 0.0))
+        if name != "10Y" and not sa >= sb - tol:
+            bad.append(f"{name} score lower by more than {tol:g} ({sb:.2f}→{sa:.2f})")
         if name == "10Y":
             pr = paired(b["series"], a["series"])
             num["z"] = pr and pr["z"]
