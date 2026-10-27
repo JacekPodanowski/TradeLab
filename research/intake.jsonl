@@ -594,3 +594,4 @@
 {"name": "xrp_d1_bb_breakout", "kind": "strategy", "source": "crypto-eth-sol-xrp-h4-d1-published-rules#1", "date": "2026-10-26", "state": "archived", "why": "10Y: 2024 is 51% of the total (at 40% or more the profit rests on one year)"}
 {"name": "xrp_d1_bb_breakout_wide", "kind": "strategy", "source": "crypto-eth-sol-xrp-h4-d1-published-rules#1", "date": "2026-10-26", "state": "archived", "why": "10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)"}
 {"name": "usdjpy_spx_selloff_rebound", "kind": "strategy", "source": "explore-20261015-0344#1", "date": "2026-10-26", "state": "archived", "why": "6-month check failed: -7.1R on 31 trades"}
+{"name": "nas100_macd_session", "kind": "strategy", "source": "tv-nas100-us500-h1-h4-strategy-scripts#1", "date": "2026-10-27", "state": "archived", "why": "6-month check failed: -13.3R on 57 trades"}

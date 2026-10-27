@@ -10,12 +10,14 @@ Research queue: empty: the cores are free.
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
 - job answers: 22 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 1 archived
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
   - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
-- nothing new: evolver searches, imports, version switches, strategies from formations
+- nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.0 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): w52wh_long, xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, crypto_donchian_trend …
 - 'looks broken' items: none
@@ -29,9 +31,11 @@ Decisions left for the Executor:
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
 - job answers: 22 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 1 archived
+- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
   - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
-- nothing new: evolver searches, imports, version switches, strategies from formations
+- nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): golden_master

@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **nas100_macd_session**: 6-month check failed: -13.3R on 57 trades
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout** · 10Y: 2024 is 51% of the total (at 40% or more the profit rests on one year)

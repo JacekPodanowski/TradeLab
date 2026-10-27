@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-27 00:02 UTC)
+# Strategies against their yardsticks (2026-10-27 11:14 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -33,7 +33,6 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | keltner_breakout@v10 | trading |  | – | +0.092 vs -0.031, p 0.001 · +0.074 vs -0.066, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v12 | drift |  | beats holding: 1, mixed: 3, holding is better: 1 (tracks) | +0.212 vs +0.009, p 0.001 · +0.156 vs -0.025, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_breakout@v9 | drift |  | beats holding: 2, mixed: 3, holding is better: 1 (tracks) | +0.150 vs -0.005, p 0.001 · +0.122 vs -0.035, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| nas100_macd_session@v3 | trading |  | – | +0.140 vs +0.004, p 0.017 · +0.093 vs -0.023, p 0.009 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v14 | trading |  | – | +0.275 vs -0.012, p 0.001 · +0.267 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v15 | trading |  | – | +0.425 vs -0.009, p 0.001 · +0.453 vs -0.038, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
@@ -258,8 +257,6 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | keltner_breakout@v12 | 10Y | 1620 | +0.092 | 0.85 · 0.38 (209 · 16545) | 0.277 · 0.024 (576 · 50) | luck can explain it |
 | keltner_breakout@v9 | 5Y | 1212 | +0.087 | 0.61 · 0.14 (211 · 16547) | 0.601 · 0.141 (598 · 54) | luck can explain it |
 | keltner_breakout@v9 | 10Y | 2205 | +0.073 | 0.75 · 0.27 (209 · 16545) | 0.451 · 0.046 (576 · 50) | luck can explain it |
-| nas100_macd_session@v3 | 5Y | 187 | +0.140 | 0.19 · 0.02 (211 · 16547) | 0.971 · 0.077 (598 · 13) | luck can explain it |
-| nas100_macd_session@v3 | 10Y | 337 | +0.095 | 0.15 · 0.01 (209 · 16545) | 0.985 · 0.177 (576 · 13) | luck can explain it |
 | supertrend_ema200_trend@v14 | 5Y | 438 | +0.172 | 0.85 · 0.32 (211 · 16547) | 0.219 · 0.035 (598 · 58) | luck can explain it |
 | supertrend_ema200_trend@v14 | 10Y | 717 | +0.146 | 0.92 · 0.46 (209 · 16545) | 0.156 · 0.022 (576 · 54) | luck can explain it |
 | supertrend_ema200_trend@v15 | 5Y | 297 | +0.246 | 0.98 · 0.64 (211 · 16547) | 0.090 · 0.010 (598 · 58) | mixed |

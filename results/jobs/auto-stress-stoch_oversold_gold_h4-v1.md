@@ -1,3 +1,3 @@
-# JOB auto-stress-stoch_oversold_gold_h4-v1 | REFUSED | 2026-10-27 10:53 UTC
+# JOB auto-stress-stoch_oversold_gold_h4-v1 | REFUSED | 2026-10-27 11:14 UTC
 reason: stoch_oversold_gold_h4@v1: no file strategies/stoch_oversold_gold_h4/v1.tsf.yaml
 Fix control/jobs/auto-stress-stoch_oversold_gold_h4-v1.yaml; the job runs again once the file changes.
