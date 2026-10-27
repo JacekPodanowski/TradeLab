@@ -8,8 +8,8 @@ Lab** (IDEAS.md D-02, owner-approved 2026-10-25) fixes that in four parts:
 | Part | What | State |
 |---|---|---|
 | 1 | **the calendar**: `config/events/<year>.yaml`, the loader (`src/tradelab/events.py`), the checker and the way dates get in (`src/tradelab/eventscheck.py`) | **done** 2026-10-26 (T-204) |
-| 2 | **the engine**: `event(name)`, `minutes_to(name)`, `minutes_since(name)` in expressions, the same in the backtest and the Trader | next |
-| 3 | **the Formationer** (an event study per event kind and symbol) and a **news-avoid filter job** for every family | after part 2 |
+| 2 | **the engine**: `event(name)`, `minutes_to(name)`, `minutes_since(name)` in expressions, the same in the backtest and the Trader | **done** 2026-10-27 (T-207) |
+| 3 | **the Formationer** (an event study per event kind and symbol) and a **news-avoid filter job** for every family | next |
 | 4 | **the Trader**: the calendar in the settings bundle | last |
 
 **The calendar holds times, never values** (owner, 2026-10-25): a date and the local time it is published, and
@@ -111,8 +111,27 @@ cal.between(t0, t1, ("NFP", "CPI"))        # every event in a window
 ```
 
 Everything is point in time, and the schedules themselves are published months ahead, so knowing the next FOMC date
-is no lookahead. `None` means *unknown*, never zero: a strategy must treat it as unknown (the engine's third truth
-value, part 2).
+is no lookahead. `None` means *unknown*, never zero.
+
+## In strategies (part 2)
+
+`minutes_to(FOMC)`, `minutes_since(CPI)` and `event(US_HOLIDAY)` are expression functions (STRATEGY_FORMAT.md §3.6),
+read at each bar's close through `Calendar.minutes_to_series` / `minutes_since_series` / `on_day_series`, so the
+backtest, validate's examples and the Trader read the same thing (one engine; the Trader's image carries `config/`,
+so it reads the calendar its image was built with until part 4 puts it in the bundle).
+
+```yaml
+filters:
+  - minutes_to(FOMC) > 240 and minutes_since(FOMC) > 60     # out of the decision's hours
+  - not event(US_HOLIDAY)                                   # no entries on a US market holiday
+```
+
+**Unknown, never false or far away:** an answer is known only when the bar's year, the event's year and every year
+between hold events of that kind; elsewhere it is unknown (the engine's third truth value), so a condition on it
+opens nothing and `not` keeps it unknown. Until T-206 enters the release dates, `minutes_to(FOMC)` is unknown on
+every bar and a rule using it trades nothing: the derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are
+already in for 2016-2026. A calendar file that doesn't load leaves every event unknown (and a warning in the log);
+`tradelab events check` is the guard.
 
 **Topping up:** each new year's derived events are one command (`tradelab events derive --year <next> --write`);
 its releases are the recipe above, once the central banks publish their schedules (usually the summer before).

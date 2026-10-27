@@ -476,7 +476,7 @@ class Track:
                             ctx[key] = (np.asarray(raw[o], dtype=np.float64), idx)
         lt = main.close_local(self.tz)
         env = Env(series, len(main), minute=lt.minute, weekday=lt.weekday, day=lt.day, point=self.point, pip=self.pip,
-                  close=main.close)
+                  close=main.close, ts=close_t)
         env.ctx = ctx
         if self.py is not None:
             env.py = {n: (lambda e, fn=fn: condition_series(fn, e)) for n, fn in self.py.run().conditions.items()}

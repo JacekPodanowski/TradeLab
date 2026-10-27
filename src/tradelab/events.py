@@ -27,6 +27,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import numpy as np
 import yaml
 
 NY = "America/New_York"
@@ -175,6 +176,72 @@ class Calendar:
 
     def years(self) -> list[int]:
         return sorted({e.day.year for e in self.events})
+
+    # ---- over a whole series of bar close times (the engine's reading, part 2) ----
+    # The calendar is silent on a kind in a year it holds none of: there the answer is unknown (NaN), never 0 or
+    # false. `minutes_to` / `minutes_since` are known only when the bar's year, the event's year and every year
+    # between hold events of that kind, so a gap (FOMC entered for 2026 only) never makes a 2018 bar look calm.
+
+    def _local(self, ts: np.ndarray, kind: str) -> tuple[np.ndarray, np.ndarray]:
+        """Each time's local day number and year in the kind's zone."""
+        from .strategy.series import local_time
+        day = local_time(np.asarray(ts, dtype=np.int64), KINDS[kind].tz if kind in KINDS else "UTC").day
+        return day, day.astype("datetime64[D]").astype("datetime64[Y]").astype(np.int64) + 1970
+
+    def _blocks(self, kind: str, years: np.ndarray) -> np.ndarray:
+        """Per year, the id of the run of consecutive covered years it is in (-1: the kind has no event that year)."""
+        covered = sorted({e.day.year for e in self._by_kind.get(kind, ())})
+        if not covered or not len(years):
+            return np.full(len(years), -1, dtype=np.int64)
+        lo, hi = covered[0], covered[-1]
+        block = np.full(hi - lo + 1, -1, dtype=np.int64)
+        run = 0
+        for y in covered:
+            run += 1 if y - 1 not in covered else 0
+            block[y - lo] = run
+        inside = (years >= lo) & (years <= hi)
+        return np.where(inside, block[np.clip(years - lo, 0, hi - lo)], -1)
+
+    def _gap(self, ts: np.ndarray, kind: str, ahead: bool) -> np.ndarray:
+        ts = np.asarray(ts, dtype=np.float64)
+        out = np.full(len(ts), np.nan)
+        events = self._by_kind.get(kind)
+        if not events or not len(ts):
+            return out
+        times = np.asarray(self._ts[kind])
+        ev_year = np.array([e.day.year for e in events], dtype=np.int64)
+        if ahead:
+            j = np.searchsorted(times, ts, side="left")
+            ok = j < len(times)
+        else:
+            j = np.searchsorted(times, ts, side="right") - 1
+            ok = j >= 0
+        jj = np.clip(j, 0, len(times) - 1)
+        _, bar_year = self._local(ts, kind)
+        b_bar, b_ev = self._blocks(kind, bar_year), self._blocks(kind, ev_year[jj])
+        ok &= (b_bar >= 0) & (b_bar == b_ev)
+        gap = (times[jj] - ts) if ahead else (ts - times[jj])
+        out[ok] = gap[ok] / MIN
+        return out
+
+    def minutes_to_series(self, ts: np.ndarray, kind: str) -> np.ndarray:
+        """Minutes from each time to the next event of `kind` (0 at the event itself); NaN where the calendar is silent."""
+        return self._gap(ts, kind, ahead=True)
+
+    def minutes_since_series(self, ts: np.ndarray, kind: str) -> np.ndarray:
+        """Minutes from the last event of `kind` to each time (0 at the event itself); NaN where the calendar is silent."""
+        return self._gap(ts, kind, ahead=False)
+
+    def on_day_series(self, ts: np.ndarray, kind: str) -> np.ndarray:
+        """1.0 on the kind's local day of one of its events, 0.0 on another day of a year it covers, NaN otherwise."""
+        ts = np.asarray(ts, dtype=np.float64)
+        events = self._by_kind.get(kind)
+        if not events or not len(ts):
+            return np.full(len(ts), np.nan)
+        day, year = self._local(ts, kind)
+        days = np.array(sorted({(e.day - date(1970, 1, 1)).days for e in events}), dtype=np.int64)
+        hit = np.isin(day, days).astype(np.float64)
+        return np.where(self._blocks(kind, year) >= 0, hit, np.nan)
 
 
 # ---------------- the files ----------------

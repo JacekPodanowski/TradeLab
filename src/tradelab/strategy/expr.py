@@ -19,6 +19,9 @@ Extra syntax on top of Python expressions:
                data yet); `close@XAGUSD[1]` is its bar before. An indicator on another symbol: `symbol:` in
                its spec (strategy/engine.py)
   long / short / none   +1 / -1 / 0, for comparing states (`bias == long`)
+
+The event calendar (config/events/, tradelab/events.py): `minutes_to(FOMC)`, `minutes_since(CPI)` and
+`event(US_HOLIDAY)` read it at each bar's close; unknown wherever the calendar holds no such event that year.
 """
 from __future__ import annotations
 
@@ -27,9 +30,13 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable
 
+import logging
+
 import numpy as np
 
 from .series import DAYS, parse_hm
+
+log = logging.getLogger(__name__)
 
 NAN = np.nan
 TFS = ("M1", "M5", "M15", "M30", "H1", "H4", "D1")
@@ -43,7 +50,8 @@ CONSTS = {"true": 1.0, "false": 0.0, "True": 1.0, "False": 0.0, "long": 1.0, "sh
 FUNCS = ("cross_above", "cross_below", "highest", "lowest", "rising", "falling", "bars_since", "between",
          "abs", "min", "max", "round", "time_in", "time_is", "weekday_in", "pips", "points", "pct",
          "day_of_month", "month_of_year", "trading_days_to_month_end", "nth_weekday", "hour_of_day", "day_of_week",
-         "mean", "stdev", "zscore")
+         "mean", "stdev", "zscore", "event", "minutes_to", "minutes_since")
+EVENT_FUNCS = ("event", "minutes_to", "minutes_since")
 
 
 class ExprError(ValueError):
@@ -89,10 +97,13 @@ class Env:
     """The values one track evaluates against: series by key, plus helpers for time and symbol units."""
 
     def __init__(self, series: dict[str, np.ndarray], n: int, minute=None, weekday=None, point: float = 0.00001,
-                 pip: float | None = None, close=None, py: dict[str, Callable] | None = None, day=None):
+                 pip: float | None = None, close=None, py: dict[str, Callable] | None = None, day=None, ts=None,
+                 calendar=None):
         self.series, self.n = series, n
         self.minute, self.weekday = minute, weekday
         self.day = day                                            # local date of the bar close, days since 1970-01-01
+        self.ts = ts                                              # the bar close, epoch seconds UTC (the event calendar)
+        self.calendar = calendar                                  # events.Calendar; None: config/events/ on first use
         self.point, self.pip = point, pip if pip is not None else point * 10
         self.close = close if close is not None else series.get("close")
         self.py = py or {}
@@ -376,6 +387,29 @@ def f_day_of_week(env):
     return np.where(wd < 0, NAN, wd)
 
 
+def _calendar(env):
+    """The event calendar, loaded once per environment (events.load_calendar is itself cached by file time). A file
+    that doesn't load leaves the calendar empty, so every event reads unknown, never false (tradelab events check)."""
+    if env.calendar is None:
+        from ..events import Calendar, load_calendar
+        try:
+            env.calendar = load_calendar()
+        except (OSError, ValueError) as e:
+            log.warning("the event calendar doesn't load (%s): every event is unknown", e)
+            env.calendar = Calendar([])
+    return env.calendar
+
+
+def f_event(env, fn: str, kind: str):
+    """event(K) / minutes_to(K) / minutes_since(K) at each bar close; unknown without bar times or calendar."""
+    if env.ts is None:
+        return np.full(env.n, NAN)
+    cal = _calendar(env)
+    if fn == "event":
+        return cal.on_day_series(env.ts, kind)
+    return cal.minutes_to_series(env.ts, kind) if fn == "minutes_to" else cal.minutes_since_series(env.ts, kind)
+
+
 def f_weekday_in(env, *days: str):
     want = [DAYS.index(d) for d in days]
     return np.isin(env.weekday, want).astype(np.float64)
@@ -483,6 +517,21 @@ class Compiler:
             raise ExprError("a lookback over another timeframe's value goes on the value itself, "
                             "e.g. ema@H4[1] - close[1], not (ema@H4 - close)[1]")
         return SeriesFn(lambda env, x: shift(_as_series(env, x), k), node, what="x[n]")
+
+    def event_kind(self, a, fn: str) -> str:
+        """The event kind named in event(FOMC) / minutes_to("CPI") / minutes_since($kind)."""
+        from ..events import KINDS
+        if isinstance(a, ast.Name) and a.id.startswith("__p_"):
+            k = self.param(a.id[4:])
+        elif isinstance(a, ast.Name):
+            k = a.id
+        elif isinstance(a, ast.Constant) and isinstance(a.value, str):
+            k = a.value
+        else:
+            k = None
+        if not isinstance(k, str) or k not in KINDS:
+            raise ExprError(f"{fn}(): name an event kind, e.g. {fn}(FOMC) (known: {', '.join(sorted(KINDS))})")
+        return k
 
     def param(self, name):
         if name not in self.scope.params:
@@ -653,6 +702,10 @@ class Compiler:
                 raise ExprError("nth_weekday(n, day): day is mon tue wed thu fri sat sun")
             nn, wd = int(k.v), DAYS.index(day.lower())
             return SeriesFn(lambda env: f_nth_weekday(env, nn, wd))
+        if name in EVENT_FUNCS:
+            need(1)
+            kind = self.event_kind(args[0], name)
+            return SeriesFn(lambda env: f_event(env, name, kind))
         if name in ("pips", "points", "pct"):
             need(1)
             x = self.node(args[0])

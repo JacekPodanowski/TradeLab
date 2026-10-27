@@ -700,6 +700,14 @@ def _synthetic_run(rep, doc, compiled: list[Track], days: int):
 
 
 # ---------------- examples (golden tests) ----------------
+def _example_ts(track: Track, day: int, minute: int | None) -> float:
+    """The bar close an example's `date:` and `time:` name, in the track's zone (the event calendar reads it)."""
+    from datetime import date, datetime, timedelta
+    d = date(1970, 1, 1) + timedelta(days=day)
+    m = minute or 0
+    return datetime(d.year, d.month, d.day, m // 60 % 24, m % 60, tzinfo=ZoneInfo(track.tz)).timestamp()
+
+
 def example_env(track: Track, given: dict) -> Env:
     vals: dict[str, list[float]] = {}
 
@@ -750,7 +758,7 @@ def example_env(track: Track, given: dict) -> Env:
             series[k] = np.array([full[0]] * (n - len(full)) + full, dtype=np.float64)
     env = Env(series, n, minute=np.full(n, -1 if minute is None else minute),
               weekday=np.full(n, -1 if weekday is None else weekday), point=track.point, pip=track.pip,
-              day=None if day is None else np.full(n, day),
+              day=None if day is None else np.full(n, day), ts=None if day is None else np.full(n, _example_ts(track, day, minute)),
               close=series["close"])
     for name, st in track.states:
         if name in vals:

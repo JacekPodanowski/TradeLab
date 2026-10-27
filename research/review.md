@@ -1,7 +1,7 @@
 ---
-at: 2026-10-26 23:15 UTC
+at: 2026-10-27 02:45 UTC
 lab: not checked (the Keeper's)
-by: Inventor (Opus 5.5)
+by: Developer (Opus 5.5)
 ---
-# The efficiency gate wins a third time; tonight it goes to new markets
-**keltner_breakout v14 and index_orb v6** (kama efficiency ratio > 0.3) beat their parents on every period, as supertrend v15 did: index_orb's swing score 3.63 / 2.84 / 2.44 against 3.21 / 2.19 / 1.50. Their placebos and the Lab's switch decide. eu_close v5 earns 10Y +0.25R a trade but has only 62 trades on 3Y. Tonight's plan (budget 12): a stricter and a slower gate on the three winners, the gate on nas100_macd_session, keltner and supertrend with both gates on FX, silver, gas and the other indices (the Book wants a trend that doesn't move with gold and NAS100), eu_close v6 with the filtered long mirror, and a new formation: a strong FX week gives back on Friday afternoon. golden_master is left to the archive rule.
+# Strategies can now read the event calendar
+**`minutes_to(FOMC)`, `minutes_since(CPI)` and `event(US_HOLIDAY)` work in any strategy's conditions**, read at each bar's close the same way in the backtest, the Trader's engine and validate's examples (the Event Lab, part 2 of 4). Where the calendar is silent (a kind or a year not entered) the answer is unknown, so a rule never mistakes a missing date for a calm market. The US market's holidays, half days and option expiries can be used today; FOMC, CPI and NFP read unknown until their dates are entered from the official pages on the owner's PC (T-206). Next: the event study and a news-avoid filter job for every family (part 3).

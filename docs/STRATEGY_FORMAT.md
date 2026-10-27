@@ -311,6 +311,8 @@ trigger:
 | `month_of_year()` | 1–12: the local month of the bar close, e.g. `month_of_year() == 1` (January), `between(month_of_year(), 11, 12)` |
 | `trading_days_to_month_end()` | Weekdays left in the month after today: `0` on the month's last weekday (holidays aren't known) |
 | `nth_weekday(n, day)` | True on the n-th such weekday of the month (n = 1…5, or −1 for the last), e.g. `nth_weekday(3, fri)` = monthly option expiry |
+| `minutes_to(K)` / `minutes_since(K)` | Minutes from the bar close to the next / since the last event of kind `K` in the event calendar (docs/EVENTS.md: `FOMC`, `CPI`, `NFP`, `ECB`, `US_HOLIDAY`, `OPEX` …; `0` at the event itself), e.g. `minutes_to(FOMC) > 240` (stand aside the last 4 hours before the decision), `minutes_since(CPI) < 30`. **Unknown** where the calendar holds no event of that kind in the bar's year, the event's year or a year between (a release not entered yet is never "far away") |
+| `event(K)` | True on the local day of an event of kind `K`, in the event's own zone (New York for the US kinds): `not event(US_HOLIDAY)`, `event(OPEX)`; unknown in a year the calendar doesn't cover for `K`. The kind may be quoted (`"FOMC"`) or a text `$param` |
 | `pips(n)`, `points(n)`, `pct(n)` | Symbol-aware price distances (`pct(0.5)` = 0.5% of price) |
 | `position` | `1` long, `-1` short, `0` flat (this variant, this symbol) |
 | `trades_today` | Entries today by this variant on this symbol |
@@ -580,7 +582,7 @@ examples:                                 # golden tests: run by `tradelab valid
     expect: {long: signal}
 ```
 
-- `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends; `date: "2026-09-30"` feeds the calendar functions (and sets the weekday).
+- `given` names are the expression names (`rsi`, `asia.high`, `ema@H1` or `ema: {H1: …}`); anything not given is unknown. `time:` / `weekday:` feed `time_in()` and friends; `date: "2026-09-30"` feeds the calendar functions (and sets the weekday); with `time:` it is also the bar close the event functions read (in `session.timezone`), without a date they are unknown.
 - `expect` per side is `signal` or `{rejected_at: <trigger | filter | stage>}`. A `mirror_of` short side is tested through its long side.
 - **Mirror test.** For every two-sided strategy, the validator runs long and short on synthetic bars and on the same bars mirrored. Long decisions on one must equal short decisions on the other. A difference is a warning (`W_ASYMMETRIC`: one side has a rule the other lacks, fine if intended); for `mirror_of` it's an error (`E_MIRROR`: the engine itself isn't symmetric). Floating-point ties may flip 0.5% of all decisions, but signals are also counted on their own (at most one tie, or 0.5% of the signals), so an asymmetry can't hide among many rejections.
 - `legs:` (multi-leg / portfolio strategies) is **reserved**: `E_NOT_SUPPORTED` until it is built.
