@@ -18,7 +18,8 @@ the entry when it switches versions; the Inventor reads this section before it e
 - **What changed:** close.stop_loss: price: $sl_points (a fixed price level) → pips: $sl_points (350 points)
 - **Before → after (R a trade, after costs):** 3Y +0.00 ±0.00 → +0.03 ±0.01; 5Y +0.00 ±0.00 → +0.02 ±0.01; 10Y +0.00 ±0.00 on 2,910 trades → +0.01 ±0.01 on 2,910 (10Y total +0.4R → +24.3R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +18.4R, 10Y +7.6R.
 - **The rule's numbers (swing score, T-120):** 3Y score 2.80→2.77, 5Y score 2.23→2.33, 10Y score 1.03→1.71, 10Y gain +1.53 se
-- **Why it worked:** TODO (Executor)
+- **Why it worked:** v1's stop was read as a price level, so its risk unit (1R) was a few price units and every trade came out near 0.000R (10Y +0.0001R/tr on 2,910); the entries were not the problem. Giving the stop as 350 points made 1R the real GER40 risk, and the same 2,910 trades now show their true size: 10Y +0.008R/tr, 3Y +0.026 and 1Y +0.046 (the analyzer's cells). The score gain on 10Y (1.03 to 1.71) is the R scale becoming real, not a better filter; 3Y is flat (2.80 vs 2.77). Still thin: +0.01R/tr is far under the round trip's break-even margin.
+- **Lesson:** a stop given as a price level instead of points or ATR makes R meaningless. Read an R a trade near 0.000 on thousands of trades as a units error before a verdict on the rule. The family stays under test; one change with one cause would be a different stop distance or a filter, not more of this.
 - **Built by:** lab; switched by the Lab, by the rule (CLAUDE.md task F), 2026-10-26.
 
 #### tokyo_fix_gotobi v5 over v1 · 2026-10-20
