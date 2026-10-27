@@ -7,28 +7,28 @@ under test, contradicted, not testable yet) and cites its test: proven rules in 
 ones in [failed.md](failed.md), the ones waiting in [under_test.md](under_test.md). Every past market state is kept,
 dated, in [history/](history/).
 
-**First edition:** 2026-10-13. **This edition:** 2026-10-26, Researcher (Sonnet 5.5).
+**First edition:** 2026-10-13. **This edition:** 2026-10-27, Researcher (Sonnet 5.5).
 
 ## Introduction
 
 Markets are crowds that must trade, with money that is borrowed, benchmarked or scared. A price move is only the footprint of that crowd: what it believes (mood), what it must do (margin, stops, mandates) and what it costs to act (spread and slippage). Anything that works is one of these three seen from a profitable side. So the report is organised the same way: the mood, the behaviour it leaves in prices, and then the strategies that survived our tests, which are the proof. Our test is hard on purpose: ten years of our broker's M1 data, costs included, at least 100 trades, a random-direction placebo, and no claim from the last six months. Most of what the books say fails it (failed.md); the short list that passes is below.
 
 ## The market now
-*Edition of 2026-10-26 (Monday, 06:00 Polish time: markets about to open after the weekend; the last close is Friday 23 October). Researcher (Sonnet 5.5). Still nothing new: the newest news file is 21 October, CNN's index has no row after Friday's close (the crypto index reads 51 on Saturday, 54 on Sunday), and a web search found no coverage later than the files. This is the same state a third time; the previous one is saved in history/2026-10-25.md.*
+*Edition of 2026-10-27 (Tuesday, 07:00 Polish time; last close Monday 26 October for stocks if CNN has caught up, otherwise Friday 23). Researcher (Sonnet 5.5). Fourth quiet edition: the newest news file is still 21 October, CNN's index has no row after Friday's close (the crypto index reads 50 on Monday), and the Executor's SINCE shows only archivings and new backfills. The previous state is saved in history/2026-10-26.md.*
 
-**The state in one line (my reading):** unchanged: a failed recovery, extreme fear after three falling sessions, the central-bank week starts today.
+**The state in one line (my reading):** unchanged: a failed recovery, extreme fear (CNN 21) before the central-bank week; the fear is not shared by crypto (50, neutral).
 
-**Fear & Greed:** CNN's index is **21 (extreme fear)** at Friday's close (previous close 20, 1 week ago 22, 1 month ago 33, 1 year ago 28); all seven indicators in extreme fear except junk bonds (40). The crypto index is **54 (neutral)**. Source: results/SENTIMENT.md, results/data/sentiment.csv.
+**Fear & Greed:** CNN's index is **21 (extreme fear)** at Friday's close (previous close 20, 1 week ago 22, 1 month ago 33, 1 year ago 28); six of seven indicators in extreme fear, junk bonds 40. The crypto index is **50 (neutral)** (54 on Sunday). Source: results/SENTIMENT.md, results/data/sentiment.csv.
 
-**The crowd's attitude (my reading):** equity holders de-risking while credit stays calm; crypto has moved to neutral, so the fear is not shared across the two crowds. K-mass-007's live case: nine closes under 40 by 23 October (since 15 October), the median episode being about 20.
+**The crowd's attitude (my reading):** equity holders de-risking while credit stays calm and crypto drifts back to neutral. K-mass-007's live case: nine closes under 40 by 23 October, the median episode about 20; no later close is recorded.
 
-**What drives it:** unchanged (French unrest and the OAT/Bund spread, a hawkish Fed on 28 October and ECB on 29 October, Brent above $110); no news for 22-25 October, none guessed.
+**What drives it:** unchanged (French unrest, a hawkish Fed on 28 October and ECB on 29 October, oil high); no news after 21 October, none guessed.
 
-**Our own evidence:** SINCE.md shows only archivings and two new backfills (supertrend v15, a candidate; us500_lunch_effect lost and was archived); the Book is as on 25 October (demo book +8.09, +7.44 with hrp). No regime signal moved.
+**Our own evidence:** the Book (results/BOOK.md, v3, 15 members, 7 on the demo): supertrend v13 (+2.55 se) and tokyo_fix_gotobi (+2.36) still raise the demo book most; the gold breakouts lower it. New backfills (keltner v14, index_orb v6, eu_close_selloff_continuation_f v5) are candidates, not regime signals.
 
 **What changed since the last edition:** nothing in the data.
 
-**The calendar ahead:** 27 Oct US durable goods and consumer confidence; FOMC and BoC 28 Oct; ECB and US Q3 GDP 29 Oct; BoJ and the US employment cost index 30 Oct.
+**The calendar ahead:** 28 Oct FOMC and BoC; 29 Oct ECB and US Q3 GDP; 30 Oct BoJ and the US employment cost index.
 
 ## General laws: the psychology of the mass
 
@@ -78,4 +78,4 @@ What survives all our tests, and why (details: worked.md): **one rule on higher-
 
 What fails, in one sentence each: calendar events and fixes (forced flows too small); chart patterns and levels (no information beyond the price); the first-hour momentum of oil and indices (no direction); gap fills and expiry pins (too few events or negative after costs). Our default for any new idea: assume it is a pattern the crowd remembers, and require the placebo to say otherwise.
 
-**Open for tomorrow:** (1) K-mass-007 is the only mood law left alive, and it only describes: the live episode shows whether the index climbs back above 40 before the median of about 20 closes (it is at eight, with a second extreme low on 22 October); (2) the price laws on fear and greed (K-mass-001, 003, 004, 005, 008, 009) sit in failed.md for lack of independent events or edge, not for lack of effort: the index adds about four extreme-fear episodes a year, so nothing new is built on it; (3) the next law to test should come from the Book's missing kind of edge (a reversion or a forced flow that does not move with gold or NAS100 trend); the Inventor's day plan already tests the month-end dollar fix and index dip-buying, and I add a law only when their answers suggest a mechanism; (4) the Book: direction 11 is built, and its open decision (the two gold breakouts as one cluster for sizing) already stands in PLAN.md → For the Executor.
+**Open for tomorrow:** (1) K-mass-007 is the only mood law left alive, and it only describes: the live episode shows whether the index climbs back above 40 before the median of about 20 closes (it is at nine to 23 October, with a second extreme low on 22 October); (2) the price laws on fear and greed (K-mass-001, 003, 004, 005, 008, 009) sit in failed.md for lack of independent events or edge, not for lack of effort: the index adds about four extreme-fear episodes a year, so nothing new is built on it; (3) the next law to test should come from the Book's missing kind of edge (a reversion or a forced flow that does not move with gold or NAS100 trend); the Inventor's day plan already tests the month-end dollar fix and index dip-buying, and I add a law only when their answers suggest a mechanism; (4) the Book: direction 11 is built, and its open decision (the two gold breakouts as one cluster for sizing) already stands in PLAN.md → For the Executor.
