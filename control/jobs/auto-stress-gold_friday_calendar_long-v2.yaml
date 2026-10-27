@@ -1,0 +1,13 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): gold_friday_calendar_long@v2 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does gold_friday_calendar_long@v2 keep its result at 3 times the model's
+  slippage?
+strategies:
+- gold_friday_calendar_long@v2
+periods:
+- 5Y
+- 10Y
+costs:
+  XAUUSD:
+    slippage: 0.3

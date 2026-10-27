@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-27 14:24 UTC
-cells 1080: done 1080
+# BACKFILL  2026-10-27 23:22 UTC
+cells 1216: done 1216
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -24,6 +24,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | ger40_h1_dual_ma_long_trend@v6 | +22.3R 89tr (+0.25R/tr ±0.30) score +1.39 n<100 | +88.4R 283tr (+0.31R/tr ±0.15) score +3.57 | +91.7R 477tr (+0.19R/tr ±0.11) score +3.03 | +119.5R 950tr (+0.13R/tr ±0.07) score +3.01 |
 | ger40_h1_dual_ma_long_trend@v7 | +22.3R 89tr (+0.25R/tr ±0.30) score +1.39 n<100 | +88.4R 283tr (+0.31R/tr ±0.15) score +3.57 | +85.2R 300tr (+0.28R/tr ±0.14) score +3.35 | +92.1R 642tr (+0.14R/tr ±0.08) score +2.84 |
 | gold_friday_calendar_long@v1 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.8R 151tr (+0.08R/tr ±0.10) score +1.42 | +15.4R 254tr (+0.06R/tr ±0.07) score +1.34 | +29.5R 507tr (+0.06R/tr ±0.05) score +1.88 |
+| gold_friday_calendar_long@v2 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.6R 130tr (+0.10R/tr ±0.11) score +1.45 | +11.9R 138tr (+0.09R/tr ±0.11) score +1.35 | +13.6R 234tr (+0.06R/tr ±0.07) score +1.29 |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
 | golden_master@v10 | +5.6R 44tr (+0.13R/tr ±0.43) score +0.47 n<100 | +60.5R 141tr (+0.43R/tr ±0.27) score +2.54 | +66.2R 183tr (+0.36R/tr ±0.23) score +2.50 | +55.4R 311tr (+0.18R/tr ±0.17) score +1.68 |
@@ -56,6 +57,10 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_breakout@v6 | +24.8R 373tr (+0.07R/tr ±0.13) score +0.67 | +166.0R 1180tr (+0.14R/tr ±0.08) score +2.43 | +176.7R 1860tr (+0.10R/tr ±0.06) score +2.11 | +251.0R 3454tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v7 | +29.7R 734tr (+0.04R/tr ±0.10) score +0.51 | +139.5R 2246tr (+0.06R/tr ±0.06) score +1.44 | +146.8R 3667tr (+0.04R/tr ±0.04) score +1.24 | +103.5R 6812tr (+0.02R/tr ±0.03) score +0.63 ! |
 | keltner_breakout@v9 | +43.9R 285tr (+0.15R/tr ±0.16) score +1.32 | +201.4R 981tr (+0.21R/tr ±0.09) score +3.13 | +181.7R 1212tr (+0.15R/tr ±0.08) score +2.68 | +268.7R 2205tr (+0.12R/tr ±0.06) score +2.98 ! |
+| keltner_d1_trend@v1 | +11.0R 46tr (+0.24R/tr ±0.47) score +0.83 n<100 | +38.6R 131tr (+0.29R/tr ±0.25) score +1.91 | +55.5R 197tr (+0.28R/tr ±0.20) score +2.26 | +43.4R 377tr (+0.12R/tr ±0.13) score +1.42 ! |
+| keltner_d1_trend@v2 | +26.4R 60tr (+0.44R/tr ±0.62) score +1.16 n<100 | +56.9R 184tr (+0.31R/tr ±0.26) score +1.82 | +79.8R 280tr (+0.29R/tr ±0.20) score +2.22 | +65.5R 539tr (+0.12R/tr ±0.13) score +1.48 ! |
+| keltner_d1_trend@v3 | +12.3R 41tr (+0.30R/tr ±0.52) score +0.96 n<100 | +39.2R 115tr (+0.34R/tr ±0.27) score +2.02 | +46.3R 152tr (+0.30R/tr ±0.24) score +2.03 | +40.1R 288tr (+0.14R/tr ±0.16) score +1.46 ! |
+| keltner_d1_trend@v4 | +15.3R 46tr (+0.33R/tr ±0.47) score +1.16 n<100 | +40.6R 126tr (+0.32R/tr ±0.25) score +2.06 | +36.5R 206tr (+0.18R/tr ±0.19) score +1.54 | +21.5R 400tr (+0.05R/tr ±0.12) score +0.73 ! |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
 | supertrend_ema200_trend@v11 | +22.7R 91tr (+0.25R/tr ±0.26) score +1.56 n<100 | +78.4R 247tr (+0.32R/tr ±0.21) score +2.54 | +89.2R 381tr (+0.23R/tr ±0.15) score +2.62 | +143.6R 707tr (+0.20R/tr ±0.11) score +2.91 ! |
@@ -76,6 +81,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
 | tokyo_fix_gotobi@v4 | +20.5R 162tr (+0.13R/tr ±0.09) score +1.39 | +67.3R 492tr (+0.14R/tr ±0.06) score +2.32 | +102.9R 813tr (+0.13R/tr ±0.04) score +3.04 | +107.5R 1629tr (+0.07R/tr ±0.03) score +2.47 |
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
+| usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
 | xauusd_h4_breakout_ema@v2 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +46.6R 142tr (+0.33R/tr ±0.19) score +2.73 | +40.9R 241tr (+0.17R/tr ±0.15) score +1.91 |
@@ -170,6 +176,14 @@ Data warnings (months without bars or thin ones):
 - keltner_breakout@v9|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v9|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - keltner_breakout@v9|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
+- keltner_d1_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_d1_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- keltner_d1_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_d1_trend@v2|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- keltner_d1_trend@v3|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_d1_trend@v3|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- keltner_d1_trend@v4|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- keltner_d1_trend@v4|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

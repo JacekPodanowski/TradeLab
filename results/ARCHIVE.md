@@ -488,11 +488,10 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
-- strategy **xauusd_h4_breakout_ema**: 10Y: 2025 is 70% of the total (at 40% or more the profit rests on one year) (but pinned: left)
-- strategy **xauusd_h4_donchian**: 10Y: 2025 is 55% of the total (at 40% or more the profit rests on one year) (but pinned: left)
+- nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **golden_master**: 3Y +0.239R/tr on 85 works now, but 10Y -1.8R (-0.01R/tr) on 286: a new regime, or luck? (with the Inventor since 2026-10-26)
+- nothing
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing
