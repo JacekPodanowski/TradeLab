@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261027-0020` since 2026-10-27T00:21:20Z
+**Agent:** running `explore-20261027-0037` since 2026-10-27T00:38:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,9 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261026-2138` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| ↳ 2026-10-26T21:39 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-26T21:54 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261026-2219` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-26T22:20 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-26T22:35 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -25,7 +22,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-26T23:16 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261026-2341` | result in research/inbox/free/explore-20261026-2341.md (2026-10-27) · 27 searches of about 15 |
 | ↳ 2026-10-26T23:42 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-0020` | running |
+| `explore-20261027-0020` | result in research/inbox/free/explore-20261027-0020.md (2026-10-27) · 19 searches of about 15 |
+| `explore-20261027-0037` | running |
 
 ## Imports
 

@@ -43,5 +43,6 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261026-2341: testable 1 (1 rule), files imported 0
+- explore-20261027-0020: nothing testable → read for: costs
