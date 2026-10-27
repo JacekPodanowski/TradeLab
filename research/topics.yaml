@@ -21,17 +21,17 @@ topics:
   # Keeper 2026-10-13: direction 2 (slow, low-turnover designs: the one database scan of this batch)
   # Manager 2026-10-14 01:00: new gaps (strategy databases, our symbols)
   # Executor 2026-10-20: the Book's lesson (gold and NAS100 are full): edges that do not move with them, direction 11
-  - id: book-diversifiers-fx-rates-commodity-trend-after-costs
+  - id: book-diversifiers-fx-rates-commodity-trend-after-costs-2
     topic: "Published trend, carry-free momentum or seasonality rules on FX majors, silver, oil, natural gas or equity indices other than NAS100 (GER40, UK100, JP225) on H1 to D1 with out-of-sample results after costs: exact rules, trade counts (100+), years covered, correlation to gold or Nasdaq if reported."
     focus: "exact rules, trade count, years, costs, whether the edge holds in 2020-22 when gold longs lost"
     searches: 10
   # Executor 2026-10-20: the strength law (K-trends-011) and the 12-month gate: evidence for or against it
-  - id: strong-year-trend-gate-time-series-momentum-evidence
+  - id: strong-year-trend-gate-time-series-momentum-evidence-2
     topic: "Papers and tested rule sets on conditioning trend following on the size of the trailing 12-month return in volatility units (strong trends pay, weak ones do not) for commodities, FX, indices and crypto: sample, costs, whether the gate beats plain time-series momentum out of sample."
     focus: "the exact gate, the markets, the years, after-cost Sharpe with and without the gate"
     searches: 10
   # Executor 2026-10-20: direction 6 (the evolver): a method for the app
-  - id: repo-strategy-search-overfitting-controls
+  - id: repo-strategy-search-overfitting-controls-2
     topic: "GitHub repos with code for controlling overfitting in automated trading strategy search (deflated Sharpe, probability of backtest overfitting, combinatorial purged cross-validation, reality check, white noise or shuffled-path tests): licence, the method in steps, tests, what it found."
     focus: "the code link, licence, the method in steps"
     searches: 10
@@ -51,13 +51,13 @@ topics:
 
 # Executor 2026-10-21: bet 1 (tokyo_fix_gotobi v6 / v7): does the 09:55 JST fix pay on ordinary weekdays too
   # Executor 2026-10-21: bet 3 (the coins' daily band break): a method for sharpening it
-  - id: crypto-daily-bollinger-breakout-regime-evidence
+  - id: crypto-daily-bollinger-breakout-regime-evidence-2
     topic: "Published tests of daily Bollinger or volatility-band breakout rules on large crypto coins (XRP, ETH, SOL, BTC): band width, holding rule, years including the 2018 and 2022 bear markets, costs, trade counts, whether the edge holds out of sample."
     focus: "exact band length and multiple, exits, trade count, years, costs, a code link"
     where: "SSRN, arXiv q-fin, GitHub, QuantPedia, TradingView"
     searches: 10
   # Executor 2026-10-22: bet 2 (the hedgers' dollar into the month-end fix): evidence for or against
-  - id: month-end-fix-equity-hedge-flow-evidence
+  - id: month-end-fix-equity-hedge-flow-evidence-2
     topic: "Evidence that foreign holders of US stocks re-balance their currency hedge at the London 4 pm fix on the month's last day, so the dollar is sold into the fix after a month the US market rose: Melvin and Prins 2015, Evans 2018, later work; which pairs, the size in basis points, the years, whether it survives dealers' pre-positioning and costs."
     focus: "exact windows, which pairs, size of the move, sample years, whether the sign follows the month's US stock return"
     where: "SSRN, BIS and central-bank working papers, Journal of Financial Markets"
