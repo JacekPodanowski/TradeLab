@@ -2,12 +2,13 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-27 13:25, ff37383)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - index_orb@v7 (new): 3Y +0.69R/tr ±0.33 on 160 · 5Y +0.60R/tr ±0.25 on 261 · 10Y +0.46R/tr ±0.19 on 464
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 2 new → results/jobs/<name>.md: auto-placebo-index_orb-v7, auto-stress-index_orb-v7
+- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (62 in all) → results/BACKFILL.md, results/jobs/
@@ -24,7 +25,7 @@ Decisions left for the Executor:
   - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
-- job answers: 22 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- job answers: 24 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
 - drafts from the free agents → research/intake.jsonl: 1 archived
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
