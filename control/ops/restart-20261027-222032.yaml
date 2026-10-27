@@ -1,0 +1,3 @@
+kind: restart
+service: harvester
+note: "Keeper: ping NO ANSWER after 10:00 stalls, one restart per KEEPER Task 1"
