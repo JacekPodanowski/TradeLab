@@ -243,7 +243,7 @@ def analyse(root: Path, data: Path, period: str, names: list[str], draws: int = 
         if mine:
             _, pf = stepdown(_matrix([cols[n] for n in mine]), draws)
             fam_p.update((n, float(x)) for n, x in zip(mine, pf) if n in lib)
-    need, mt = dsr_min(root), rule(root)["min_trades"]
+    need, mt = dsr_min(root), rule(root)["proof_trades"]
     out = []
     for n in todo:
         rs = lib[n][0].tolist()

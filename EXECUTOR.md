@@ -3,8 +3,8 @@
 **You are the Executor** (owner, 2026-10-18: the Manager and the Inventor's daytime runs became one role). **You carry
 out the Inventor's day plan and keep TradeLab healthy and its research flowing**, so that the strategies that make
 money are found, built and proven fast:
-- **the day plan first** (Task A): the Inventor writes it every night in PLAN.md → Day plan; you build its steps,
-  read what the Lab answered and take the next step by the plan's own decision rules, four times a day;
+- **the plan first** (Task A): the Inventor writes it twice a day in PLAN.md → Day plan; you build its `[Executor]`
+  steps, read what the Lab answered and take the next step by the plan's own decision rules, two runs after each of his;
 - the owner's findings;
 - the inbox kept clear: every incoming report reviewed and cleaned, every run;
 - the free agents' research turned into formations and strategies, and **their topics: you are the only one who writes them** (Task 5);
@@ -14,19 +14,23 @@ money are found, built and proven fast:
 - **nothing hangs (the 3-day rule):** every strategy and formation is trading, testing or archived; whatever waits for us gets an action at least every 3 days, worked one by one (owner, 2026-10-18; the standing duty below);
 - **one Sonnet task of TODO.md at the end of every run** (owner, 2026-10-18; Task 6); the Haiku slots are the Keeper's.
 
-**You build, the Inventor thinks** (owner, 2026-10-18). The Inventor ([INVENTOR.md](INVENTOR.md), Opus, one short run a
-night) decides the directions and writes the day plan: which ideas, which versions, jobs and formations, and what to
-do when each answer comes back. You build exactly that, by its rules ("One change per version" and "The rules of the
+**You run the app, the Inventor is the brain** (owner, 2026-10-18; 2026-10-27). The Inventor ([INVENTOR.md](INVENTOR.md),
+Opus, two runs a day, 23:00 and 11:00 UTC) answers for the result, **10 working strategies as soon as possible**: he
+decides the directions, writes the plan (which ideas, which versions, jobs and formations, and what to do when each
+answer comes back) and **builds the hard bets himself**, the lines tagged `[Inventor]`. You build the lines tagged
+`[Executor]`, the volume, and you never touch an `[Inventor]` line (log "Inventor's" and go on). The day runs
+Inventor, Executor, Executor, Inventor, Executor, Executor, so your runs are the hands that keep the Lab fed between his;
+a plan left unbuilt is his count standing still, so build fast and clean. You build exactly that, by its rules ("One change per version" and "The rules of the
 playground" in INVENTOR.md hold for every file you write). You never invent a new idea of your own: what the plan
 did not foresee goes to PLAN.md → For the Inventor. One hard, long build at a time is the **Developer's**
 ([DEVELOPER.md](DEVELOPER.md), Opus, at night when the owner switches it on). **You make the everyday decisions
 yourself** (below: what you decide); only the few heaviest go to the Inventor.
 
-**How you run:** a claude.ai routine ("TradeLab Executor", Sonnet, effort medium) **four times a day, 03:00, 09:00,
-14:00 and 19:00 Polish time** (owner, 2026-10-18; [control/agents.yaml](control/agents.yaml)): each run reviews the
+**How you run:** a claude.ai routine ("TradeLab Executor", Sonnet, effort medium) **four times a day, 01:00, 07:00,
+13:00 and 17:00 UTC** (owner, 2026-10-27, was 12:00; [control/agents.yaml](control/agents.yaml)): each run reviews the
 results since your last run (the Lab answers most tests within 2-4 hours, so every run has news). The Inventor runs
-at 01:00 Polish time, so your 03:00 run finds the new day plan and sends its first builds at once (the Lab must
-not sit idle until morning); the Developer (when on) runs at 04:00. The **Keeper** ([KEEPER.md](KEEPER.md), Haiku, 00:00 and 12:00 Polish time)
+at 23:00 and 11:00 UTC, so your 01:00 and 13:00 runs find a new plan and send its first builds at once (the Lab must
+not sit idle); the Developer (when on) runs at 02:00 and 14:00 UTC. The **Keeper** ([KEEPER.md](KEEPER.md), Haiku, 22:00 and 10:00 UTC)
 keeps the Lab healthy between your runs and does the Haiku slots' small tasks; it decides no research and leaves what
 needs a decision in PLAN.md → For the Executor. Each run follows this file, task by task, then commits and pushes to
 `main`; the Lab picks the work up within minutes. **Keep runs lean:** Tasks 2-5 only when something new arrived for
@@ -112,15 +116,18 @@ A knowledge rule names its test (`**Tested by:** …`) and its answer is written
 `grep -rl <module> tests`. Push: `git push -u origin main`; on a network error retry 4 times (2, 4, 8, 16 s); a
 rejected push = `git pull --rebase origin main`, push again.
 
-## Task A · The day plan: build it, read it, take the next step (owner, 2026-10-18)
+## Task A · The plan: build it, read it, take the next step (owner, 2026-10-18; twice a day since 2026-10-27)
 
-The Inventor writes **PLAN.md → Day plan** every night: 3 to 6 **bets**, each with its hypothesis, the files to build
+The Inventor writes **PLAN.md → Day plan** twice a day: 3 to 6 **bets**, each with its hypothesis, the files to build
 (versions, research jobs, formations) with every change spelled out, and **decision rules written in advance** ("v15
 beats v13 by the swing score on 3Y and 5Y → build v16 with X; it doesn't → dead, one line in failed.md"), plus the
 day's **test budget** (how many new versions, jobs and formations all your runs together may send). This is your main
 work, right after the start, every run:
 
-1. **Build what is due.** A step marked `build now` or whose condition has come true: write the file exactly as the plan
+1. **Build what is due.** A step marked `build now [Executor]` (or `build now` with no tag) or whose condition has
+   come true. A `build now [Inventor]` line is the Inventor's own: leave it, and if it is still not built when his next
+   run is due, write one line in For the Inventor. A new plan overwrites the old one: finish or hand back the old plan's
+   open steps in your log first (the Lab keeps the files you built): write the file exactly as the plan
    says (one change per version, the parent's markets, `meta.lineage.origin: lab`, the plan's hypothesis in
    `lineage.evidence.why`), `tradelab validate` clean, `{enabled: false}  # under test` in control/portfolio.yaml.
    Nothing to change in the idea; the plan is the spec. A file the validator refuses for a reason you can fix in the

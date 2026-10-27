@@ -7,8 +7,11 @@ results/data/gate.csv (read by archive.judge) and results/GATE.md:
     stress   the 10Y total and trades at 3x the model's slippage (the auto-stress job, results/jobs/): the +0.03R a
              trade bar is tested on this number when the job answered, else on the normal run
     6months  the sealed holdout opened ONCE per version (Backfill.open_holdout; every opening is recorded): pass =
-             at least HO_MIN_TRADES trades and R above 0, fail = the same trades and R at or below 0, few = fewer
-             trades (inconclusive: not enabled, not archived)
+             at least HO_MIN_TRADES trades and R above 0; fail = the same trades and R so far below 0 that its 90%
+             interval is wholly under 0 (R < -1.645 x sd x sqrt(n), sd = the version's own R a trade over 10Y; owner,
+             2026-10-27: the Lab's own proof bar, applied to the losing side, so one bad half-year of 40 trades
+             cannot kill a 10Y edge); weak = R at or below 0 but inside the noise (kept, not "passed"); few = fewer
+             trades (inconclusive: not enabled, not archived). The verdict is re-judged on every write.
 
     years_of(trades) / holdout_verdict(n, r) / read(root) / write(root, data, backfill, now) / enable(root)
 `enable` sets `enabled: true` on a family whose version passed all three (the demo account only), pinning the
@@ -26,9 +29,10 @@ from pathlib import Path
 
 CSV = "results/data/gate.csv"
 MD = "results/GATE.md"
-FIELDS = ["variant", "years", "years_pos", "best_year", "best_share", "stress_n", "stress_r",
+FIELDS = ["variant", "years", "years_pos", "best_year", "best_share", "r_sd", "stress_n", "stress_r",
           "ho_n", "ho_r", "ho_verdict", "ho_at"]
 HO_MIN_TRADES = 10
+FAIL_Z = 1.645                      # a holdout fails only when its 90% interval is wholly below 0 (control/gate.yaml: fail_z)
 OPEN_PER_CYCLE = 2                  # versions whose holdout opens in one research cycle
 STRESS_ROW = re.compile(r"^\| (?P<v>[a-z0-9_]+@v\d+) \| base \| 10Y \| (?P<n>\d+) \| (?P<r>[+-]\d+\.\d+) \|")
 log = logging.getLogger("tradelab.gate")
@@ -51,7 +55,7 @@ def year_stats(by_year: dict[str, float]) -> dict:
 
 
 def yearly(data: Path) -> dict[str, dict]:
-    """{family@vN: year_stats} over the pooled trades of the version's 10Y cells."""
+    """{family@vN: year_stats + r_sd} over the pooled trades of the version's 10Y cells."""
     pooled: dict[str, list[tuple[str, float]]] = {}
     for p in sorted((Path(data) / "research" / "backfill").glob("*/v*/*_10Y.json")):
         try:
@@ -63,7 +67,15 @@ def yearly(data: Path) -> dict[str, dict]:
             continue
         ie, ir = f.index("exit"), f.index("r")
         pooled.setdefault(f"{p.parts[-3]}@{p.parts[-2]}", []).extend((t[ie], t[ir]) for t in d["trade_log"])
-    return {k: year_stats(years_of(v)) for k, v in pooled.items()}
+    return {k: {**year_stats(years_of(v)), "r_sd": _sd([r for _, r in v])} for k, v in pooled.items()}
+
+
+def _sd(rs: list[float]) -> float | str:
+    """Standard deviation of R a trade (empty when under 30 trades: too few to know it)."""
+    if len(rs) < 30:
+        return ""
+    m = sum(float(r) for r in rs) / len(rs)
+    return round((sum((float(r) - m) ** 2 for r in rs) / (len(rs) - 1)) ** 0.5, 3)
 
 
 def stress(root: Path) -> dict[str, tuple[int, float]]:
@@ -78,10 +90,14 @@ def stress(root: Path) -> dict[str, tuple[int, float]]:
     return out
 
 
-def holdout_verdict(n: int, r: float) -> str:
+def holdout_verdict(n: int, r: float, sd: float | None = None, z: float = FAIL_Z) -> str:
+    """few (under HO_MIN_TRADES) | pass (R above 0) | fail (R under -z x sd x sqrt(n): wholly below 0) | weak (in between).
+    `sd` = R a trade over 10Y; unknown: 1.0, the size of a stop."""
     if n < HO_MIN_TRADES:
         return "few"
-    return "pass" if r > 0 else "fail"
+    if r > 0:
+        return "pass"
+    return "fail" if r < -z * float(sd or 1.0) * n ** 0.5 else "weak"
 
 
 def read(root: Path) -> dict[str, dict]:
@@ -98,7 +114,7 @@ def read(root: Path) -> dict[str, dict]:
                 d[k] = None
             elif k in ("years", "years_pos", "stress_n", "ho_n"):
                 d[k] = int(v)
-            elif k in ("best_share", "stress_r", "ho_r"):
+            elif k in ("best_share", "stress_r", "ho_r", "r_sd"):
                 d[k] = float(v)
             else:
                 d[k] = v
@@ -114,6 +130,18 @@ def _settings(root: Path) -> dict:
         return yaml.safe_load((Path(root) / "control" / "gate.yaml").read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return {}
+
+
+def _z(root: Path) -> float:
+    return float(_settings(root).get("fail_z") or FAIL_Z)
+
+
+def rejudge(root: Path, rows: dict[str, dict]) -> None:
+    """Re-judge every opened holdout from its stored trades and R (the rule may have changed since the opening)."""
+    z = _z(root)
+    for r in rows.values():
+        if r.get("ho_at") and r.get("ho_n") is not None and r.get("ho_r") is not None:
+            r["ho_verdict"] = holdout_verdict(int(r["ho_n"]), float(r["ho_r"]), r.get("r_sd"), z)
 
 
 def _visible(root: Path) -> list[str]:
@@ -165,7 +193,8 @@ def open_pending(root: Path, backfill, rows: dict[str, dict], limit: int | None 
             continue
         n = sum(int(c["summary"].get("trades") or 0) for c in cells)
         r = round(sum(float(c["summary"].get("r") or 0) for c in cells), 2)
-        row.update(ho_n=n, ho_r=r, ho_verdict=holdout_verdict(n, r), ho_at=datetime.now(UTC).strftime("%Y-%m-%d"))
+        row.update(ho_n=n, ho_r=r, ho_verdict=holdout_verdict(n, r, row.get("r_sd"), _z(root)),
+                   ho_at=datetime.now(UTC).strftime("%Y-%m-%d"))
         done.append(name)
     return done
 
@@ -191,6 +220,7 @@ def write(root: Path, data: Path, backfill=None, now: datetime | None = None) ->
         rows.setdefault(k, {"variant": k}).update(v)
     for k, (n, r) in stress(root).items():
         rows.setdefault(k, {"variant": k}).update(stress_n=n, stress_r=r)
+    rejudge(root, rows)
     if backfill is not None:
         for name in open_pending(root, backfill, rows):
             log.info("gate: 6-month check of %s: %s", name, rows[name]["ho_verdict"])
@@ -204,7 +234,12 @@ def write(root: Path, data: Path, backfill=None, now: datetime | None = None) ->
     if changed:
         pc.parent.mkdir(parents=True, exist_ok=True)
         pc.write_text(text, encoding="utf-8", newline="\n")
-    md = _report(rows, now)
+    try:
+        verdicts = judged(root, rows)
+    except Exception as e:                           # noqa: BLE001  the table still gets written
+        log.warning("gate: verdicts: %s", e)
+        verdicts = {}
+    md = _report(rows, now, verdicts)
     pm = root / MD
     if not pm.exists() or pm.read_text(encoding="utf-8").split("\n", 1)[1:] != md.split("\n", 1)[1:]:
         pm.write_text(md, encoding="utf-8", newline="\n")
@@ -212,12 +247,33 @@ def write(root: Path, data: Path, backfill=None, now: datetime | None = None) ->
     return changed
 
 
-def _report(rows: dict[str, dict], now: datetime) -> str:
+def judged(root: Path, rows: dict[str, dict]) -> dict[str, tuple[str, str]]:
+    """{variant: (archive | inventor | keep | wait, why)} by archive.judge with the gate rows: what the Lab will really do
+    with each version (the `result` column of GATE.md only shows the 6 months, which is not the whole gate)."""
+    from ..archive import PERIODS, ROW, _cell, judge, rule
+    out, rl = {}, rule(root)
+    try:
+        text = (Path(root) / "results" / "BACKFILL.md").read_text(encoding="utf-8")
+    except OSError:
+        return out
+    for line in text.splitlines():
+        m = ROW.match(line)
+        if m:
+            name = f"{m['fam']}@v{m['v']}"
+            out[name] = judge({p: _cell(c) for p, c in zip(PERIODS, m["cells"].split("|"))}, rl, rows.get(name))
+    return out
+
+
+def _report(rows: dict[str, dict], now: datetime, verdicts: dict[str, tuple[str, str]] | None = None) -> str:
     lines = [f"# GATE  {now:%Y-%m-%d %H:%M} UTC",
              "the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): "
              "**years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three "
-             "times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).", "",
-             "| version | best year | positive years | 10Y at 3x slip | 6 months | result |", "|---|---|---|---|---|---|"]
+             "times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its "
+             "90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, "
+             "**the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).", "",
+             "| version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |",
+             "|---|---|---|---|---|---|---|"]
+    verdicts = verdicts or {}
     for k in sorted(rows):
         r = rows[k]
         if not r.get("ho_at") and r.get("stress_n") is None:
@@ -226,7 +282,9 @@ def _report(rows: dict[str, dict], now: datetime) -> str:
         pos = f"{r['years_pos']} of {r['years']}" if r.get("years") else "-"
         st = f"{r['stress_r']:+.1f}R {r['stress_n']}tr" if r.get("stress_n") is not None else "-"
         ho = f"{r['ho_r']:+.1f}R {r['ho_n']}tr" if r.get("ho_at") else "not opened"
-        lines.append(f"| {k} | {yrs} | {pos} | {st} | {ho} | {r.get('ho_verdict') or '-'} |")
+        v = verdicts.get(k)
+        lines.append(f"| {k} | {yrs} | {pos} | {st} | {ho} | {r.get('ho_verdict') or '-'} | "
+                     f"{(v[0] + ': ' + v[1][:70]).replace('|', '/') if v else '-'} |")
     return "\n".join(lines) + "\n"
 
 

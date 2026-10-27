@@ -9,6 +9,11 @@
 # HOURS_UTC in scripts/trader_autodeploy.py by +1 too.
 # Polish clock times (owner, 2026-10-18): Inventor 01:00, Executor 03:00, 09:00, 14:00 and 19:00, Keeper 00:00 and 12:00,
 # Developer 04:00 and 16:00, Researcher 06:00.
+# Owner, 2026-10-27: the Inventor is the brain and a worker (10 working strategies asap) and runs TWICE a day. The day is
+# Inventor, Executor, Executor, Inventor, Executor, Executor (UTC crons; the clock change is not adjusted):
+#   22:00 Keeper, 23:00 INVENTOR, 01:00 Executor, 02:00 Developer, 04:00 Researcher, 07:00 Executor, 10:00 Keeper,
+#   11:00 INVENTOR, 13:00 Executor, 14:00 Developer, 17:00 Executor
+# Every run ends within 1 hour, so no two runs overlap.
 # Editable by you. The agent may read it, never loosen it.
 
 plan: pro                          # Claude Pro: cloud sessions and routines share its limits
@@ -20,7 +25,7 @@ paid_usd_per_month: 0              # no API key, no purchased credits: stay insi
 executor:                          # builds the Inventor's day plan, keeps the app healthy and the research flowing (EXECUTOR.md; owner, 2026-10-18: was the Manager)
   model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
   effort: medium
-  routine: "0 1,7,12,17 * * *"     # a claude.ai routine at 01:00, 07:00, 12:00 and 17:00 UTC (03:00, 09:00, 14:00 and 19:00 Polish time)
+  routine: "0 1,7,13,17 * * *"     # a claude.ai routine at 01:00, 07:00, 13:00 and 17:00 UTC: two runs after each Inventor run (owner, 2026-10-27; 12:00 moved to 13:00)
   routine_name: "TradeLab Executor" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (the Manager's routine, renamed)
   max_runs_per_day: 4              # = the schedule; no extra wakes
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
@@ -55,17 +60,21 @@ keeper:                            # keeps the VPS Lab healthy between the Execu
 inventor:                          # plans: reads the day, decides, writes the day plan (INVENTOR.md; owner, 2026-10-06, 2026-10-18)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium                   # a short run: read, decide, plan (owner, 2026-10-18)
-  routine: "0 23 * * *"            # a claude.ai routine at 23:00 UTC (01:00 Polish time) (owner, 2026-10-18: once a night)
+  routine: "0 11,23 * * *"         # a claude.ai routine at 11:00 and 23:00 UTC (owner, 2026-10-27: twice a day, brain and worker; was once a night)
   routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
-  max_runs_per_day: 1
+  max_runs_per_day: 2
   lands_on: main
-  builds: false                    # no strategy files, jobs, formations or code: the Executor and the Developer build
+  builds: own_bets                 # owner, 2026-10-27: builds the bets tagged [Inventor] and small code with tests; the Executor builds [Executor] lines, the Developer the big code
+  goal_target_date: 2026-11-10     # 10 working strategies (INVENTOR.md: proven and through the gate); the score line in PLAN.md counts the days
+  rules_steward: true              # owner, 2026-10-27: aligns and changes the gate / archive / "good strategy" rules inside their bounds, logs in research/RULES_LOG.md
   day_plan_bets: [3, 6]            # bets a night, each with exact builds and decision rules written in advance
-  day_test_budget: 15              # new versions, jobs and formations the Executor may send in a day (default; never above 25)
+  day_test_budget: 8               # per plan (two plans a day): new versions, jobs and formations the plan may send (default; never above 12; the day's total at most 25)
   goal: "Phase 4: 10 proven strategies before the owner decides on live money"   # owner, 2026-10-09 (was 5, aim 10)
   own_web_research: small          # a specific search of its own is fine; bigger: a topic with `for: inventor`
   may_do_without_asking:           # demo account only
-    - plan_strategies_jobs_formations # the day plan; the Executor builds it
+    - plan_strategies_jobs_formations # the plan; the Executor builds its [Executor] lines, the Inventor its own
+    - build_own_bets                 # strategy files, jobs, formations and small code with tests for the [Inventor] lines
+    - change_gate_and_archive_rules  # values inside the bounds of control/evidence.yaml (archive:) and control/gate.yaml, logged in research/RULES_LOG.md; restore what they lost
     - knowledge                      # a rule with its test
     - mark_for_developer             # the toughest builds, ranked in PLAN.md -> For the Developer
     - approve_qualifying_big_ideas   # INVENTOR.md, Approvals

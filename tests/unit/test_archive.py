@@ -104,7 +104,7 @@ def test_the_rule_numbers_come_from_evidence_yaml_inside_the_owners_bounds(tmp_p
     (tmp_path / "control" / "evidence.yaml").write_text("archive:\n  working_r: {value: 0.09, min: 0.0, max: 0.05}\n")
     with pytest.raises(ar.ArchiveError):
         ar.rule(tmp_path)
-    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30, "max_year_share": 0.4, "min_years_pos_share": 0.6}
+    assert ar.rule(Path(__file__).resolve().parents[2]) == {"min_trades": 50, "proof_trades": 100, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30, "max_year_share": 0.4, "min_years_pos_share": 0.6}
 
 
 def test_suggest_watches_a_formation_inconclusive_on_the_full_period(tmp_path):

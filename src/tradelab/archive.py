@@ -58,7 +58,7 @@ CELL = re.compile(r"(?P<t>[+-]?\d+\.\d+)R (?P<n>\d+)tr \((?P<m>[+-]?\d+\.\d+)R/t
 MIN_TRADES = 100               # formations: the events a verdict needs
 PERIODS = ("1Y", "3Y", "5Y", "10Y")
 WATCH_FILE = "research/archive_watch.json"
-RULE_DEFAULTS = {"min_trades": 50, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30,
+RULE_DEFAULTS = {"min_trades": 50, "proof_trades": 100, "working_r": 0.02, "inventor_days": 7, "min_r_trade": 0.03, "keep_total_r": 30,
                  "max_year_share": 0.4, "min_years_pos_share": 0.6}
 
 

@@ -7,6 +7,8 @@ lines of Waiting for the Lab and For the Executor; the Developer (DEVELOPER.md) 
 finished items in For the Developer. **At most 200 lines, the Day plan not counted** (owner, 2026-10-07; 2026-10-18): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
+**Working 7 of 10 (unverified) · target 2026-11-10 (14 days) · the Inventor recounts this line from results/GATE.md at the start of every run** (working = proven and through the gate, INVENTOR.md; the 7 below are proven, not all through the gate yet).
+
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
 (the owner decides). Score: 7 of 10 (2026-10-19: xauusd_h4_donchian v8 joins, one bet with breakout_ema; 2026-10-18: xauusd_h4_breakout_ema v3 joins, the first drift rule to beat its timing placebo; 2026-10-15: tokyo_fix_gotobi v1 joins, on the demo; 2026-10-13: keltner_breakout v3 joins; 2026-10-12: ger40_h1_dual_ma_long_trend; the two gold breakouts are drift candidates, I-023)** (Proven = knowledge/README.md; the holdout

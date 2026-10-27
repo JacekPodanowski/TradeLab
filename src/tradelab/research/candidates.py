@@ -56,7 +56,7 @@ def candidates(root: Path) -> list[str]:
     """family@vN of every version profitable in all four backfill periods (results/BACKFILL.md)."""
     root = Path(root)
     bf = root / "results" / "BACKFILL.md"
-    mt = rule(root)["min_trades"]
+    mt = rule(root)["proof_trades"]
     out, seen = [], False
     for line in (bf.read_text(encoding="utf-8").splitlines() if bf.exists() else []):
         m = ROW.match(line)
@@ -365,7 +365,7 @@ def switch_better(root: Path, today: date | None = None, data: Path | None = Non
     if data is None:
         from ..paths import data_dir
         data = data_dir()
-    mt = rule(root)["min_trades"]
+    mt = rule(root)["proof_trades"]
     cells = backfill_cells(root)
     by_score = objective(root) == "score"
     whys: dict = {}

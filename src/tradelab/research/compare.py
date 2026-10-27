@@ -15,7 +15,7 @@ four backfill periods, research/candidates.py) against its yardstick, so a drift
                           Deflated Sharpe and the Reality Check of research/luck.py (results/data/luck.csv, written
                           on the Lab, which holds the trades), shown here per period.
 
-A track's verdict against holding needs its own trades (archive.rule's min_trades, 100) in each of 3Y, 5Y and 10Y
+A track's verdict against holding needs its own trades (archive.rule proof_trades, 100) in each of 3Y, 5Y and 10Y
 and the hold figure of the same period start (a stale baseline whose periods have not moved yet gives none):
 `beats holding` (a higher score in all three), `holding is better` (lower in all three), else `mixed`. The whole
 version (`ALL`) is shown for its score only: a basket of symbols has no single yardstick.
@@ -152,7 +152,7 @@ def rows(root: Path) -> list[dict]:
         if r.get("period") in PERIODS:
             bt.setdefault(r["variant"], []).append(r)
     base = {(r["symbol"], r["rule"], r["period"]): r for r in _csv(root / "results" / "data" / "baselines.csv")}
-    mt = rule(root)["min_trades"]
+    mt = rule(root)["proof_trades"]
     out = []
     for name, demo in versions(root).items():
         lo = long_only(root, name)

@@ -860,7 +860,7 @@ def _research_sources(args) -> int:
     from .paths import repo_root
     from .research import sources
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    print(sources.report(repo_root(), rule(repo_root())["min_trades"]), end="")
+    print(sources.report(repo_root(), rule(repo_root())["proof_trades"]), end="")
     return 0
 
 
@@ -876,7 +876,7 @@ def _research_compare(args) -> int:
         print("results/COMPARE.md " + ("written" if compare.write(root) else "unchanged"))
     else:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        print(compare.report(compare.rows(root), compare.timing(root), rule(root)["min_trades"],
+        print(compare.report(compare.rows(root), compare.timing(root), rule(root)["proof_trades"],
                              datetime.now(timezone.utc), luck.load(root)), end="")
     return 0
 

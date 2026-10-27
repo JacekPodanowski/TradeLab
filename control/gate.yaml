@@ -4,3 +4,8 @@
 # open_all: false) to go back to candidates only, 2 a cycle.
 open_all: true
 per_cycle: 10
+# Owner, 2026-10-27: a 6-month check FAILS (and archives) only when its 90% interval is wholly below 0, i.e. R is under
+# -fail_z x sd x sqrt(trades) (sd = the version's own R a trade over 10Y). At or below 0 inside that noise = "weak": kept.
+# 40 trades cannot prove a 10Y edge dead (ger40_h1_dual_ma_long_trend: one bad half-year judged 7 times). The Inventor
+# may tune fail_z (1.0 .. 2.0) and logs every change in knowledge/rules_log.md. 1.645 is the Lab's own proof bar.
+fail_z: 1.645
