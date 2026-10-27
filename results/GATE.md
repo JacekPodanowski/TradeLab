@@ -1,4 +1,4 @@
-# GATE  2026-10-27 10:48 UTC
+# GATE  2026-10-27 11:01 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -33,27 +33,36 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | - | -0.7R 9tr | few |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | fail |
-| golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | not opened | - |
-| golden_master@v2 | 2024 63% | 6 of 11 | +21.7R 369tr | not opened | - |
-| golden_master@v4 | 2024 112% | 7 of 11 | +5.1R 436tr | not opened | - |
-| golden_master@v5 | 2024 248% | 5 of 11 | -10.8R 437tr | not opened | - |
-| golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | not opened | - |
+| golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | -5.0R 12tr | fail |
+| golden_master@v2 | 2024 63% | 6 of 11 | +21.7R 369tr | -0.3R 7tr | few |
+| golden_master@v3 | - | 6 of 11 | - | +1.7R 12tr | pass |
+| golden_master@v4 | 2024 112% | 7 of 11 | +5.1R 436tr | -6.2R 19tr | fail |
+| golden_master@v5 | 2024 248% | 5 of 11 | -10.8R 437tr | -4.5R 19tr | fail |
+| golden_master@v6 | - | 5 of 11 | - | -6.2R 19tr | fail |
+| golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | -4.2R 19tr | fail |
+| golden_master@v8 | 2024 73% | 7 of 11 | - | -4.8R 19tr | fail |
+| golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | fail |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - |
-| index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | not opened | - |
+| index_orb@v1 | 2018 27% | 9 of 11 | - | +0.3R 93tr | pass |
+| index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | +0.3R 93tr | pass |
 | index_orb@v3 | 2018 29% | 9 of 11 | +93.0R 1675tr | -1.5R 93tr | fail |
 | index_orb@v4 | 2018 27% | 9 of 11 | +87.6R 1676tr | +0.9R 93tr | pass |
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | fail |
+| keltner_breakout@v1 | 2020 49% | 8 of 11 | - | +44.3R 244tr | pass |
 | keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | +18.8R 171tr | pass |
+| keltner_breakout@v11 | 2024 27% | 8 of 10 | - | +3.8R 72tr | pass |
 | keltner_breakout@v12 | 2024 26% | 7 of 10 | +177.4R 1620tr | +2.9R 93tr | pass |
-| keltner_breakout@v2 | 2020 55% | 6 of 11 | -32.0R 2927tr | not opened | - |
-| keltner_breakout@v3 | 2020 39% | 7 of 11 | -25.6R 5209tr | not opened | - |
-| keltner_breakout@v4 | 2020 37% | 7 of 11 | -15.1R 5221tr | not opened | - |
-| keltner_breakout@v5 | 2023 42% | 7 of 11 | -81.8R 5664tr | not opened | - |
+| keltner_breakout@v13 | 2024 28% | 8 of 10 | - | +25.4R 79tr | pass |
+| keltner_breakout@v14 | 2024 27% | 8 of 10 | - | +24.0R 79tr | pass |
+| keltner_breakout@v2 | 2020 55% | 6 of 11 | -32.0R 2927tr | +40.6R 139tr | pass |
+| keltner_breakout@v3 | 2020 39% | 7 of 11 | -25.6R 5209tr | +79.2R 258tr | pass |
+| keltner_breakout@v4 | 2020 37% | 7 of 11 | -15.1R 5221tr | +75.2R 258tr | pass |
+| keltner_breakout@v5 | 2023 42% | 7 of 11 | -81.8R 5664tr | +88.2R 286tr | pass |
 | keltner_breakout@v6 | 2023 39% | 7 of 11 | +56.5R 3454tr | +49.3R 179tr | pass |
-| keltner_breakout@v7 | 2023 86% | 5 of 11 | -268.5R 6809tr | not opened | - |
+| keltner_breakout@v7 | 2023 86% | 5 of 11 | -268.5R 6809tr | +42.5R 351tr | pass |
 | keltner_breakout@v8 | 2023 39% | 7 of 11 | +56.5R 3454tr | not opened | - |
 | keltner_breakout@v9 | 2024 29% | 7 of 10 | +166.4R 2205tr | +13.1R 139tr | pass |
 | keltner_d1_trend@v1 | 2024 47% | 6 of 11 | +38.1R 377tr | not opened | - |

@@ -2,31 +2,32 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261027-1042` since 2026-10-27T10:43:29Z
+**Agent:** running `book-diversifiers-fx-rates-commodity-trend-after-costs` since 2026-10-27T10:58:32Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `book-diversifiers-fx-rates-commodity-trend-after-costs` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `repo-strategy-search-overfitting-controls` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `book-diversifiers-fx-rates-commodity-trend-after-costs` | running |
+| `strong-year-trend-gate-time-series-momentum-evidence` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
+| `repo-strategy-search-overfitting-controls` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261027-0756` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
+| `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
+| `explore-20261027-0756` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T07:56 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T08:12 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-0839` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `explore-20261027-0839` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T08:39 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T08:54 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-0920` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `explore-20261027-0920` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T09:20 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T09:35 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-1002` | failed (2 tries): `tradelab research harvester rerun` runs it again |
+| `explore-20261027-1002` | failed (2 tries): runs again 2026-10-28 10:58 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T10:02 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T10:17 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-1042` | running |
+| `explore-20261027-1042` | queued (retry 1) |
+| ↳ 2026-10-27T10:43 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
