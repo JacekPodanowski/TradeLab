@@ -1,4 +1,4 @@
-# GATE  2026-10-27 07:53 UTC
+# GATE  2026-10-27 10:48 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -7,15 +7,17 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - |
+| crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | - | +7.2R 8tr | few |
 | crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few |
-| crypto_donchian_trend@v4 | 2021 40% | 7 of 10 | +50.0R 163tr | not opened | - |
+| crypto_donchian_trend@v3 | 2021 89% | 5 of 10 | - | +7.7R 10tr | pass |
+| crypto_donchian_trend@v4 | 2021 40% | 7 of 10 | +50.0R 163tr | +7.9R 9tr | few |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - |
-| eu_close_selloff_continuation_f@v1 | 2018 42% | 7 of 11 | +52.3R 313tr | not opened | - |
-| eu_close_selloff_continuation_f@v2 | 2018 47% | 7 of 11 | +12.1R 881tr | not opened | - |
-| eu_close_selloff_continuation_f@v3 | 2018 40% | 7 of 11 | +51.8R 334tr | not opened | - |
-| eu_close_selloff_continuation_f@v4 | 2018 47% | 5 of 11 | +59.8R 575tr | not opened | - |
+| eu_close_selloff_continuation_f@v1 | 2018 42% | 7 of 11 | +52.3R 313tr | +0.2R 11tr | pass |
+| eu_close_selloff_continuation_f@v2 | 2018 47% | 7 of 11 | +12.1R 881tr | -11.9R 37tr | fail |
+| eu_close_selloff_continuation_f@v3 | 2018 40% | 7 of 11 | +51.8R 334tr | +2.2R 12tr | pass |
+| eu_close_selloff_continuation_f@v4 | 2018 47% | 5 of 11 | +59.8R 575tr | +5.4R 21tr | pass |
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few |
-| eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | not opened | - |
+| eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | fail |
@@ -29,7 +31,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_btc_dual_mom@v1 | 2025 66% | 8 of 10 | +13.7R 409tr | not opened | - |
 | gold_friday_calendar_long@v1 | 2017 28% | 9 of 11 | +24.0R 507tr | +0.1R 26tr | pass |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - |
-| golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | not opened | - |
+| gold_turn_of_month@v1 | 2025 37% | 8 of 11 | - | -0.7R 9tr | few |
+| golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | fail |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | not opened | - |
 | golden_master@v2 | 2024 63% | 6 of 11 | +21.7R 369tr | not opened | - |
 | golden_master@v4 | 2024 112% | 7 of 11 | +5.1R 436tr | not opened | - |

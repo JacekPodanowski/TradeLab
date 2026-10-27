@@ -9,7 +9,7 @@ Research queue: empty: the cores are free.
   - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
-- job answers: 9 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v6, auto-regime-eu_close_selloff_continuation_f-v6, auto-stress-eu_close_selloff_continuation_f-v6 …
+- job answers: 22 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
 - nothing new: evolver searches, imports, version switches, strategies from formations
