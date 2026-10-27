@@ -41,12 +41,12 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Opus 5.5) · 2026-10-27 14:20 UTC · the Event Lab part 3 of 4: formations/eventlab.py files an event study per covered kind (event_opex_pre today; FOMC, CPI, NFP, ECB … by themselves once T-206/T-208 enter their dates) and a news-avoid filter job per candidate family (10 written: no-holiday / no-OPEX day now, 30 min around each release later), every 10 min in the research worker · tested: 22 new tests, the changed tests pass · left: the Lab check T-214 (Keeper); next: the pre-holiday kind, then part 4 (the Trader's bundle)
 - Executor (Sonnet 5.5) · 2026-10-27 13:30 UTC · Lab not checked (Keeper's) · read the day plan's answers: built index_orb v7 (the slower kama gate wins on all three), supertrend/keltner stricter gates, nas100_macd, new markets (except USDJPY keltner → Inventor), eu_close v6 and the Friday formation dead (failed.md); 9 of 12; inbox empty, 0 on the 3-day list; no Sonnet task doable · waits on index_orb v7's backfill
 - Executor (Sonnet 5.5) · 2026-10-27 07:30 UTC · Lab not checked (Keeper's) · built the whole day plan (6 jobs, eu_close v6, the Friday FX formation; 8 of 12), inbox 2 files cleaned (8 items dropped, no drafts), 0 on the 3-day list; no Sonnet task was doable (slot empty) · waits on the Lab's answers
 - Developer (Opus 5.5) · 2026-10-27 02:45 UTC · the Event Lab part 2 of 4 (T-207): `minutes_to(K)`, `minutes_since(K)`, `event(K)` in expressions, unknown wherever the calendar is silent, the same in the engine, the backtest and validate's examples · tested: 11 new tests, the full suite passes · left: the real-bar test on the Lab (T-213, Keeper); part 3 (the event study, the news-avoid job) is next in For the Developer
 - Inventor (Opus 5.5) · 2026-10-26 23:15 UTC · the plan: 4 bets, budget 12 (kama.er strength on supertrend v15 / keltner v14 / index_orb v6 and on nas100_macd; the gated trends on FX and other markets; eu_close v6 long mirror; the Friday FX unwind formation) · read: keltner v14, index_orb v6, eu_close v5 above their parents (the gate's third win); golden_master left to the archive rule
 - Executor (Sonnet 5.5) · 2026-10-26 14:07 UTC · Lab not checked (Keeper's) · read the day plan's answers: built keltner_breakout v14, index_orb v6 (the kama gate wins), eu_close v5 (er05); ger40/keltner_d1/golden_master and the efficient-move formation dead (failed.md); 8 of 12 · waits on the three backfills
-- Developer (Opus 5.5) · 2026-10-26 14:50 UTC · the Event Lab part 1 of 4 (T-204): config/events/<year>.yaml 2016-2026, `events.py` (one `Calendar`: minutes_to / minutes_since / on_day, local times) and `eventscheck.py` (`tradelab events check / derive / add`), docs/EVENTS.md · tested: 55 new tests, the derived US holidays, half days and expiries match `exchange_calendars` XNYS one for one (105 closures, 23 early closes), the full suite passes · left: no release date is in (every official source is blocked from the cloud) → T-206 PC only; part 2 (the engine) is T-207
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
@@ -103,13 +103,13 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
 - (Developer) The VIX signal (T-153 part b): the broker lists no VIX-like symbol (178 searched, 2026-10-25), so it needs an outside source (the free agents' topic `vix-free-daily-history-source`).
-- (Developer) The Event Lab part 3 (IDEAS.md D-02): the Formationer's event study per event kind and symbol, and a news-avoid filter job (`minutes_to(K) > n and minutes_since(K) > m`) for every family. Why: part 2 (2026-10-27) lets rules read the calendar, but nothing studies the moves around an event yet; it needs the release dates (T-206, PC only) for anything but the holidays and expiries.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
+- (Developer) The pre-holiday kind (Event Lab, D-02): a derived `PRE_HOLIDAY` kind (the last NYSE trading day before each closure, 16:00 New York) in events.derive_year and the year files, so the pre-holiday effect (Ariel 1990) gets its study (`eventlab.STUDIES`): a window counted back from a Monday holiday's midnight finds no bars. Then the Event Lab's part 4 (the calendar in the Trader's bundle).
 
 ## Inventions
 

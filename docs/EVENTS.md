@@ -9,7 +9,7 @@ Lab** (IDEAS.md D-02, owner-approved 2026-10-25) fixes that in four parts:
 |---|---|---|
 | 1 | **the calendar**: `config/events/<year>.yaml`, the loader (`src/tradelab/events.py`), the checker and the way dates get in (`src/tradelab/eventscheck.py`) | **done** 2026-10-26 (T-204) |
 | 2 | **the engine**: `event(name)`, `minutes_to(name)`, `minutes_since(name)` in expressions, the same in the backtest and the Trader | **done** 2026-10-27 (T-207) |
-| 3 | **the Formationer** (an event study per event kind and symbol) and a **news-avoid filter job** for every family | next |
+| 3 | **the Formationer** (an event study per event kind and symbol) and a **news-avoid filter job** for every family (`src/tradelab/formations/eventlab.py`) | **done** 2026-10-27 |
 | 4 | **the Trader**: the calendar in the settings bundle | last |
 
 **The calendar holds times, never values** (owner, 2026-10-25): a date and the local time it is published, and
@@ -132,6 +132,29 @@ opens nothing and `not` keeps it unknown. Until T-206 enters the release dates, 
 every bar and a rule using it trades nothing: the derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are
 already in for 2016-2026. A calendar file that doesn't load leaves every event unknown (and a warning in the log);
 `tradelab events check` is the guard.
+
+## The studies and the news-avoid jobs (part 3)
+
+`src/tradelab/formations/eventlab.py` runs in the research worker every 10 minutes and writes only what is missing,
+so each kind enters by itself the day its dates do (T-206, T-208). A kind counts as **covered** when the calendar
+holds it in every year of the Formationer's 10-year period; anything else would be unknown on some bars.
+
+- **Event studies:** `formations/event_<kind>_<window>.yaml` (`status: untested`, H1, the kind's symbols), tested by
+  the Formationer like any formation, each one ledger trial. The windows are fixed in advance and never swept:
+  `pre` (long from 24 h before the event until just before it, closed 0-60 min ahead of it: the pre-FOMC drift,
+  Lucca & Moench 2015) and `post` (the hour bar holding the release closes up or down: 4 hours its way). The
+  falling-into-the-event and the fade are the Formationer's own inverse tests. Which kind gets which window and on
+  which symbols is `eventlab.STUDIES` (FOMC, ECB, BOE, BOJ: both; CPI, NFP, PCE, GDP: post; OPEX: pre). A kind with
+  fewer than 100 events over its symbols in the period is not filed (no trial spent), nor a file that exists or is
+  archived. Filed today: `event_opex_pre` (US500, NAS100); US_HOLIDAY waits for a pre-holiday kind (the last
+  trading day before a closure), since a window counted back from a Monday holiday's midnight finds no bars.
+- **News-avoid jobs:** `control/jobs/auto-news-<family>-v<N>.yaml`, a filter job (RESEARCH.md → Research jobs) for
+  every family with a candidate version (research/candidates.py: profitable in every period; its pin, else its
+  newest): `avoid_<kind>` (`minutes_to(K) > 30 and minutes_since(K) > 30`) per covered release, `avoid_releases`
+  all of them at once, and `no_holiday_day` / `no_opex_day` (`not event(K)`). On 5Y and 10Y when it fits the job
+  limit (200 runs), else 10Y, else every filter as one `avoid_events`. The file is rewritten when the covered
+  kinds change (a new question: it runs again), never otherwise. The answer is results/jobs/<id>.md: the `+`
+  variant beating the base and the `-` variant below it means standing aside pays.
 
 **Topping up:** each new year's derived events are one command (`tradelab events derive --year <next> --write`);
 its releases are the recipe above, once the central banks publish their schedules (usually the summer before).

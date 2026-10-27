@@ -1,0 +1,14 @@
+# Written by the Lab (formations/eventlab.py, the Event Lab part 3): xauusd_h4_donchian@v8 is a candidate
+# (research/candidates.py); rewritten when the calendar covers more kinds (docs/EVENTS.md).
+job: filter
+question: Does xauusd_h4_donchian@v8 earn more standing aside around the scheduled events (docs/EVENTS.md)?
+strategies:
+- xauusd_h4_donchian@v8
+symbols:
+- XAUUSD
+periods:
+- 5Y
+- 10Y
+filters:
+  no_holiday_day: not event(US_HOLIDAY)
+  no_opex_day: not event(OPEX)

@@ -1,7 +1,7 @@
 ---
-at: 2026-10-27 13:30 UTC
-lab: ok
-by: Executor
+at: 2026-10-27 14:20 UTC
+lab: not checked (Keeper's)
+by: Developer
 ---
-# index_orb gets a slower efficiency gate; the other gate bets are dead
-The day plan's answers are in: with kama length 20 **index_orb v6 scores 3.38 / 3.85 / 3.91 on 3Y / 5Y / 10Y against 2.44 / 2.84 / 3.63**, so **v7 is built** and its backfill, placebo and stress follow. A stricter or slower gate adds nothing on supertrend v15 and keltner v14, and **the gated trends lose on the 14 new markets** (keltner 10Y -0.043R a trade on 2,638); only USDJPY keltner shows an interval above 0, which went to the Inventor. **eu_close v6 (the long mirror) scores below v5 in all three periods** and the Friday FX unwind formation was rejected (-0.11R after costs on 1,297). The inbox is empty, nothing is over the 3-day limit and the demo is unchanged.
+# The Event Lab studies events and tests standing aside
+**The Lab now files an event study for every event kind the calendar covers**, `event_opex_pre` today, the 24 hours into the monthly option expiry on US500 and NAS100. FOMC, CPI, NFP and the central banks join by themselves the day their dates are entered (T-206). **Every family with a version profitable in every period gets a news-avoid filter job**: 10 written, asking whether skipping entries on US holidays and OPEX days raises its result, and 30 minutes around each release once those dates are in. The windows are fixed in advance, each study one trial in the ledger. The Keeper checks the first verdicts (T-214).

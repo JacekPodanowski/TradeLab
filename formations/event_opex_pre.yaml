@@ -1,0 +1,30 @@
+# Written by the Lab (formations/eventlab.py, the Event Lab part 3): the pre window of OPEX, fixed in advance.
+# Never edited by hand; a re-test is `status: untested`.
+formation: '1'
+id: event_opex_pre
+name: The drift into the monthly option expiry
+kind: timing
+source:
+  type: lead
+  ref: Lucca & Moench (2015), The Pre-FOMC Announcement Drift, Journal of Finance
+  summary: US equities earned a large share of their premium in the 24 hours before FOMC decisions, 1994-2011; the
+    Event Lab asks the same of every scheduled event.
+description: Long from 24 hours before the monthly option expiry until just before it; the market falling into it
+  instead is the inverse.
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H1
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: minutes_to(OPEX) <= 1440 and minutes_to(OPEX) > 1380
+claim:
+  horizon: 23h
+  direction: with
+  move_atr: 2.0
+status: untested

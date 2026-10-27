@@ -232,7 +232,13 @@ class ResearchWorker:
             widen_all(self.root, self.data)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("formations widen: %s", e)
-        try:                                             # a formation with a good verdict: its strategy, by the
+        try:                                             # the Event Lab part 3: an event study per covered kind and a
+            from ..formations import eventlab            # news-avoid job per candidate (docs/EVENTS.md)
+            eventlab.file_formations(self.root)
+            eventlab.write_avoid_jobs(self.root)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("event lab: %s", e)
+        try:                                           # a formation with a good verdict: its strategy, by the
             from ..formations.to_strategy import write_all   # Executor's recipe (owner, 2026-10-09)
             made = write_all(self.root)
             if made:

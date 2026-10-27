@@ -1,0 +1,18 @@
+# Written by the Lab (formations/eventlab.py, the Event Lab part 3): keltner_breakout@v12 is a candidate
+# (research/candidates.py); rewritten when the calendar covers more kinds (docs/EVENTS.md).
+job: filter
+question: Does keltner_breakout@v12 earn more standing aside around the scheduled events (docs/EVENTS.md)?
+strategies:
+- keltner_breakout@v12
+symbols:
+- BTCUSD
+- XAUUSD
+- NAS100
+- XTIUSD
+- GER40
+periods:
+- 5Y
+- 10Y
+filters:
+  no_holiday_day: not event(US_HOLIDAY)
+  no_opex_day: not event(OPEX)
