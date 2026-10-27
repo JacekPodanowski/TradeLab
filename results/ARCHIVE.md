@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **fx_friday_week_unwind**: rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
