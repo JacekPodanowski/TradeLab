@@ -145,8 +145,19 @@ work, right after the start, every run:
 6. **Record it** in PLAN.md → Day plan under its bet: `· <hh:mm> built X / read Y: <numbers> → <the rule's step>`, and
    update its `Sent: n of budget` line. Waiting for the Lab lists what you sent.
 
-An empty or finished day plan: nothing to build; your run goes on with the tasks below (a proven family's next step is
-the Inventor's to plan, not yours).
+**No plan over you (owner, 2026-10-27, IDEAS.md I-028): you never sit idle.** The plan is empty, every bet is answered,
+or it is older than 16 hours (the Inventor missed a run): do your standing duties below, and then build from the
+standing material instead of waiting, at most 4 new versions, jobs or formations a run, each by a rule that already
+exists, nothing invented:
+1. **The closest to working first:** results/GATE.md, the strategies the Lab does not yet `keep` that are one fix away
+   (a failed or weak gate check, a placebo or stress job not yet run): the fix that knowledge/worked.md → Improvements
+   that worked names for that kind of failure, as one new version from the same parent (INVENTOR.md "One change per
+   version"), or the missing placebo / stress / regime job.
+2. **Then a proven kind of change on another family** (worked.md), then PLAN.md → Directions (the top one that is not
+   waiting) and the Researcher's `(Researcher)` proven laws in For the Inventor, as the plan's own rules would build them.
+3. Write each such build in PLAN.md → Day plan as a log line `· hh:mm Executor (no plan): built X because Y` and count
+   it in `Sent:`; the next Inventor run reads it and takes over. What needs a new idea or code still goes to For the
+   Inventor / the Developer; you do not invent.
 
 ## Standing duty · the inbox stays clear (owner, 2026-10-10)
 

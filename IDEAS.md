@@ -10,19 +10,9 @@ The Executor (TradeLab's AI) writes ideas here for making TradeLab better: autom
 
 ## Open: waiting for your decision (newest first)
 
-### I-028 · 2026-10-24 · BIG · PROPOSED (the AI team: the owner's decision): a reserve plan, so one silent routine doesn't stop the work
-
-**Problem:** the whole day's research hangs on one routine. The Inventor last ran 2026-10-21 23:20 UTC; since then the Day plan is still 10-22's (all its bets answered by 10-22 12:10), the Executor has run seven times with "no new day plan, waits on the next plan", and the Lab's research queue is empty (results/LAB.md: "the cores are free", `tradelab doctor`: queue 0) while the free agents are down too. Three days of six cores and seven Executor runs produced nothing, with no rule allowed to fill the gap.
-
-**Proposal:** (1) INVENTOR.md: every Day plan ends with **Reserve**: 2-3 more bets written like the others (exact builds, decision rules, their own budget), the ones it would run next. (2) EXECUTOR.md Task A: when every bet of the Day plan is answered and the plan is older than 30 h (the Inventor missed a night), build the next Reserve bet, at most one a run and within its budget, log it under the bet as usual; off-reserve work stays the Inventor's. (3) docs/AI_TEAM.md one line. No code: the doctor already names the silent routine (T-201).
-
-**Benefit:** the cores keep testing new ideas the Inventor already judged, at the same statistics and budget, instead of sitting idle for days; the Executor's runs build instead of waiting.
-
-**Effort:** S (three role-file paragraphs, one run) · **Risk:** low (the reserve bets are the Inventor's own, written in advance with their rules; the Executor still invents nothing) · **Touches:** INVENTOR.md, EXECUTOR.md, docs/AI_TEAM.md
-
-**Po ludzku (PL):** **Co jest nie tak:** cała praca badawcza czeka na jednego agenta (Inventora); gdy nie uruchomi się przez trzy dni, Executor siedem razy z rzędu nie ma nic do zrobienia, a sześć rdzeni VPS stoi bezczynnie. **Co proponuję:** Inventor do każdego planu dnia dopisuje 2-3 zapasowe zakłady (dokładnie opisane, z regułami decyzji); gdy plan jest stary ponad 30 godzin, Executor buduje następny zapasowy zakład, jeden na uruchomienie, w ramach budżetu. **Co grozi, jeśli nic nie zrobimy:** każda przerwa jednego agenta to stracone dni testów. **Co może pójść źle przy zmianie:** niewiele: zapasowe zakłady to pomysły samego Inventora z regułami spisanymi z góry, Executor dalej nic nie wymyśla. **Co zyskujemy:** rdzenie zawsze testują nowe pomysły, a praca idzie dalej, nawet gdy jeden agent milczy.
-
-**Your decision:** PROPOSED
+### I-029 · 2026-10-27 · BIG · APPROVED (owner, 2026-10-27: "of course I approve") → T-153 part (b) in Opus 1
+**What:** a VIX series as a daily context source for strategies (`vix@D1 > 25` as a risk-off filter, the idea under "Ideas for later"), the first data source outside the broker. **Source:** Cboe's own daily file `https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv` (free, no key, daily close from 1992; FRED `VIXCLS` is the backup), as researched in `research/owner/vix-free-daily-history-source.md`. **Why:** the broker lists no VIX-like index (T-178). **Rule change:** the owner's one-data-source rule is relaxed for this series only. Every other data source still needs its own approval.
+**Your decision:** APPROVED (owner, 2026-10-27) → T-153 part (b)
 
 ### I-027 · 2026-10-18 · BIG · APPROVED (owner, 2026-10-18) → T-176 (the AI team): every routine runs `tradelab todo check` before its commit
 
@@ -112,13 +102,14 @@ The Developer keeps up to three really big ideas here, at most one new one a run
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
 
-- **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
+- **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. **APPROVED as I-029 (2026-10-27).** Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
 
 ---
 
 ## History (newest first)
 
 <!-- One line per item: date · id · SIZE · STATUS · what was done or decided · link
+2026-10-27 · I-028 · BIG · APPROVED (owner, 2026-10-27, the simple version) → DONE · no reserve bets: a routine with no plan over it works by itself on what it normally does. The Executor with an empty, answered or 16-hour-old plan does its standing duties and builds at most 4 a run from the standing material (the strategies closest to working in GATE.md by worked.md's fixes, then Directions and the Researcher's laws), logged as `Executor (no plan)` and counted in `Sent:`; the Inventor now runs twice a day, the Developer already builds from TODO.md / PLAN.md with no task, the Keeper and the Researcher never needed a plan · EXECUTOR.md Task A, docs/AI_TEAM.md
 2026-10-05 · I-002 · SMALL · DONE · added a timeframe verdict line to BRIEF.md · #41
 2026-10-04 · I-001 · BIG · REJECTED · separate news-calendar service (you: "later, after Phase 3")
 -->
