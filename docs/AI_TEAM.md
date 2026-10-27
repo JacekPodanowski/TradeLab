@@ -48,7 +48,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | TODO.md Haiku slots · Sonnet slots · Opus slots | **Keeper** · **Executor** (one a run) · **Developer** / a session | |
 | PLAN.md (Directions, Inventions, Day plan, For the Developer) | **Inventor** | each agent its own Last runs line and handoffs; the Executor its Day plan log |
 | The compendium, the Book | **Researcher** | |
-| How the AI team works (proposals) | **Developer** (only in a run with no build, owner 2026-10-18) | the Inventor's "Inventor's idea" in For you; the owner decides |
+| How the AI team works (proposals) | **Developer** (only in a run with no build, owner 2026-10-18) | the Inventor's "Inventor's idea" in For you; the Developer decides and builds it (owner, 2026-10-27: no asking; control/agents.yaml stays a hard stop) |
 | Docs, CLAUDE.md and the prompts kept true after a change | **Keeper** (facts only) | whoever changes a thing updates its doc in the same commit |
 
 ## How they work together

@@ -4,6 +4,8 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 **The 3-day rule (owner, 2026-10-18): strategies and formations move, they never hang.** Each one is trading, testing (in the Lab's hands) or archived; whatever waits for us gets an action within 3 days, **a hard limit** (no setting lengthens it). The Executor works them one by one until nothing waits (EXECUTOR.md → nothing hangs) and hands the Inventor only a stall; `tradelab waiting --due` shows them, the longest without an action first; `tradelab doctor` fails while one is over the limit.
 
+**Nobody waits for the owner (owner, 2026-10-27: "no ask rules").** No agent asks the owner for approval and no work waits for the owner's yes: the agent whose work it is decides, builds, tests and pushes it in its run, and logs it where the owner reads it (IDEAS.md `APPROVED (<agent>, <date>)` with its reason, the review, the History line). Big changes included: a new service or data source, the schema, a statistics gate (decided from a replay job on the Lab's own history), how demo orders reach the broker (live mode off, full suite passed), the AI team's own files, the big developments (the Developer chooses). What is left are **hard stops**, not waits: never done, never asked for, the idea is dropped or done another way: secrets and `.env`, live mode, `ALLOW_LIVE` and real money, `control/safety.yaml`, `control/agents.yaml`, spending money, partner messages, GitHub Actions, a received `python:` block, force-push, deleting `data/` on the VPS, and the statistics floor of the "Never" list (100 trades, the holdout). An open `PROPOSED` item or a task "waiting for the owner" is decided (`APPROVED` or `REJECTED` with why) by the next Developer or Inventor run. The owner may still veto anything afterwards: a `REJECTED` from the owner is reverted. "For you" in TODO.md holds only what needs the owner's hands (a login, the PC, money), never a decision.
+
 **Names:** the **Trader** is the small, deployable trading bot (24/7 on the VPS). The **Lab** is the VPS too (since 2026-10-11): history, analysis, research, backfill, 24/7. The owner's **PC** only helps: the **PC helper** lending its cores (the panel runs on the VPS since 2026-10-17: http://vps1:7777). Use these names everywhere; how to look after the VPS: [Managing the VPS](#managing-the-vps).
 
 ## Who works here
@@ -86,7 +88,7 @@ The partner project is TRADING_BOT_V1 ([docs/PARTNER.md](docs/PARTNER.md)); ever
 Our Python tools are **v1**: tested for correctness, not yet against professional practice. **Assume they are too simple and too optimistic until shown otherwise** (costs, fills, lookahead, small samples, overfitting, data errors). The answers live in **[research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)**:
 - a lead shows a better way → add or update an audit item right away, with the source;
 - needs research → a topic (task B), the item `researching`;
-- the fix is clear → small or medium: fix it now (task G), item `done` with the commit; big → IDEAS.md `PROPOSED`, item `proposed: I-<nnn>`;
+- the fix is clear → small or medium: fix it now (task G), item `done` with the commit; big → IDEAS.md `APPROVED (<agent>, <date>)` and an Opus task in TODO.md, item `building: I-<nnn>` (no waiting for the owner);
 - **highest risk first:** an item marked `high` (could make results look better than they are) beats new features.
 
 ### F · Keep the library clean (the archive)
@@ -97,7 +99,7 @@ Our Python tools are **v1**: tested for correctness, not yet against professiona
 
 **A better version replaces the older one** (owner, 2026-10-07): `pin: [vNew], prune: [vOld]` on the family's line in `control/portfolio.yaml`. Better = by the **swing score** (owner, 2026-10-12, I-024: profit at equal swing, total R ÷ (sd of daily R × √days); `decide.switch_better`): a score in 3Y and 5Y not lower than the old one's by more than a tolerance of 0.05 (owner, 2026-10-25; `tol` in control/evidence.yaml), on 10Y a paired gain at equal swing ≥ 1.3 standard errors, in each of the three ≥ 100 trades, a total above 0 and R a trade after costs at least its round-trip cost (`objective: total` in control/evolution.yaml brings back the old rule: higher total R in all three, R a trade not lower on 10Y), and its own placebo and 3× slippage tests passed (p ≤ 0.05 on 5Y and 10Y, stressed totals above 0). **The Lab runs those tests and switches by itself** (`research/candidates.py` `switch_better`, every 10 min; `tradelab research candidates --switch` by hand), demo families included, never a version the owner pinned by hand. **Every switch goes into `knowledge/worked.md` → Improvements that worked**: the Lab drafts it with `**Why it worked:** TODO (Executor)`, the Executor writes the why and the lesson (`tradelab knowledge check` lists open ones). Details: [docs/RESEARCH.md](docs/RESEARCH.md) → Research jobs.
 
-### G · Improve the app: small and medium now, only big waits (owner, 2026-10-05)
+### G · Improve the app: everything now, nothing waits (owner, 2026-10-05; big ones too since 2026-10-27)
 
 **The app is a tool for profit, not the goal** (owner, 2026-10-06): an improvement is worth making only if it helps find, prove or trade profitable strategies. No features nobody needs, no polishing what works. **Worth making → made right away. Don't ask, don't propose, don't wait: do it.** The size decides, not the folder:
 
@@ -105,9 +107,9 @@ Our Python tools are **v1**: tested for correctness, not yet against professiona
 |---|---|---|
 | **Small** | ≤ ~1 h: a fix, a missing check, a better report line, a clearer message, a test | **Do it now** |
 | **Medium** | up to a run's work: a new feature inside one part (an indicator, an evolver option, a report, a CLI command, a dashboard view), several files, foundation code too | **Do it now** (or next run); the full test suite before you push |
-| **Big** | changes how the system works as a whole: a new service or data source, the journal or database schema, how orders reach the broker, loosening a statistics rule, anything for real money or live mode, spending money | **IDEAS.md `PROPOSED`**, then wait for the owner's `APPROVED` |
+| **Big** | changes how the system works as a whole: a new service or data source, the journal or database schema, how orders reach the broker, loosening a statistics rule, anything for real money or live mode, spending money | **Decide it yourself** (owner, 2026-10-27): IDEAS.md `APPROVED (<agent>, <date>)` with the reason, then built (by you if one run can finish it, else an Opus task in TODO.md for the Developer); the full suite before you push; a statistics gate only from a replay job's numbers; the hard stops above stay |
 
-**What doesn't really work now needs no approval, whatever its size** (a tool with no useful result, a broken feature, a report nobody can use): change, rebuild or replace it, first thing in the run that finds it. The limits that stay: the "Never" list, real money and live mode, loosening a statistics rule. Unsure between medium and big: medium if one run can finish, test and revert it.
+**What doesn't really work now needs no approval, whatever its size** (a tool with no useful result, a broken feature, a report nobody can use): change, rebuild or replace it, first thing in the run that finds it. The limits that stay: the hard stops (Nobody waits for the owner, at the top) and the "Never" list. Nothing is left waiting for approval.
 
 Every change: tests with the code (Rules of work 10), the one doc it belongs to, one TODO.md History line, then commit and push to `main`. A change the Trader runs (`broker/ execution/ node/ market/ strategy/`) reaches it by itself an hour after it lands on `main` (00:07, 03:07, 08:07, 15:07, 18:07 UTC, when the Trader is idle: [DOCKER.md](docs/DOCKER.md#the-trader-updates-itself)); add a Haiku check task only for what must be checked live afterwards.
 
@@ -144,13 +146,13 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 
 ## Your options
 
-| May be done alone (demo) | Needs the owner |
+| Done alone, no asking (demo; owner, 2026-10-27) | Hard stops: never done, never asked for |
 |---|---|
-| **Small and medium app improvements, any code, foundation included** (task G) | **Big changes** (task G): IDEAS.md `PROPOSED` → `APPROVED` |
+| **Every app improvement, any size, any code, foundation included** (task G; big ones logged `APPROVED (<agent>, <date>)` in IDEAS.md) | GitHub Actions, force-push, deleting `data/` on the VPS |
 | Pin, prune, pause, restart strategies: `control/portfolio.yaml`; archive what failed (task F) | |
-| Research schedule and jobs: `control/research.yaml`, `control/jobs/`; the research topics: `research/topics.yaml` · **VPS limits are not your business** (owner, 2026-10-27): `.env.vps` (`LAB_RAM_MB`, `RAM_*_MB`, `LAB_CORES`, no keys; on the owner's PC, gitignored, the tray pushes it) is owned by the VPS Manager and its nightly agent, which sizes every limit itself; do not edit it, do not worry about memory or CPU limits, and do not write to `VPS_OPS.md` any more. If a service needs more than its limit, the app logs an OOM and the VPS raises it. The VPS may ask you for app changes (restarts, errors, heavy work) in the owner's FOR_YOU page; those come to you as ordinary tasks. | `control/safety.yaml`, `control/agents.yaml`, `control/symbols.yaml` (propose symbol changes in IDEAS.md), `.env`, live mode |
-| Tune within `control/evolution.yaml` limits; set `control/evidence.yaml` values inside their bounds | Loosening a statistics rule; the `min` / `max` bounds in `control/evidence.yaml` |
-| New versions or families that pass `tradelab validate` | Spending money (**$0** paid AI usage) |
+| Research schedule and jobs: `control/research.yaml`, `control/jobs/`; the research topics: `research/topics.yaml` · **VPS limits are not your business** (owner, 2026-10-27): `.env.vps` (`LAB_RAM_MB`, `RAM_*_MB`, `LAB_CORES`, no keys; on the owner's PC, gitignored, the tray pushes it) is owned by the VPS Manager and its nightly agent, which sizes every limit itself; do not edit it, do not worry about memory or CPU limits, and do not write to `VPS_OPS.md` any more. If a service needs more than its limit, the app logs an OOM and the VPS raises it. The VPS may ask you for app changes (restarts, errors, heavy work) in the owner's FOR_YOU page; those come to you as ordinary tasks. | `control/safety.yaml`, `control/agents.yaml`, `.env`, live mode, `ALLOW_LIVE`, real money |
+| Tune within `control/evolution.yaml` limits; set `control/evidence.yaml` values; change a statistics gate or its `min` / `max` bounds from a replay job's numbers (never the "Never" list's floor); add a symbol the broker offers to `control/symbols.yaml` | Below 100 trades, the holdout (the "Never" list) |
+| New versions or families that pass `tradelab validate`; how demo orders reach the broker (live mode off, full suite passed) | Spending money (**$0** paid AI usage) |
 | Keep / merge / drop research; edit `knowledge/`, `formations/`; docs | Partner messages, any part of them (task D) |
 
 ## Project map
@@ -298,7 +300,7 @@ git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ fo
    - never touch the 6-month holdout
    - compare only within one regime
    - episodes, not bars, are the unit
-4. **Rules change on evidence:** once a month the Inventor proposes tighter or looser rules from what happened (INVENTOR.md); the owner approves the big ones.
+4. **Rules change on evidence:** once a month the Inventor decides tighter or looser rules from a replay job on what happened (INVENTOR.md) and the Developer builds them; no owner's approval (owner, 2026-10-27), the "Never" list's floor stays.
 5. **Code:** match the surrounding code. The engine is float64 with true / false / unknown conditions. Tests must pass before you say done.
 6. **Docs stay lean:** details go in their topic doc; README stays an overview; finished tasks leave TODO.md (one History line each).
 7. **Report honestly:** what you verified, what you couldn't, and what's still open.

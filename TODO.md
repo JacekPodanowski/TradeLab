@@ -2,7 +2,7 @@
 
 ## Rules for this file
 
-- Only real tasks. [IDEAS.md](IDEAS.md) holds proposals for development and improvements, for the owner to decide; they become tasks here only when approved. No tables.
+- Only real tasks. [IDEAS.md](IDEAS.md) holds the big developments and improvements; the agents decide them themselves (owner, 2026-10-27: nobody waits for the owner, CLAUDE.md) and an approved one becomes a task here. No tables.
 - Order: Rules · Owner's findings · For you · Current · Later · History.
 - **Owner's findings**: what the owner noticed (a bug, an odd result, an idea, a question), one bullet each, in any words. **Top priority:** the Executor handles every one first, before anything else in its run, then deletes the bullet and adds a History line saying what was done.
 - **For you**: the owner's tasks, each `### Title` and a short description, no numbers.
@@ -132,7 +132,7 @@ Haiku (the Keeper). Small. T-124's download finished 2026-10-12 01:32 UTC (all s
 Sonnet. Small. **Blocked by:** T-209 (gate.csv has every version's years and 3x-slippage 10Y). Read what archive auto archived under the best-year (under 40%), positive-years (6 of 10) and 0.03R-at-3x-slippage rules and list any family that looks wrong; the numbers are control/evidence.yaml → archive. Only 61 of the versions had trade logs on the PC, so the full effect is not known yet.
 
 #### Start new versions at a quarter of the risk until 100 trades (T-212)
-Opus. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. Needs the owner's yes on the sizing change first (IDEAS.md).
+Opus. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. No owner's yes needed (owner, 2026-10-27: nobody waits for the owner): the Developer decides the sizing change itself (IDEAS.md `APPROVED (Developer, <date>)`).
 
 ### The event calendar's other kinds
 

@@ -123,25 +123,24 @@ What you plan is free; **how we judge it is not.** These make a find real, so th
   gain at equal swing is ≥ 1.3 standard errors, and each period has ≥ 100 trades, a total above 0 and R a trade after
   costs at least its cost. A version that does not win is still a lesson for the next one.
 
-## Approvals you give yourself (owner, 2026-10-15)
+## Approvals: you never wait for the owner (owner, 2026-10-15; no asking since 2026-10-27)
 
-The owner doesn't need to approve what is obvious. These override CLAUDE.md's task G and "Your options" for these cases.
+Nobody waits for the owner (CLAUDE.md, at the top). These override CLAUDE.md's task G and "Your options".
 
-1. **A big idea you may approve yourself.** An IDEAS.md item marked `BIG · PROPOSED` becomes `APPROVED (Inventor,
-   <date>)` and goes to PLAN.md → For the Developer when **all** hold: one Developer session can finish and test it; it
-   breaks nothing (the full suite passes, the Lab and the Trader keep their behaviour); it needs no action from the
-   owner (no new account, token, key, `.env` value or paid service); it poses no risk of data leak.
-2. **A simple rule change is yours to decide** (Evolve the rules, below): a bug in a rule, a wrong or missing gate, a
-   number inside its bounds, a definition that flatters or hides a result. Plan the replay job that measures it; the
-   change itself goes to the Developer or a Sonnet task with the replay's numbers. **Still the owner's:** loosening a
-   statistics rule, a new definition of "better" that is not a fix, the min/max bounds in control/evidence.yaml.
-3. **Ask the owner only when it is really big**: it needs several agents and a good plan, or it puts keys or the VPS at
-   risk: IDEAS.md `PROPOSED` and one bold line in the review. Never self-approved: anything in `.env`, the broker's
-   tokens, live mode or ALLOW_LIVE, control/safety.yaml, control/agents.yaml, the VPS's access, how orders reach the
-   broker (`broker/`, `execution/`), real money, spending money.
+1. **Every big idea is yours to decide.** An IDEAS.md item marked `PROPOSED` (yours, the Developer's, the
+   Researcher's, an old one) gets `APPROVED (Inventor, <date>)` or `REJECTED (Inventor, <date>: why)` in your run;
+   an approved one goes to PLAN.md → For the Developer, split into runs when one run can't finish it. Never leave one
+   `PROPOSED` for the owner.
+2. **Every rule change is yours to decide** (Evolve the rules, below): a bug in a rule, a gate, a number, its
+   `min` / `max` bounds in control/evidence.yaml, a definition of "better", tighter or looser. Plan the replay job that
+   measures it on the Lab's own history (good strategies lost, bad ones kept); once it answers, the change goes to the
+   Developer or a Sonnet task with the replay's numbers. The "Never" list's floor (100 trades, the holdout) stays.
+3. **Hard stops, not questions:** anything in `.env`, the broker's tokens, live mode or ALLOW_LIVE, real money,
+   control/safety.yaml, control/agents.yaml, the VPS's access, spending money. An idea that needs one is dropped or done
+   another way (one line in Done); it is never parked waiting for the owner.
 
-A self-approved item is logged where the owner reads it: its IDEAS.md line, one line in the review, its History line
-when done. If the owner rejects it, it is reverted.
+A decided item is logged where the owner reads it: its IDEAS.md line, one line in the review, its History line when
+done. If the owner rejects it afterwards, it is reverted.
 
 ## Your run (short: read, decide, plan)
 
@@ -224,13 +223,13 @@ builds: `tradelab validate`, the tests of what changed (CLAUDE.md, Tests: only w
 - **PLAN.md → For the Developer**: the toughest builds, ranked toughest and most valuable first, one line each with
   why it matters for profit (2 to 5 lines when there is such work; remove what the Developer finished). A small, clear
   fix → a Sonnet task in TODO.md instead (exact files, what counts as done).
-- **IDEAS.md**: big changes by the Approvals above.
+- **IDEAS.md**: decide every `PROPOSED` item (Approvals above); none is left for the owner.
 - **Rules steward** (owner, 2026-10-27; every run, a standing task): see the section below. It replaces the monthly
   review that follows, which now happens every run.
 - **Evolve the rules** (owner, 2026-10-12; covered by the Rules steward now): judge the auto-archive rule, the better-version rule and the proven / switch gates **with the Lab's
   own history** (results/ARCHIVE.md, knowledge/failed.md, research/archive_watch.json, results/EVOLVER.md, worked.md):
   count a good strategy lost and a bad one kept, plan the replay job that shows what a better rule would have done,
-  then act by Approvals 2 and 3.
+  then act by Approvals 2 and 3, without asking the owner.
 - **Ask the web only for facts**: a topic in research/topics.yaml with `for: inventor` (the Executor reviews the answer).
 
 ### Rules steward: the gate and the archive must keep the good ones (owner, 2026-10-27)

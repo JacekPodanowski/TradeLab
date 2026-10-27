@@ -3,12 +3,12 @@
 The Executor (TradeLab's AI) writes ideas here for making TradeLab better: automating work it keeps doing by hand, better data for analysis, saving tokens, fixing oddities, new strategies and research. The results of its daily **tools audit** ([research/TOOLS_AUDIT.md](research/TOOLS_AUDIT.md)) land here too, with the audit number (`A-02`).
 
 - **Small** (≤ ~1 h, easy to revert, not foundation code): the Executor does it right away, **commits only after the full test suite passes**, and logs it in **History** as `DONE`.
-- **Big** (everything else: new features, foundation layers, trading behaviour or risk, dependencies, schema, running cost): the Executor adds it under **Open** as `PROPOSED` and waits.
-- **Your decision:** change `PROPOSED` to `APPROVED` or `REJECTED` (optionally with a note), or tell the Executor ("approve I-007"). Approved items get built, and then move to History.
+- **Big** (everything else: new features, foundation layers, trading behaviour or risk, dependencies, schema, running cost): written under **Open**, then **decided by the agents themselves** (owner, 2026-10-27: no asking): the next Developer or Inventor run marks it `APPROVED (<agent>, <date>)` or `REJECTED (<agent>, <date>: why)`; approved items get built, then move to History. Nothing waits here for the owner (CLAUDE.md → Nobody waits for the owner).
+- **The owner's veto:** the owner may mark any item `REJECTED` at any time (built ones are reverted) or `CHOSEN` / `APPROVED` to put it first.
 
 ---
 
-## Open: waiting for your decision (newest first)
+## Open (newest first; the next Developer or Inventor run decides each)
 
 ### I-029 · 2026-10-27 · BIG · APPROVED (owner, 2026-10-27: "of course I approve") → T-153 part (b) in Opus 1
 **What:** a VIX series as a daily context source for strategies (`vix@D1 > 25` as a risk-off filter, the idea under "Ideas for later"), the first data source outside the broker. **Source:** Cboe's own daily file `https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv` (free, no key, daily close from 1992; FRED `VIXCLS` is the backup), as researched in `research/owner/vix-free-daily-history-source.md`. **Why:** the broker lists no VIX-like index (T-178). **Rule change:** the owner's one-data-source rule is relaxed for this series only. Every other data source still needs its own approval.
