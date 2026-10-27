@@ -9,7 +9,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - index_orb@v7 (new): 3Y +0.69R/tr ±0.33 on 160 · 5Y +0.60R/tr ±0.25 on 261 · 10Y +0.46R/tr ±0.19 on 464
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - event_opex_pre: rejected (no edge: excess -0.19 R, 90% CI top +0.00 < 0.1; as a trade -0.35R after costs on 236)
-- job answers: 20 new → results/jobs/<name>.md: auto-news-eu_close_selloff_continuation_f-v6, auto-news-ger40_h1_dual_ma_long_trend-v6, auto-news-gold_friday_calendar_long-v1 …
+- job answers: 21 new → results/jobs/<name>.md: auto-news-eu_close_selloff_continuation_f-v6, auto-news-ger40_h1_dual_ma_long_trend-v6, auto-news-gold_friday_calendar_long-v1 …
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 - nothing new: evolver searches, imports, version switches, strategies from formations
@@ -29,7 +29,7 @@ Decisions left for the Executor:
   - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - event_opex_pre: rejected (no edge: excess -0.19 R, 90% CI top +0.00 < 0.1; as a trade -0.35R after costs on 236)
-- job answers: 29 new → results/jobs/<name>.md: auto-news-eu_close_selloff_continuation_f-v6, auto-news-ger40_h1_dual_ma_long_trend-v6, auto-news-gold_friday_calendar_long-v1 …
+- job answers: 30 new → results/jobs/<name>.md: auto-news-eu_close_selloff_continuation_f-v6, auto-news-ger40_h1_dual_ma_long_trend-v6, auto-news-gold_friday_calendar_long-v1 …
 - drafts from the free agents → research/intake.jsonl: 1 archived
 - archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
