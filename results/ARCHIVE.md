@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **event_opex_pre**: rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
@@ -172,6 +172,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-13 · **fade_the_open** · 3Y -0.04R/tr ±0.03 on 1147: loses now, the interval is below 0
 - strategy: 2026-10-13 · **disc_usdjpy_h1_252699_up06_f** · 3Y +0.008R/tr on 467 (not above +0.02: no edge now), 10Y -64.8R (-0.04R/tr) on 1522: none overall
 - formation: 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
+- formation: 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 - formation: 2026-10-26 · **vol_control_relever_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - formation: 2026-10-26 · **fear_index_extreme_fear_rebound_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - formation: 2026-10-26 · **efficient_move_continuation** · rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590

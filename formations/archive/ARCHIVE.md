@@ -488,3 +488,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-26 · **fear_index_extreme_fear_rebound_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - 2026-10-26 · **vol_control_relever_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)
 - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
+- 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
