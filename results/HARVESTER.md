@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `news-20261027` since 2026-10-27T04:15:25Z
+**Agent:** running `explore-20261027-0430` since 2026-10-27T04:31:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -14,7 +14,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | `month-end-fix-equity-hedge-flow-evidence` | failed (2 tries): `tradelab research harvester rerun` runs it again |
-| `explore-20261027-0020` | result in research/inbox/free/explore-20261027-0020.md (2026-10-27) · 19 searches of about 15 |
 | `explore-20261027-0037` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-27T00:38 | timeout on `opencode/big-pickle`, 60 min, exit None, 0 searches: timeout |
 | ↳ 2026-10-27T01:38 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -27,6 +26,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261027-0324` | failed (2 tries): `tradelab research harvester rerun` runs it again |
 | ↳ 2026-10-27T03:25 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T03:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261027-0430` | running |
 
 ## Imports
 
