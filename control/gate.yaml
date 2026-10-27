@@ -1,0 +1,6 @@
+# The 6-month gate (research/gate.py). Owner, 2026-10-27: open the sealed 6 months of EVERY version on the Strategies
+# page (not only the candidates), 10 a research cycle. Each opening is recorded and happens once per version; a fail
+# is archived by `archive auto` (restore: tradelab archive restore strategy <name>). Delete this file (or set
+# open_all: false) to go back to candidates only, 2 a cycle.
+open_all: true
+per_cycle: 10

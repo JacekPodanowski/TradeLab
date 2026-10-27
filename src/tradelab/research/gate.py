@@ -106,8 +106,31 @@ def read(root: Path) -> dict[str, dict]:
     return out
 
 
+def _settings(root: Path) -> dict:
+    """control/gate.yaml (owner, 2026-10-27): `open_all: true` opens the 6 months of every version on the Strategies page,
+    not only the candidates; `per_cycle` raises the number opened in one research cycle. No file: the defaults."""
+    import yaml
+    try:
+        return yaml.safe_load((Path(root) / "control" / "gate.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+
+
+def _visible(root: Path) -> list[str]:
+    """family@vN of every version in strategies/ (the ones the Strategies page lists; archived ones live elsewhere)."""
+    out = []
+    for p in sorted((Path(root) / "strategies").glob("*/v*.tsf.yaml")):
+        m = re.fullmatch(r"v(\d+)\.tsf\.yaml", p.name)
+        if m and p.parent.name not in ("archive", "_inbox"):
+            out.append(f"{p.parent.name}@v{m[1]}")
+    return out
+
+
 def _eligible(root: Path, rows: dict[str, dict]) -> list[str]:
-    """Candidates (profitable in all four periods) that archive.judge still keeps, with the years and the stress."""
+    """Candidates (profitable in all four periods) that archive.judge still keeps, with the years and the stress;
+    with `open_all` in control/gate.yaml, every version on the Strategies page."""
+    if _settings(root).get("open_all"):
+        return _visible(root)
     from ..archive import CELL, PERIODS, ROW, _cell, judge, rule
     from .candidates import candidates
     rl, out = rule(root), []
@@ -122,8 +145,9 @@ def _eligible(root: Path, rows: dict[str, dict]) -> list[str]:
     return out
 
 
-def open_pending(root: Path, backfill, rows: dict[str, dict], limit: int = OPEN_PER_CYCLE) -> list[str]:
+def open_pending(root: Path, backfill, rows: dict[str, dict], limit: int | None = None) -> list[str]:
     """Open the holdout of up to `limit` eligible versions never opened (rows is updated in place)."""
+    limit = limit or int(_settings(root).get("per_cycle") or OPEN_PER_CYCLE)
     done = []
     for name in _eligible(root, rows):
         if len(done) >= limit:

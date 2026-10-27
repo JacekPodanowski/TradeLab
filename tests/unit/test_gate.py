@@ -44,3 +44,18 @@ def test_csv_round_trip_and_enable(tmp_path):
     text = (tmp_path / "control" / "portfolio.yaml").read_text(encoding="utf-8")
     assert "fam: {" in text and "enabled: true" in text and "champion: v1" in text and "prune: [v2]" in text
     assert "other: {enabled: false}" in text and len(out) == 2
+
+
+def test_open_all_lists_every_visible_version(tmp_path):
+    for fam, v in (("a", 1), ("a", 2), ("b", 1)):
+        d = tmp_path / "strategies" / fam
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"v{v}.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
+    (tmp_path / "strategies" / "archive" / "c").mkdir(parents=True)
+    (tmp_path / "strategies" / "archive" / "c" / "v1.tsf.yaml").write_text("x: 1\n", encoding="utf-8")
+    assert gate._visible(tmp_path) == ["a@v1", "a@v2", "b@v1"]
+    assert gate._settings(tmp_path) == {}
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "gate.yaml").write_text("open_all: true\nper_cycle: 8\n", encoding="utf-8")
+    assert gate._eligible(tmp_path, {}) == ["a@v1", "a@v2", "b@v1"]
+    assert gate._settings(tmp_path)["per_cycle"] == 8
