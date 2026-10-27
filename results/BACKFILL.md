@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-27 13:30 UTC
-cells 1080: done 1079, running 1
+# BACKFILL  2026-10-27 13:32 UTC
+cells 1080: done 1080
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -42,7 +42,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v4 | +14.4R 170tr (+0.08R/tr ±0.23) score +0.61 | +56.9R 508tr (+0.11R/tr ±0.15) score +1.21 | +128.6R 860tr (+0.15R/tr ±0.12) score +2.04 | +256.6R 1676tr (+0.15R/tr ±0.09) score +2.82 |
 | index_orb@v5 | +10.2R 132tr (+0.08R/tr ±0.26) score +0.48 | +66.4R 428tr (+0.16R/tr ±0.17) score +1.50 | +120.3R 628tr (+0.19R/tr ±0.14) score +2.19 | +247.6R 1116tr (+0.22R/tr ±0.11) score +3.21 |
 | index_orb@v6 | +36.2R 76tr (+0.48R/tr ±0.41) score +1.90 n<100 | +89.7R 257tr (+0.35R/tr ±0.23) score +2.44 | +127.8R 400tr (+0.32R/tr ±0.18) score +2.84 | +229.2R 706tr (+0.32R/tr ±0.15) score +3.63 |
-| index_orb@v7 | +41.4R 50tr (+0.83R/tr ±0.54) score +2.42 n<100 | +109.7R 160tr (+0.69R/tr ±0.33) score +3.34 | +157.0R 261tr (+0.60R/tr ±0.25) score +3.81 | 0/1 running |
+| index_orb@v7 | +41.4R 50tr (+0.83R/tr ±0.54) score +2.42 n<100 | +109.7R 160tr (+0.69R/tr ±0.33) score +3.34 | +157.0R 261tr (+0.60R/tr ±0.25) score +3.81 | +212.7R 464tr (+0.46R/tr ±0.19) score +3.91 |
 | keltner_breakout@v1 | -1.4R 554tr (-0.00R/tr ±0.07) score -0.04 | +109.0R 1641tr (+0.07R/tr ±0.05) score +1.84 | +106.0R 2660tr (+0.04R/tr ±0.04) score +1.46 | +131.1R 4926tr (+0.03R/tr ±0.03) score +1.33 ! |
 | keltner_breakout@v10 | +59.5R 370tr (+0.16R/tr ±0.14) score +1.53 | +204.0R 1129tr (+0.18R/tr ±0.09) score +3.01 | +159.2R 1728tr (+0.09R/tr ±0.07) score +2.02 | +232.9R 3139tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v11 | +68.1R 152tr score +2.94 | +165.8R 533tr score +3.46 | +170.6R 617tr (+0.28R/tr ±0.12) score +3.41 | +248.0R 1145tr (+0.22R/tr ±0.09) score +3.71 ! |
