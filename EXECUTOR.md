@@ -279,6 +279,12 @@ Only with new Lab results since your last run (0.3).
      trades sit mostly in one month, in its page results/families/<family>.md): find why. A fix you can make (the
      detection, the session, a symbol) → a new version or formation; a tool that is wrong → For the Inventor (kind 1). Only when
      it is truly dead: `tradelab archive strategy|formation <name> --why "<the numbers>"` and one line in failed.md.
+   - **Failed the 6-month gate but good elsewhere** (owner, 2026-10-27; results/GATE.md, results/data/gate.csv `ho_verdict` = fail, and the
+     version's 1Y, 3Y, 5Y and 10Y in results/BACKFILL.md are all positive): don't just let it go. Find why it failed (results/GATE.md: best
+     year, positive years, 3x slippage; the 6 months' trades in `data/`; one regime, one symbol, costs, a few big losses, a rule that
+     stopped working lately) and try to fix it: a new version `vN+1` that addresses the cause, by the day plan's tests (it gets its own
+     backfill and its own sealed 6 months, once; the failed version's opening is spent). Never tune on the 6 months' numbers themselves
+     (that is peeking: change only for a cause that the 1Y-10Y data shows too). Not fixable → the Lab's archive stands; one line in knowledge/failed.md.
    - **Demo** (a family trading on the demo that the rule would archive): switch it off by the demo section, then archive it here with its why. The owner no longer decides this (owner, 2026-10-13).
    - **With the Inventor** (works now but lost overall, or earned overall but not now): nothing to write, SINCE.md
      lists it in the Inventor's section; the Lab archives it after 7 days without a new version or `# iterating`.
