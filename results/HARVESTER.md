@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261027-1931` since 2026-10-27T19:32:16Z
+**Agent:** running `explore-20261027-1931` since 2026-10-27T19:47:20Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -40,6 +40,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-27T18:51 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T19:06 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261027-1931` | running |
+| ↳ 2026-10-27T19:32 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
