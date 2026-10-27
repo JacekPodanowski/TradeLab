@@ -1,3 +1,3 @@
-# JOB auto-placebo-crypto_ma_momentum_d1-v1 | REFUSED | 2026-10-26 18:57 UTC
+# JOB auto-placebo-crypto_ma_momentum_d1-v1 | REFUSED | 2026-10-27 02:14 UTC
 reason: crypto_ma_momentum_d1@v1: no file strategies/crypto_ma_momentum_d1/v1.tsf.yaml
 Fix control/jobs/auto-placebo-crypto_ma_momentum_d1-v1.yaml; the job runs again once the file changes.
