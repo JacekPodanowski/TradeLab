@@ -58,6 +58,7 @@ COOLDOWN = timedelta(minutes=10) # the wait after the free limit (named by OpenC
                                  # 2026-10-20: 10 min flat, retry as often as the limit lets us (was 1 h)
 MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
 LIMIT_AFTER = 2                  # topics failing in a row = the limit (the fallback for a failure with no known text)
+RETRY_FAILED_AFTER = timedelta(hours=24)  # a failed topic runs again this long after it failed, each time it fails (owner, 2026-10-27)
 QUOTA_RE = re.compile(r"rate.?limit|\b429\b|quota|usage limit|too many requests|(free|daily|monthly) (usage|tier|limit)"
                       r"|limit (reached|exceeded)|api key has expired", re.I)
 IDLE_S = 60                      # an empty queue is looked at again after this
@@ -352,6 +353,29 @@ def apply_rerun(work: Path, st: dict) -> list[str]:
     return back
 
 
+def apply_retry(work: Path, st: dict, now: datetime) -> list[str]:
+    """Owner, 2026-10-27: a failed topic runs again 24 h after it failed, each time it fails. Its retry time is kept in the
+    topic's state (`retry_at`); a failed topic with none yet (failed before this rule) gets one now. A due one goes back
+    to queue/ as apply_rerun does. Returns the topic ids put back. The caller saves st."""
+    failed_dir, queue = Path(work) / "failed", Path(work) / "queue"
+    topics = st.setdefault("topics", {})
+    back = []
+    for src in sorted(failed_dir.glob("*.md")):
+        tid = src.stem
+        rec = topics.setdefault(tid, {"status": "failed"})
+        if not rec.get("retry_at"):
+            rec["retry_at"] = (now + RETRY_FAILED_AFTER).strftime("%Y-%m-%dT%H:%M:%SZ")
+            continue
+        if datetime.fromisoformat(rec["retry_at"].replace("Z", "+00:00")) > now or (queue / src.name).exists():
+            continue
+        os.replace(src, queue / src.name)
+        topics.pop(tid, None)
+        back.append(tid)
+    if back:
+        log.info("harvester: failed a day ago, run again: %s", ", ".join(back))
+    return back
+
+
 def _git_commit(work: Path, msg: str) -> None:
     if not (work / ".git").exists():
         return
@@ -377,7 +401,8 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         return "paused"
     st = read_state(work)
     topics = st.setdefault("topics", {})
-    if apply_rerun(work, st):
+    back = apply_rerun(work, st) + apply_retry(work, st, now)
+    if back:
         _write_state(work, st)
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
@@ -439,6 +464,7 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         st["fails_in_row"] = st.get("fails_in_row", 0) + 1
         if t["tries"] >= MAX_TRIES:
             t["status"] = "failed"
+            t["retry_at"] = (now + RETRY_FAILED_AFTER).strftime("%Y-%m-%dT%H:%M:%SZ")
             failed_dir.mkdir(exist_ok=True)
             os.replace(q, failed_dir / q.name)
             what = "failed"
@@ -944,7 +970,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             "live": read_live(work) if st.get("running") else None,
             "limited_until": st.get("limited_until"), "limited_message": st.get("limited_message"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
-            "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model", "attempts") if x in v}
+            "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model", "attempts", "retry_at") if x in v}
                        for k, v in (st.get("topics") or {}).items()}}
     _write_if_changed(ledger_p.with_name("harvester_status.json"), json.dumps(snap, indent=1))
     return {"ok": True, "collected": collected, "queued": queued}
@@ -970,7 +996,9 @@ def report(topics: list[dict], ledger: dict, st: dict, imports: list[str] | None
             if s.get("searches") is not None:
                 what += f" · {s['searches']} searches" + (f" of about {s['budget']}" if s.get("budget") else "")
         elif s.get("status") == "failed":
-            what = f"failed ({s.get('tries')} tries): `tradelab research harvester rerun` runs it again"
+            when = f"runs again {s['retry_at'][:16].replace('T', ' ')} UTC (a day after it failed)" if s.get("retry_at") else \
+                "runs again a day after it failed"
+            what = f"failed ({s.get('tries')} tries): {when}, or `tradelab research harvester rerun` now"
         elif st.get("running") == tid:
             what = "running"
         else:

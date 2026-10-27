@@ -439,6 +439,32 @@ def test_rerun_names_and_refuses_bad_ids(tmp_path):
     assert hv.apply_rerun(work, st) == ["a-topic"] and st["topics"] == {} and (work / "queue" / "a-topic.md").exists()
 
 
+def test_a_failed_topic_runs_again_a_day_after_it_failed(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch, answer_on=())
+    hv.step(work, models=["m1"], now=NOW)
+    assert hv.step(work, models=["m1"], now=NOW) == "failed"
+    tid = next((work / "failed").glob("*.md")).stem
+    assert hv.read_state(work)["topics"][tid]["retry_at"] == "2026-10-04T12:00:00Z"
+    st = hv.read_state(work)
+    assert hv.apply_retry(work, st, NOW + timedelta(hours=23)) == []           # not yet
+    assert hv.apply_retry(work, st, NOW + timedelta(hours=24)) == [tid]        # a day on: back to the queue
+    assert (work / "queue" / f"{tid}.md").exists() and not (work / "failed" / f"{tid}.md").exists()
+    assert tid not in st["topics"]                                             # tries cleared, as a rerun does
+
+
+def test_a_failed_topic_from_before_this_rule_gets_its_day_from_now(tmp_path):
+    work = tmp_path
+    (work / "failed").mkdir()
+    (work / "queue").mkdir()
+    (work / "failed" / "old-topic.md").write_text("x", encoding="utf-8")
+    st = {"topics": {"old-topic": {"status": "failed", "tries": 2}}}
+    assert hv.apply_retry(work, st, NOW) == []
+    assert st["topics"]["old-topic"]["retry_at"] == "2026-10-04T12:00:00Z"
+    assert hv.apply_retry(work, st, NOW + timedelta(hours=24)) == ["old-topic"]
+
+
 def test_a_timeout_is_kept_with_its_reason_and_shown_in_harvester_md(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
