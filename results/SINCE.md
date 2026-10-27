@@ -10,7 +10,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
-- job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- job answers: 14 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **keltner_d1_trend** · restored
   - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
@@ -28,7 +28,7 @@ Decisions left for the Executor:
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
-- job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- job answers: 14 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
