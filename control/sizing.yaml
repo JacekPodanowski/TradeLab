@@ -8,14 +8,12 @@ cluster_budget: false
 why: 'auto: the risk book''s demo verdict is equal_swing'
 target_sd_day: 1.5934
 weights:
-  index_orb: 0.534
-  supertrend_ema200_trend: 0.752
-  xauusd_h4_donchian: 1.392
-  xauusd_h4_breakout_ema: 1.392
-  ger40_h1_dual_ma_long_trend: 1.028
-  keltner_breakout: 0.51
-  tokyo_fix_gotobi: 1.392
-updated: '2026-10-20'
+  index_orb: 0.634
+  supertrend_ema200_trend: 0.892
+  ger40_h1_dual_ma_long_trend: 1.219
+  keltner_breakout: 0.604
+  tokyo_fix_gotobi: 1.651
+updated: '2026-10-27'
 from:
   index_orb:
     version: v5
@@ -23,12 +21,6 @@ from:
   supertrend_ema200_trend:
     version: v13
     sd_day: 0.9838
-  xauusd_h4_donchian:
-    version: v8
-    sd_day: 0.3103
-  xauusd_h4_breakout_ema:
-    version: v4
-    sd_day: 0.3193
   ger40_h1_dual_ma_long_trend:
     version: v6
     sd_day: 0.7196
