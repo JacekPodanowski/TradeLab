@@ -3,7 +3,8 @@ results/data/gate.csv (read by archive.judge) and results/GATE.md:
 
     years    the 10Y profit must not rest on one stretch: `best_share` = the best calendar year's R over the 10Y total,
              `years_pos` of `years` = calendar years with a trade that ended above 0 (from the 10Y cells' trade logs,
-             data/research/backfill/). archive.judge: best_share under max_year_share, years_pos >= min_years_pos_share
+             data/research/backfill/). archive.judge: best_share under max_year_share (or the other years still earn
+             min_r_trade a trade without it), years_pos >= min_years_pos_share
     stress   the 10Y total and trades at 3x the model's slippage (the auto-stress job, results/jobs/): the +0.03R a
              trade bar is tested on this number when the job answered, else on the normal run
     6months  the sealed holdout opened ONCE per version (Backfill.open_holdout; every opening is recorded): pass =

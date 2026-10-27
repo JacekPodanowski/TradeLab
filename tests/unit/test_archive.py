@@ -71,6 +71,8 @@ def test_the_archive_rule_judges_now_and_overall():
     assert ar.judge({"3Y": win, "10Y": ten}, rl, g)[0] == "keep"
     assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "years_pos": 5})[0] == "archive"        # under 6 of 10 years positive
     assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "best_share": 0.55})[0] == "archive"    # one year is the profit
+    few = c(90.0, 300, 0.30, 0.15)                                                              # the other years pay +0.135R a trade
+    assert ar.judge({"3Y": win, "10Y": few}, rl, {**g, "best_share": 0.55, "stress_n": 300})[0] == "keep"
     assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "stress_r": 20.0})[0] == "archive"      # 0.01R a trade at 3x slippage
     assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "stress_r": -3.0})[0] == "archive"      # costs eat the edge
     assert ar.judge({"3Y": win, "10Y": ten}, rl, {**g, "ho_verdict": "fail", "ho_r": -2.0, "ho_n": 30})[0] == "archive"

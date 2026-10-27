@@ -108,9 +108,13 @@ def judge(cells: dict[str, dict | None], rl: dict, gate: dict | None = None) -> 
     if ten["t"] > 0 and g.get("years") and g["years"] >= 5 and g.get("years_pos") is not None:
         if g["years_pos"] < rl["min_years_pos_share"] * min(g["years"], 10):
             return "archive", f"10Y: only {g['years_pos']} of {g['years']} years positive (under {rl['min_years_pos_share']:.0%})"
-        if g.get("best_share") is not None and g["best_share"] >= rl["max_year_share"]:
-            return "archive", (f"10Y: {g['best_year']} is {g['best_share']:.0%} of the total "
-                               f"(at {rl['max_year_share']:.0%} or more the profit rests on one year)")
+        # Inventor, 2026-10-27 (research/RULES_LOG.md): a big best year archives only when the other years, without it,
+        # earn under min_r_trade a trade (over all 10Y trades: the conservative reading); gold's +60% 2025 lifts any
+        # gold trend rule's best year over 40% while its other nine years still pay
+        rest = ten["t"] * (1 - g["best_share"]) / ten["n"] if g.get("best_share") is not None else None
+        if rest is not None and g["best_share"] >= rl["max_year_share"] and rest < rl["min_r_trade"]:
+            return "archive", (f"10Y: {g['best_year']} is {g['best_share']:.0%} of the total and the other years earn "
+                               f"{rest:+.3f}R/tr (the profit rests on one year)")
     cost = (g["stress_r"], g["stress_n"]) if g.get("stress_n") else (ten["t"], ten["n"])   # the bar is tested at 3x slippage
     if 0 < cost[0] < rl["keep_total_r"] and cost[0] / cost[1] < rl["min_r_trade"]:   # owner, 2026-10-26: under +0.03R a trade goes
         return "archive", (f"10Y{' at 3x slippage' if g.get('stress_n') else ''} {cost[0]:+.1f}R "

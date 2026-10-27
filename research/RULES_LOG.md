@@ -8,11 +8,25 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
 
 | version | archived by | why it may be good | decision |
 |---|---|---|---|
-| nas100_macd_session@v1 | 6-month check (2026-10-27) | -13.3R on 57 trades is still a `fail` under the new rule; but 8-10 of 10 years positive in v2-v4 | Inventor: read why, keep archived unless BACKFILL.md shows every period above 0 |
-| usdjpy_spx_selloff_rebound@v1 | 6-month check (2026-10-26) | 6 months -7.1R on 31 trades is `weak` under the new rule; 10Y at 3x slippage +31R | Inventor: restore (`tradelab archive restore strategy usdjpy_spx_selloff_rebound`), check why the last half-year lost |
-| ger40_h1_dual_ma_long_trend (proven) | not archived: v1-v5 become `weak`, v6-v7 stay `fail` | one bad half-year (-8 to -14R on 43 trades), 10Y +25..+86R at 3x slippage | stays; the Inventor picks the best version and fixes the cause of the half-year |
+| nas100_macd_session@v1 | 6-month check (2026-10-27) | -13.3R on 57 trades is still a `fail` under fail_z; v2-v4 8 of 10 years positive | Inventor 2026-10-27: stays archived: a real fail (interval below 0), v3/v4 3Y never reached 100 trades |
+| usdjpy_spx_selloff_rebound@v1 | 6-month check (2026-10-26) | 6 months -7.1R on 31 is `weak` under fail_z; 10Y at 3x slippage +31R on 593 | **restored** (Inventor 2026-10-27); not proven (3Y lo -0.04), off the gold / NAS100 bet |
+| keltner_d1_trend@v1-v3 | best-year share (2026-10-26: 47 / 43 / 45%) | v2 3Y +0.31 [+0.03] on 184, 5Y +0.28 [+0.07], 10Y +0.12 [-0.01] on 539; the other years earn +0.06..+0.08R/tr | **restored** (Inventor 2026-10-27); v5 in the day plan |
+| xauusd_h4_donchian@v8, xauusd_h4_breakout_ema@v4 (+ v2-v7) | best-year share (gate verdict, not yet moved; off the demo 2026-10-27) | proven, every interval above 0, timing p 0.001; 2025 is 40-41% of the total, the other years +0.17 / +0.20R/tr | kept by the 2026-10-27 rule fix; donchian v8 back to the demo (Executor) |
+| pgo_breakout_f, pgo_exact_f, index_sma200_timing, xrp_d1_*_wide, xrp_d1_bb_breakout | best-year share (2026-10-26) | the new rule would keep them (others earn ≥ 0.03R/tr) | not restored: 3Y interval below 0 (pgo -0.10 / -0.07, xrp_wide -0.06 / -0.16) or 3Y under 100 trades (index_sma200 29, xrp_bb 22): no road to proven |
+| ger40_h1_dual_ma_long_trend (proven) | not archived: v1-v7 `weak` | one bad half-year (-8 to -14R on 43 trades), 10Y +25..+86R at 3x slippage | stays; counted working |
 
 ## Log
+
+- **2026-10-27 23:20 · Best-year share: archive only when the other years don't pay** (Inventor (Opus 5.5); src/tradelab/archive.py
+  `judge`, test_archive.py). Before: best year ≥ 40% of the 10Y total → archive. After: ≥ 40% **and** the 10Y total without
+  that year under `min_r_trade` (0.03R) a trade over all 10Y trades (conservative). Why: gold's +60% 2025 lifts any gold trend
+  rule's best year over 40% while its other nine years still pay; the rule had taken two proven strategies off the demo
+  (xauusd_h4_donchian v8: 41%, the rest +0.20R/tr; xauusd_h4_breakout_ema v4: 40%, +0.17R/tr) and the proven tokyo_fix_gotobi v1
+  (43%, +0.044R/tr). Replay on GATE.md's 84 versions: 19 archive → keep (tokyo v1-v3, donchian v2-v5/v7/v8, breakout_ema v2-v4,
+  eu_close v1/v3/v6, golden_master v2/v8/v10, crypto_donchian v4), every one with 3Y and 10Y above 0 a trade (10Y +0.08..+0.34);
+  0 keep → archive; still archived: golden_master v1/v4 (105% / 112%), keltner_d1 v4 (rest +0.014), three_red, xauusd_forecast_to_fill.
+  `keep` is not `working`: the proven bar still decides. **Check by 2026-10-30:** did a kept version lose its next 1Y cell or its
+  demo month, or did the new rule keep one whose 3Y interval later fell below 0? Then raise the rest bar (e.g. working_r × 2).
 
 - **2026-10-27 · 6-month check: fail only when significantly bad** (owner session, Sonnet 5.5; control/gate.yaml `fail_z: 1.645`,
   research/gate.py `holdout_verdict`). Before: fail = 10+ trades and R at or below 0 (a coin flip on 10-40 trades). After:

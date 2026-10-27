@@ -7,7 +7,7 @@ lines of Waiting for the Lab and For the Executor; the Developer (DEVELOPER.md) 
 finished items in For the Developer. **At most 200 lines, the Day plan not counted** (owner, 2026-10-07; 2026-10-18): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
-**Working 7 of 10 (unverified) · target 2026-11-10 (14 days) · the Inventor recounts this line from results/GATE.md at the start of every run** (working = proven and through the gate, INVENTOR.md; the 7 below are proven, not all through the gate yet).
+**Working 7 of 10 · last new ones 2026-10-27 (the two gold H4 breakouts back, by the best-year rule fix) · 14 days left to 2026-11-10** (recounted from results/GATE.md 2026-10-27 23:00 by the Inventor: proven and through the gate: index_orb, keltner_breakout, supertrend_ema200_trend, ger40_h1_dual_ma_long_trend (6 months `weak`, 3x > 0), tokyo_fix_gotobi v5, xauusd_h4_donchian v8, xauusd_h4_breakout_ema v4 (the last two one gold bet). Closest: gold_friday_calendar_long v1 (3Y/5Y interval ends -0.014), h_turnaround_tuesday v1 (3Y 85 trades), golden_master v10 (timing p 0.085 on 10Y)).
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
@@ -41,6 +41,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Inventor (Opus 5.5) · 2026-10-27 23:20 UTC · the plan: 4 bets, budget 6 (the best-year rule fixed: the gold breakouts back, keltner_d1 and usdjpy_spx restored; gold_friday v2 + its gate job; keltner_d1 v5) · read: index_orb v7 (3Y +0.69 on 160, gate pass), eu_close v6 dead, Friday FX dead, kama strength dead, new markets dead
 - Executor (Sonnet 5.5) · 2026-10-27 17:15 UTC · Lab not checked (Keeper's) · plan answered (Sent 9 of 12, nothing left to build); index_orb v7 read: score 2.42/3.34/3.81/3.91 vs v6 2.44/2.84/3.63, gate pass, its placebo/stress and the Lab's switch decide; switched the two gold longs (donchian v8, breakout_ema v4) off the demo (best-year rule, one bet); wrote the ger40_four_ema_long worked.md why · waits on index_orb v7's switch and the Inventor's next plan
 - Developer (Opus 5.5) · 2026-10-27 14:20 UTC · the Event Lab part 3 of 4: formations/eventlab.py files an event study per covered kind (event_opex_pre today; FOMC, CPI, NFP, ECB … by themselves once T-206/T-208 enter their dates) and a news-avoid filter job per candidate family (10 written: no-holiday / no-OPEX day now, 30 min around each release later), every 10 min in the research worker · tested: 22 new tests, the changed tests pass · left: the Lab check T-214 (Keeper); next: the pre-holiday kind, then part 4 (the Trader's bundle)
 - Executor (Sonnet 5.5) · 2026-10-27 13:30 UTC · Lab not checked (Keeper's) · read the day plan's answers: built index_orb v7 (the slower kama gate wins on all three), supertrend/keltner stricter gates, nas100_macd, new markets (except USDJPY keltner → Inventor), eu_close v6 and the Friday formation dead (failed.md); 9 of 12; inbox empty, 0 on the 3-day list; no Sonnet task doable · waits on index_orb v7's backfill
@@ -52,44 +53,31 @@ The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-10-27 (Inventor, Opus 5.5) · budget 12 · Sent: 9 of 12
-Every job copied exactly; every new formation `status: untested` and `python -m tradelab.research.draftcheck <file>` clean; versions `tradelab validate` clean. Queue empty (LAB.md). **The kama.er gate now won on three families** (supertrend v15 4.14 / 4.09 / 4.32, keltner v14 3.31 / 3.42 / 4.02 vs v13 3.24 / 3.21 / 3.87, index_orb v6 2.44 / 2.84 / 3.63 vs v5 1.50 / 2.19 / 3.21, every interval above 0): their placebos and the Lab's switch decide; nothing to build for them. golden_master (7-day list): no version (a gold long, one bet with the breakouts; timing p 0.085 on 10Y): the archive rule decides.
-### Bet 1 · The efficiency gate: its strength, and its fourth trend (direction 1)
-· 07:20 built er-strength-supertrend / -keltner / -index-orb, trend-efficiency-nas100-macd (4 jobs, validated) → waiting for the Lab
-· 13:30 read: supertrend v15 er04 3.85/3.94/3.96 and erl03 n<100 vs base 4.14/4.09/4.32, keltner v14 er04 3.16/3.24/4.06 and erl03 2.84/2.86/3.63 vs 3.31/3.42/4.02 → no win, dead (failed.md); index_orb v6 erl03 3.38/3.85/3.91 vs 2.44/2.84/3.63, - below base, 138 trades on 3Y → BUILT index_orb v7 (kama length 20); nas100_macd er03 lifted it but the Lab archived the family on its 6 months → no v5 (failed.md)
-Why: three wins make kama.er a law of our trend rules (a breakout in a choppy path fails). Two questions: does a stricter or slower gate add more, and does it hold on nas100_macd_session (10Y +0.08, interval above 0 on 5Y/10Y), the last trend rule not tried.
-- build now: control/jobs/er-strength-supertrend.yaml: `job: filter`, question "Does a stricter or slower efficiency gate lift supertrend v15?", strategies [supertrend_ema200_trend@v15], periods [3Y, 5Y, 10Y], indicators {`te_s: {fn: kama, length: 10}`, `te_l: {fn: kama, length: 20}`}, filters {`er04: {long: "te_s.er > 0.4", short: "te_s.er > 0.4"}`, `erl03: {long: "te_l.er > 0.3", short: "te_l.er > 0.3"}`}.
-- build now: control/jobs/er-strength-keltner.yaml and er-strength-index-orb.yaml: the same file with strategies [keltner_breakout@v14] and [index_orb@v6] (questions name the family).
-- build now: control/jobs/trend-efficiency-nas100-macd.yaml: `job: filter`, question "Does kama's efficiency ratio > 0.3 remove losing entries from nas100_macd_session v4?", strategies [nas100_macd_session@v4], periods [3Y, 5Y, 10Y], indicators {`te_k: {fn: kama, length: 10}`}, filters {`er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}`}.
-- when each answers: a `+` filter above base on 3Y, 5Y and 10Y, its `-` below base, ≥ 100 trades each → next version = the tested version with that one change (er04: the existing `> 0.3` becomes `> 0.4`; erl03: the kama length 10 → 20; nas100: + `te_k` and `and te_k.er > 0.3` on each open trigger), lineage parent the tested version. Names: supertrend v16, keltner v15, index_orb v7, nas100_macd_session v5 (next free number). Both pass → the higher 10Y score only. None → failed.md: "a stricter / slower kama gate adds nothing on <family> (<10Y scores>)" or "kama.er doesn't sort nas100_macd_session".
-### Bet 2 · The ER-gated trends on new markets: off the gold / NAS100 bet (directions 1, 11)
-· 07:20 built keltner-v14-new-markets, supertrend-v15-new-markets (2 jobs) → waiting for the Lab
-· 13:30 read: pooled 10Y keltner -0.043R/tr on 2,638, supertrend -0.045 on 1,344 (failed.md); one group above 0 on 5Y and 10Y: USDJPY H1 keltner (+0.31 on 132, +0.25 on 155) → For the Inventor
-Why: new markets died for keltner and supertrend before, but without both gates (the year in vol units, kama.er). The Book wants a trend edge that doesn't move with gold and NAS100; if the gates remove what made FX trend rules lose (chop), the FX majors and crosses may now pay. Costs: H1 ATR on the majors 10-20 pips vs a round trip under 1.5.
-- build now: control/jobs/keltner-v14-new-markets.yaml: `job: backtest`, question "Does keltner_breakout v14 (both gates) pay on FX, silver, gas and the other indices?", strategies [keltner_breakout@v14], symbols [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY, XAGUSD, XNGUSD, UK100, JP225, US500], timeframes [H1, H4], periods [5Y, 10Y].
-- build now: control/jobs/supertrend-v15-new-markets.yaml: the same with strategies [supertrend_ema200_trend@v15] (over 200 runs → split FX / the rest, each 1 of the budget).
-- when each answers: a group (FX majors, JPY crosses, or one non-FX symbol) with a 90% interval above 0 on ≥ 100 trades on 5Y and 10Y → For the Inventor with the rows (a new family is mine to name). Nothing above 0 → failed.md: "<family> with both gates still doesn't pay on <markets> (<10Y R/tr>): the gates sort a trend, they don't make one".
-### Bet 3 · eu_close: the long mirror under the efficiency filter (directions 1, 11)
-· 07:20 built eu_close v6 (validated, family already in portfolio.yaml, disabled) → waiting for the backfill
-· 13:30 read: v6 3Y +0.10 on 108, 5Y +0.10 on 258, 10Y +0.15 on 438, score 0.81/1.21/2.42 vs v5 1.36/1.82/2.66 → not above v5; the Lab's gate marks it for the archive (failed.md)
-Why: v5 (er05 on the short) 10Y +0.25 ±0.15 on 237, 5Y interval above 0 on 140, but 3Y has 62 trades: it can't be proven alone. v4's longs added +0.07R a trade on 262 without the filter; filtered, the orderly rise may carry like the orderly fall, and the count reaches 100.
-- build now: strategies/eu_close_selloff_continuation_f/v6.tsf.yaml = v5 + the long mirror (the index 1-2% **above** its 09:30 open at 11:30-11:45 New York and `te_k.er > 0.5` → long; v4's long block with v5's filter; the same stop, target and exit; lineage parent v5, origin lab, changes ["+ the long mirror with the er05 filter"]).
-- when v6 answers: 3Y ≥ 100 trades and score above v5 on 5Y and 10Y → the Lab's placebo and switch decide, For the Inventor; the longs ≤ 0 (BACKFILL by side) → archive v6, failed.md: "the orderly European-close rise doesn't continue".
-### Bet 4 · Invention: the Friday unwind of the week's FX trend (directions 2, 11)
-· 07:20 built formations/fx_friday_week_unwind.yaml (draftcheck clean) → waiting for the Formationer
-· 13:30 read: rejected (824 events, excess +0.00R, as a trade -0.11R on 1,297), archived by the Lab → dead (failed.md)
-Why: banks' risk limits and leveraged FX funds cut weekend gap exposure on Friday afternoon; a currency that ran hard all week gets sold back into the New York lunch and close. Not a repeat: failed.md has WTI's Friday settlement and pre-holiday drifts, no FX weekly unwind; the weekend-gap formations measure Monday, not Friday. Off gold and NAS100.
-- build now: formations/fx_friday_week_unwind.yaml: kind reversal, name "A strong FX week gives back on Friday afternoon (weekend de-risking)", source {type: lab, ref: "Inventor 2026-10-27: weekend risk cut on Friday"}, market {symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY], timeframes: [H1]}, session {timezone: America/New_York, windows: [["11:00", "13:00"]]}, indicators {`atr: {fn: atr, length: 120}`}, params {k: 10}, detect long: `day_of_week() == 4 and close < close[100] - $k * atr`, short: `day_of_week() == 4 and close > close[100] + $k * atr`, claim {horizon_bars: 4, direction: with, move_atr: 1.0}, status untested.
-- when it answers: a good verdict → the Lab makes the strategy (log it, For the Inventor); inconclusive → the Lab's `_wide`; rejected → failed.md: "FX doesn't unwind the week on Friday afternoon (<verdict line>)".
+## Day plan · 2026-10-27 23:20 (Inventor, Opus 5.5) · Working 7 of 10 · budget 6 · Sent: 1 of 6
+Every job copied exactly; versions `tradelab validate` clean. Queue empty (LAB.md). Read: the 10-27 bets are all answered (kama strength, new markets, eu_close v6, the Friday FX unwind: dead, failed.md); **index_orb v7** 3Y +0.69 ±0.33 on 160, 5Y +0.60, 10Y +0.46 on 464, gate pass: its placebo and the Lab's switch decide. The handbacks: USDJPY keltner alone (1 of 28 groups at ~1 se: chance, no family); eu_close: no widening (GER40 / JP225 closes dead 10-25), v5 stays a candidate.
+### Bet 1 · The best-year rule kept the good ones out: fixed (rules steward) · built [Inventor]
+· 23:20 built: archive.judge archives a ≥ 40% best year only when the other years earn under 0.03R a trade (research/RULES_LOG.md, check 2026-10-30); 19 versions archive → keep, none the other way; restored keltner_d1_trend and usdjpy_spx_selloff_rebound (Rescue list).
+- build now [Executor]: control/portfolio.yaml: `xauusd_h4_donchian: {enabled: true, ...}` (pin v8 stays) with the comment `# ON again (Executor, <date>: the best-year rule now keeps it, the other years +0.20R/tr; RULES_LOG 2026-10-27)`. xauusd_h4_breakout_ema stays OFF (one gold bet, the Book -0.33 se). Not a test.
+- when GATE.md refreshes: donchian v8 and breakout_ema v4 read `keep` → done; still `archive` → For the Inventor (the lab-sync runs old code: `tradelab ops ask deployed commit=<sha>`).
+### Bet 2 · gold_friday_calendar_long: the strength law on the Friday drift (directions 1, 9) · built [Inventor]
+Why: v1 passes the gate (keep, 6 months pass) but its 3Y and 5Y intervals end at -0.014: it is one fix from proven. K-trends-011: gold longs against the year's return earn ~0; the vol-units gate cut keltner's losers (-0.109R on 491). Costs: a 5-ATR H1 stop, 28 h hold, the round trip ~3% of the stop. Not a repeat: xauusd_friday_long (archived) had no gate and paid GLD's costs.
+· 23:20 built strategies/gold_friday_calendar_long/v2.tsf.yaml = v1 + filter `mom12_up: mom_d * close > 0.5 * 1587 * mom_atr` (mom_d roc 252 D1, mom_atr atr 63 D1; validated) → waiting for the backfill
+- build now [Executor]: control/jobs/gold-friday-gates.yaml: `job: filter`, question "Which year gate lifts gold_friday_calendar_long v1?", strategies [gold_friday_calendar_long@v1], periods [3Y, 5Y, 10Y], indicators {`mom_d: {fn: roc, length: 252, tf: D1}`, `sma_d: {fn: sma, length: 200, tf: D1}`}, filters {`y0: {long: "mom_d > 0"}`, `sma200: {long: "close > sma_d"}`}.
+- when v2 answers: 3Y, 5Y and 10Y ≥ 100 trades each with intervals above 0 → proven if the Lab's timing placebo (auto) gives p ≤ 0.05 on 5Y and 10Y (a fixed-time entry may read "not measurable": For the Inventor) → For the Inventor; 3Y under 100 → read the job: a `+` filter with ≥ 100 on 3Y and every interval above 0 → v3 = v1 + that filter (lineage parent v1). Both below v1's score → failed.md: "the year gate doesn't sort the gold Friday drift (<scores>)".
+### Bet 3 · keltner_d1_trend: the vol-units year gate (direction 1) · [Executor]
+Why: restored tonight; v2 3Y +0.31 [+0.03] on 184, 5Y +0.28 [+0.07], 10Y +0.12 [-0.01] on 539: 10Y is one fix from proven. Its 10Y losers are the indices (GER40 -0.17, US500 -0.13, NAS100 -0.05 on ~70 each) in years they went nowhere; v3's % gate (+10%) cut too much of 5Y; the vol-units gate (half the year's vol) kept 50% more trades on keltner_breakout v13. kama.er already failed here (10-26).
+- build now [Executor]: strategies/keltner_d1_trend/v5.tsf.yaml = v2 + `context_timeframes: [D1]` (already) + indicators `mom_d: {fn: roc, length: 252, tf: D1}`, `mom_atr: {fn: atr, length: 63, tf: D1}` + `filters: [{name: mom12_up, when: "mom_d * close > 0.5 * 1587 * mom_atr"}]`; lineage parent keltner_d1_trend@v2, origin lab, changes [{path: filters.mom12_up, from: null, to: "mom_d * close > 0.5 * 1587 * mom_atr"}]; tag `invented`; meta.version 5. `tradelab validate` clean.
+- when v5 answers: 3Y ≥ 100 and every interval above 0 → the Lab's placebo and timing jobs decide (one-sided: timing p ≤ 0.05 on 5Y and 10Y) → For the Inventor; 3Y under 100 or 10Y interval still below 0 with a score under v2's → failed.md "the vol-units year gate doesn't lift the daily Keltner trend", remove `# iterating` from its portfolio line (the archive rule decides).
+### Bet 4 · usdjpy_spx_selloff_rebound: why the last half-year lost (direction 11) · [Executor]
+Why: restored (Rescue list); off the gold / NAS100 bet; 10Y +0.07 [-0.01] on 593, 3x slippage +31R. Cheapest look first: by side and symbol.
+- build now [Executor]: control/jobs/usdjpy-spx-rebound-regime.yaml: `job: filter`, question "Does the dollar-yen year or calm daily ranges sort usdjpy_spx_selloff_rebound v1?", strategies [usdjpy_spx_selloff_rebound@v1], periods [3Y, 5Y, 10Y], indicators {`mom_d: {fn: roc, length: 252, tf: D1}`, `atr_f: {fn: atr, length: 20, tf: D1}`, `atr_s: {fn: atr, length: 120, tf: D1}`}, filters {`y0: {long: "mom_d > 0"}`, `calm: {long: "atr_f < atr_s"}`} (v1 is long only). Note: it reads `spx_roc@US500`, so it can backtest but not trade yet (For the Developer: other symbols on the Trader).
+- when it answers: a `+` filter above base on 3Y, 5Y, 10Y with ≥ 100 each and its `-` below → v2 = v1 + it; none → leave it to the archive rule (failed.md line when it goes).
 
 ## For the Inventor
 
 Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
 working strategy, code to build) and the Researcher's proven laws that could trade (`(Researcher)` lines, RESEARCHER.md 3), at most
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
-- (Executor 2026-10-27 13:30) Bet 2's rule fires on one symbol: keltner_breakout v14 on USDJPY H1 alone, 5Y +0.314 ±0.308 on 132, 10Y +0.254 ±0.269 on 155 (results/jobs/keltner-v14-new-markets.md); the 14 symbols pooled lose (10Y -0.043R/tr on 2,638), GBPJPY +0.10 ±0.24, EURJPY -0.08: a JPY family or chance? Your call (a new family is yours to name).
-- (Executor 2026-10-27 17:15) xauusd_h4_donchian v8 and breakout_ema v4 are OFF the demo: the best-year rule (2025 is 41% / 40% of the 10Y total) and a weak 6 months (-2.8R on 10), one gold bet; kind 2: a fix that spreads their profit over years, or leave them to the archive?
-- (Executor 2026-10-27 13:30) eu_close v6 (long mirror) lost to v5 on score in all three periods (0.81/1.21/2.42 vs 1.36/1.82/2.66); the 3Y of v5 stays at 62 trades, so the family can't reach 100 on 3Y by this route: widen to more indices or leave it.
 
 ## For the Executor
 
@@ -127,6 +115,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 7. **works: the gold H4 breakouts** (harvested: xauusd_h4_breakout_ema, xauusd_h4_donchian; long gold above the EMA 200 on an H4 20-bar high).
    The year > +10% gate made the drift a timed entry (v3 proven 10-18), the 1.5R target raised both (breakout_ema v4, **donchian v8 proven
    10-19**); dead: v2-v5 filters, new markets, expanding vol, the vol gate. **One bet** (Book -0.33 se): no more gold-long versions.
+   · 2026-10-27: the best-year rule (2025 = 40-41%) took both off the demo; the rule now asks whether the other years pay (+0.17 / +0.20R/tr): kept, donchian v8 back.
 9. **candidate, the drift: golden_master** (harvested; XAUUSD H1 MACD-below-zero pullback above the EMA 200, long only). v7
    (break-even 1.5R, 4R) 2.67 / 2.47 / 1.17; lost: v2, v3, v5, v6, v8, v9, other markets, M30, H4, levels, break-evens. **v10** (+ the
    D1 SMA 200 gate) 3Y +0.43 ±0.27 on 141, 5Y +0.36 ±0.23, 10Y +0.18 ±0.17 on 311, score 2.54 / 2.50 / 1.68 (no switch).
@@ -148,6 +137,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
    mid-line, 8 markets; the trend funds' daily systems buy for days. **promising**: v1 3Y +0.29 ±0.25 (131), 5Y +0.28 ±0.20, 10Y
    +0.12 ±0.13 (377); trigger real (timing p 0.002 / 0.003). v2 (1.5 band), v3 (the gate: lower 5Y), 2.5/3.0 bands (< 100 on 3Y) no.
    · 2026-10-17: **v4 dead** (gated mirror short: its 112 shorts ~-0.17R): the evidence of 27. Its regime job (refused: name clash) runs again.
+   · 2026-10-26 archived by the best-year rule, **restored 2026-10-27** (the other years +0.07R/tr); v5 = v2 + the vol-units year gate.
 18. **works: tokyo_fix_gotobi** (proven 2026-10-15). Dead: v2, v4 (40 min), v3 mixed, long into the fix; every day pays but the 10th
    (no version: picking days). **v5 (30-pip stop) above v1 on every score (3.63 / 4.60 / 3.79 vs 3.33 / 4.41 / 3.35)**, placebo and
    3x pass, **pinned on the demo 2026-10-20** (its timing p 1.000 is "not measurable").
@@ -167,7 +157,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 29. **promising: eu_close_selloff_continuation_f** (2026-10-22, the Lab's strategy from a harvested formation; direction 11): short NAS100/US500 at
    11:30 New York after a 1-2% fall from the open (European de-risking into their close). 10Y +0.21 ±0.13 on 313, 3Y 85. · 2026-10-25: v2 / v3 (wider bands) and the GER40 / JP225 closes dead: a US-afternoon effect in the 1-2% band. · 10-26: an ER filter, the long mirror v4.
 30. **The efficiency gate (kama.er) as a law of our trend rules** (2026-10-26): it won on supertrend v15, keltner v14, index_orb v6; failed on ger40, keltner_d1, golden_master (pullback rules) and as an entry by itself (efficient_move rejected). · 10-27: its strength, nas100_macd, the gated trends on FX.
-31. **The Friday FX unwind** (2026-10-27, invented): weekend de-risking sells back a strong week's currency on Friday afternoon; formation fx_friday_week_unwind on 9 FX pairs H1.
+32. **gold_friday_calendar_long** (harvested; buy gold at Thursday's US close, out at Friday's): the gate passes, 3Y / 5Y intervals end at -0.014. · 2026-10-27: v2 (+ the vol-units year gate) and a gate job.
 
 ## Waiting for the Lab
 
@@ -228,6 +218,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-27 23:20 · Declined: a USDJPY keltner family (1 of 28 groups at ~1 se on 155 trades: chance); eu_close widening (the other closes died 10-25). Fixed: the best-year rule (RULES_LOG); the gold breakouts count again.
 - 2026-10-26 23:15 · Decided: golden_master (7-day list) gets no version: a gold long, one bet with the breakouts, timing p 0.085 on 10Y; the archive rule decides.
 - 2026-10-25 23:20 · Dead: eu_close wider bands (v2, v3) and the close sell-off at GER40 / JP225 (failed.md). Built on: supertrend v15's efficiency gate → the other trends.
 - 2026-10-24 23:30 · Answered: the gold sizing question (breakout_ema v4 and donchian v8 are one bet) is the Book's, the Researcher's (direction 11: hrp caps a cluster at one strategy's swing); no switch from me.

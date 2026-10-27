@@ -1,0 +1,84 @@
+# v2 (Inventor, 2026-10-27): v1 + the 12-month gate in vol units (K-trends-011), one change.
+tsf: '1.2'
+meta:
+  id: gold_friday_calendar_long
+  version: 2
+  name: Gold Friday Calendar Long, only when the year rose more than half its volatility
+  author: inventor
+  created: '2026-10-27'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Buy gold at Thursday''s US close (~21:00 UTC) and hold through Friday, exit at
+    Friday''s close. The Friday calendar-drift long. Revisits the earlier draft xauusd_friday_long with new evidence (23 years
+    of daily gold, and a CFD cost that is ~8x smaller than the 0.10% round trip that flattened the same trade on GLD).
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  - d1-gate
+  - invented
+  lineage:
+    parent: gold_friday_calendar_long@v1
+    origin: lab
+    changes:
+    - path: filters.mom12_up
+      from: null
+      to: mom_d * close > 0.5 * 1587 * mom_atr
+    evidence:
+      why: 'The strength law (K-trends-011, worked.md): gold longs taken against the year''s return earn ~0, and the edge
+        grows with the move; the same gate in vol units lifted keltner_breakout v13 (cut trades -0.109R on 491 over 10Y) and
+        turned the gold H4 breakouts into timed entries. v1''s 3Y and 5Y intervals end at -0.014: the Friday drift should
+        pay in the years gold is bid and give back in the flat ones (2021-22).'
+  source: gold-session-and-calendar-rules-after-costs#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - thu
+  entry_windows:
+  - - '21:00'
+    - '23:00'
+  flatten:
+    before_weekend: true
+  max_hold: 28h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+  mom_atr:
+    fn: atr
+    length: 63
+    tf: D1
+filters:
+- name: mom12_up
+  when: mom_d * close > 0.5 * 1587 * mom_atr
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default
