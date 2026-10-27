@@ -6,28 +6,32 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 
 ## Executor: since its last run (2026-10-27 07:15, 6d6435e)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eu_close_selloff_continuation_f@v6 (new): 3Y running · 5Y running · 10Y running
+  - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
-- nothing new: job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 2 new → results/jobs/<name>.md: auto-placebo-eu_close_selloff_continuation_f-v6, er-strength-index-orb
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
+- nothing new: evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Executor:
-- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
+- survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.9 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): w52wh_long, xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, crypto_donchian_trend …
 - 'looks broken' items: none
-- archive rule lists 0 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - trading on the demo, the rule would archive (for the owner): ger40_h1_dual_ma_long_trend, xauusd_h4_breakout_ema, xauusd_h4_donchian
 - with the Inventor (7 days): golden_master
 - worked.md entries marked why TODO: 1 (ger40_four_ema_long v2 over v1 · 2026-10-26) → knowledge/worked.md
 
 ## Inventor: since its last run (2026-10-26 23:07, f67ab1d)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eu_close_selloff_continuation_f@v6 (new): 3Y running · 5Y running · 10Y running
+  - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
-- job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
-- nothing new: evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 15 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
+- nothing new: evolver searches, imports, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): golden_master
