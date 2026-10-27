@@ -2,6 +2,16 @@
     "permissions":  {
                         "allow":  [
                                       "Bash(git status *)",
+                                      "Bash(sed *)",
+                                    "Bash(pip *)",
+                                    "Bash(scripts/*)",
+                                    "Bash(bash scripts/*)",
+                                    "Bash(curl -sS \"$HTTPS_PROXY/__agentproxy/status\")",
+                                    "Bash(export *)",
+                                    "Bash([ *)",
+                                    "Edit",
+                                    "Write",
+                                    "WebFetch",
                                       "Bash(git status)",
                                       "Bash(git diff *)",
                                       "Bash(git log *)",
