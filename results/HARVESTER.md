@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `strong-year-trend-gate-time-series-momentum-evidence-2` since 2026-10-27T12:26:48Z
+**Agent:** running `repo-strategy-search-overfitting-controls-2` since 2026-10-27T12:41:50Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -11,9 +11,10 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | failed (2 tries): runs again 2026-10-28 11:56 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T11:41 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T11:56 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `strong-year-trend-gate-time-series-momentum-evidence-2` | running |
+| `strong-year-trend-gate-time-series-momentum-evidence-2` | failed (2 tries): runs again 2026-10-28 12:26 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T12:11 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `repo-strategy-search-overfitting-controls-2` | queued |
+| ↳ 2026-10-27T12:26 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `repo-strategy-search-overfitting-controls-2` | running |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence-2` | queued |
 | `month-end-fix-equity-hedge-flow-evidence-2` | queued |
