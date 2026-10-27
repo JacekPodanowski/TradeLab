@@ -1,0 +1,22 @@
+# Inventor 2026-10-27 (bet 4, directions 2 and 11), built by the Executor.
+formation: '1'
+id: fx_friday_week_unwind
+name: A strong FX week gives back on Friday afternoon (weekend de-risking)
+kind: reversal
+source: {type: lab, ref: "Inventor 2026-10-27: weekend risk cut on Friday"}
+description: 'Banks'' risk limits and leveraged FX funds cut weekend gap exposure on Friday afternoon: a currency pair that ran hard all week (more than k ATR over the last 100 H1 bars) is sold back into the New York lunch and close.'
+market:
+  symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY]
+  timeframes: [H1]
+session:
+  timezone: America/New_York
+  windows:
+  - ['11:00', '13:00']
+params: {k: 10}
+indicators:
+  atr: {fn: atr, length: 120}
+detect:
+  long: 'day_of_week() == 4 and close < close[100] - $k * atr'
+  short: 'day_of_week() == 4 and close > close[100] + $k * atr'
+claim: {horizon_bars: 4, direction: with, move_atr: 1.0}
+status: untested

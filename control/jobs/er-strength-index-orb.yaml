@@ -1,0 +1,12 @@
+# Inventor 2026-10-27 (bet 1, direction 1), built by the Executor: a stricter (er04) or slower (erl03) efficiency gate on index_orb v6.
+# A - a `+` filter above base on 3Y, 5Y and 10Y, its `-` below base, >= 100 trades each -> the next version with that one change.
+job: filter
+question: "Does a stricter or slower efficiency gate lift index_orb v6?"
+strategies: [index_orb@v6]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_s: {fn: kama, length: 10}
+  te_l: {fn: kama, length: 20}
+filters:
+  er04: {long: "te_s.er > 0.4", short: "te_s.er > 0.4"}
+  erl03: {long: "te_l.er > 0.3", short: "te_l.er > 0.3"}

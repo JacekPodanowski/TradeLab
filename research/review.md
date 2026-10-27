@@ -1,7 +1,7 @@
 ---
-at: 2026-10-27 02:45 UTC
-lab: not checked (the Keeper's)
-by: Developer (Opus 5.5)
+at: 2026-10-27 07:30 UTC
+lab: ok
+by: Executor
 ---
-# Strategies can now read the event calendar
-**`minutes_to(FOMC)`, `minutes_since(CPI)` and `event(US_HOLIDAY)` work in any strategy's conditions**, read at each bar's close the same way in the backtest, the Trader's engine and validate's examples (the Event Lab, part 2 of 4). Where the calendar is silent (a kind or a year not entered) the answer is unknown, so a rule never mistakes a missing date for a calm market. The US market's holidays, half days and option expiries can be used today; FOMC, CPI and NFP read unknown until their dates are entered from the official pages on the owner's PC (T-206). Next: the event study and a news-avoid filter job for every family (part 3).
+# The whole day plan is sent to the Lab: 8 of 12 tests
+**Six research jobs** (a stricter or slower efficiency gate on supertrend v15, keltner v14, index_orb v6 and nas100_macd_session v4; keltner v14 and supertrend v15 on 14 new markets), **eu_close v6** (the long mirror under the efficiency gate) and the **Friday FX unwind formation** are built and validated. The inbox's 2 reports held no testable draft, so **8 items were dropped** (all not-to-trade or needing contracts we don't have). **Nothing is over the 3-day limit**, and the demo's gold and GER40 families stay on, their pinned versions earn. Next run reads the Lab's answers by the plan's rules.

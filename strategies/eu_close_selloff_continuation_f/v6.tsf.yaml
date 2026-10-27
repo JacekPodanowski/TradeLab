@@ -1,0 +1,69 @@
+# v6 (Executor, day plan 2026-10-27): v5 + the long mirror under the same efficiency gate. v5 was v1 + the efficiency gate. v1 was written by the Lab from formation eu_close_selloff_continuation.
+# The formation's report: results/formations/eu_close_selloff_continuation.md
+tsf: '1.1'
+meta:
+  id: eu_close_selloff_continuation_f
+  version: 6
+  name: European-close sell-off continues into the US afternoon (as a strategy)
+  author: lab
+  created: '2026-10-27'
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500.
+
+    From formation eu_close_selloff_continuation, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, continuation]
+  lineage:
+    parent: eu_close_selloff_continuation_f@v5
+    origin: lab
+    changes:
+    - path: open.long
+      from: none
+      to: the 1-2% rise band at 11:30-11:45 and te_k.er > 0.5 (+ the long mirror with the er05 filter)
+    evidence:
+      formation: eu_close_selloff_continuation
+      verdict: edge
+      why: 'Day plan 2026-10-27 bet 3: v5 10Y +0.25 +-0.15 on 237, 5Y interval above 0 on 140, 3Y only 62 trades; v4 longs added +0.07R a trade on 262 unfiltered; filtered, the orderly rise may carry like the orderly fall and reach 100 trades on 3Y. Proves: 3Y >= 100 trades and score above v5 on 5Y and 10Y; kills: longs <= 0. Earlier: the job eu-close-efficiency (results/jobs/eu-close-efficiency.md, 2026-10-26) on v1: the +er05 filter (kama efficiency ratio > 0.5, M15) keeps 10Y +0.250 +-0.131 on 237, 5Y +0.221 on 140, 3Y +0.248 on 62 (under 100), swing score 2.66 / 1.82 / 1.36 against v1 2.49 / 1.21 / 1.11; the falls it removes earn nothing (10Y +0.022 on 102, 5Y -0.036 on 57). Orderly fall = European desks working sell orders. Proves: a higher score than v1 on 5Y and 10Y; kills: a lower score or 10Y under 100 trades.'
+      event_study:
+        events: 312
+        excess_r: 0.199
+        ci: [0.093, 0.306]
+        q: 0.0399
+      mini_backtest:
+        trades: 396
+        e_r: 0.051
+        ci: [-0.046, 0.148]
+      report: results/formations/eu_close_selloff_continuation.md
+  source: formation eu_close_selloff_continuation
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M15]
+session:
+  timezone: America/New_York
+  entry_windows:
+  - ['09:30', '16:00']
+  max_hold_bars: 18
+params: {decline_low: 1.0, decline_high: 2.0, detect_at: '11:30', detect_until: '11:45', sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  sr: {fn: session_range, start: '09:30', end: '16:00'}
+  atr: {fn: atr, length: 14}
+  te_k: {fn: kama, length: 10}
+open:
+  long:
+    trigger: time_in($detect_at, $detect_until) and close > sr.open * (1 + $decline_low / 100) and close < sr.open
+      * (1 + $decline_high / 100) and te_k.er > 0.5
+    order: {type: market}
+  short:
+    trigger: time_in($detect_at, $detect_until) and close < sr.open * (1 - $decline_low / 100) and close > sr.open
+      * (1 - $decline_high / 100) and te_k.er > 0.5
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 18
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

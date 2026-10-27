@@ -1,0 +1,10 @@
+# Inventor 2026-10-27 (bet 1, direction 1), built by the Executor: kama's efficiency ratio on the last trend rule not tried.
+# A - a `+` filter above base on 3Y, 5Y and 10Y, its `-` below base, >= 100 trades each -> nas100_macd_session v5.
+job: filter
+question: "Does kama's efficiency ratio > 0.3 remove losing entries from nas100_macd_session v4?"
+strategies: [nas100_macd_session@v4]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  te_k: {fn: kama, length: 10}
+filters:
+  er03: {long: "te_k.er > 0.3", short: "te_k.er > 0.3"}

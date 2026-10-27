@@ -1,0 +1,8 @@
+# Inventor 2026-10-27 (bet 2, directions 1 and 11), built by the Executor: supertrend_ema200_trend v15 (both gates) on markets it never paid on.
+# A - a group with a 90% interval above 0 on >= 100 trades on 5Y and 10Y -> For the Inventor (a new family is its to name).
+job: backtest
+question: "Does supertrend_ema200_trend v15 (both gates) pay on FX, silver, gas and the other indices?"
+strategies: [supertrend_ema200_trend@v15]
+symbols: [EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURJPY, GBPJPY, XAGUSD, XNGUSD, UK100, JP225, US500]
+timeframes: [H1, H4]
+periods: [5Y, 10Y]
