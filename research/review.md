@@ -1,7 +1,7 @@
 ---
-at: 2026-10-27 07:30 UTC
+at: 2026-10-27 13:30 UTC
 lab: ok
 by: Executor
 ---
-# The whole day plan is sent to the Lab: 8 of 12 tests
-**Six research jobs** (a stricter or slower efficiency gate on supertrend v15, keltner v14, index_orb v6 and nas100_macd_session v4; keltner v14 and supertrend v15 on 14 new markets), **eu_close v6** (the long mirror under the efficiency gate) and the **Friday FX unwind formation** are built and validated. The inbox's 2 reports held no testable draft, so **8 items were dropped** (all not-to-trade or needing contracts we don't have). **Nothing is over the 3-day limit**, and the demo's gold and GER40 families stay on, their pinned versions earn. Next run reads the Lab's answers by the plan's rules.
+# index_orb gets a slower efficiency gate; the other gate bets are dead
+The day plan's answers are in: with kama length 20 **index_orb v6 scores 3.38 / 3.85 / 3.91 on 3Y / 5Y / 10Y against 2.44 / 2.84 / 3.63**, so **v7 is built** and its backfill, placebo and stress follow. A stricter or slower gate adds nothing on supertrend v15 and keltner v14, and **the gated trends lose on the 14 new markets** (keltner 10Y -0.043R a trade on 2,638); only USDJPY keltner shows an interval above 0, which went to the Inventor. **eu_close v6 (the long mirror) scores below v5 in all three periods** and the Friday FX unwind formation was rejected (-0.11R after costs on 1,297). The inbox is empty, nothing is over the 3-day limit and the demo is unchanged.
