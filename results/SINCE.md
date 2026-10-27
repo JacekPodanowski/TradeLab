@@ -4,17 +4,12 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-27 07:15, 6d6435e)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - eu_close_selloff_continuation_f@v6 (new): 3Y +0.10R/tr ±0.17 on 108 · 5Y +0.10R/tr ±0.11 on 258 · 10Y +0.15R/tr ±0.09 on 438
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
-  - fx_friday_week_unwind: rejected (no edge: excess +0.00 R, 90% CI top +0.08 < 0.1; as a trade -0.11R after costs on 1297)
-- job answers: 22 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+## Executor: since its last run (2026-10-27 12:27, 23c417f)
+- job answers: 7 new → results/jobs/<name>.md: auto-regime-crypto_multi_lookback_trend-v1, auto-regime-stoch_oversold_gold_h4-v1, auto-stress-chandelier_exit_trend-v1 …
 - drafts from the free agents → research/intake.jsonl: 1 archived
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
-  - 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
-- nothing new: evolver searches, version switches, strategies from formations
+- nothing new: backfill, formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/

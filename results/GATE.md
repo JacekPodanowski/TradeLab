@@ -1,4 +1,4 @@
-# GATE  2026-10-27 11:14 UTC
+# GATE  2026-10-27 11:35 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | result |
@@ -92,27 +92,27 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v1 | 2025 43% | 7 of 11 | +42.5R 1629tr | +9.6R 81tr | pass |
 | tokyo_fix_gotobi@v2 | 2016 53% | 7 of 11 | +164.9R 2139tr | +7.5R 108tr | pass |
 | tokyo_fix_gotobi@v3 | 2025 45% | 7 of 11 | +45.0R 1755tr | +8.8R 84tr | pass |
-| tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | not opened | - |
+| tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | +10.5R 81tr | pass |
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | fail |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - |
-| w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | not opened | - |
+| w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few |
 | williams_r_trend_pullback@v1 | 2025 286% | 5 of 11 | -5.5R 962tr | not opened | - |
 | xauusd_d1_regime_pullback@v1 | 2025 152% | 4 of 10 | +2.0R 526tr | not opened | - |
 | xauusd_forecast_to_fill@v1 | 2025 85% | 7 of 11 | +17.8R 835tr | not opened | - |
-| xauusd_h4_breakout_ema@v1 | 2025 70% | 7 of 11 | +25.7R 325tr | not opened | - |
-| xauusd_h4_breakout_ema@v2 | 2025 55% | 7 of 10 | +38.0R 241tr | not opened | - |
-| xauusd_h4_breakout_ema@v3 | 2025 48% | 7 of 10 | +45.5R 178tr | not opened | - |
-| xauusd_h4_breakout_ema@v4 | 2025 40% | 7 of 10 | +58.0R 212tr | not opened | - |
-| xauusd_h4_donchian@v1 | 2025 55% | 6 of 11 | +34.5R 291tr | not opened | - |
-| xauusd_h4_donchian@v2 | 2025 54% | 6 of 11 | +23.7R 218tr | not opened | - |
-| xauusd_h4_donchian@v3 | 2025 68% | 6 of 11 | +30.0R 224tr | not opened | - |
-| xauusd_h4_donchian@v4 | 2025 55% | 6 of 11 | +36.6R 291tr | not opened | - |
-| xauusd_h4_donchian@v5 | 2024 46% | 8 of 11 | +42.2R 301tr | not opened | - |
-| xauusd_h4_donchian@v6 | 2025 53% | 4 of 10 | +39.1R 215tr | not opened | - |
-| xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | not opened | - |
-| xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | not opened | - |
+| xauusd_h4_breakout_ema@v1 | 2025 70% | 7 of 11 | +25.7R 325tr | -0.3R 9tr | few |
+| xauusd_h4_breakout_ema@v2 | 2025 55% | 7 of 10 | +38.0R 241tr | -0.3R 9tr | few |
+| xauusd_h4_breakout_ema@v3 | 2025 48% | 7 of 10 | +45.5R 178tr | -0.3R 9tr | few |
+| xauusd_h4_breakout_ema@v4 | 2025 40% | 7 of 10 | +58.0R 212tr | -2.8R 10tr | fail |
+| xauusd_h4_donchian@v1 | 2025 55% | 6 of 11 | +34.5R 291tr | -0.2R 9tr | few |
+| xauusd_h4_donchian@v2 | 2025 54% | 6 of 11 | +23.7R 218tr | -0.1R 3tr | few |
+| xauusd_h4_donchian@v3 | 2025 68% | 6 of 11 | +30.0R 224tr | +0.4R 7tr | few |
+| xauusd_h4_donchian@v4 | 2025 55% | 6 of 11 | +36.6R 291tr | -0.2R 9tr | few |
+| xauusd_h4_donchian@v5 | 2024 46% | 8 of 11 | +42.2R 301tr | +0.8R 9tr | few |
+| xauusd_h4_donchian@v6 | 2025 53% | 4 of 10 | +39.1R 215tr | -0.2R 9tr | few |
+| xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | -0.2R 9tr | few |
+| xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | -2.8R 10tr | fail |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | not opened | - |
