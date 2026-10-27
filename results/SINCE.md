@@ -5,7 +5,7 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-27 12:27, 23c417f)
-- job answers: 7 new → results/jobs/<name>.md: auto-regime-crypto_multi_lookback_trend-v1, auto-regime-stoch_oversold_gold_h4-v1, auto-stress-chandelier_exit_trend-v1 …
+- job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
 - drafts from the free agents → research/intake.jsonl: 1 archived
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
@@ -13,10 +13,10 @@ Research queue: empty: the cores are free.
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (61 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.0 days old, limit 25 h)
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.1 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: none
-- trading on the demo, the rule would archive (for the owner): ger40_h1_dual_ma_long_trend, xauusd_h4_breakout_ema, xauusd_h4_donchian
+- trading on the demo, the rule would archive (for the owner): xauusd_h4_breakout_ema, xauusd_h4_donchian
 - with the Inventor (7 days): golden_master
 - worked.md entries marked why TODO: 1 (ger40_four_ema_long v2 over v1 · 2026-10-26) → knowledge/worked.md
 
