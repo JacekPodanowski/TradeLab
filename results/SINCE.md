@@ -24,7 +24,7 @@ Research queue: empty: the cores are free.
 
 Decisions left for the Executor:
 - survivors to check: band_ibs_daily_reversion@v1 (both tests answered); crypto_donchian_trend@v2 (both tests answered); crypto_donchian_trend@v4 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.8 days old, limit 25 h); Executor last wrote 2026-10-26 14:07 UTC (14.9 h old, limit 13 h)
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (5.8 days old, limit 25 h); Executor last wrote 2026-10-26 14:07 UTC (15.2 h old, limit 13 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): w52wh_long, xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, crypto_donchian_trend …
 - 'looks broken' items: none
 - trading on the demo, the rule would archive (for the owner): ger40_h1_dual_ma_long_trend, xauusd_h4_breakout_ema, xauusd_h4_donchian
