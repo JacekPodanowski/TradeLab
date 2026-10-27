@@ -136,7 +136,22 @@
                                       "Bash(tradelab *)",
                                       "Bash(.venv/bin/tradelab *)",
                                       "Bash(.venv\\Scripts\\tradelab *)",
-                                      "Bash(.venv\\Scripts\\python *)"
+                                      "Bash(.venv\\Scripts\\python *)",
+                                      "Bash(pytest *)",
+                                      "Bash(.venv/bin/pytest *)",
+                                      "Bash(ls)",
+                                      "Bash(date)",
+                                      "Bash(nproc)",
+                                      "Bash(uname *)",
+                                      "Bash(df *)",
+                                      "Bash(du *)",
+                                      "Bash(basename *)",
+                                      "Bash(dirname *)",
+                                      "Bash(realpath *)",
+                                      "Bash(nl *)",
+                                      "Bash(column *)",
+                                      "Bash(comm *)",
+                                      "Bash(sha256sum *)"
                                   ],
                         "ask":  [
                                      "Bash(tradelab partner send*)",
