@@ -62,3 +62,9 @@ topics:
     focus: "exact windows, which pairs, size of the move, sample years, whether the sign follows the month's US stock return"
     where: "SSRN, BIS and central-bank working papers, Journal of Financial Markets"
     searches: 10
+  # Owner 2026-10-27: the baseline. Buy one market and do nothing, whatever it does: the simple rules to beat
+  - id: buy-and-forget-simple-holding-results
+    topic: "The result of simple buy-and-hold: buying one market (gold, the S&P 500 or another index, a major FX pair) and doing nothing, whatever the market does, with published long-run results: the yearly return, the worst drawdown and the years to recover from it, and the return after costs. Also the simple buy-and-hold rules others have tested (hold with no stop, a plain trend filter, a rebalance once a year), and how they compare with doing nothing."
+    focus: "return and max drawdown per market and period, years underwater, cost of the entry only, the plain trend filter and the yearly rebalance against doing nothing"
+    where: "index and gold data publications, SSRN, the Journal of Portfolio Management, QuantPedia"
+    searches: 10
