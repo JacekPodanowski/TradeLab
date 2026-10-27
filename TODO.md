@@ -20,6 +20,7 @@
 - **Every slot is named by its model** (owner, 2026-10-09; the slot name is the suggested model): Opus for design, statistics and foundation code, Sonnet for well-specified work on existing code, Haiku for running, reporting and simple tasks (a Haiku session may hand its searches and reads to a Haiku subagent, CLAUDE.md Rules of work 13). A task in Later names its own model.
 - **When you finish,** remove `· WORKING`, your Status line and your Touched lines. Each finished task is deleted and gets its History line; each stopped task stays under the slot with its `· STOPPED` heading and its `Stopped:` line (the why). Then the session ends.
 - **Update TODO.md after each task, not at the end** (owner, 2026-10-11): the moment a task is done or stopped, write it here (deleted with its History line, or `· STOPPED` with its `Stopped:` line) and move the Status line to the next task, so the file always shows what is really done even if the session ends early.
+- **Approval given means go** (owner, 2026-10-27): when the owner approves what a task was waiting for (an APPROVED in IDEAS.md, "I approve", a yes to a source or a change), the session does not ask again: it records the approval in IDEAS.md, moves the blocked task to a free slot, whose session builds it in its run. It asks again only for what the approval did not name.
 - Done: delete the task and add one line at the top of History: `date · Title (T-nn) · SMALL|BIG · DONE · what came out, in a few words`. Keep the 10 newest lines.
 
 **Names:** the **Trader** is the trading bot (trades, keeps only its journal); the **Lab** holds the history and runs research and analysis, 24/7 on the VPS (docs/VPS.md); the PC runs the panel and a helper that lends its cores; the AI agents run in the cloud ([CLAUDE.md](CLAUDE.md)).
@@ -56,11 +57,20 @@ Progress (Keeper 2026-10-20 10:30 UTC): (1) deployed 957ca92: every Lab service 
 Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (2026-10-18): 2026-10-17 18:00 UTC (the push deployed and a day on the demo). (1) `tradelab ops ask deployed commit=957ca922 --wait`: every Lab service and the Trader run it or newer. (2) control/sizing.yaml on `main` has `v: 3`, `enabled: true`, and `from:` lists all four demo families with their trading versions (supertrend_ema200_trend v9 included); the weights near index_orb 0.53, supertrend_ema200_trend 0.73, ger40_h1_dual_ma_long_trend 1.33, tokyo_fix_gotobi 1.42 (they move only if a 10Y row or a pin changed). (3) `tradelab ops ask trader_status --wait`: each trade opened after the deploy has planned risk = $100 × its family's weight (rounded down to the lot step). Passing: (1)-(3); a trade at $100 flat or a weight missing → a task in a free Opus slot naming the trade and the bundle (`tradelab ops ask bundle --wait`). **Files:** TODO.md. **Docs:** none.
 
 
+#### Check COSTS.md counts the Trader's delay in market entries (T-199)
+Haiku. Small. Built by the Developer (T-199, 2026-10-23: analyzer/costs.py). **Met 2026-10-27:** the analyzer's nightly run after 2026-10-23 14:00 UTC (results/COSTS.md's heading dated 2026-10-23T22 or later). (1) results/COSTS.md has the section `## The Trader's delay` with a row for NAS100 (and the other symbols the Trader entered at market since the fresh-quote fix), not `- none recorded yet`. (2) results/data/costs_measured.csv has `drift` rows. (3) NAS100's `market entry` median in `## Slippage by order type` is its old value (-0.05 on 22, COSTS.md of 2026-10-22) plus about its drift. Passing: (1)-(3); History names NAS100's market-entry median and its drift as written. `- none recorded yet` → `tradelab ops ask logs service=analyzer lines=200 --wait` and the error, or "no order row carries drift", in a free Opus slot. **Files:** TODO.md. **Docs:** none.
+
 ### Sonnet 1
 
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
+
+#### Enable the families that passed the 6-month check (T-209)
+Sonnet. Small. **Met 2026-10-27:** the Lab running research/gate.py on the new code (it opens the sealed 6 months once per candidate, 2 a cycle, and writes results/data/gate.csv and results/GATE.md). Then run `from tradelab.research.gate import enable; enable(root)`: it makes the best passing version of each family its champion, enables the family (demo only) and prunes the failed versions. Check results/GATE.md first and tell the owner which families it enables and how to undo (`enabled: false` in control/portfolio.yaml). A version that failed is archived by `archive auto` by itself.
+
+#### Stress-test every kept version, not only the candidates (T-211)
+Sonnet. Medium. research/candidates.py writes the 3x-slippage job only for versions profitable in all four periods; a kept version without it is judged on the normal run. Write the job for every version archive.judge keeps.
 
 ### Opus 1
 
@@ -70,6 +80,11 @@ Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (
 
 #### Show the demo account's balance in the daily report (T-205)
 Opus. Small. Owner order (2026-10-25): the report tells the current balance of the account, updated every day by the Keeper. The Trader already writes an equity row (balance, equity, currency) every 15 minutes (node/runtime.py) and `tradelab/ops.py` MONEY_RE hides money in ops answers, as CLAUDE.md Never asks (no money amounts or account numbers in anything that leaves the repo). Build: (1) an ops kind `balance` (or a line in the analyzer's nightly run) that reads the latest equity row and writes one line, the balance and equity of the demo account, with its time; (2) KEEPER.md Task 1: once a day the Keeper asks it and puts the line in its RAPORT.md entry; (3) CLAUDE.md Never: one exception for this one line (the demo account's balance and equity, never the login, a token or the live account), only if the owner confirms where it may appear: git (RAPORT.md) or only the panel and a file on the VPS. Passing: the line appears with today's time; tests for the new kind; no login or token in any output. **Files:** ops.py, scripts/lab_ops.py, KEEPER.md, CLAUDE.md. **Docs:** VPS.md.
+
+
+#### Test the indicator sources and the VIX signal the free agents find (T-153)
+Part 1 DONE (Developer 2026-10-22): `aroon`, `willr`, `vortex`, `chop`, `kama` (+ `er`), `pgo` are in strategy/indicators.py (the first four equal TA-Lib's from their first value; chop and pgo on worked examples; docs/STRATEGY_FORMAT.md §3.5). Their verdicts (a formation or filter job each) are the Inventor's to design (PLAN.md → For the Inventor). Left here: part (b), the VIX (IDEAS.md I-029, APPROVED 2026-10-27: load it).
+Opus (the Developer). Medium. The owner's order: the free agents find the sources (research/topics.yaml: `vix-free-daily-history-source`, `vix-risk-off-filter-rules-after-costs`, `indicator-sources-formulas-and-licences`); the Developer then tests whether each indicator is computed correctly and whether its published result holds on our bars. **Preference (owner, 2026-10-15): the broker first.** If IC Markets lists a VIX-like index (T-154), it is used through the Trader; only when it doesn't do the outside sources come in, with several ways to get each series. T-154 is answered by T-178 (no VIX-like symbol at the broker). The owner approved the source (IDEAS.md I-029, 2026-10-27). The five topics' results are in (Executor 2026-10-16: kept, moved to research/owner/ with the same names: the Cboe CSV first, FRED VIXCLS as backup; PGO, Aroon, Williams %R, Vortex, Choppiness, KAMA named as indicators). Those are the three above plus `indicator-libraries-open-source-catalogue` (more indicators, with their licences) and `market-data-apis-for-indicators-and-vix` (the best API for the VIX and the other non-broker series: one first choice and a backup, a proposal only). Then: (a) for each indicator the review keeps, build it in strategy/indicators.py with a test against the source's own worked example (tests/unit/test_indicator_reference.py pattern), and a formation or filter job before any strategy uses it; (b) the VIX: our broker has no VIX symbol, so a VIX series is a **new data source**: one data source is the owner's rule (history from the broker only, memory: one-data-source). The VIX case is I-029, APPROVED: the Cboe daily file is the first choice, FRED VIXCLS the backup. **Passing:** each kept indicator has its test and its verdict as a formation or job; the VIX either PROPOSED with its source, or dropped with its reason in research/dropped.jsonl. **Files:** strategy/indicators.py, tests/, IDEAS.md. **Docs:** docs/STRATEGY_FORMAT.md §3.5 (one line per indicator).
 
 
 ### Haiku 2
@@ -83,18 +98,38 @@ Opus. Small. Owner order (2026-10-25): the report tells the current balance of t
 
 
 
+### Haiku 3
+
+`You are Haiku 3: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
+#### Check the backfill rows of keltner v8 (T-169)
+Haiku. Small. Built by Sonnet 1 (T-152, 2026-10-16). **Met 2026-10-27:** the Lab's backfill of keltner_breakout@v8 (10Y, 5Y, 3Y rows in results/data/backtests.csv). Read v8's rows and v6's for the same symbols and periods (from the csv, not your own arithmetic). Passing: History says the swing score (or total R and R a trade) of v8 against v6 on 3Y, 5Y and 10Y, and whether the switch rule (research/candidates.py) took v8; if v8 won, a line in knowledge/worked.md Improvements that worked. **Files:** TODO.md, knowledge/worked.md (only if v8 won). **Docs:** none.
+
+#### Check the luck bootstrap holds the sweeps (T-164)
+Haiku. Small. **Met 2026-10-27:** 2026-10-17 (the Lab's next daily luck run after the Developer's push of 2026-10-16) for part 1; a sweep or filter job on 5Y or 10Y answered after 2026-10-16 (results/jobs/<id>.md dated after it) for part 2. (1) results/data/luck.csv on `main`: every row's `at` ends `luck v3` and the header has the `sweeps` column; results/COMPARE.md → Against luck still lists every trading version. (2) once such a job is answered: luck.csv's `sweeps` > 0 on that period, and `tradelab ops ask logs service=research lines=300 --wait` shows no `luck` or `daily` error. Passing: both; a fail → a task in a free Opus slot naming the line. **Files:** TODO.md. **Docs:** none.
+
+#### Observe the free research topics that timed out on 2026-10-12 (T-145)
+Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. **Met 2026-10-27:** 2026-10-20 (a week of results). The Keeper restarts the harvester container when free topics time out (KEEPER.md, Task 1). The three explore topics `explore-20261012-1552`, `-1752` and `-1954` timed out on the free model ("free limit?", results/HARVESTER.md). Passing: one History line saying whether their results arrived (how many) or are still missing, and whether the restarts helped. If still missing after the date, one For you line: the free research model needs changing, the owner's choice. **Files:** TODO.md. **Docs:** none.
+
+
+### Haiku 4
+
+`You are Haiku 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
+#### Check the new symbols' history and the data size (T-127)
+**Met 2026-10-27:** the weekly data check (results/DATA.md, last full pass 2026-10-09) lists none of the seven new symbols yet: its next pass, after 2026-10-16, does.
+Haiku (the Keeper). Small. T-124's download finished 2026-10-12 01:32 UTC (all seven 100%; XNGUSD starts 2017-07, 113 months; UK100's M1 folder holds 253 files, 131 expected: check for stray files). Passing: results/DATA.md shows each new symbol from 2016 (about 120 months or more; JP225, UK100 and XNGUSD may start later: write when), no broken bars, the suspect months noted; results/VPS.md's data/ under about 5.5 GB. Report the months and sizes in History. Failing: a symbol stuck or missing → a Sonnet task with the log lines.
+
 ## Later
 
 ### The 6-month gate (owner, 2026-10-26)
 
-#### Enable the families that passed the 6-month check (T-209)
-Sonnet. Small. **Blocked by:** the Lab running research/gate.py on the new code (it opens the sealed 6 months once per candidate, 2 a cycle, and writes results/data/gate.csv and results/GATE.md). Then run `from tradelab.research.gate import enable; enable(root)`: it makes the best passing version of each family its champion, enables the family (demo only) and prunes the failed versions. Check results/GATE.md first and tell the owner which families it enables and how to undo (`enabled: false` in control/portfolio.yaml). A version that failed is archived by `archive auto` by itself.
-
 #### Check the new rules on the Lab's numbers (T-210)
 Sonnet. Small. **Blocked by:** T-209 (gate.csv has every version's years and 3x-slippage 10Y). Read what archive auto archived under the best-year (under 40%), positive-years (6 of 10) and 0.03R-at-3x-slippage rules and list any family that looks wrong; the numbers are control/evidence.yaml → archive. Only 61 of the versions had trade logs on the PC, so the full effect is not known yet.
-
-#### Stress-test every kept version, not only the candidates (T-211)
-Sonnet. Medium. research/candidates.py writes the 3x-slippage job only for versions profitable in all four periods; a kept version without it is judged on the normal run. Write the job for every version archive.judge keeps.
 
 #### Start new versions at a quarter of the risk until 100 trades (T-212)
 Opus. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. Needs the owner's yes on the sizing change first (IDEAS.md).
@@ -117,54 +152,25 @@ Haiku. Small. Built by the Developer (2026-10-25: execution/trading.py writes ea
 #### Check DATA.md shows each symbol's Friday close (T-202)
 Haiku. Small. Built by the Developer (2026-10-24: research/datacheck.py). **Blocked by:** the weekly data check's next full pass after 2026-10-24 (results/DATA.md's "Last full pass" dated 2026-10-30 or later; this pass reads every month once more, so it may take longer). Passing: DATA.md has the section "The Friday close and the weekend flatten" with every symbol of its first table, about 52 Fridays each (fewer for US30), the 24/7 coins closing at 24:00 and missing nothing, the FX pairs and gold at ~17:00; report in History which symbols it names as held over the weekend (expected: GER40 and UK100 on M1-M30). Then T-200 moves up to a free Opus slot. Failing: the section missing or empty → a Sonnet task with the research log lines (`tradelab ops ask logs service=research --wait`). **Files:** TODO.md. **Docs:** none.
 
-#### Check COSTS.md counts the Trader's delay in market entries (T-199)
-Haiku. Small. Built by the Developer (T-199, 2026-10-23: analyzer/costs.py). **Blocked by:** the analyzer's nightly run after 2026-10-23 14:00 UTC (results/COSTS.md's heading dated 2026-10-23T22 or later). (1) results/COSTS.md has the section `## The Trader's delay` with a row for NAS100 (and the other symbols the Trader entered at market since the fresh-quote fix), not `- none recorded yet`. (2) results/data/costs_measured.csv has `drift` rows. (3) NAS100's `market entry` median in `## Slippage by order type` is its old value (-0.05 on 22, COSTS.md of 2026-10-22) plus about its drift. Passing: (1)-(3); History names NAS100's market-entry median and its drift as written. `- none recorded yet` → `tradelab ops ask logs service=analyzer lines=200 --wait` and the error, or "no order row carries drift", in a free Opus slot. **Files:** TODO.md. **Docs:** none.
-
 #### Check the nightly test run is green after the Lab-env fix (T-194)
-Haiku. Small. **Blocked by:** the nightly run of 2026-10-22 03:00 UTC (T-188's fix, 2026-10-21). Read results/TESTS.md on `main`: written after 2026-10-22 03:00 UTC on a commit that contains the fix, **Status: green**. Passing: green. Still red → read each red test's message; a test that passes in a cloud container but fails on the Lab most likely reads something of the Lab's own (an environment variable, a path such as /harvester or /work): a task in a free Opus slot naming the test and what it read. **Files:** TODO.md. **Docs:** none.
+Haiku. Small. **Blocked by:** the nightly run of 2026-10-28 03:00 UTC (the 2026-10-27 run was red on 4 tests, fixed that day). Read results/TESTS.md on `main`: written after 2026-10-22 03:00 UTC on a commit that contains the fix, **Status: green**. Passing: green. Still red → read each red test's message; a test that passes in a cloud container but fails on the Lab most likely reads something of the Lab's own (an environment variable, a path such as /harvester or /work): a task in a free Opus slot naming the test and what it read. **Files:** TODO.md. **Docs:** none.
 
 #### Check the harvester names the free limit when it hits (T-186)
 Haiku. Small. Built by the Executor (T-179, 2026-10-19). **Blocked by:** the first free-limit message after the owner replaces the expired key (the harvester log shows `free limit hit (...)`). (1) `tradelab ops ask logs service=harvester lines=500 --wait`: find the line `harvester: ... hit the free limit: <message>; last lines: ...`. (2) Passing: the line exists, results/HARVESTER.md says `free limit hit (<message>): waiting until ...`, and no topic was counted as failed for it. If a real quota message is NOT matched by `QUOTA_RE` in src/tradelab/research/harvester.py (the log shows an ordinary "gave no result" with the message in its tail), write the exact text in a Sonnet task to add its pattern.
-
-#### Check the backfill rows of keltner v8 (T-169)
-Haiku. Small. Built by Sonnet 1 (T-152, 2026-10-16). **Blocked by:** the Lab's backfill of keltner_breakout@v8 (10Y, 5Y, 3Y rows in results/data/backtests.csv). Read v8's rows and v6's for the same symbols and periods (from the csv, not your own arithmetic). Passing: History says the swing score (or total R and R a trade) of v8 against v6 on 3Y, 5Y and 10Y, and whether the switch rule (research/candidates.py) took v8; if v8 won, a line in knowledge/worked.md Improvements that worked. **Files:** TODO.md, knowledge/worked.md (only if v8 won). **Docs:** none.
-
-#### Check the luck bootstrap holds the sweeps (T-164)
-Haiku. Small. **Blocked by:** 2026-10-17 (the Lab's next daily luck run after the Developer's push of 2026-10-16) for part 1; a sweep or filter job on 5Y or 10Y answered after 2026-10-16 (results/jobs/<id>.md dated after it) for part 2. (1) results/data/luck.csv on `main`: every row's `at` ends `luck v3` and the header has the `sweeps` column; results/COMPARE.md → Against luck still lists every trading version. (2) once such a job is answered: luck.csv's `sweeps` > 0 on that period, and `tradelab ops ask logs service=research lines=300 --wait` shows no `luck` or `daily` error. Passing: both; a fail → a task in a free Opus slot naming the line. **Files:** TODO.md. **Docs:** none.
-
-#### Check the PC's containers are only the panel and the helper (T-165)
-Haiku. **PC only.** Small. **Blocked by:** Docker Desktop running on the PC (2026-10-16: it was off, its engine not reachable, so `docker compose ps` could not connect; the owner starts it when the panel is wanted). Moved out of T-97 (Executor 2026-10-16). Progress: checked 2026-10-16 (Haiku 1): the Docker engine is down, `docker compose ps` cannot connect, not started (starting it would also start the helper, which lends the PC's cores). On the PC, `docker compose ps` lists autoheal, dashboard and helper only (no lab-sync, so nothing on the PC can commit). Passing: exactly those three; History says so, or what else runs. **Files:** TODO.md. **Docs:** none.
 
 ### The Execution Lab: pay less for the same signals (IDEAS.md D-03, owner-chosen 2026-10-15)
 
 #### Let the Trader place limit-then-market entries (T-160)
 Opus. Medium. **The Execution Lab, part 4: how orders reach the broker.** The owner approved D-03 with this part (2026-10-15); it is built only when a version whose limit entry wins (results/EXECUTION.md's `best`, T-159 done 2026-10-18) is switched in by the rule. **Blocked by:** a version whose limit entry wins: none does yet (T-173, read 2026-10-25: all five demo versions' jobs say `best: none beats its own entry in every period`); a new `job: execution` whose `best` names a variant reopens it. The Trader places the limit at the broker with its expiry (n bars), then the market order on expiry when `then: market`; partial fills and a restart mid-wait handled as the stop and limit entries are (I-010); the same reading as the backtester (strategy/orders.py). **Passing:** tests with the fake server (broker/ctrader/fake_server.py: a fill, an expiry then market, a restart during the wait), the full suite, then a Haiku task: after a day on the demo, each limit entry's fill or expiry in the journal matches T-155's twin. **Files:** execution/trading.py, strategy/orders.py, broker/ctrader/, tests/. **Docs:** docs/ARCHITECTURE.md, docs/BROKER.md. ⚠ **Careful:** demo only; live mode, ALLOW_LIVE and control/safety.yaml untouched.
 
-### Indicators and the VIX signal (owner, 2026-10-15)
-
-#### Test the indicator sources and the VIX signal the free agents find (T-153)
-Part 1 DONE (Developer 2026-10-22): `aroon`, `willr`, `vortex`, `chop`, `kama` (+ `er`), `pgo` are in strategy/indicators.py (the first four equal TA-Lib's from their first value; chop and pgo on worked examples; docs/STRATEGY_FORMAT.md §3.5). Their verdicts (a formation or filter job each) are the Inventor's to design (PLAN.md → For the Inventor). Left here: part (b), the VIX, **Blocked by:** T-178's answer.
-Opus (the Developer). Medium. The owner's order: the free agents find the sources (research/topics.yaml: `vix-free-daily-history-source`, `vix-risk-off-filter-rules-after-costs`, `indicator-sources-formulas-and-licences`); the Developer then tests whether each indicator is computed correctly and whether its published result holds on our bars. **Preference (owner, 2026-10-15): the broker first.** If IC Markets lists a VIX-like index (T-154), it is used through the Trader; only when it doesn't do the outside sources come in, with several ways to get each series. **Blocked by:** T-154's answer. The five topics' results are in (Executor 2026-10-16: kept, moved to research/owner/ with the same names: the Cboe CSV first, FRED VIXCLS as backup; PGO, Aroon, Williams %R, Vortex, Choppiness, KAMA named as indicators). Those are the three above plus `indicator-libraries-open-source-catalogue` (more indicators, with their licences) and `market-data-apis-for-indicators-and-vix` (the best API for the VIX and the other non-broker series: one first choice and a backup, a proposal only). Then: (a) for each indicator the review keeps, build it in strategy/indicators.py with a test against the source's own worked example (tests/unit/test_indicator_reference.py pattern), and a formation or filter job before any strategy uses it; (b) the VIX: our broker has no VIX symbol, so a VIX series is a **new data source**: one data source is the owner's rule (history from the broker only, memory: one-data-source). Write the VIX case as a big change in IDEAS.md (PROPOSED) with the source named, and do not load it until the owner says APPROVED. **Passing:** each kept indicator has its test and its verdict as a formation or job; the VIX either PROPOSED with its source, or dropped with its reason in research/dropped.jsonl. **Files:** strategy/indicators.py, tests/, IDEAS.md. **Docs:** docs/STRATEGY_FORMAT.md §3.5 (one line per indicator).
-
-
-### The swing score and the new symbols (IDEAS.md I-024)
-
-#### Check the new symbols' history and the data size (T-127)
-**Blocked by:** the weekly data check (results/DATA.md, last full pass 2026-10-09) lists none of the seven new symbols yet: its next pass, after 2026-10-16, does.
-Haiku (the Keeper). Small. T-124's download finished 2026-10-12 01:32 UTC (all seven 100%; XNGUSD starts 2017-07, 113 months; UK100's M1 folder holds 253 files, 131 expected: check for stray files). Passing: results/DATA.md shows each new symbol from 2016 (about 120 months or more; JP225, UK100 and XNGUSD may start later: write when), no broken bars, the suspect months noted; results/VPS.md's data/ under about 5.5 GB. Report the months and sizes in History. Failing: a symbol stuck or missing → a Sonnet task with the log lines.
-
 ### The evolver invents: exits and entries (T-144 part 2)
 
 #### Let the evolver invent exits and entries (T-144 part 2)
 Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters, 2026-10-14: evolver/features.py, `climb.invent: [filters]`, `decide.climb_invented`) is on `main`. Next, stage by stage as the design says ([docs/superpowers/specs/2026-10-12-swing-score-design.md](docs/superpowers/specs/2026-10-12-swing-score-design.md) §5): **exits** (from the climb's MFE / MAE hints, the exit rules the engine already runs: break-even at k R, a trailing stop from k R, a time exit after n bars, each a new `tune` param with a range, `climb.invent: [filters, exits]`, at most 1 a chain), then **entries** (the entry AND one feature condition, or the trigger's indicator swapped for its relative, or the mirrored side through strategy/invert.py; at most 1 a chain). The same guards as part 1: 1.5 se, the null chains invent too, every candidate a ledger trial, `origin: invented` marks. **Blocked by:** part 1 earning its keep: the Lab's first chains with invented filters (results/EVOLUTIONS.md rows `(invented: ...)`) show an invented filter kept on train and a version that holds on check and the noise test, or the Inventor decides to go on anyway (T-147 reports what they show). **Files:** evolver/features.py, evolver/climb.py, evolver/variants.py, control/evolution.yaml. **Docs:** docs/EVOLUTION.md §4 step 3a.
 
-### Free research topics that timed out (watch)
-#### Observe the free research topics that timed out on 2026-10-12 (T-145)
-Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. **Blocked by:** 2026-10-20 (a week of results). The Keeper restarts the harvester container when free topics time out (KEEPER.md, Task 1). The three explore topics `explore-20261012-1552`, `-1752` and `-1954` timed out on the free model ("free limit?", results/HARVESTER.md). Passing: one History line saying whether their results arrived (how many) or are still missing, and whether the restarts helped. If still missing after the date, one For you line: the free research model needs changing, the owner's choice. **Files:** TODO.md. **Docs:** none.
-
-
 ## History
 
+2026-10-27 · Remove the PC helper containers check (T-165) (owner) · SMALL · CANCELLED · owner: no PC helper any more, so the check of the PC's containers is dropped
 2026-10-27 · Remove the detectors v2 task (T-56) (owner) · MEDIUM · CANCELLED · owner: dropped; its blocker topic trend-detection-market-structure is not in research/topics.yaml
 2026-10-27 · Remove the PC helper check (T-114) (owner) · MEDIUM · CANCELLED · owner: no PC helper any more, so its away-levels check is dropped
 2026-10-27 · Delete the old branch claude/jolly-wright-upi2yc (owner) · SMALL · DONE · zero commits not in `main` (its last commit, d09744f, was already there); owner: take anything useful, nothing was; remote branch deleted
@@ -174,4 +180,3 @@ Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. *
 2026-10-25 · Check the spread logger and its day of samples (T-195, T-196) (owner session, Sonnet 5.5) · SMALL · DONE · results/brokers/SPREADS.md: IC Markets and Pepperstone both connected, 14 days' summary filling (Pepperstone has no JP225 or XNGUSD), du: data/brokers 6.3 MB, the Trader at 39% of its 512 MiB cap; lab-sync log shows no spreads error
 2026-10-25 · Search the broker's symbol list for a VIX-like index (T-178) (owner session, Sonnet 5.5) · SMALL · DONE · none listed: 178 symbols searched, no VIX, VOL or volatility name; T-153 part (b) needs an outside source
 2026-10-25 · Check the Lab's memory peaks after a day (T-167) (owner session, Sonnet 5.5) · SMALL · DONE · every container under its cap (research 17% of 6 GiB, db 20% of 128 MiB, analyzer 3%), no memory-guard stop in research's last 500 lines; the analyzer's own peak was not in its log, so RAM_ANALYZER_MB stays
-2026-10-25 · Measure the demo's swaps against the cost model (Developer, Opus 5.5) · SMALL · DONE · the Trader's trade rows carry the broker's `swap`; results/COSTS.md → Swaps gives the swap per unit and night against config/costs.yaml (proposal at ≥ 30 trades, never credited; TOOLS_AUDIT A-02); the first rows: T-203; also the strategy-file test reads the engine's indicator list (pgo_exact_f was red on `main`)
