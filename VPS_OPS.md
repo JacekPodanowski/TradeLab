@@ -20,3 +20,4 @@
 - 2026-10-24 vps_ops (7th run): 03:01 UTC data; trader healthy (193/512 MB); research now 6144 live (VO-8 closed); dashboard /p/status DeadlockError (VO-2) and harvester provider errors still restart them (29 each).
 - 2026-10-25 vps_ops (8th run): 02:54 UTC data; trader healthy (221/512 MB); research 6144 live, OOM-killed twice in 7 days (peak 5.6 GB; batch size is research's to cap); dashboard /p/status deadlock (VO-2) and harvester provider errors still restart them (32 / 65).
 - 2026-10-26 vps_ops (9th run): 03:01 UTC data; trader healthy (207/512 MB, 9 positions); dashboard and lab-api now 192 MB (VPS agent); dashboard deadlock (VO-2, 33 restarts) and harvester provider errors (99) still open.
+- 2026-10-27 vps_ops (10th run): 02:56 UTC data; trader healthy (198/512 MB); research 4096; dashboard (39) and harvester (132) restarts still open; governor tiers now recognise YES.
