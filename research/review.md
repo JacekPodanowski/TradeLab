@@ -1,7 +1,7 @@
 ---
-at: 2026-10-28 01:20 UTC
-lab: ok
-by: Executor
+at: 2026-10-28 02:40 UTC
+lab: not checked (Developer)
+by: Developer
 ---
-# The day plan is built; T-209's automatic enabling stopped
-**keltner_d1_trend v5** (the vol-units year gate) and two filter jobs (gold Friday gates, usdjpy rebound regime) went to the Lab, 4 of 6 sent. **xauusd_h4_donchian v8 is back on the demo** after the best-year rule fix; breakout_ema stays off (one gold bet). **gate.enable() was not applied**: it would put five families on the demo without the placebo and stress checks, and picks crypto v3 which the gate archives. Three inbox files were cleaned and seven items dropped.
+# The VIX is in the Lab
+**The Lab now reads Cboe's VIX every day** (from 1990, with VIX3M, VXN for NAS100, GVZ for gold and OVX for oil from 2009) into results/data/vix.csv, the one outside source the owner approved (I-029). **Any strategy or filter job can use it**: `vol: {fn: vix}` then `vol > 25` (risk off), point in time, so a day's close is known only after the US close. It tests in the Lab only; the Trader can't read it yet. The first read lands 2026-10-29 at 05:00 Polish time (the Keeper checks it, T-215); the VIX gates are the Inventor's to test.

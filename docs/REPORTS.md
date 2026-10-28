@@ -73,6 +73,8 @@ results/
 │                         the DSR at N = families and N = every try, the Reality Check's library and family p (the jobs'
 │                         sweep variants in its bootstrap: `sweeps`), the verdict
 │   ├── sentiment.csv     one row a day: CNN's Fear & Greed (since 2021) and its indicators' raw values, the crypto index (since 2018)
+│   ├── vix.csv           the research worker, daily from 05:00 Polish time (research/vix.py): one row a US trading day, Cboe's
+│                         closes of the VIX (since 1990), VIX3M, VXN, GVZ, OVX (since 2009); the `vix` indicator reads it
 │   └── invert.csv        every version the invert screen judged (written every run)
 └── history/
     └── 2026-W40/         weekly frozen copy

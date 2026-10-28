@@ -390,6 +390,10 @@ def _market(rep, doc, root, broker):
             rep.add("W_LIVE_DATA", f"indicator {name} reads the crowd's mood from results/data/sentiment.csv, which the "
                     "Trader doesn't have: it is unknown there, so this rule tests in the Lab but never trades yet",
                     f"indicators.{name}", "warning")
+        if spec.get("fn") == "vix":
+            rep.add("W_LIVE_DATA", f"indicator {name} reads Cboe's volatility indexes from results/data/vix.csv, which "
+                    "the Trader doesn't have: it is unknown there, so this rule tests in the Lab but never trades yet",
+                    f"indicators.{name}", "warning")
 
 
     others = symbol_refs(doc) | {str(sp["symbol"]) for sp in (doc.get("indicators") or {}).values()

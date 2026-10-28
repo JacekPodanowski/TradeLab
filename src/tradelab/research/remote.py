@@ -39,7 +39,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Mapping
 
-from ..strategy.indicators import MOOD_CSV
+from ..strategy.indicators import MOOD_CSV, VIX_CSV
 
 log = logging.getLogger("tradelab.research")
 UTC = timezone.utc
@@ -91,12 +91,13 @@ def file_hash(p: Path) -> str:
     return hashlib.sha1(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-_MOOD_FN = re.compile(r"""\bfn:\s*["']?sentiment\b""")
+# the indicators that read a Lab-written daily file: the file goes with a backtest of a strategy that reads it
+_DAILY_FN = {MOOD_CSV: re.compile(r"""\bfn:\s*["']?sentiment\b"""), VIX_CSV: re.compile(r"""\bfn:\s*["']?vix\b""")}
 
 
 def files_of(args, root: Path, data: Path) -> dict[str, str]:
     """{path relative to root: content hash} of every repo file (not data/) the arguments name, and
-    results/data/sentiment.csv when a named strategy or formation reads it (fn: sentiment)."""
+    results/data/sentiment.csv or vix.csv when a named strategy or formation reads it (fn: sentiment, fn: vix)."""
     root, data = Path(root).resolve(), Path(data).resolve()
     out = {}
     for s in _strings(args):
@@ -108,10 +109,11 @@ def files_of(args, root: Path, data: Path) -> dict[str, str]:
             if not rp.is_file() or rp.is_relative_to(data):
                 continue
             out[rp.relative_to(root).as_posix()] = file_hash(rp)
-            if rp.suffix in (".yaml", ".yml") and _MOOD_FN.search(rp.read_text(encoding="utf-8", errors="replace")):
-                mood = root / MOOD_CSV                  # the `sentiment` indicator reads it: the same copy, or the VPS runs it
-                if mood.is_file():
-                    out[MOOD_CSV.as_posix()] = file_hash(mood)
+            if rp.suffix in (".yaml", ".yml"):
+                text = rp.read_text(encoding="utf-8", errors="replace")
+                for rel, fn in _DAILY_FN.items():       # the indicator reads it: the same copy, or the VPS runs it
+                    if fn.search(text) and (root / rel).is_file():
+                        out[rel.as_posix()] = file_hash(root / rel)
         except (OSError, ValueError):
             continue
     return out

@@ -293,6 +293,11 @@ class ResearchWorker:
             mood(self.root, self.data, now)
         except Exception as e:                           # noqa: BLE001  never stops the research loop
             log.warning("sentiment: %s", e)
+        try:                                             # Cboe's volatility indexes (the VIX ...), once a day
+            from .vix import update as vix               # (I-029, owner-approved 2026-10-27)
+            vix(self.root, self.data, now)
+        except Exception as e:                           # noqa: BLE001  never stops the research loop
+            log.warning("vix: %s", e)
 
     def _ops(self, on: bool) -> None:
         """The checks a cloud agent asked for (control/ops/*.yaml, ops.py): the ones that run in this container, in a

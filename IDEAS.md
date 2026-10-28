@@ -10,9 +10,9 @@ The Executor (TradeLab's AI) writes ideas here for making TradeLab better: autom
 
 ## Open (newest first; the next Developer or Inventor run decides each)
 
-### I-029 · 2026-10-27 · BIG · APPROVED (owner, 2026-10-27: "of course I approve") → T-153 part (b) in Opus 1
+### I-029 · 2026-10-27 · BIG · APPROVED (owner, 2026-10-27: "of course I approve") → DONE (Developer, 2026-10-28): research/vix.py, the `vix` indicator
 **What:** a VIX series as a daily context source for strategies (`vix@D1 > 25` as a risk-off filter, the idea under "Ideas for later"), the first data source outside the broker. **Source:** Cboe's own daily file `https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv` (free, no key, daily close from 1992; FRED `VIXCLS` is the backup), as researched in `research/owner/vix-free-daily-history-source.md`. **Why:** the broker lists no VIX-like index (T-178). **Rule change:** the owner's one-data-source rule is relaxed for this series only. Every other data source still needs its own approval.
-**Your decision:** APPROVED (owner, 2026-10-27) → T-153 part (b)
+**Your decision:** APPROVED (owner, 2026-10-27) → built 2026-10-28: results/data/vix.csv daily (VIX from 1990, VIX3M, VXN, GVZ, OVX from 2009), `{fn: vix}` in strategies and filter jobs, Lab only (the Trader has no results/: `W_LIVE_DATA`)
 
 ### I-027 · 2026-10-18 · BIG · APPROVED (owner, 2026-10-18) → T-176 (the AI team): every routine runs `tradelab todo check` before its commit
 
@@ -102,7 +102,7 @@ The Developer keeps up to three really big ideas here, at most one new one a run
 
 Not proposals yet: moved from TODO.md on 2026-09-30. When one becomes worth building, write it up under **Open** as `PROPOSED`.
 
-- **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. **APPROVED as I-029 (2026-10-27).** Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
+- **VIX as a signal** (not traded): a strategy reads another symbol's values (e.g. `vix@D1 > 25` as a risk-off filter for NAS100 and gold). Needs a VIX source (the broker has no VIX symbol mapped) and cross-symbol data in strategies. **APPROVED as I-029 (2026-10-27), built 2026-10-28 (`fn: vix`); on the Trader it needs the "other data on the Trader" build.** Natural gas (`XNGUSD`) could join the symbol policy once the cost model covers it.
 
 ---
 

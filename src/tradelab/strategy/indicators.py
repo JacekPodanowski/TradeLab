@@ -757,17 +757,18 @@ MOOD_FIELDS = ("fear_greed", "sp500", "sp500_ma125", "strength", "breadth", "put
 _MOOD: dict = {}
 
 
-def mood_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarray]]:
-    """field -> (the row's day at 00:00 UTC as unix seconds, its value), the days that have a value, oldest first.
-    Read once per file version (path, mtime, size); no file (the Trader's image has no results/) = {}."""
-    p = Path(path) if path is not None else repo_root() / MOOD_CSV
+def daily_table(path: Path, fields, cache: dict) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """field -> (the row's day at 00:00 UTC as unix seconds, its value), the days that have a value, oldest first,
+    from a Lab-written CSV with a `date` column. Read once per file version (path, mtime, size) into `cache`; no file
+    (the Trader's image has no results/) = {}."""
+    p = Path(path)
     try:
         st = p.stat()
     except OSError:
         return {}
     key = (str(p), st.st_mtime_ns, st.st_size)
-    if _MOOD.get("key") != key:
-        cols: dict[str, dict[float, float]] = {f: {} for f in MOOD_FIELDS}
+    if cache.get("key") != key:
+        cols: dict[str, dict[float, float]] = {f: {} for f in fields}
         with open(p, newline="", encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
                 try:
@@ -775,7 +776,7 @@ def mood_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarr
                 except ValueError:
                     continue
                 t = datetime(d.year, d.month, d.day, tzinfo=_tz.utc).timestamp()
-                for f in MOOD_FIELDS:
+                for f in fields:
                     try:
                         v = float(row.get(f) or "")
                     except ValueError:
@@ -787,9 +788,35 @@ def mood_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarr
             if kv:
                 ts = sorted(kv)
                 table[f] = (np.array(ts, dtype=np.float64), np.array([kv[t] for t in ts], dtype=np.float64))
-        _MOOD.clear()
-        _MOOD.update(key=key, table=table)
-    return _MOOD["table"]
+        cache.clear()
+        cache.update(key=key, table=table)
+    return cache["table"]
+
+
+def mood_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """results/data/sentiment.csv as a daily_table."""
+    return daily_table(Path(path) if path is not None else repo_root() / MOOD_CSV, MOOD_FIELDS, _MOOD)
+
+
+def _daily_as_of(s, col, lag, max_age, fn: str) -> np.ndarray:
+    """A daily reading as of each bar's close: a day's value counts from `lag` days after its 00:00 UTC, NaN when
+    none is that recent within `max_age` days (or `col` is None)."""
+    lag_d, age_d = float(lag), float(max_age)
+    if lag_d < 1:
+        raise ValueError(f"{fn}: lag must be at least 1 day (a day's reading isn't final before its US close)")
+    if age_d <= 0:
+        raise ValueError(f"{fn}: max_age must be above 0 days")
+    out = np.full(len(s), NAN)
+    if col is None or not len(s):
+        return out
+    avail = col[0] + lag_d * 86400.0
+    ct = s.close_time
+    idx = np.searchsorted(avail, ct, side="right") - 1
+    ok = idx >= 0
+    j = np.clip(idx, 0, None)
+    ok &= ct - avail[j] <= age_d * 86400.0
+    out[ok] = col[1][j[ok]]
+    return out
 
 
 def sentiment(s, field="fear_greed", lag=1, max_age=5):
@@ -800,23 +827,30 @@ def sentiment(s, field="fear_greed", lag=1, max_age=5):
     history, a gap); on the Trader, which has no results/, it is always NaN, so a condition on it is never true."""
     if field not in MOOD_FIELDS:
         raise ValueError(f"sentiment: unknown field {field!r} ({' '.join(MOOD_FIELDS)})")
-    lag_d, age_d = float(lag), float(max_age)
-    if lag_d < 1:
-        raise ValueError("sentiment: lag must be at least 1 day (a day's reading isn't final before its US close)")
-    if age_d <= 0:
-        raise ValueError("sentiment: max_age must be above 0 days")
-    out = np.full(len(s), NAN)
-    col = mood_table().get(field)
-    if col is None or not len(s):
-        return {"value": out}
-    avail = col[0] + lag_d * 86400.0
-    ct = s.close_time
-    idx = np.searchsorted(avail, ct, side="right") - 1
-    ok = idx >= 0
-    j = np.clip(idx, 0, None)
-    ok &= ct - avail[j] <= age_d * 86400.0
-    out[ok] = col[1][j[ok]]
-    return {"value": out}
+    return {"value": _daily_as_of(s, mood_table().get(field), lag, max_age, "sentiment")}
+
+
+# ---------------- the volatility indexes (I-029, T-153 part b, 2026-10-28) ----------------
+VIX_CSV = Path("results") / "data" / "vix.csv"            # one row a US trading day, written by the Lab (research/vix.py)
+VIX_FIELDS = ("vix", "vix3m", "vxn", "gvz", "ovx")
+_VIX: dict = {}
+
+
+def vix_table(path: Path | None = None) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """results/data/vix.csv as a daily_table."""
+    return daily_table(Path(path) if path is not None else repo_root() / VIX_CSV, VIX_FIELDS, _VIX)
+
+
+def vix(s, field="vix", lag=1, max_age=5):
+    """Cboe's volatility indexes, the daily close as of this bar's close (results/data/vix.csv, from Cboe's own
+    files): `vix` (the S&P 500's 30-day implied volatility, from 1990), `vix3m` (its 3-month one), `vxn` (Nasdaq-100),
+    `gvz` (gold) and `ovx` (crude oil), these four from 2009. Point in time like `sentiment`: a
+    day's close counts from `lag` days after its 00:00 UTC (lag 1 = the next UTC midnight, after the 16:15 New York
+    close); NaN when no close is that recent within `max_age` days (no file, before the series starts, a gap). The
+    Trader has no results/, so there it is always NaN and a condition on it is never true."""
+    if field not in VIX_FIELDS:
+        raise ValueError(f"vix: unknown field {field!r} ({' '.join(VIX_FIELDS)})")
+    return {"value": _daily_as_of(s, vix_table().get(field), lag, max_age, "vix")}
 
 
 # name -> (function, outputs, time-based: reads `timezone`)
@@ -843,7 +877,7 @@ LIBRARY = {
     "structure": (structure, ["dir", "bos", "bars", "swing", "last_high", "last_low"], False),
     "shape": (shape, ["value"], False),
     "td": (td, ["setup", "buy_setup", "sell_setup", "buy_countdown", "sell_countdown"], False),
-    "sentiment": (sentiment, ["value"], False),
+    "sentiment": (sentiment, ["value"], False), "vix": (vix, ["value"], False),
 }
 RESERVED = {"model": "ML model indicators (fn: model) are reserved for a later version"}
 # the longest look-back each indicator needs, in bars, for `requirements` and warm-up
