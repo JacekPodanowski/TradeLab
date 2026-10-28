@@ -461,7 +461,7 @@ never two at once: finish, test, commit and update TODO.md after each (its rules
 only a task you can finish, test and commit in this run: mark the slot `· WORKING` while you work (CLAUDE.md, Start
 of every session 5), finish it completely, then remove the mark and your lines. If no Sonnet task can be done now,
 take a Sonnet task from Later whose **Blocked by:** is gone, or write one small, well-specified task from this run's
-findings into a free Sonnet slot and do it. Never an Opus task (design, statistics, medium or big): those are the
+findings into a free Sonnet slot and do it. Never an Opus task (only the really big ones are Opus now): those are the
 Opus slots' (the Developer's or a session's). **Leave it for the Keeper** (CLAUDE.md → Who works here): a check after
 time, or a simple task that blocks nothing and can wait, goes in a TODO.md Haiku slot (what to do, what counts as
 passing; Later with **Blocked by:** when it can't start yet; **PC only.** when it needs `ssh vps1` or the PC), not

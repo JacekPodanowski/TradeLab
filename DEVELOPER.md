@@ -30,7 +30,7 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 10:00 UTC) finds your work on `mai
    - **Mode A · Build: there is work → just do it.** Work is, in this order: the top item of **PLAN.md → For the
      Developer** that isn't blocked or taken (the Inventor ranked them, toughest and most valuable first: trust its
      order); the next part of the **big development the owner chose** (IDEAS.md → Big developments, the one marked
-     `CHOSEN`); TODO.md's **Opus** tasks in a slot that isn't `· WORKING` (big before medium); TODO.md → **Later**: a
+     `CHOSEN`); TODO.md's **Opus** tasks (the really big ones) in a slot that isn't `· WORKING`, then the largest **medium Sonnet** task in a Sonnet slot that isn't `· WORKING` (the Executor does the small ones; owner, 2026-10-28: Opus is rare now); TODO.md → **Later**: a
      task whose blocker is gone; PLAN.md's **Directions** (the next part of one under way) and **Next improvements**;
      a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
      It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
@@ -50,7 +50,7 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 10:00 UTC) finds your work on `mai
    strategies: read PLAN.md's Directions, TODO.md, IDEAS.md (what is already proposed or rejected) and the Code map,
    and look for the gaps, the slow manual steps, the tools that are too simple. Then do both:
    - **New tools, small and big:** a check, a report, a scan, a helper for the Inventor or the Executor. A small or
-     medium one becomes a task in a TODO.md slot (Opus for a build, a Haiku slot for a simple step): what it does, the
+     medium one becomes a task in a TODO.md slot (Sonnet for a build, Opus only if it is really big, a Haiku slot for a simple step): what it does, the
      files, its benefit to profit, what counts as done; **build one small or medium tool in this run** when one is worth
      it. A big one (a new service, a schema, a statistics rule) goes into IDEAS.md →
      Open as `BIG · PROPOSED`, IDEAS.md's format (its one plain-Polish paragraph); you decide it yourself (Approvals below).
