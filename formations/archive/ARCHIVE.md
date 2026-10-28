@@ -495,3 +495,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-28 · **commodity_trend_breakout** · rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480
 - 2026-10-28 · **eurjpy_donchian_breakout** · superseded by eurjpy_donchian_breakout_wide (the same claim on more data: rejected); 500 events; excess +0.08 R; as a trade -0.02R after costs on 1,381
 - 2026-10-28 · **eurjpy_donchian_breakout_wide** · rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370
+- 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662

@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **bollinger_state_breakout_4h**: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1429: none overall
+- formation **month_end_post_fix_reversal**: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
@@ -158,6 +158,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-14 · **beanbag_xauusd_m5_trend** · 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0
 - strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
+- formation: 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
 - formation: 2026-10-28 · **eurjpy_donchian_breakout_wide** · rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370
 - formation: 2026-10-28 · **eurjpy_donchian_breakout** · superseded by eurjpy_donchian_breakout_wide (the same claim on more data: rejected); 500 events; excess +0.08 R; as a trade -0.02R after costs on 1,381
@@ -254,13 +255,14 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-14 · **cross_session_momentum_gold** · rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
-- nothing
+- strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **bb_squeeze_breakout_6m_low_f**: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck? (with the Inventor since 2026-10-28)
+- **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-28)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing

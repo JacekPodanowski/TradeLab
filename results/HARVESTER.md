@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `buy-and-forget-simple-holding-results` since 2026-10-28T14:36:48Z
+**Agent:** running `explore-20261016-0541` since 2026-10-28T14:53:37Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -19,7 +19,8 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-28T13:55 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `month-end-fix-equity-hedge-flow-evidence-2` | result in research/inbox/free/month-end-fix-equity-hedge-flow-evidence-2.md (2026-10-28) · 3 searches of about 10 |
 | ↳ 2026-10-28T14:18 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `buy-and-forget-simple-holding-results` | running |
+| `buy-and-forget-simple-holding-results` | result in research/inbox/free/buy-and-forget-simple-holding-results.md (2026-10-28) · 5 searches of about 10 |
+| ↳ 2026-10-28T14:36 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261028-0728` | failed (2 tries): runs again 2026-10-29 07:43 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T07:28 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-28T07:43 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -42,7 +43,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-28 | `formations/month_end_post_fix_reversal.yaml` | month-end-fix-equity-hedge-flow-evidence-2#2 | testing |
+| 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |
+| 2026-10-28 | `month_end_post_fix_reversal` |  | archived: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662 |
 | 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |
 | 2026-10-28 | `formations/bb_squeeze_breakout_6m_low.yaml` | crypto-daily-bollinger-breakout-regime-evidence-2#3 | testing |
 | 2026-10-28 | `strategies/tokyo_fix_gotobi_fade/v1.tsf.yaml` | tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1 | testing |
@@ -61,4 +63,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-26 | `session_reopen` | explore-20261025-2347#1 | archived: 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2 |
 | 2026-10-25 | `h_vol_squeeze_breakout` |  | archived: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528 |
 | 2026-10-25 | `vol_squeeze_breakout` | explore-20261025-0009 | archived: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0 |
-| 2026-10-24 | `engulfing_zone_retest` | explore-20261018-1057#1 | archived: 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0 |
