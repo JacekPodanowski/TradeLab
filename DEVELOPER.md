@@ -16,7 +16,7 @@ for the owner to choose from (step 2), and **improve the AI team** (section 3: o
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
 
-**How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **once a night at 22:00 UTC** ([control/agents.yaml](control/agents.yaml); owner, 2026-10-28). The Inventor ([INVENTOR.md](INVENTOR.md), 08:00 and 14:00 UTC) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 06:00 UTC) checks the Lab after your push
+**How you run:** a claude.ai routine ("TradeLab Developer", Sonnet since 2026-10-28, effort medium) **once a night at 22:00 UTC** ([control/agents.yaml](control/agents.yaml); owner, 2026-10-28). The Inventor ([INVENTOR.md](INVENTOR.md), 08:00 UTC) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 06:00 UTC) checks the Lab after your push
 and the Executor ([EXECUTOR.md](EXECUTOR.md), 10:00 UTC) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
 
 ## 1 · Start and take the task

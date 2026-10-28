@@ -14,7 +14,8 @@
 #   22:00 Keeper, 23:00 INVENTOR, 01:00 Executor, 02:00 Developer, 04:00 Researcher, 07:00 Executor, 10:00 Keeper,
 #   11:00 INVENTOR, 13:00 Executor, 14:00 Developer, 17:00 Executor
 # Owner, 2026-10-28: the day is Keeper, Inventor, Executor, Inventor, Executor, Developer (UTC crons), the Researcher is gone:
-#   06:00 Keeper, 08:00 INVENTOR, 10:00 Executor, 14:00 INVENTOR, 16:00 Executor, 22:00 Developer (once, at night)
+#   06:00 Keeper, 08:00 INVENTOR, 10:00 Executor, 16:00 Executor, 22:00 Developer (once, at night; Sonnet since 2026-10-28)
+# Owner, 2026-10-28 (later): the Inventor runs once a day and the Developer is on Sonnet, to save quota.
 # Every run ends within 1 hour, so no two runs overlap.
 # Editable by you. The agent may read it, never loosen it.
 
@@ -62,15 +63,15 @@ keeper:                            # keeps the VPS Lab healthy between the Execu
 inventor:                          # plans: reads the day, decides, writes the day plan (INVENTOR.md; owner, 2026-10-06, 2026-10-18)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium                   # a short run: read, decide, plan (owner, 2026-10-18)
-  routine: "0 8,14 * * *"          # a claude.ai routine at 08:00 and 14:00 UTC (owner, 2026-10-28; 2026-10-27: twice a day, brain and worker; was 11:00 and 23:00)
+  routine: "0 8 * * *"             # a claude.ai routine once a day at 08:00 UTC (owner, 2026-10-28, to save quota; 2026-10-27: twice a day, brain and worker)
   routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
-  max_runs_per_day: 2
+  max_runs_per_day: 1
   lands_on: main
   builds: own_bets                 # owner, 2026-10-27: builds the bets tagged [Inventor] and small code with tests; the Executor builds [Executor] lines, the Developer the big code
   goal_target_date: 2026-11-10     # 10 working strategies (INVENTOR.md: proven and through the gate); the score line in PLAN.md counts the days
   rules_steward: true              # owner, 2026-10-27: aligns and changes the gate / archive / "good strategy" rules inside their bounds, logs in research/RULES_LOG.md
   day_plan_bets: [3, 6]            # bets a night, each with exact builds and decision rules written in advance
-  day_test_budget: 8               # per plan (two plans a day): new versions, jobs and formations the plan may send (default; never above 12; the day's total at most 25)
+  day_test_budget: 8               # per plan (one plan a day): new versions, jobs and formations the plan may send (default; never above 12; the day's total at most 25)
   goal: "Phase 4: 10 proven strategies before the owner decides on live money"   # owner, 2026-10-09 (was 5, aim 10)
   own_web_research: small          # a specific search of its own is fine; bigger: a topic with `for: inventor`
   may_do_without_asking:           # demo account only
@@ -97,7 +98,7 @@ researcher:                        # writes the compendium, "The Nature of Money
     - ideas                          # IDEAS.md PROPOSED (big), PLAN.md -> For the Developer (small, medium)
 
 developer:                         # the Inventor's builder for the toughest work: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
-  model: opus                      # Claude Opus (currently Opus 5.5)
+  model: sonnet                    # Claude Sonnet (currently Sonnet 5.5; owner, 2026-10-28: one task at a time, to save quota; was opus)
   effort: medium
   routine: "0 22 * * *"             # a claude.ai routine once a night at 22:00 UTC (owner, 2026-10-28; was 02:00 and 14:00). Builds; invents only when nothing is left to build; skips the run while ideas wait for the owner (DEVELOPER.md)
   routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);

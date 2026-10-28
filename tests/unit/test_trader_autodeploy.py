@@ -12,7 +12,7 @@ UTC = timezone.utc
 
 def test_it_acts_only_an_hour_after_the_routine_runs():
     days = [datetime(2026, 10, 6, h, 7, tzinfo=UTC) for h in range(24)]
-    assert [d.hour for d in days if D.due(d)] == [7, 9, 11, 15, 17, 23]
+    assert [d.hour for d in days if D.due(d)] == [7, 9, 11, 17, 23]
     warsaw = timezone(timedelta(hours=2))                            # the PC's local time, summer
     assert D.due(datetime(2026, 10, 6, 19, 7, tzinfo=warsaw))        # 17:07 UTC
     assert not D.due(datetime(2026, 10, 6, 16, 7, tzinfo=warsaw))    # 14:07 UTC

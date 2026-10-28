@@ -4,7 +4,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens): the Lab backfills, studies formations, runs jobs, evolves, archives and switches versions by itself. The AI reads compact results (results/SINCE.md first), then decides and builds.
 
-**2026-10-28: the day is Keeper, Inventor, Executor, Inventor, Executor, Developer** (06:00, 08:00, 10:00, 14:00, 16:00, 22:00 UTC). The Inventor answers for **10 working strategies by 2026-11-10**, builds its hard bets itself (`[Inventor]` lines), writes the Executor's `[Executor]` lines, and stewards the gate and archive rules (research/RULES_LOG.md); the Executor runs the app; the Developer builds the big code. One builder per file, every run ends within an hour. **No plan over a routine (I-028):** an Executor with an empty, answered or 16-hour-old plan works by itself on the standing material (EXECUTOR.md Task A), the Developer builds from TODO.md / PLAN.md, the Keeper and the Researcher never needed a plan. The text below describes the earlier once-a-night shape; where it differs, this paragraph and INVENTOR.md win.
+**2026-10-28: the day is Keeper, Inventor, Executor, Executor, Developer** (06:00, 08:00, 10:00, 16:00, 22:00 UTC; the Developer on Sonnet). The Inventor answers for **10 working strategies by 2026-11-10**, builds its hard bets itself (`[Inventor]` lines), writes the Executor's `[Executor]` lines, and stewards the gate and archive rules (research/RULES_LOG.md); the Executor runs the app; the Developer builds the big code. One builder per file, every run ends within an hour. **No plan over a routine (I-028):** an Executor with an empty, answered or 16-hour-old plan works by itself on the standing material (EXECUTOR.md Task A), the Developer builds from TODO.md / PLAN.md, the Keeper and the Researcher never needed a plan. The text below describes the earlier once-a-night shape; where it differs, this paragraph and INVENTOR.md win.
 
 **Think once, build four times** (owner, 2026-10-18): the Lab answers a new test in 2-4 hours, so progress is set by how often someone reads the answers and sends the next test. The **Inventor** (Opus) thinks once a night and writes the **day plan** with its decision rules; the **Executor** (Sonnet) builds it and takes the next step four times a day. Opus tokens go to judgement, Sonnet tokens to building.
 
@@ -65,7 +65,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 16:00 Developer  (when on) the next marked build
 19:00 Executor   ... (the Inventor reads all of it at 01:00)
 the Lab, all day: backfill, formations, jobs, evolver, imports, archive, version switches → results/ (SINCE.md)
-the Trader: takes new code at 07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC when idle
+the Trader: takes new code at 07:07, 09:07, 11:07, 17:07, 23:07 UTC when idle
 ```
 
 **Who hands what to whom** (all through files on `main`):
@@ -161,7 +161,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - **Up:** the Lab publishes what it writes: `results/` (the brief every 4 hours, the nightly reports, `LAB.md`), formation verdicts, evolver versions, partner messages ([GITHUB.md §3](GITHUB.md#3-rules)).
 - **Gate:** removed 2026-10-14 (owner: the routines used up the free GitHub Actions minutes); the routines run on their schedules, and nothing runs on GitHub Actions: every agent tests on its own machine (CLAUDE.md, Never).
 - **Engine:** five Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (23:00 UTC), the Executor on **Sonnet 5.5, effort medium** (01:00, 07:00, 12:00, 17:00 UTC), the Developer on **Opus, effort medium** (02:00, 14:00 UTC, switched on by the owner when the plan's usage is free), the Keeper on **Haiku 5.5** (22:00, 10:00 UTC) and the Researcher on **Sonnet 5.5** (04:00 UTC); summer time, each an hour later in UTC from 2026-10-25. No API key, **$0** paid usage, 8 to 10 runs a day.
-- **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
+- **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (07:07, 09:07, 11:07, 17:07, 23:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
 - **The Lab runs 24/7 on the VPS** ([VPS.md](VPS.md)), so results arrive whether the PC is on or not. If the VPS Lab stops, the Trader keeps trading on its last settings and the Keeper's health check (KEEPER.md Task 1) reports it.

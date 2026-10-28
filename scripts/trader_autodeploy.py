@@ -2,8 +2,8 @@
 
 The Lab pulls `main` within minutes and its workers restart on new code by themselves, but the Trader runs from a
 built image: before this, a Trader fix waited for someone to rebuild it by hand (T-53 waited a day). **It runs on the
-VPS** (owner, 2026-10-11: the Trader lives there), from cron every hour at :07 (the script itself picks the hours): it acts only at 07:07, 09:07, 11:07, 15:07, 17:07 and 23:07 UTC, an hour after the routine runs (the Keeper 06:00, the Inventor 08:00 and 14:00,
-the Executor 10:00 and 16:00, the Developer 22:00 UTC; owner, 2026-10-28), so the Trader restarts at most 6 times a day and only after a routine pushed.
+VPS** (owner, 2026-10-11: the Trader lives there), from cron every hour at :07 (the script itself picks the hours): it acts only at 07:07, 09:07, 11:07, 17:07 and 23:07 UTC, an hour after the routine runs (the Keeper 06:00, the Inventor 08:00,
+the Executor 10:00 and 16:00, the Developer 22:00 UTC; owner, 2026-10-28), so the Trader restarts at most 5 times a day and only after a routine pushed.
 
     .venv\\Scripts\\python scripts/trader_autodeploy.py            the scheduled run (does nothing outside its hours)
     .venv\\Scripts\\python scripts/trader_autodeploy.py --now      check and deploy now, whatever the hour
@@ -35,7 +35,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOURS_UTC = (7, 9, 11, 15, 17, 23)             # an hour after the routine runs (owner 2026-10-28: the Keeper 06:00, the Inventor 08:00 and 14:00, the Executor 10:00 and 16:00, the Developer 22:00)
+HOURS_UTC = (7, 9, 11, 17, 23)             # an hour after the routine runs (owner 2026-10-28: the Keeper 06:00, the Inventor 08:00, the Executor 10:00 and 16:00, the Developer 22:00)
 CODE_PATHS = ("src", "config", "Dockerfile", "pyproject.toml")   # config/: the image copies it
                                                                                   # (broker symbol maps, costs)
 IMAGE = "tradelab-trader:latest"

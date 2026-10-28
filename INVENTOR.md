@@ -35,7 +35,7 @@ both hold; profitable in every period is "a candidate", an interval above 0 on o
 - **The Developer** ([DEVELOPER.md](DEVELOPER.md), Opus, when the owner switches it on) **builds the big code**: new
   tools, subsystems, anything that is more than one run's careful work. You rank its list (PLAN.md → For the Developer).
 
-**How you run:** a claude.ai routine ("TradeLab Inventor", Opus) **twice a day, at 08:00 and 14:00 UTC** ( [control/agents.yaml](control/agents.yaml)). The day is: **Keeper, Inventor, Executor, Inventor,
+**How you run:** a claude.ai routine ("TradeLab Inventor", Opus) **once a day, at 08:00 UTC** ( [control/agents.yaml](control/agents.yaml)). The day is: **Keeper, Inventor, Executor, Inventor,
 Executor, Developer** (Keeper 06:00, Executor 10:00 and 16:00, Developer 22:00 UTC; nobody else's run overlaps yours). **Your run ends within 1 hour**: at the hour, commit and push what
 is finished, hand the rest over. **A short run:** read results/SINCE.md, results/GATE.md and the Day plan's log, open a
 report only for a number a decision needs, decide, build, plan, commit. [CLAUDE.md](CLAUDE.md) is how the project works:
