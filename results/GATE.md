@@ -1,4 +1,4 @@
-# GATE  2026-10-28 07:30 UTC
+# GATE  2026-10-28 07:40 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -58,10 +58,10 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
 | keltner_breakout@v1 | 2020 49% | 8 of 11 | - | +44.3R 244tr | pass | archive: 10Y: 2020 is 49% of the total and the other years earn +0.014R/tr (the |
 | keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | +18.8R 171tr | pass | keep: 3Y +0.181R/tr on 1129, 10Y +232.9R (+0.07R/tr) on 3139 |
-| keltner_breakout@v11 | 2024 27% | 8 of 10 | - | +3.8R 72tr | pass | keep: 5Y +0.276R/tr on 617, 10Y +248.0R (+0.22R/tr) on 1145 |
+| keltner_breakout@v11 | 2024 27% | 8 of 10 | +191.9R 1145tr | +3.8R 72tr | pass | keep: 5Y +0.276R/tr on 617, 10Y +248.0R (+0.22R/tr) on 1145 |
 | keltner_breakout@v12 | 2024 26% | 7 of 10 | +177.4R 1620tr | +2.9R 93tr | pass | keep: 3Y +0.277R/tr on 711, 10Y +252.5R (+0.16R/tr) on 1620 |
 | keltner_breakout@v13 | 2024 28% | 8 of 10 | - | +25.4R 79tr | pass | keep: 3Y +0.225R/tr on 837, 10Y +319.0R (+0.19R/tr) on 1721 |
-| keltner_breakout@v14 | 2024 27% | 8 of 10 | - | +24.0R 79tr | pass | keep: 3Y +0.233R/tr on 824, 10Y +328.5R (+0.19R/tr) on 1695 |
+| keltner_breakout@v14 | 2024 27% | 8 of 10 | +249.0R 1695tr | +24.0R 79tr | pass | keep: 3Y +0.233R/tr on 824, 10Y +328.5R (+0.19R/tr) on 1695 |
 | keltner_breakout@v2 | 2020 55% | 6 of 11 | -32.0R 2927tr | +40.6R 139tr | pass | archive: 10Y: 2020 is 55% of the total and the other years earn +0.010R/tr (the |
 | keltner_breakout@v3 | 2020 39% | 7 of 11 | -25.6R 5209tr | +79.2R 258tr | pass | archive: 10Y at 3x slippage -25.6R: the edge is eaten by costs |
 | keltner_breakout@v4 | 2020 37% | 7 of 11 | -15.1R 5221tr | +75.2R 258tr | pass | archive: 10Y at 3x slippage -15.1R: the edge is eaten by costs |
