@@ -10,8 +10,10 @@ atr_daily_range_reversion@v1,11,0,2019,,0.981,,,,,,
 band_ibs_daily_reversion@v1,11,8,2017,0.275,0.335,289,9.4,7,1.03,few,2026-10-26
 bb_rsi_mean_reversion_h4@v1,11,6,2023,5.428,0.883,1302,-6.6,,,,
 bb_rsi_mean_reversion_h4@v2,11,6,2023,1.036,0.87,1319,6.9,,,,
+bb_squeeze_breakout_6m_low_f@v1,,,,,,,,23,-0.52,weak,2026-10-28
 beanbag_xauusd_m5_trend@v1,11,1,2026,,0.947,,,,,,
 bear_year_breakdown_reversal@v1,10,3,2023,,0.794,,,,,,
+bollinger_state_breakout_4h@v1,,,,,,,,100,0.15,pass,2026-10-28
 btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
 btc_cme_close_reversal@v1,10,0,2026,,0.948,,,,,,

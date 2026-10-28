@@ -4,6 +4,7 @@ The Lab writes a strategy from a formation's verdict by EXECUTOR.md task 4's rec
 
 | formation | recipe | strategy |
 |---|---|---|
+| bb_squeeze_breakout_6m_low | edge | bb_squeeze_breakout_6m_low_f |
 | crypto_weekend_monday_continuation | more_data | crypto_weekend_monday_continuation_f |
 | cta_month_turn_strong_year | more_data | cta_month_turn_strong_year_f |
 | disc_nas100_h1_252699_up06 | edge | disc_nas100_h1_252699_up06_f |

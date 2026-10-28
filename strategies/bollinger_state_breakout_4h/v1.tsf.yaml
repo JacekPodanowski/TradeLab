@@ -1,0 +1,96 @@
+# Harvested from crypto-daily-bollinger-breakout-regime-evidence-2#4 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bollinger_state_breakout_4h
+  version: 1
+  name: Bollinger-band state breakout (TradeChartist), 4h
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, SOLUSD, XRPUSD. State machine: close above the upper band turns bullish,
+    close below the lower band turns bearish, price inside the bands keeps the previous state (stop-and-reverse). Default
+    55-period, 1.0-std bands. Source: SettingScout backtest of TradeChartist''s TradingView script, 90 days, 0.11% fee. A
+    wide 6-ATR safety stop is added because the engine requires a stop; the source is pure stop-and-reverse.
+
+    '
+  tags:
+  - breakout
+  - bollinger
+  - state
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: crypto-daily-bollinger-breakout-regime-evidence-2#4
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - SOLUSD
+  - XRPUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 168h
+params:
+  bb_len: 55
+  bb_dev: 1.0
+  sl_atr: 6.0
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_dev
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close > bb.upper
+    order:
+      type: market
+  short:
+    trigger: close < bb.lower
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    bb_len:
+      role: entry
+      choices:
+      - 20
+      - 34
+      - 55
+    bb_dev:
+      role: entry
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 4.0
+      max: 10.0
+      step: 1.0
+risk:
+  size: default
