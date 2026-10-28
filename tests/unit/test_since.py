@@ -184,22 +184,6 @@ def test_no_bite_needs_two_periods_and_skips_pruned_versions(tmp_path):
     assert since.no_bite(tmp_path) == []
 
 
-def test_researcher_section_lists_its_rules_answers_since_its_last_run(tmp_path):
-    root = _repo(tmp_path)
-    rule = "### K-x-001 · a law\n**Owner:** Researcher\n**Tested by:** formation aaa, job old-job\n\n"
-    _w(root, "knowledge/under_test.md", "# under test\n\n" + rule + "### K-x-002 · not mine\n**Tested by:** job other-job\n")
-    _w(root, "results/jobs/old-job.md", "# JOB old-job | backfill\n")
-    _w(root, "results/jobs/other-job.md", "# JOB other-job\n")
-    _git(root, "add", "-A")
-    _git(root, "commit", "-q", "-m", "researcher: run")
-    _w(root, "results/formations/aaa.md", "# aaa verdict\n")
-    text = since.since_md(root, datetime(2026, 10, 9, tzinfo=timezone.utc))
-    res = text.split("## Researcher")[1]
-    assert "K-x-001: formation aaa answered" in res and "old-job" not in res.split("Decisions")[0]
-    assert "other-job" not in res and "K-x-002" not in res
-    assert "every test has answered" in res and "K-x-001" in res.split("Decisions")[1]
-
-
 def test_a_stalled_routine_is_a_decision_line_for_the_executor(tmp_path):
     (tmp_path / "control").mkdir()
     (tmp_path / "control" / "agents.yaml").write_text('inventor:\n  routine: "0 23 * * *"\n')

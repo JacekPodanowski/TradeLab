@@ -789,10 +789,12 @@ def _explore(root: Path, work: Path, st: dict, ledger: dict, now: datetime | Non
 # ---------------- the daily news (owner, 2026-10-12) ----------------
 # Every day from NEWS_AT Polish time the Lab queues `news-<yyyymmdd>` first in the queue: the last day's market news
 # for our symbols. Its result goes to research/news/<yyyymmdd>.md, not the inbox (nothing to review, no drafts): the
-# Researcher's source for the compendium's current market situation (RESEARCHER.md). The last NEWS_KEEP days stay.
-# The crowd's mood (the Fear & Greed indexes) the Lab reads itself: research/sentiment.py.
+# Researcher's source for the compendium's current market situation. The last NEWS_KEEP days stay.
+# Off since 2026-10-28 (owner: the Researcher is gone, nobody reads the news): NEWS_ON = True brings it back.
+# The crowd's mood (the Fear & Greed indexes) the Lab reads itself: research/sentiment.py (kept).
+NEWS_ON = False
 NEWS = "news-"
-NEWS_AT = 5                      # the hour, Polish time; the Researcher runs at 06:00
+NEWS_AT = 5                      # the hour, Polish time
 NEWS_SEARCHES = 15
 NEWS_KEEP = 14
 NEWS_TOPIC = ("NEWS, not a strategy search: write no draft files and no strategy items. The market news of the last "
@@ -955,7 +957,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
         q.write_text(_topic_md(t, pos), encoding="utf-8")
         ledger[tid] = {"status": "queued", "at": now_iso()}
         queued.append(tid)
-    news = _news(root, work, ledger)
+    news = _news(root, work, ledger) if NEWS_ON else None
     if news:
         queued.append(news)
     explored = _explore(root, work, st, ledger)

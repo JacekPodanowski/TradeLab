@@ -154,7 +154,7 @@ exists, nothing invented:
    that worked names for that kind of failure, as one new version from the same parent (INVENTOR.md "One change per
    version"), or the missing placebo / stress / regime job.
 2. **Then a proven kind of change on another family** (worked.md), then PLAN.md → Directions (the top one that is not
-   waiting) and the Researcher's `(Researcher)` proven laws in For the Inventor, as the plan's own rules would build them.
+   waiting) and proven laws (`(Executor)` lines) in For the Inventor, as the plan's own rules would build them.
 3. Write each such build in PLAN.md → Day plan as a log line `· hh:mm Executor (no plan): built X because Y` and count
    it in `Sent:`; the next Inventor run reads it and takes over. What needs a new idea or code still goes to For the
    Inventor / the Developer; you do not invent.
@@ -378,8 +378,7 @@ Only with new Lab results since your last run (0.3).
 
 ## Task 3 · Knowledge: empty the waiting room, every run
 
-`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered**, except
-the Researcher's (`**Owner:** Researcher`: it decides its own, RESEARCHER.md 3) (the
+`tradelab knowledge check`, then decide **each rule in knowledge/under_test.md whose test has answered** (the
 Keeper moves the clear cases, the table's first three rows, at 00:00 and 12:00 Polish time: you decide what is left):
 
 | Its tests' answer | Do |

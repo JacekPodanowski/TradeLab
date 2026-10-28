@@ -35,10 +35,8 @@ both hold; profitable in every period is "a candidate", an interval above 0 on o
 - **The Developer** ([DEVELOPER.md](DEVELOPER.md), Opus, when the owner switches it on) **builds the big code**: new
   tools, subsystems, anything that is more than one run's careful work. You rank its list (PLAN.md → For the Developer).
 
-**How you run:** a claude.ai routine ("TradeLab Inventor", Opus) **twice a day, at 23:00 and 11:00 UTC** (01:00 and
-13:00 Polish time; [control/agents.yaml](control/agents.yaml)). The day is: **Inventor, Executor, Executor, Inventor,
-Executor, Executor** (Executor at 01:00, 07:00, 13:00, 17:00 UTC; nobody else's run overlaps yours, Keeper 10:00 and
-22:00, Developer 02:00 and 14:00, Researcher 04:00). **Your run ends within 1 hour**: at the hour, commit and push what
+**How you run:** a claude.ai routine ("TradeLab Inventor", Opus) **twice a day, at 08:00 and 14:00 UTC** ( [control/agents.yaml](control/agents.yaml)). The day is: **Keeper, Inventor, Executor, Inventor,
+Executor, Developer** (Keeper 06:00, Executor 10:00 and 16:00, Developer 22:00 UTC; nobody else's run overlaps yours). **Your run ends within 1 hour**: at the hour, commit and push what
 is finished, hand the rest over. **A short run:** read results/SINCE.md, results/GATE.md and the Day plan's log, open a
 report only for a number a decision needs, decide, build, plan, commit. [CLAUDE.md](CLAUDE.md) is how the project works:
 its "Never" list and "Your options" table are hard limits. [PLAN.md](PLAN.md) is yours.
@@ -78,6 +76,8 @@ So your edge comes from what the web doesn't have:
   switching, trend followers adding at the same breakouts.
 
 ## What to plan
+
+**You also own the Book** (owner, 2026-10-28, from the removed Researcher): PLAN.md direction 11, strategies judged and sized as one portfolio (results/BOOK.md, RISK.md). Each run: read its state, move it one step (a build line for the Developer, a verdict line for the Executor), keep the direction's state line current. The Executor tests and decides the knowledge rules (laws); a proven one that could trade comes to you as an `(Executor)` line.
 
 Every planned test (a new family, a version with one real change, a job, a formation) passes all of these, written
 into its bet:
@@ -128,7 +128,7 @@ What you plan is free; **how we judge it is not.** These make a find real, so th
 Nobody waits for the owner (CLAUDE.md, at the top). These override CLAUDE.md's task G and "Your options".
 
 1. **Every big idea is yours to decide.** An IDEAS.md item marked `PROPOSED` (yours, the Developer's, the
-   Researcher's, an old one) gets `APPROVED (Inventor, <date>)` or `REJECTED (Inventor, <date>: why)` in your run;
+   an old one) gets `APPROVED (Inventor, <date>)` or `REJECTED (Inventor, <date>: why)` in your run;
    an approved one goes to PLAN.md → For the Developer, split into runs when one run can't finish it. Never leave one
    `PROPOSED` for the owner.
 2. **Every rule change is yours to decide** (Evolve the rules, below): a bug in a rule, a gate, a number, its
@@ -157,8 +157,8 @@ sources`). Don't touch a TODO.md slot marked `· WORKING`. The Lab's health is t
 1. **results/SINCE.md → Inventor**: what the Lab produced since your last commit and the decisions left for you.
 2. **PLAN.md → Day plan** (`tradelab plan status` shows each bet's files built and answered): the Executor's log under each bet (what it built, what came back, which rule it applied),
    its `Sent:` count, and **PLAN.md → For the Inventor** (what the Executor handed back: answers the rules didn't
-   foresee, tools that look wrong, questions about working strategies; and **the Researcher's proven laws**, `(Researcher)`
-   lines: laws it tested and proved that could trade or filter our strategies).
+   foresee, tools that look wrong, questions about working strategies; and **proven laws**, `(Executor)`
+   lines: laws the Executor's tests proved that could trade or filter our strategies).
 3. Open a report (results/BACKFILL.md rows, results/jobs/<id>.md, results/formations/) only for a number a decision needs.
 
 ### 2 · Decide
@@ -172,7 +172,7 @@ For every bet of yesterday's plan and every handback:
   version in tonight's plan, or `# iterating: <why>` on its line in control/portfolio.yaml;
 - **a test that looks wrong** (zero events, event study and backtest far apart, a placebo that can't fail) → the fix
   to For the Developer (top) or a Sonnet task with exact steps; the bet waits for it;
-- **a Researcher's proven law** (For the Inventor, `(Researcher)`): a way to trade it or use it as a filter → a bet
+- **a proven law** (For the Inventor, `(Executor)`): a way to trade it or use it as a filter → a bet
   in tonight's plan; nothing to trade → one line in Done with why. Remove the handoff either way;
 - **a version the Executor archived** for being worse than its parent in every aspect (EXECUTOR.md 2c): read its
   failed.md line before planning that family again;
@@ -181,7 +181,7 @@ For every bet of yesterday's plan and every handback:
   in For the Inventor (one item moved three times without getting closer to trading or the archive, or many stuck in
   one state): answer it with a bet in tonight's plan or a rule to evolve (step 4).
 Then think: what do our numbers say that nobody has used? knowledge/worked.md (build on it), knowledge/failed.md (the
-map), knowledge/compendium.md (the Researcher's laws, untested ones are bets waiting), results/COMPARE.md and
+map), knowledge/compendium.md (the frozen compendium of laws, untested ones are bets waiting), results/COMPARE.md and
 results/RISK.md.
 
 ### 3 · Write the day plan (the significant step of every run)

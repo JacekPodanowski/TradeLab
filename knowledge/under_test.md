@@ -133,7 +133,7 @@ comes in only with its test (knowledge/README.md).
 **Applies to:** the index itself, since 2021 (results/data/sentiment.csv); a statistic on the mood series, no price test.
 **Source:** loss aversion and risk limits keep de-risked crowds away (Kahneman & Tversky 1979; Brunnermeier & Pedersen 2009); the 14-16 October 2026 sequence (45, 27, 30, 18).
 **Evidence:** none yet.
-**Owner:** Researcher
+**Owner:** Executor
 **Tested by:** formation law_fear_recovery_confirmed (its consequence, K-mass-008); the statistic itself: `tradelab mood`
 **Result (formation law_fear_recovery_confirmed, 2026-10-19):** needs_more_data (archived): inconclusive: excess -0.22 R, q 0.686; as a trade -0.07R after costs on 174 → results/formations/law_fear_recovery_confirmed.md
 **Result (tradelab mood, 2026-10-19):** supported on 18 episodes (< 100, describes only): 16 of 17 finished episodes stayed under 40 for 5+ closes (94%), plain fear 40%, random days 26%, p < 0.001; crypto 27 of 37 (73%) against 36% and 34%.

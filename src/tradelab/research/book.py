@@ -1,4 +1,4 @@
-"""The Book's map (owner-chosen 2026-10-18, IDEAS.md D-01; PLAN.md direction 11 parts 1-3, managed by the Researcher)
+"""The Book's map (owner-chosen 2026-10-18, IDEAS.md D-01; PLAN.md direction 11 parts 1-3, managed by the Inventor)
 → results/data/daily_r.csv, results/BOOK.md, results/data/book.csv.
 
 The money comes from the book, not from one strategy: thin edges that do not lose together make a far stronger book
@@ -20,7 +20,7 @@ that lose together only double the drawdown. This module is the book's parts 1-3
         weights (full sample, research/risk.py; the weights read only the covariance, never the mean): its placebo
         (each member's daily R given a random sign day by day, EXAM_DRAWS books: is its swing score above the null's
         EXAM_PASS quantile?), its worst drawdown (depth in the book's daily sd, from its high to its recovery in days)
-        and its score in the years the trend fell (TREND_FELL, the full 10Y's scaling). So the Researcher can decide
+        and its score in the years the trend fell (TREND_FELL, the full 10Y's scaling). So the Inventor can decide
         whether hrp replaces equal swing on the book's own exam, not on one window
 
 Over 10Y the clusters are the risk book's (weekly R correlated ≥ 0.30 or quarterly ≥ 0.40, average linkage). A bad
@@ -30,7 +30,7 @@ hides). The scaling is always the full 10Y's (as the risk book's stress windows)
 really held.
 
 Information only, like the risk book: nothing is chosen, so no trial in the evidence ledger, and no strategy is removed,
-paused or sized here (the marginal test ranks; the Researcher decides what joins, part 4 how much it risks). The BH
+paused or sized here (the marginal test ranks; the Inventor decides what joins, part 4 how much it risks). The BH
 column is the multiple-testing guard of the batch. Read only (data/research/backfill/,
 control/portfolio.yaml, results/BACKFILL.md). The periods end where the holdout begins (backfill.py), so it stays sealed.
 
@@ -366,7 +366,7 @@ def report(res: dict, now: datetime) -> tuple[str, str]:
     mg = {r["name"]: r for r in res.get("marginal") or []}
     k_demo = sum(1 for m in mem.values() if m["role"] == "demo")
     md = [f"# BOOK · {now:%Y-%m-%d %H:%M} UTC · book v{BOOK_V}", "",
-          "The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed by the Researcher): every trading "
+          "The book's map (PLAN.md direction 11 parts 1-3 and 5; research/book.py; managed by the Inventor): every trading "
           "version and candidate as one daily R stream of its 10Y backfill (results/data/daily_r.csv), who goes together "
           "over 10Y and in the bad years, and each group's own book: its members at equal swing (each scaled to a daily "
           "sd of 1 over its 10Y). **score** = the swing score of that book (evolver/score.py), **mean** = its members' "
@@ -475,7 +475,7 @@ def _marginal_md(rows: list[dict], res: dict) -> list[str]:
           "paired daily gain of the book with it at equal swing in standard errors, **years** = the share of years "
           f"it did at least as well. decide.book_marginal: a gain ≥ {float(z):g} se on ≥ {int(n)} trades. **BH** = "
           f"still a discovery by Benjamini-Hochberg at q {float(q):g} over all {len(rows)} tested together. "
-          "Information for the Researcher: nothing joins or leaves the demo here.", "",
+          "Information for the Inventor: nothing joins or leaves the demo here.", "",
           f"**Raise the demo book by ≥ {float(z):g} se:** " + (", ".join(
               f"{r['name']} ({r['z']:+.2f}" + (", BH" if r["fdr"] else "") + ")" for r in up) or "none")
           + f" ({len(up)} of {len(cand)} candidates).", ""]

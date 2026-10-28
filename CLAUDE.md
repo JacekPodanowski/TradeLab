@@ -10,14 +10,13 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 ## Who works here
 
-**Five Claude routines** (claude.ai, cloud: no ssh, no Docker, no PC; times are Central European time (CEST, then CET), set in `control/agents.yaml`; how they fit together and **who owns which duty**: [docs/AI_TEAM.md](docs/AI_TEAM.md)). **The Inventor is the brain, the Executor runs the app, the Developer builds the big code** (owner, 2026-10-27). The day (owner, 2026-10-28): Keeper, Inventor, Executor, Inventor, Executor, Developer (UTC: 06:00 Keeper, 08:00 Inventor, 10:00 Executor, 14:00 Inventor, 16:00 Executor, 22:00 Developer; the Researcher is gone):
+**Five Claude routines (four since 2026-10-28: the Researcher is gone)** (claude.ai, cloud: no ssh, no Docker, no PC; times are Central European time (CEST, then CET), set in `control/agents.yaml`; how they fit together and **who owns which duty**: [docs/AI_TEAM.md](docs/AI_TEAM.md)). **The Inventor is the brain, the Executor runs the app, the Developer builds the big code** (owner, 2026-10-27). The day (owner, 2026-10-28): Keeper, Inventor, Executor, Inventor, Executor, Developer (UTC: 06:00 Keeper, 08:00 Inventor, 10:00 Executor, 14:00 Inventor, 16:00 Executor, 22:00 Developer; the Researcher is gone):
 
 | Polish time (CEST / CET) | Routine | Model | Its job | Its file |
 |---|---|---|---|---|
 | 08:00 and 14:00 UTC | **Inventor** (owner, 2026-10-06; planner 2026-10-18; **brain and worker since 2026-10-27**) | Opus | **The brain; answers for the result: 10 working strategies (proven and through the gate) by 2026-11-10.** Twice a day: recounts the score from results/GATE.md, fixes the strategies that failed the gate, picks the best versions, **builds the hard bets itself** (`[Inventor]` lines) and writes **PLAN.md → Day plan** (3-6 bets, `[Executor]` lines for the Executor, decision rules, budget 8 a plan); ranks the toughest builds for the Developer; **Rules steward**: aligns and changes the gate / archive / "good strategy" rules, logs them in research/RULES_LOG.md; owns [PLAN.md](PLAN.md) | [INVENTOR.md](INVENTOR.md) |
 | 22:00 UTC, once a night | **Developer** (owner, 2026-10-09) | Opus | Builds. **Work** → the top task in PLAN.md → For the Developer (or the chosen big development, a sensible Opus build from TODO.md or PLAN.md), finished and tested; **invents only when there is really nothing to build** (new tools, up to three big developments in IDEAS.md); **skips the run while ideas from earlier runs wait for the owner** (owner, 2026-10-28; DEVELOPER.md); a run with no build also improves the AI team | [DEVELOPER.md](DEVELOPER.md) |
 | 06:00 UTC | **Keeper** (owner, 2026-10-11) | Haiku | Keeps the VPS Lab healthy between the Executor's runs (looks, then fixes or restarts in the same run); up to 3 tasks of TODO.md's **Haiku slots**; **the only agent that checks the Lab's health**. **Decides no research**: that goes to PLAN.md → For the Executor | [KEEPER.md](KEEPER.md) |
-| off since 2026-10-28 (routine removed; its duties move or drop, owner to decide) | **Researcher** (owner, 2026-10-12) | Sonnet | Its one job: the compendium, **"The Nature of Money"** ([knowledge/compendium.md](knowledge/compendium.md)), a scientific report on how the markets work, rewritten daily: the market now (the crowd's mood, the news, our results), the laws, what works and what doesn't; big picture, not a technical notebook. **Proves its laws itself** (owner, 2026-10-18): tests them (at most 3 a run), reads the answers, decides its own rules; a proven law that can trade goes to the Inventor; proposes app ideas (IDEAS.md). **Manages the Book** (owner, 2026-10-18: PLAN.md direction 11, strategies judged and sized as one portfolio; the Developer builds its code). Decides no other research | [RESEARCHER.md](RESEARCHER.md) |
 | 10:00 and 16:00 UTC | **Executor** (owner, 2026-10-18: was the Manager) | Sonnet | **Runs the app and builds the plan's `[Executor]` lines** (every such file, the next step by its rules, within the budget; off-plan → the Inventor), then the everyday decisions: the owner's findings, the inbox, the demo account, what the Lab archived and switched, the knowledge tests, **the free agents' topics (only it writes them)**; no health checks (the Keeper's); **exactly one Sonnet task of TODO.md at the end of every run**. Invents nothing | [EXECUTOR.md](EXECUTOR.md) |
 
 Schedules are in UTC; the owner does not care about the Polish clock change (CEST/CET), so nothing is adjusted on 2026-10-25 (owner, 2026-10-18). **Every routine run ends within 1 hour** (owner, 2026-10-18, so runs never overlap): at the hour, commit and push what is finished and hand the rest over (PLAN.md, a TODO.md task). No routine does another's work: they hand over through PLAN.md (For the Inventor / Executor / Developer) and TODO.md's slots.
@@ -25,7 +24,7 @@ Schedules are in UTC; the owner does not care about the Polish clock change (CES
 - **Sessions with the owner:** do the owner's task. **Cloud sessions** (claude.ai/code): code on a branch, merged into `main` when done (Rules of work 9).
 - **Checks on the running Lab** (a test in its container, `research status`, `trader status`, logs, CPU / memory, the size of `data/`, `docker compose ps`, the VPS checkout) and the routine fixes (a restart, the research pause): an **ops file**, `tradelab ops ask <kind> --wait` ([Managing the VPS](#managing-the-vps)). What an ops file cannot do (a real run of a new tool, a rebuild): a TODO.md Haiku slot task marked **PC only.**, run by a Haiku session on the owner's PC with `ssh vps1`.
 - **Leave it for the Keeper** (owner, 2026-10-11): every agent puts a task in a TODO.md **Haiku slot** instead of spending its own run on it when it is **a check after time** (once a result lands, after the next backfill, a deploy or a day on the demo) or **simple and able to wait** (a re-run, a look at a service, a doc line, a small fix with its test, a bookkeeping step). Write what to do and what counts as passing; one that can't start yet goes to Later with **Blocked by:** (a date, a result). A task needing `ssh vps1`, the PC's Docker or the panel starts with **PC only.**
-- **The free research agents** (the WebHarvester) run on the Lab by themselves; agents only give them topics (task B). Every day at 05:00 Polish time the Lab gives them one more, the market news, for the Researcher (`research/news/`). They see only `WebHarvester/brief/` (copies of `research/brief/`, failed.md, our costs, the engine's vocabulary): never our results or strategies.
+- **The free research agents** (the WebHarvester) run on the Lab by themselves; agents only give them topics (task B). The daily market news topic is off since 2026-10-28 (nobody read it). They see only `WebHarvester/brief/` (copies of `research/brief/`, failed.md, our costs, the engine's vocabulary): never our results or strategies.
 
 ## Never
 
@@ -158,7 +157,7 @@ Every change: tests with the code (Rules of work 10), the one doc it belongs to,
 ## Project map
 
 ```
-EXECUTOR.md KEEPER.md INVENTOR.md DEVELOPER.md RESEARCHER.md   the five routines' runs (agent/prompts/ = their one-paragraph routine prompts)
+EXECUTOR.md KEEPER.md INVENTOR.md DEVELOPER.md   the four routines' runs (agent/prompts/ = their one-paragraph routine prompts)
 PLAN.md                                     the Inventor's plan: Last runs, For the Inventor / Executor / Developer, Inventions, Directions
 TODO.md  IDEAS.md  README.md                what's open (slots by model) · proposals for the owner · overview
 control/   bot.yaml portfolio.yaml (what trades: enabled, pin, prune, archived) sizing.yaml (equal-swing risk multipliers; `mode: auto`: the risk book's demo verdict switches it, results/RISK.md) evolution.yaml research.yaml evidence.yaml
@@ -166,14 +165,14 @@ control/   bot.yaml portfolio.yaml (what trades: enabled, pin, prune, archived) 
            symbols.yaml = 23 symbols: XAUUSD NAS100 EURUSD GBPUSD USDJPY BTCUSD XTIUSD (2016 →), US500 GER40 XAGUSD AUDUSD
            USDCAD ETHUSD XRPUSD SOLUSD XMRUSD, new 2026-10-12: USDCHF NZDUSD EURJPY GBPJPY UK100 JP225 XNGUSD (download state: results/DATA.md)
 strategies/<family>/vN.tsf.yaml             the library (strategies/README.md); _inbox/ = never loaded; archive/ = failed
-knowledge/  compendium.md ("The Nature of Money": the Researcher's report; history/ its past market states)  worked.md (only what is proven: read it first for strategy work)
+knowledge/  compendium.md ("The Nature of Money": frozen 2026-10-28, history/ its past market states)  worked.md (only what is proven: read it first for strategy work)
             under_test.md (rules waiting for their tests)  failed.md
 formations/<id>.yaml  <id>_wide.yaml        formations under test (_wide = the Lab's widened copy); archive/ = failed;
                                             discovered/ = the discovery scan's candidates, filed by the Lab (PLAN.md direction 8)
 data/bars/icmarkets/<symbol>/M1/            REAL M1 history from our broker (on the VPS; the PC helper keeps its own copy). New
                                             days: the Lab's topup; never add a second source (research/DATA_SOURCES.md)
 research/  topics.yaml (the free agents' topics)  inbox/free/ (their results)  brief/ (what they see)  owner/ (answers for the owner)
-           news/<yyyymmdd>.md (the free agents' daily market news, 14 days, for the Researcher)
+           news/<yyyymmdd>.md (old daily market news; the topic is off)
            waiting.yaml (each waiting family's last action: `tradelab waiting done`)  intake.jsonl (every harvested draft: imported, refused, archived)  dropped.jsonl  leads.jsonl  REPOS.md  TOOLS_AUDIT.md
            journal/<date>.md (run notes)  review.md (the last run's review: the panel's card)  archive_watch.json (the 7-day watch)
 results/   SINCE.md (read first: what changed since your last run, the decisions left for you)  ops/<id>.md (ops answers)  VPS (one look
@@ -249,7 +248,7 @@ Signposts, so you open the right file first. Each module's docstring says the re
 | Statistics: the three tiers, gates, methods, self-tuning | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
 | Research mode, backfill, bar data, jobs | [docs/RESEARCH.md](docs/RESEARCH.md) |
 | How research runs on the cores: the scheduler, each lane's queue, Sleep, the panel's Cores card | [docs/CORES.md](docs/CORES.md) |
-| The AI team: the Inventor, the Developer, the Keeper, the Executor, the Researcher, how they hand over | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
+| The AI team: the Inventor, the Developer, the Keeper, the Executor, how they hand over | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
 | Research: the WebHarvester's free agents, research/topics.yaml | [docs/FREE_RESEARCH.md](docs/FREE_RESEARCH.md) |
 | Formations / the knowledge format (worked, under test, failed) | [formations/README.md](formations/README.md) / [knowledge/README.md](knowledge/README.md) |
 | Reports | [docs/REPORTS.md](docs/REPORTS.md) |
@@ -282,7 +281,7 @@ git log --since="<time>" --name-only --format="%h %s" -- results/ strategies/ fo
 
 ## Work fast and precisely
 
-- **Start where your role starts, read nothing else first:** the Inventor INVENTOR.md → results/SINCE.md → PLAN.md; the Researcher RESEARCHER.md; the Developer DEVELOPER.md → its one task; the Keeper KEEPER.md → `tradelab doctor`; the Executor EXECUTOR.md → PLAN.md → Day plan → results/SINCE.md; a session TODO.md → its slot.
+- **Start where your role starts, read nothing else first:** the Inventor INVENTOR.md → results/SINCE.md → PLAN.md; the Developer DEVELOPER.md → its one task; the Keeper KEEPER.md → `tradelab doctor`; the Executor EXECUTOR.md → PLAN.md → Day plan → results/SINCE.md; a session TODO.md → its slot.
 - **Numbers come from `results/data/*.csv`** (backtests.csv per version × symbol × period), not the markdown tables, never your own arithmetic on raw trades (Never).
 - **Code:** the Code map above → the module's docstring → the topic doc for the contract; its tests with `grep -rl <module> tests`; every command in `cli.py` / COMMANDS.md. Find before you write: most helpers exist.
 - **The shared checkout** (the owner's PC): several sessions work in it at once and may leave uncommitted edits; pull before you commit. Stage and commit **only your own files by name** (`git add <files>`, `git commit -m … -- <files>`), never `git add -A` or `git commit -a`. A file that also holds another agent's uncommitted lines: commit only your lines, or leave it out and say so.

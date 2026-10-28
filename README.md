@@ -2,7 +2,7 @@
 
 > **A self-running research platform for intraday trading through the cTrader Open API (IC Markets, Pepperstone).
 > The Trader trades and records; the Lab cleans, analyses and researches.
-> Five AI agents ([docs/AI_TEAM.md](docs/AI_TEAM.md)): the **Inventor** plans each night which strategies to invent and test; the **Executor** builds that plan four times a day and keeps the research flowing; the **Developer** does the toughest builds, the **Keeper** keeps the Lab healthy, the **Researcher** writes the compendium.
+> Five AI agents ([docs/AI_TEAM.md](docs/AI_TEAM.md)): the **Inventor** plans each night which strategies to invent and test; the **Executor** builds that plan four times a day and keeps the research flowing; the **Developer** does the toughest builds, the **Keeper** keeps the Lab healthy.
 > You look at charts and conclusions, and think about the next strategies.**
 
 Status: **Phase 1 built; the Trader trades the strategies on the demo**, live trading is locked. Phases 2 and 3 are being built in parallel. What's done and what's next: **[TODO.md](TODO.md)**. The AI Executor starts at **[CLAUDE.md](CLAUDE.md)**.
@@ -92,7 +92,7 @@ Status: **Phase 1 built; the Trader trades the strategies on the demo**, live tr
 | Broker accounts and cTrader keys | [docs/BROKER.md](docs/BROKER.md) |
 | GitHub link and token | [docs/GITHUB.md](docs/GITHUB.md) |
 | The AI team (the Executor, the Inventor, the WebHarvester's free research agents, the Formationer tool) and how the AI connects | [docs/AI_TEAM.md](docs/AI_TEAM.md) |
-| Formations under test / market knowledge (worked, under test, failed; the compendium: the Researcher's report) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
+| Formations under test / market knowledge (worked, under test, failed; the compendium: frozen since 2026-10-28) | [formations/](formations/README.md) / [knowledge/](knowledge/README.md) |
 | Messages with the partner project | [docs/COMMUNICATION.md](docs/COMMUNICATION.md), [docs/PARTNER.md](docs/PARTNER.md) |
 | Tests | [tests/README.md](tests/README.md) |
 | Improvement ideas (agent → you) | [IDEAS.md](IDEAS.md) |

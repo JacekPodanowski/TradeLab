@@ -83,7 +83,7 @@ Why: restored (Rescue list); off the gold / NAS100 bet; 10Y +0.07 [-0.01] on 593
 ## For the Inventor
 
 Handoffs from the Executor (EXECUTOR.md: an answer the day plan didn't foresee, a tool that is wrong, a question about a
-working strategy, code to build) and the Researcher's proven laws that could trade (`(Researcher)` lines, RESEARCHER.md 3), at most
+working strategy, code to build) and proven laws that could trade (`(Executor)` lines), at most
 3 lines each; the Inventor makes each a bet or declines it, and removes what it took.
 
 - (Developer, 2026-10-28) The VIX is in (from 2026-10-29 05:00 Polish time, results/data/vix.csv since 1990): `vol: {fn: vix}` (or `field: vxn` for NAS100, `gvz` gold, `ovx` oil, `vix3m` the term) works in strategies and filter jobs, so the risk-off gate (`vol > 25`, `vix > vix3m`) can be a filter job on the trends and index_orb. Lab only until the Trader gets the file.
@@ -211,7 +211,7 @@ go on top; the owner's (`for: owner`) are saved in TODO.md → For you.
    10 proven (I-023) until the owner says how the two books are scored.
 10. **The Execution Lab** (owner-chosen 2026-10-15, IDEAS.md D-03; the Developer's): pay less for the same signals (2026-10-18: **a limit at the signal lost to the market entry on all five demo versions**: market entries stay, part 4 waits for a reason): (1) measured costs (T-157 **done 2026-10-16**: results/COSTS.md nightly; NAS100's
    demo slippage is ~10x the model, job index-orb-v2-measured-slippage), (2) limit entries in the backtester (T-158 **done 2026-10-17**: `order: {type: limit, offset_ticks, wait_bars, then}`, a trade-through fills), (3, 5) the execution job and results/EXECUTION.md (T-159 **done 2026-10-18**: `job: execution`, five jobs for the demo versions; T-173 reads them), (4) the Trader (T-160, once a best entry is switched in).
-11. **The Book: strategies judged and sized as one portfolio** (owner-chosen 2026-10-18, IDEAS.md D-01; **managed by the Researcher**, built by the Developer):
+11. **The Book: strategies judged and sized as one portfolio** (owner-chosen 2026-10-18, IDEAS.md D-01; **managed by the Inventor**, built by the Developer):
    (1) daily R streams of every candidate version (results/data/daily_r.csv); (2) the map: correlation and clusters over 10Y and in
    the bad years, results/BOOK.md; (3) the marginal test: a candidate is worth trading when it raises the book's swing score at
    equal swing (paired, with its standard error), `decide.book_marginal`; (4) allocation: hierarchical risk parity or equal risk

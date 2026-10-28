@@ -3,7 +3,7 @@
 {% macro short(n) %}{{ n.split('@')[0] }}<span class="muted">@{{ n.split('@')[1] }}</span>{% endmacro %}
 <div class="card book" id="book">
   <div class="card-h">
-    <div><h2>The Book</h2><div class="hint">Every demo and candidate version as one portfolio over 10Y: its score at equal swing, its exam, who raises it and who is one bet. Information only: the Researcher decides.</div></div>
+    <div><h2>The Book</h2><div class="hint">Every demo and candidate version as one portfolio over 10Y: its score at equal swing, its exam, who raises it and who is one bet. Information only: the Inventor decides.</div></div>
     <span class="hint num">{% if book %}{{ book.at or '' }}{% if book.v %} · book v{{ book.v }}{% endif %} · results/BOOK.md{% endif %}</span>
   </div>
   {% if not book %}

@@ -4,7 +4,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Core rule: Python does the work, AI makes the decisions.** Counting, testing and statistics are Python (0 tokens): the Lab backfills, studies formations, runs jobs, evolves, archives and switches versions by itself. The AI reads compact results (results/SINCE.md first), then decides and builds.
 
-**2026-10-27: the day is Inventor, Executor, Executor, Inventor, Executor, Executor** (23:00, 01:00, 07:00, 11:00, 13:00, 17:00 UTC). The Inventor answers for **10 working strategies by 2026-11-10**, builds its hard bets itself (`[Inventor]` lines), writes the Executor's `[Executor]` lines, and stewards the gate and archive rules (research/RULES_LOG.md); the Executor runs the app; the Developer builds the big code. One builder per file, every run ends within an hour. **No plan over a routine (I-028):** an Executor with an empty, answered or 16-hour-old plan works by itself on the standing material (EXECUTOR.md Task A), the Developer builds from TODO.md / PLAN.md, the Keeper and the Researcher never needed a plan. The text below describes the earlier once-a-night shape; where it differs, this paragraph and INVENTOR.md win.
+**2026-10-28: the day is Keeper, Inventor, Executor, Inventor, Executor, Developer** (06:00, 08:00, 10:00, 14:00, 16:00, 22:00 UTC). The Inventor answers for **10 working strategies by 2026-11-10**, builds its hard bets itself (`[Inventor]` lines), writes the Executor's `[Executor]` lines, and stewards the gate and archive rules (research/RULES_LOG.md); the Executor runs the app; the Developer builds the big code. One builder per file, every run ends within an hour. **No plan over a routine (I-028):** an Executor with an empty, answered or 16-hour-old plan works by itself on the standing material (EXECUTOR.md Task A), the Developer builds from TODO.md / PLAN.md, the Keeper and the Researcher never needed a plan. The text below describes the earlier once-a-night shape; where it differs, this paragraph and INVENTOR.md win.
 
 **Think once, build four times** (owner, 2026-10-18): the Lab answers a new test in 2-4 hours, so progress is set by how often someone reads the answers and sends the next test. The **Inventor** (Opus) thinks once a night and writes the **day plan** with its decision rules; the **Executor** (Sonnet) builds it and takes the next step four times a day. Opus tokens go to judgement, Sonnet tokens to building.
 
@@ -13,7 +13,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 - the **Executor** builds the day plan and makes the everyday decisions: inbox, demo, archive, knowledge; one Sonnet task every run ([EXECUTOR.md](../EXECUTOR.md));
 - the **Developer** does the toughest builds, one a run, finished and tested ([DEVELOPER.md](../DEVELOPER.md));
 - the **Keeper** keeps the VPS Lab healthy and does the small tasks in TODO.md's Haiku slots ([KEEPER.md](../KEEPER.md));
-- the **Researcher** writes the compendium, "The Nature of Money", and manages the Book ([RESEARCHER.md](../RESEARCHER.md)).
+- the **Researcher** is gone (owner, 2026-10-28): the compendium is dropped (frozen in knowledge/), the Book is the Inventor's, the law tests are the Executor's.
 
 Web research runs on **free agents** (OpenCode's free models) that the Lab launches by itself in the WebHarvester repo ([FREE_RESEARCH.md](FREE_RESEARCH.md)). The **Formationer**, the analyzer and the evolver are Python tools, not agents.
 
@@ -25,7 +25,6 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 | **Executor** | Sonnet 5.5, effort medium, **01:00, 07:00, 13:00, 17:00 UTC** | Builds the day plan's files, reads the Lab's answers and applies the plan's rules within the budget; hands anything off-plan back. Then the everyday decisions: the owner's findings, the inbox, the demo account, archive and switches read, the why of worked.md entries, the knowledge waiting room, formation verdicts → strategies, topics. **Exactly one Sonnet task of TODO.md at the end of every run**. Invents nothing |
 | **Developer** | Opus 5.5, effort medium, **04:00 and 16:00** (02:00, 14:00 UTC), when the owner switches it on | The top item of PLAN.md → For the Developer, finished and tested; none → a sensible Opus build, or Mode B (new tools, up to three big developments in IDEAS.md); a run with no build keeps one AI-team improvement waiting or queued |
 | **Keeper** | Haiku 5.5, **00:00 and 12:00** (22:00 and 10:00 UTC) | The Lab's health, looked at and fixed (ops files, a restart, a small code fix): **the only agent that checks health**; up to 3 tasks of TODO.md's Haiku slots; the bookkeeping by rule; the docs kept true; no topics. **Decides no research**: PLAN.md → For the Executor |
-| **Researcher** | Sonnet 5.5, **06:00** (04:00 UTC) | Rewrites knowledge/compendium.md, "The Nature of Money" (the market now, the laws, what works and what doesn't); **proves its laws itself**: tests them, reads the answers, decides them (owner, 2026-10-18); proven laws that can trade to PLAN.md → For the Inventor; app ideas to IDEAS.md; **manages the Book** (owner, 2026-10-18: PLAN.md direction 11). Decides no other research |
 | **Free research agents** (WebHarvester) | OpenCode free models, launched by the Lab one at a time ($0) | Research the topics (`research/topics.yaml`) and write proposals with draft files; the Lab imports and tests the drafts. See only `brief/`. Never decide |
 | **Formationer** | Python (Lab) | Tests formations against random bars, then a mini-backtest |
 | Analyzer | Python (Lab) | Statistics, reports, and where our own strategies win or lose |
@@ -35,19 +34,19 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 
 | Duty | Owner | Others only … |
 |---|---|---|
-| What to test next: ideas, versions, jobs, formations, their decision rules, the day's budget | **Inventor** (the day plan) | the Researcher tests its own laws (at most 3 a run); the Executor's tests from the free agents' items; the Developer none |
-| Writing strategy files, jobs and formations | **Executor** | the Researcher for its laws' tests, only new `law-*` names, never a version of an existing family; the Lab for imports, `_f` and `_wide` files; the Inventor never |
+| What to test next: ideas, versions, jobs, formations, their decision rules, the day's budget | **Inventor** (the day plan) | the Executor's tests from the free agents' items; the Developer none |
+| Writing strategy files, jobs and formations | **Executor** | the Lab for imports, `_f` and `_wide` files; the Inventor never |
 | Reading test answers and taking the next step | **Executor**, by the plan's rules | the Inventor at night, for the whole day and every handback |
 | Code: small fixes | whoever finds the fault, in their run (CLAUDE.md task G) | |
 | Code: tough builds | **Developer** (ranked by the Inventor) | an Opus session |
 | The free inbox, imported drafts' coding, `for: owner` answers | **Executor** | |
 | The demo account (on, off, pins), the archive's waiting list, versions worse than their parent | **Executor** | the Lab switches better versions and archives failures by itself |
-| worked.md "why it worked" entries, the knowledge waiting room | **Executor** | the Keeper moves only the clear cases; the Researcher decides its own rules (`**Owner:** Researcher`) |
+| worked.md "why it worked" entries, the knowledge waiting room | **Executor** | the Keeper moves only the clear cases; the Executor decides every rule |
 | The Lab's health | **Keeper** alone (owner, 2026-10-18) | nobody else checks it; an agent whose work hits a problem leaves a Haiku slot task |
 | Topics for the free agents | **Executor** alone (owner, 2026-10-18) | the Inventor's `for: inventor` questions on top |
 | TODO.md Haiku slots · Sonnet slots · Opus slots | **Keeper** · **Executor** (one a run) · **Developer** / a session | |
 | PLAN.md (Directions, Inventions, Day plan, For the Developer) | **Inventor** | each agent its own Last runs line and handoffs; the Executor its Day plan log |
-| The compendium, the Book | **Researcher** | |
+| The Book (PLAN.md direction 11) | **Inventor** | the Developer builds its code, the Executor applies its verdicts |
 | How the AI team works (proposals) | **Developer** (only in a run with no build, owner 2026-10-18) | the Inventor's "Inventor's idea" in For you; the Developer decides and builds it (owner, 2026-10-27: no asking; control/agents.yaml stays a hard stop) |
 | Docs, CLAUDE.md and the prompts kept true after a change | **Keeper** (facts only) | whoever changes a thing updates its doc in the same commit |
 
@@ -60,7 +59,6 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 01:00 Inventor   reads the day, decides, writes the Day plan (bets, rules, budget), ranks For the Developer
 03:00 Executor   builds the plan's first files; the Lab answers by ~06:00
 04:00 Developer  (when on) the top marked build, finished and tested
-06:00 Researcher the compendium, law tests, the Book
 09:00 Executor   reads the answers, the plan's next steps; inbox, demo; 1 Sonnet task
 12:00 Keeper     ...
 14:00 Executor   ...
@@ -78,13 +76,13 @@ the Trader: takes new code at 07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC when 
 | Executor → Inventor | PLAN.md → For the Inventor | an answer the plan didn't foresee; a tool that looks wrong; a question about a working strategy (proven, a candidate, on the demo); code an idea needs. Everything else the Executor decides (the stricter reading wins when rules conflict) |
 | Inventor → Executor | PLAN.md → For the Executor | an Executor task it saw undone |
 | Inventor → Developer | PLAN.md → For the Developer | the toughest builds, ranked; the Inventor keeps the thinking (what and why), the Developer does the building |
-| Researcher → Inventor | PLAN.md → For the Inventor, `(Researcher)` lines | a law it proved that could trade or filter our strategies; the Inventor makes it a bet or declines it |
+| Executor → Inventor | PLAN.md → For the Inventor, `(Executor)` lines | a law proved by its tests that could trade or filter our strategies; the Inventor makes it a bet or declines it |
 | Developer → Inventor | PLAN.md → For the Developer (end of list), Last runs | a tough task it met on the way; what it finished and how it was tested |
 | Any agent → Keeper | TODO.md → a Haiku slot | small, well-specified tasks: a check once a result lands, a re-run, a small fix (what to do, what counts as passing); **PC only.** when it needs `ssh vps1`, for a Haiku session on the owner's PC |
 | Keeper → Executor | PLAN.md → For the Executor | what it saw that needs a decision (a result, an inbox near its cap, a fault it couldn't fix) |
 | Any agent → owner | TODO.md → For you, research/review.md, the phone (good news only) | decisions only the owner can make; each run's short review |
 | Inventor, Executor → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Executor keeps ≥ 5 waiting |
-| Lab → everyone | results/SINCE.md | what changed since the Executor's, the Inventor's and the Researcher's last commit (the Researcher's: the answers to its own rules' tests), and the decisions left for each |
+| Lab → everyone | results/SINCE.md | what changed since the Executor's and the Inventor's last commit, and the decisions left for each |
 
 **TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Executor's (exactly one every run; or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
 
@@ -124,23 +122,13 @@ the Trader: takes new code at 07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC when 
 
 ---
 
-## Researcher: writes "The Nature of Money" (RESEARCHER.md)
+## Researcher: removed (owner, 2026-10-28)
 
-**Vision** (owner, 2026-10-12): the compendium is no longer a list of what worked (that is knowledge/worked.md now)
-but a scientific report, **"The Nature of Money"**, explaining how the markets work; the app's profit is its proof.
-The Researcher (Opus, effort medium, once a day at 06:00 Polish time) rewrites it every run: the market now (its own
-assessment, dated, from what changed: the crowd's mood from the Fear & Greed indexes the Lab reads at 05:00,
-results/SENTIMENT.md; the day's news the free agents fetch at 05:00, research/news/; our own results), then the
-general laws, how the markets behave, and what works and what doesn't (from worked.md and failed.md). Every law gets
-a test: a rule in under_test.md with a formation or job the Lab runs, or a line in PLAN.md → For the Developer when
-the tool is missing. It decides no research and touches no strategies.
-
-(The earlier Researcher, a Sonnet subagent for web research, was retired on 2026-10-03: the WebHarvester's free
-agents do that, [FREE_RESEARCH.md](FREE_RESEARCH.md).)
+The routine, RESEARCHER.md and the daily news topic are gone. The compendium (knowledge/compendium.md, history/) is frozen as a record. Its jobs moved: the Book to the Inventor, the law tests (knowledge/under_test.md) to the Executor; the Fear & Greed readings (results/SENTIMENT.md) stay as data.
 
 ## Formationer (Python tool, formerly the Patterner)
 
-**Vision:** find out, honestly and on our data, whether formations really behave as claimed. Formations only. It's code, not an agent; the Researcher reviews its results and the Executor decides.
+**Vision:** find out, honestly and on our data, whether formations really behave as claimed. Formations only. It's code, not an agent; the Executor reviews its results and decides.
 
 It runs as jobs in the Lab's research worker (0 tokens), **alternating with backfill** (one backfill cell, then one formation test). Code: `src/tradelab/formations/` (`step(root, data, cache, stop)` tests one formation per call; the rules are at the top of `formations/run.py`).
 

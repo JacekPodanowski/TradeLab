@@ -35,7 +35,7 @@ KIND_OK = {"formation": lambda n: not n.startswith(("test_", "A-")), "strategy":
            "test": lambda n: n.startswith("test_"), "audit": lambda n: n.startswith("A-"),
            "job": lambda n: not n.startswith(("test_", "A-"))}
 JOB_PATH = re.compile(r"control/jobs/([a-z0-9_*-]+)\.yaml")       # a rule may name its jobs by path (a * matches)
-SKIP = {"README.md", "compendium.md", "worked.md", "failed.md"}   # compendium.md: the Researcher's report, no rules
+SKIP = {"README.md", "compendium.md", "worked.md", "failed.md"}   # compendium.md: the retired Researcher's report (frozen 2026-10-28), no rules
 
 
 def _formation(root: Path, fid: str) -> str | None:
