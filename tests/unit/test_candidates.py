@@ -295,3 +295,12 @@ def test_the_portfolio_switch_keeps_other_pins_and_clears_a_retired_mark():
     from tradelab.evolver.portfolio import switch
     e = switch({"enabled": True, "pin": ["v1", "v3"], "prune": ["v4"], "retired": ["v2", "v4"], "champion": "v2"}, 5, [1, 2])
     assert e == {"enabled": True, "pin": ["v3", "v5"], "prune": ["v1", "v2", "v4"], "retired": ["v4"]}
+
+
+def test_a_kept_version_that_is_not_a_candidate_gets_its_stress_job_only(tmp_path, monkeypatch):
+    root = _repo(tmp_path)
+    monkeypatch.setattr(cd, "kept_versions", lambda r: ["thin@v1", "good@v1"])
+    written = cd.write_jobs(root)
+    assert "auto-stress-thin-v1" in written
+    assert "auto-placebo-thin-v1" not in written and "auto-regime-thin-v1" not in written
+    assert cd.write_jobs(root) == []

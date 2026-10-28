@@ -135,8 +135,16 @@ def _regime_job(name: str, sdoc: dict, syms: list[str]) -> dict | None:
     return None
 
 
+def kept_versions(root: Path) -> list[str]:
+    """family@vN of every version archive.judge keeps (years, 3x slippage, 6 months, periods), candidate or not."""
+    from .gate import judged, read
+    return [n for n, (verdict, _) in judged(root, read(root)).items()
+            if verdict == "keep" and (Path(root) / "strategies" / n.split("@v")[0] / f"v{n.split('@v')[1]}.tsf.yaml").exists()]
+
+
 def write_jobs(root: Path) -> list[str]:
-    """Write the missing placebo, stress and regime jobs of every candidate; returns the job ids written."""
+    """Write the missing placebo, stress and regime jobs of every candidate, and the stress job of every other version
+    archive.judge keeps (T-211: the gate's 3x-slippage check must not rest on the normal run); returns the job ids written."""
     from ..symbols import active_symbols, is_active
     root = Path(root)
     jdir = root / "control" / "jobs"
@@ -146,6 +154,8 @@ def write_jobs(root: Path) -> list[str]:
     from .waiting import small_passers                    # the small-sample route (owner, 2026-10-18): the same two tests
     names += [n for n in small_passers(root) if n not in names]
     split = _regime_versions(root, names)
+    cand = set(names)
+    names += [n for n in kept_versions(root) if n not in cand]          # kept, not a candidate: its stress job only
     written = []
     for name in names:
         fam, ver = name.split("@v")
@@ -154,7 +164,7 @@ def write_jobs(root: Path) -> list[str]:
         why = (f"# Written by the Lab (research/candidates.py; owner, 2026-10-06): {name} is profitable in every\n"
                f"# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.\n")
         jobs = []
-        if name not in covered["placebo"]:
+        if name in cand and name not in covered["placebo"]:
             jobs.append((f"auto-placebo-{fam}-v{ver}", {
                 "job": "placebo", "question": f"Does {name}'s direction beat a random direction at the same moments "
                                               f"and distances?",
@@ -165,7 +175,7 @@ def write_jobs(root: Path) -> list[str]:
             jobs.append((f"auto-stress-{fam}-v{ver}", {
                 "job": "backtest", "question": f"Does {name} keep its result at {STRESS_X} times the model's slippage?",
                 "strategies": [name], "periods": JOB_PERIODS, "costs": stress}))
-        regime = _regime_job(name, sdoc, syms)
+        regime = _regime_job(name, sdoc, syms) if name in cand else None
         if name not in covered["regime"] and name in split and regime:
             jobs.append((f"auto-regime-{fam}-v{ver}", regime))
         for jid, doc in jobs:

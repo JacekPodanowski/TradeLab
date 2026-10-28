@@ -16,7 +16,7 @@ families:
   gold_friday_calendar_long: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#1 2026-10-13
   gold_turn_of_month: {enabled: false}   # harvested gold-session-and-calendar-rules-after-costs#2 2026-10-13
   tokyo_fix_gotobi: {enabled: true, pin: [v5], prune: [v1, v6, v7]}   # harvested explore-20261013-1210#1 2026-10-13; on the demo (Manager, 2026-10-15: proven, 3Y +0.26 on 162, 5Y +0.17 on 813, 10Y +0.08 on 1629, every interval above 0; placebo p 0.001; 3x slippage 10Y +0.026, 5Y +0.112) # Executor 2026-10-20: v5 (30-pip stop) over v1 by the swing score 3.63/4.60/3.79 vs 3.35/4.41/3.35, placebo p 0.001, 3x stress 10Y +0.025 (timing p 1.000 = not measurable, a fixed-time entry; day plan bet 1) # Executor 2026-10-22: v6 (every weekday, 10Y -0.02 on 7,770) and v7 (other weekdays, 10Y -0.04 on 6,141) archived, worse than v5 in every period; pin stays v5 # Manager 2026-10-15: v2 (swing 0.97/0.91/2.93) and v3 not pinned: timing p 1.000, v2 1Y negative
-  keltner_d1_trend: {enabled: false}   # restored (Inventor, 2026-10-27: the best-year rule now asks whether the other years pay; v2 3Y/5Y intervals above 0, 10Y +0.12 ±0.13 on 539) # iterating: v5 (+ the 12-month gate in vol units) in the day plan
+  keltner_d1_trend: {enabled: false}   # restored (Inventor, 2026-10-27: the best-year rule now asks whether the other years pay; v2 3Y/5Y intervals above 0, 10Y +0.12 ±0.13 on 539) # v5 (vol-units year gate) answered 2026-10-28: not better than v2, no more iterating (Executor)
   usdjpy_spx_selloff_rebound: {enabled: false}   # restored (Inventor, 2026-10-27: its 6 months -7.1R on 31 is `weak` under fail_z, 3x slippage 10Y +31R on 593; off the gold / NAS100 bet)
 
 # Example of later entries written by the Manager:

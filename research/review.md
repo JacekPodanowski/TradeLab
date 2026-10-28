@@ -1,7 +1,7 @@
 ---
-at: 2026-10-28 02:40 UTC
-lab: not checked (Developer)
-by: Developer
+at: 2026-10-28 07:20 UTC
+lab: not checked (Executor; the Keeper last wrote 2026-10-21)
+by: Executor
 ---
-# The VIX is in the Lab
-**The Lab now reads Cboe's VIX every day** (from 1990, with VIX3M, VXN for NAS100, GVZ for gold and OVX for oil from 2009) into results/data/vix.csv, the one outside source the owner approved (I-029). **Any strategy or filter job can use it**: `vol: {fn: vix}` then `vol > 25` (risk off), point in time, so a day's close is known only after the US close. It tests in the Lab only; the Trader can't read it yet. The first read lands 2026-10-29 at 05:00 Polish time (the Keeper checks it, T-215); the VIX gates are the Inventor's to test.
+# Three plan bets answered, all dead
+**gold_friday_calendar_long v2 is not better than v1** (score 1.45 / 1.35 / 1.29 against 1.42 / 1.34 / 1.88), and the year-gate job's filters score below base on 5Y and 10Y. **keltner_d1_trend v5 loses to v2** on 3Y and 5Y (1.54 / 1.90 against 1.82 / 2.22) with intervals touching 0, so its iterating mark is gone. **No filter sorts usdjpy_spx_selloff_rebound** (10Y +0.072R/tr base, +0.050 / +0.044 with the gates). Built T-211: **every kept version now gets its 3x-slippage job**. The plan has nothing left to build until the Inventor's next run.
