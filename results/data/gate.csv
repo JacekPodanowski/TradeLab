@@ -90,6 +90,7 @@ gold_btc_dual_mom@v1,10,8,2025,0.66,0.734,409,13.7,,,,
 gold_day_session_trend@v1,10,4,2025,,0.852,,,,,,
 gold_friday_calendar_long@v1,11,9,2017,0.275,0.697,507,24.0,26,0.11,pass,2026-10-26
 gold_friday_calendar_long@v2,10,7,2024,0.471,0.689,234,11.7,20,-0.93,weak,2026-10-27
+gold_friday_calendar_long@v3,11,9,2017,0.325,0.716,,,22,-0.67,weak,2026-10-28
 gold_friday_reversal@v1,11,7,2023,0.418,1.119,,,,,,
 gold_h4_donchian_2r@v1,11,8,2025,0.7,0.986,405,21.9,,,,
 gold_offcalendar_shock_absorption@v1,,,,,,,,0,0.0,few,2026-10-28
@@ -156,6 +157,7 @@ keltner_d1_trend@v2,11,7,2024,0.433,1.796,539,56.3,27,3.91,pass,2026-10-27
 keltner_d1_trend@v3,10,7,2024,0.449,1.601,288,36.6,14,-0.53,weak,2026-10-27
 keltner_d1_trend@v4,10,5,2024,0.74,1.457,400,16.1,18,0.25,pass,2026-10-27
 keltner_d1_trend@v5,10,7,2021,0.336,1.957,299,52.6,14,4.28,pass,2026-10-28
+keltner_d1_trend@v6,11,7,2017,0.423,2.051,,,18,4.98,pass,2026-10-28
 keltner_first_pullback@v1,11,2,2024,,1.463,,,,,,
 liquidity_sweep_mtf_xauusd@v1,6,0,2023,,0.442,,,,,,
 london_breakout_au@v1,11,1,2025,,1.19,,,,,,

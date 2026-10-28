@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0329 gold_friday_calendar_long@v3, stage variants, e0, round 1, since 2026-10-28T09:20, 13 backtests (1 from backfill cells), 32 queued
 
 ## Last search per family
 
@@ -138,7 +138,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-19T01:42 SEARCH xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: climb (10Y +60.1R on 212): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-19T01:42 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: the base on train: 83 trades < 100
 - 2026-10-19T07:24 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: climb (10Y +64.7R on 189): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100
@@ -168,3 +167,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-26T17:21 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: no evolution: no step better on train, at full and half steps
 - 2026-10-28T01:26 SEARCH keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
+- 2026-10-28T09:20 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: climb (10Y +31.0R on 358): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks

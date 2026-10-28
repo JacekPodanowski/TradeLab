@@ -5,9 +5,11 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-28 09:17, 85d2f37)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v3 (new): 3Y +0.16R/tr ±0.12 on 108 · 5Y +0.11R/tr ±0.09 on 184 · 10Y +0.09R/tr ±0.06 on 358
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+  - keltner_d1_trend@v6 (new): 3Y +0.25R/tr ±0.20 on 129 · 5Y +0.12R/tr ±0.15 on 203 · 10Y running
+- job answers: 15 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
+- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (70 in all) → results/BACKFILL.md, results/jobs/
@@ -15,9 +17,11 @@ Decisions left for the Executor:
 - 'looks broken' items: none
 
 ## Inventor: since its last run (2026-10-28 09:11, 3a60729)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v3 (new): 3Y +0.16R/tr ±0.12 on 108 · 5Y +0.11R/tr ±0.09 on 184 · 10Y +0.09R/tr ±0.06 on 358
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+  - keltner_d1_trend@v6 (new): 3Y +0.25R/tr ±0.20 on 129 · 5Y +0.12R/tr ±0.15 on 203 · 10Y running
+- job answers: 15 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
+- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - nothing waiting for the Inventor in the archive rule

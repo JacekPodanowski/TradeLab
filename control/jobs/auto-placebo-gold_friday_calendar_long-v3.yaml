@@ -1,0 +1,12 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): gold_friday_calendar_long@v3 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: placebo
+question: Does gold_friday_calendar_long@v3's direction beat a random direction at
+  the same moments and distances?
+strategies:
+- gold_friday_calendar_long@v3
+periods:
+- 5Y
+- 10Y
+draws: 2000
+timing: true
