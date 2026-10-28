@@ -10,7 +10,7 @@ Who does what on TradeLab's thinking side, and how the AI connects to the Lab. D
 
 **Five Claude agents, each with one job:**
 - the **Inventor** plans: reads the day, decides, writes the day plan; builds nothing ([INVENTOR.md](../INVENTOR.md), [PLAN.md](../PLAN.md));
-- the **Executor** builds the day plan and makes the everyday decisions: inbox, demo, archive, knowledge; one Sonnet task every run ([EXECUTOR.md](../EXECUTOR.md));
+- the **Executor** builds the day plan and makes the everyday decisions: inbox, demo, archive, knowledge; up to three Sonnet tasks every run, one after another ([EXECUTOR.md](../EXECUTOR.md));
 - the **Developer** does the toughest builds, one a run, finished and tested ([DEVELOPER.md](../DEVELOPER.md));
 - the **Keeper** keeps the VPS Lab healthy and does the small tasks in TODO.md's Haiku slots ([KEEPER.md](../KEEPER.md));
 - the **Researcher** is gone (owner, 2026-10-28): the compendium is dropped (frozen in knowledge/), the Book is the Inventor's, the law tests are the Executor's.
@@ -84,7 +84,7 @@ the Trader: takes new code at 07:07, 09:07, 11:07, 17:07, 23:07 UTC when idle
 | Inventor, Executor → free agents | research/topics.yaml | the Inventor's questions (`for: inventor`) on top; the Executor keeps ≥ 5 waiting |
 | Lab → everyone | results/SINCE.md | what changed since the Executor's and the Inventor's last commit, and the decisions left for each |
 
-**TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Executor's (exactly one every run; or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
+**TODO.md's slots by model:** Haiku tasks are the Keeper's (PC only ones a session's on the owner's PC); Sonnet tasks are the Executor's (up to three every run, one at a time; or a session's); Opus tasks are the Developer's (or a session's); the Inventor's own work lives in PLAN.md. A slot marked `· WORKING` is never touched by anyone else.
 
 **What none of them does:** read `.env`, change control/safety.yaml, control/agents.yaml or live mode, loosen a statistics rule, touch partner messages unless the owner asks (CLAUDE.md, Never).
 

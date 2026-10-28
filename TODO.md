@@ -36,7 +36,7 @@
 ## For you
 
 ### Choose the free research model (big-pickle silent)
-The free model `opencode/big-pickle` gave no answer to `harvester_ping` before and after a harvester restart (09:00 and 09:08 UTC, results/ops/), and 10 topics time out (results/HARVESTER.md). `auth_status` says the OpenCode login works, so the model is slow or down, not an expired key. Keep waiting or pick another free model: the owner's choice.
+Now a Sonnet task, Fix the harvester's silent free model (T-216): the Executor builds a fallback to another free model, so nothing is left for you. The free model `opencode/big-pickle` gave no answer to `harvester_ping` before and after a harvester restart (09:00 and 09:08 UTC, results/ops/), and 10 topics time out (results/HARVESTER.md). `auth_status` says the OpenCode login works, so the model is slow or down, not an expired key. Keep waiting or pick another free model: the owner's choice.
 
 ### Check the Keeper routine on claude.ai
 The doctor's "Every routine ran on schedule" line fails: the Keeper wrote nothing from 2026-10-21 10:50 UTC until this run (2026-10-28 09:10 UTC). Check that the "TradeLab Keeper" routine (claude.ai/code/routines) is on, at its hours (00:00 and 12:00 Polish time) and not out of credit.
@@ -65,6 +65,9 @@ Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
+
+#### Fix the harvester's silent free model (T-216)
+Sonnet. Medium. The harvester's free model `opencode/big-pickle` answers nothing: `harvester_ping` says NO ANSWER before and after a restart (results/ops/harvester-ping-20261028-*.md), and every topic stalls 15 min with 0 searches (results/HARVESTER.md), so no free research arrives. `auth_status` says the login works. (1) Find the cause: `tradelab ops ask logs service=harvester lines=200 --wait`, `harvester_ping`, and read `research/harvester.py` (the model name, the stall timeout, the free-limit wait). (2) Fix it in code: when the ping or two topics in a row give no answer, the harvester tries the next free model from a short list in its config (name the list in one place; check which free models `opencode` offers from the logs or its docs, never guess a name) and logs which model it uses; `harvester_ping` reports the model it tried. (3) A test with a fake runner that stalls on the first model and answers on the second. Done = the code and test pushed, and one Haiku task in a Haiku slot: ping the harvester after the next deploy and confirm a topic gets searches. This replaces the owner's old choice in For you: agents decide (CLAUDE.md).
 
 ### Opus 1
 

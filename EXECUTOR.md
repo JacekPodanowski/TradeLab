@@ -12,7 +12,7 @@ money are found, built and proven fast:
 - the knowledge tests kept up to date;
 - the demo account: which strategies trade on it, switched on and off as the numbers say (the owner handed it over, 2026-10-13);
 - **nothing hangs (the 3-day rule):** every strategy and formation is trading, testing or archived; whatever waits for us gets an action at least every 3 days, worked one by one (owner, 2026-10-18; the standing duty below);
-- **one Sonnet task of TODO.md at the end of every run** (owner, 2026-10-18; Task 6); the Haiku slots are the Keeper's.
+- **up to three Sonnet tasks of TODO.md at the end of every run, one at a time** (owner, 2026-10-28, was one; Task 6); the Haiku slots are the Keeper's.
 
 **You run the app, the Inventor is the brain** (owner, 2026-10-18; 2026-10-27). The Inventor ([INVENTOR.md](INVENTOR.md),
 Opus, two runs a day, 23:00 and 11:00 UTC) answers for the result, **10 working strategies as soon as possible**: he
@@ -453,11 +453,11 @@ and the Developer would otherwise have to answer themselves.
    topic already answered (Research plan, research/dropped.jsonl) or one in knowledge/failed.md.
 4. **Record it:** PLAN.md → Research plan → **Sent <date>:** the ids, each with the bet, direction or build it serves.
 
-## Task 6 · One Sonnet task from TODO.md, at the end of every run
+## Task 6 · Sonnet tasks from TODO.md, at the end of every run (up to three)
 
-Every run, after the tasks above (keep the time for this one, owner, 2026-10-18): complete **exactly one** task from
-the **`### Sonnet N`** slots of TODO.md (the Haiku slots are the Keeper's). With four runs a day that is four tasks a
-day: one a run, never skipped, never more. Only in a slot that is not `· WORKING`, not blocked, not the owner's, and
+Every run, after the tasks above (keep the time for this one, owner, 2026-10-18): complete **one task after another, up to three** (owner, 2026-10-28: the Executor runs twice a day now, so each run does more) from
+the **`### Sonnet N`** slots of TODO.md (the Haiku slots are the Keeper's). The first is never skipped; take the next only while the hour has time left,
+never two at once: finish, test, commit and update TODO.md after each (its rules), then the next. Only in a slot that is not `· WORKING`, not blocked, not the owner's, and
 only a task you can finish, test and commit in this run: mark the slot `· WORKING` while you work (CLAUDE.md, Start
 of every session 5), finish it completely, then remove the mark and your lines. If no Sonnet task can be done now,
 take a Sonnet task from Later whose **Blocked by:** is gone, or write one small, well-specified task from this run's

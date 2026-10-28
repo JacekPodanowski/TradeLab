@@ -36,7 +36,7 @@ executor:                          # builds the Inventor's day plan, keeps the a
   invents: false                   # anything the plan didn't foresee -> PLAN.md -> For the Inventor
   checks_health: false             # the Keeper alone (owner, 2026-10-18)
   writes_topics: true              # the only agent that writes research/topics.yaml (owner, 2026-10-18)
-  todo_tasks: one_sonnet_per_run   # exactly one Sonnet slot task at the end of every run (owner, 2026-10-18); Haiku slots: the Keeper
+  todo_tasks: up_to_three_sonnet_per_run   # up to three Sonnet slot tasks, one after another, at the end of every run (owner, 2026-10-28; was exactly one); Haiku slots: the Keeper
   hands_to_inventor: [off_plan_answer, wrong_tool, working_strategy_question, code_to_build]   # all else it decides
   own_web_research: small          # one fetch to verify a source; anything bigger is a topic for the free agents
   may_do_without_asking:           # demo account only
