@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0329 gold_friday_calendar_long@v3, stage variants, e1, round 2, since 2026-10-28T09:20, 60 backtests (1 from backfill cells), 32 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -45,7 +45,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ger40_orb | ger40_orb@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 · tune2 | 2026-10-09T13:14 | refused | 0.00 | 20 | 0 | no finding: best min_bar_atr 0.05→0.15: trades 147 of 533 < 60% (28 tried in the family) |
 | gold_btc_dual_mom | gold_btc_dual_mom@v1 · costs_v3 · climb4 | 2026-10-20T16:46 | nothing | 0.03 | 68 | 1 | no evolution: no step better on train, at full and half steps |
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:56 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
-| gold_friday_calendar_long | gold_friday_calendar_long@v1 · costs_v3 · climb4 | 2026-10-14T13:54 | too_few | 0.01 | 92 | 1 | too few trades to check (each evolution under 100 on check) |
+| gold_friday_calendar_long | gold_friday_calendar_long@v3 · costs_v3 · climb4 | 2026-10-28T09:55 | too_few | 0.53 | 96 | 2 | too few trades to check (each evolution under 100 on check) |
 | gold_friday_reversal | gold_friday_reversal@v1 · costs_v3 · climb4 | 2026-10-14T13:58 | nothing | 0.04 | 192 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | too_few | 0.02 | 100 | 0 | too few trades to check (each evolution under 100 on check) |
 | gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 48 | 0 | no evolution: no step better on train, at full and half steps |
@@ -138,7 +138,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-19T01:42 REFUSED xauusd_h4_breakout_ema variant=xauusd_h4_breakout_ema@v4 search=C-0314: the base on train: 83 trades < 100
 - 2026-10-19T07:24 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: climb (10Y +64.7R on 189): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100
 - 2026-10-20T16:44 SEARCH gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -168,3 +167,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-28T01:26 SEARCH keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
 - 2026-10-28T09:20 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: climb (10Y +31.0R on 358): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
+- 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)

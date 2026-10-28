@@ -2,7 +2,19 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0329 gold_friday_calendar_long@v3 (10Y +31.0R on 358), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+## gold_friday_calendar_long: C-0329 from gold_friday_calendar_long@v3 · 2026-10-28 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +31.0R on 358; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 96 backtests (2 from backfill cells), 0.53 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_max [invented: range100 <= 0.65] | +13.8R (+0.055R/tr, 250, score 1.26) | +21.3R (+0.139R/tr, 154, score 2.49) | 16 (invented: trend_h4 <= 1.645, range100 <= 0.65, vol >= 0.966; 38 cuts made) | 3 | losers at +1R first 2%, winners' MFE 0.65R, TP 0%, stops back +1R 12% | yes |
+| 2 | e2 | - | +21.3R (+0.139R/tr, 154, score 2.49) | - | 17 (invented: range20 <= 0.646, body <= 0.237, trend <= 0.193; 13 cuts made) | 0 | losers at +1R first 2%, winners' MFE 0.65R, TP 0%, stops back +1R 17% | no |
+| 3 (½ step) | e2 | - | +21.3R (+0.139R/tr, 154, score 2.49) | - | 2 | 0 | losers at +1R first 2%, winners' MFE 0.65R, TP 0%, stops back +1R 17% | no |
+
+Check (base: +17.3R (+0.160R/tr, 108, score 2.11)):
+
+- e1 (+inv_range100_max [invented: range100 <= 0.65]): train +21.3R (+0.139R/tr, 154, score 2.49), check +3.0R (+0.048R/tr, 63): 63 trades < 100
 
 ## keltner_d1_trend: C-0328 from keltner_d1_trend@v5 · 2026-10-28 · **nothing**
 
