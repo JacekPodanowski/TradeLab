@@ -1,0 +1,2 @@
+kind: pytest
+path: tests/unit/test_event_functions.py
