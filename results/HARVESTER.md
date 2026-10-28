@@ -2,16 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `news-20261027` since 2026-10-28T12:23:49Z
+**Agent:** running `book-diversifiers-fx-rates-commodity-trend-after-costs-2` since 2026-10-28T12:40:15Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | queued |
-| `strong-year-trend-gate-time-series-momentum-evidence-2` | failed (2 tries): runs again 2026-10-28 12:26 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-27T12:11 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-27T12:26 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | running |
+| `strong-year-trend-gate-time-series-momentum-evidence-2` | queued |
 | `repo-strategy-search-overfitting-controls-2` | failed (2 tries): runs again 2026-10-28 12:56 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T12:41 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T12:56 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
