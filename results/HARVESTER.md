@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261028-0221` since 2026-10-28T02:36:42Z
+**Agent:** running `explore-20261028-0301` since 2026-10-28T03:02:45Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -27,15 +27,15 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `buy-and-forget-simple-holding-results` | failed (2 tries): runs again 2026-10-28 14:27 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T14:12 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T14:27 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-2344` | result in research/inbox/free/explore-20261027-2344.md (2026-10-28) · 26 searches of about 15 |
-| ↳ 2026-10-27T23:44 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261028-0021` | result in research/inbox/free/explore-20261028-0021.md (2026-10-28) · 8 searches of about 15 |
 | `explore-20261028-0039` | result in research/inbox/free/explore-20261028-0039.md (2026-10-28) · 0 searches of about 15 |
 | `explore-20261028-0055` | failed (2 tries): runs again 2026-10-29 01:55 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T00:55 | timeout on `opencode/big-pickle`, 60 min, exit None, 0 searches: timeout |
 | ↳ 2026-10-28T01:55 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261028-0221` | running |
+| `explore-20261028-0221` | failed (2 tries): runs again 2026-10-29 02:36 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T02:21 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-10-28T02:36 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261028-0301` | running |
 
 ## Imports
 
