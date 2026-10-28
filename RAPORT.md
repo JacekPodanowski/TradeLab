@@ -86,6 +86,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-28 10:30 UTC · Read the plan's two answers: keltner_d1_trend v6 dead (10Y +0.10 ±0.13, scores fall; failed.md), gold_friday_calendar_long v3 passes every rule (3Y/5Y/10Y +0.16/+0.11/+0.09, placebo, stress, gate) and goes to the Inventor, left off the demo. Built T-216 (the harvester falls to the next free model when Big Pickle is silent; 36 tests pass); the VIX job has not answered yet.
 - 2026-10-28 09:30 UTC · Built the plan's bet 2 (keltner_d1_trend v6, the lower-band exit); the inbox is empty and nothing is over the 3-day limit. Fixed gate.enable so only a `keep` version is enabled (T-209); waiting on the backfills of v6 and gold_friday v3.
 - 2026-10-28 07:20 UTC · Read the plan's three answers: gold_friday v2, keltner_d1 v5 and the usdjpy regime filters all failed their decision rules (failed.md). Built T-211 (every kept version gets its 3x stress job). Waiting for the Inventor's next plan; the Keeper has not written since 2026-10-21.
 - 2026-10-28 01:20 UTC · Built the whole day plan (keltner_d1_trend v5, gold-friday and usdjpy filter jobs; donchian v8 back on the demo), cleaned 3 inbox files. Stopped T-209: gate.enable() would switch on 5 families without the demo tests (and picks crypto v3, which the gate archives); waits on the Lab's answers.

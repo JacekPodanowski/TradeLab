@@ -109,9 +109,28 @@ def _write_state(work: Path, st: dict) -> None:
 
 # ---------------- the agents' half (the harvester service) ----------------
 
-def free_models(opencode: str = "opencode") -> list[str]:
-    """The models to try, in order: Big Pickle only (owner, 2026-10-07: no switching between models)."""
-    return [MODEL]
+FALLBACK_MAX = 2                 # free models tried after Big Pickle when it is silent (T-216, 2026-10-28)
+SILENT_ROTATE = 2                # topics in a row that ended with 0 searches: the next model goes first
+
+
+def discover_free(opencode: str = "opencode") -> list[str]:
+    """The free models `opencode models` lists (`opencode/<name>-free`), never a name guessed. [] when it can't say."""
+    try:
+        p = subprocess.run([opencode, "models"], stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    names = [ANSI.sub("", ln).strip() for ln in (p.stdout or "").splitlines()]
+    return [n for n in names if re.fullmatch(r"opencode/[\w.-]+-free", n) and n != MODEL][:FALLBACK_MAX]
+
+
+def free_models(opencode: str = "opencode", silent: int = 0) -> list[str]:
+    """The models to try, in order: Big Pickle, then the free ones OpenCode lists (T-216: Big Pickle went silent
+    2026-10-28 and every topic stalled 15 min). `silent` = topics in a row with 0 searches: each SILENT_ROTATE of
+    them moves the next model to the front, so a model that answers is not behind a silent one for every topic."""
+    models = [MODEL] + discover_free(opencode)
+    k = (silent // SILENT_ROTATE) % len(models)
+    return models[k:] + models[:k]
 
 
 SEARCH_LINE = re.compile(r"web ?search|web ?fetch", re.I)      # OpenCode prints one line per search / page read
@@ -290,26 +309,44 @@ PING_TIMEOUT_S = 120
 
 
 def ping(opencode: str = "opencode", timeout_s: int = PING_TIMEOUT_S) -> tuple[bool, str]:
+    """`_ping_one` on Big Pickle, then on the fallback models while it says nothing: (answered, the report line,
+    naming every model tried)."""
+    ok, line = _ping_one(MODEL, opencode, timeout_s)
+    if ok or not line.startswith(("NO ANSWER", "FAILED")):
+        return ok, line
+    fallback = discover_free(opencode)
+    if not fallback:
+        return ok, line
+    tried = [f"{MODEL}: {line}"]
+    for m in fallback:
+        ok, l2 = _ping_one(m, opencode, timeout_s)
+        if ok:
+            return True, l2 + " (" + tried[0].split(":")[0] + " is silent)"
+        tried.append(f"{m}: {l2}")
+    return False, " || ".join(tried)
+
+
+def _ping_one(model: str, opencode: str, timeout_s: int) -> tuple[bool, str]:
     """A hello to the free model, the way an agent reaches it (same login, same `opencode run`), with no tools and
     no topic: (answered, one report line). Says the free limit or the expired key when OpenCode names it. Run it in
     the harvester container (`tradelab research harvester ping`)."""
     t0 = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:               # not /work: the model sees nothing and writes nothing
         try:
-            p = subprocess.run([opencode, "run", "-m", MODEL, PING_PROMPT], cwd=tmp, stdin=subprocess.DEVNULL,
+            p = subprocess.run([opencode, "run", "-m", model, PING_PROMPT], cwd=tmp, stdin=subprocess.DEVNULL,
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout_s)
             text = ANSI.sub("", (p.stdout or "") + "\n" + (p.stderr or "")).strip()
         except subprocess.TimeoutExpired:
-            return False, f"NO ANSWER: {MODEL} said nothing in {timeout_s} s (the free service is slow or down)"
+            return False, f"NO ANSWER: {model} said nothing in {timeout_s} s (the free service is slow or down)"
         except OSError as e:
             return False, f"CANNOT START: {type(e).__name__}: {e} (is this the harvester container?)"
     secs = round(time.monotonic() - t0, 1)
     if hit := quota_hit(text):
         return False, f"LIMITED: {hit[0]} (the agents wait about {round(hit[1].total_seconds() / 60)} min)"
     if "pong" in text.lower():
-        return True, f"OK: {MODEL} answered pong in {secs} s"
+        return True, f"OK: {model} answered pong in {secs} s"
     last = " | ".join(text.splitlines()[-3:])[-240:] or "(no output)"
-    return False, f"FAILED: {MODEL} gave no pong after {secs} s (exit {p.returncode}); last lines: {last}"
+    return False, f"FAILED: {model} gave no pong after {secs} s (exit {p.returncode}); last lines: {last}"
 
 
 RERUN = "rerun"                  # the flag file: topic ids (one per line) or `failed`, applied at the start of the next step
@@ -430,7 +467,7 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     try:
         hit: dict = {}
         tried: list = []
-        model, used = run_topic(work, tid, models or free_models(opencode), opencode, limit_s=limit, prompt=prompt,
+        model, used = run_topic(work, tid, models or free_models(opencode, st.get("silent_in_row", 0)), opencode, limit_s=limit, prompt=prompt,
                                 min_bytes=min_bytes, signal=hit, attempts=tried)
     except Paused:                                       # research asleep: the topic waits, nothing counted
         st["running"] = None
@@ -454,6 +491,7 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     t["last"] = now_iso()
     keep(t)
     st["running"] = None
+    st["silent_in_row"] = 0 if used else st.get("silent_in_row", 0) + 1     # 0 searches = the model said nothing
     if model:
         t.update(status="done", model=model)
         st["fails_in_row"] = 0

@@ -36,9 +36,6 @@
 
 ## For you
 
-### Choose the free research model (big-pickle silent)
-Now a Sonnet task, Fix the harvester's silent free model (T-216): the Executor builds a fallback to another free model, so nothing is left for you. The free model `opencode/big-pickle` gave no answer to `harvester_ping` before and after a harvester restart (09:00 and 09:08 UTC, results/ops/), and 10 topics time out (results/HARVESTER.md). `auth_status` says the OpenCode login works, so the model is slow or down, not an expired key. Keep waiting or pick another free model: the owner's choice.
-
 ### Check the Keeper routine on claude.ai
 The doctor's "Every routine ran on schedule" line fails: the Keeper wrote nothing from 2026-10-21 10:50 UTC until this run (2026-10-28 09:10 UTC). Check that the "TradeLab Keeper" routine (claude.ai/code/routines) is on, at its hours (00:00 and 12:00 Polish time) and not out of credit.
 
@@ -56,6 +53,9 @@ DONE (owner session, Sonnet 5.5, 2026-10-27): the Developer was right and the re
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
 
+#### Ping the harvester after the fallback deploy (T-217)
+Haiku. Small. Built by the Executor 2026-10-28 (T-216): when `opencode/big-pickle` is silent the harvester tries the free models `opencode models` lists. Once `tradelab ops ask deployed commit=<this task's commit> --wait` says the harvester runs it: `tradelab ops ask harvester_ping --wait` (the line names every model tried), then look in results/HARVESTER.md for a topic with searches > 0 within 2 hours. Passing: a ping OK on some model, or the line "NO ANSWER" for all (then the free service is down: say so in the Keeper's RAPORT entry, nothing more to do).
+
 #### Check the demo's sizing weights after the fix (T-170)
 Progress (Keeper 2026-10-20 10:30 UTC): (1) deployed 957ca92: every Lab service runs 8c701c9 (newer), the Trader still an older image (busy with 8 positions; rebuilds when idle, 13:07 UTC); (2) control/sizing.yaml is `v: 4` (T-190's version), equal_swing, enabled, index_orb 0.534; (3) not checked: `trader_status` gives no per-trade planned risk; needs a trade opened after the Trader's rebuild. Still open.
 Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (2026-10-18): 2026-10-17 18:00 UTC (the push deployed and a day on the demo). (1) `tradelab ops ask deployed commit=957ca922 --wait`: every Lab service and the Trader run it or newer. (2) control/sizing.yaml on `main` has `v: 3`, `enabled: true`, and `from:` lists all four demo families with their trading versions (supertrend_ema200_trend v9 included); the weights near index_orb 0.53, supertrend_ema200_trend 0.73, ger40_h1_dual_ma_long_trend 1.33, tokyo_fix_gotobi 1.42 (they move only if a 10Y row or a pin changed). (3) `tradelab ops ask trader_status --wait`: each trade opened after the deploy has planned risk = $100 × its family's weight (rounded down to the lot step). Passing: (1)-(3); a trade at $100 flat or a weight missing → a task in a free Opus slot naming the trade and the bundle (`tradelab ops ask bundle --wait`). **Files:** TODO.md. **Docs:** none.
@@ -66,9 +66,6 @@ Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (
 `You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
-
-#### Fix the harvester's silent free model (T-216)
-Sonnet. Medium. The harvester's free model `opencode/big-pickle` answers nothing: `harvester_ping` says NO ANSWER before and after a restart (results/ops/harvester-ping-20261028-*.md), and every topic stalls 15 min with 0 searches (results/HARVESTER.md), so no free research arrives. `auth_status` says the login works. (1) Find the cause: `tradelab ops ask logs service=harvester lines=200 --wait`, `harvester_ping`, and read `research/harvester.py` (the model name, the stall timeout, the free-limit wait). (2) Fix it in code: when the ping or two topics in a row give no answer, the harvester tries the next free model from a short list in its config (name the list in one place; check which free models `opencode` offers from the logs or its docs, never guess a name) and logs which model it uses; `harvester_ping` reports the model it tried. (3) A test with a fake runner that stalls on the first model and answers on the second. Done = the code and test pushed, and one Haiku task in a Haiku slot: ping the harvester after the next deploy and confirm a topic gets searches. This replaces the owner's old choice in For you: agents decide (CLAUDE.md).
 
 #### Show the demo account's balance in the daily report (T-205)
 Sonnet. Small. Owner order (2026-10-25): the report tells the current balance of the account, updated every day by the Keeper. The Trader already writes an equity row (balance, equity, currency) every 15 minutes (node/runtime.py) and `tradelab/ops.py` MONEY_RE hides money in ops answers, as CLAUDE.md Never asks (no money amounts or account numbers in anything that leaves the repo). Build: (1) an ops kind `balance` (or a line in the analyzer's nightly run) that reads the latest equity row and writes one line, the balance and equity of the demo account, with its time; (2) KEEPER.md Task 1: once a day the Keeper asks it and puts the line in its RAPORT.md entry; (3) CLAUDE.md Never: one exception for this one line (the demo account's balance and equity, never the login, a token or the live account), only if the owner confirms where it may appear: git (RAPORT.md) or only the panel and a file on the VPS. Passing: the line appears with today's time; tests for the new kind; no login or token in any output. **Files:** ops.py, scripts/lab_ops.py, KEEPER.md, CLAUDE.md. **Docs:** VPS.md.
@@ -169,6 +166,7 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 
 ## History
 
+2026-10-28 · Fix the harvester's silent free model (T-216) (Executor, Sonnet 5.5) · MEDIUM · DONE · research/harvester.py: `free_models` = Big Pickle then up to 2 free models from `opencode models` (never a guessed name), the next one first after 2 silent topics in a row (`silent_in_row`), `ping` tries them all and names each; 3 new tests (36 pass); the Keeper's check is T-217.
 2026-10-28 · Enable the families that passed the 6-month check (T-209) (Executor, Sonnet 5.5) · SMALL · DONE · research/gate.py `enable()` now enables a champion only when archive.judge says `keep` (else "not enabled"), 2 tests in test_gate.py; it is not run: the demo section's placebo and 10Y-interval checks stay the Executor's switch-on
 2026-10-28 · Run the event functions' real-bar test on the Lab (T-213) (Keeper, Haiku 5.5) · SMALL · DONE · `ops ask pytest` on tests/unit/test_event_functions.py: 11 passed, 0 skipped (the real XAUUSD holiday test ran)
 2026-10-28 · Check COSTS.md counts the Trader's delay (T-199) (Keeper, Haiku 5.5) · SMALL · DONE · results/COSTS.md has the `The Trader's delay` table (NAS100: 16 entries, median 0, interval [-0, -0]) and costs_measured.csv 36 drift rows; NAS100 market-entry median -0.1 on 29 fills, consistent with its old -0.05 on 22 plus a drift of 0
@@ -178,4 +176,3 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 2026-10-27 · Remove the PC helper containers check (T-165) (owner) · SMALL · CANCELLED · owner: no PC helper any more, so the check of the PC's containers is dropped
 2026-10-27 · Remove the detectors v2 task (T-56) (owner) · MEDIUM · CANCELLED · owner: dropped; its blocker topic trend-detection-market-structure is not in research/topics.yaml
 2026-10-27 · Remove the PC helper check (T-114) (owner) · MEDIUM · CANCELLED · owner: no PC helper any more, so its away-levels check is dropped
-2026-10-27 · Delete the old branch claude/jolly-wright-upi2yc (owner) · SMALL · DONE · zero commits not in `main` (its last commit, d09744f, was already there); owner: take anything useful, nothing was; remote branch deleted
