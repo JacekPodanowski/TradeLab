@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `news-20261022` since 2026-10-28T11:00:20Z
+**Agent:** running `news-20261023` since 2026-10-28T11:16:38Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -49,7 +49,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-28 | `formations/us_index_overnight_reversal.yaml` | explore-20261028-1025#1 | testing |
+| 2026-10-28 | `us_index_overnight_reversal` |  | archived: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894 |
 | 2026-10-28 | `liquidity_grab_fvg_mss` |  | archived: rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250 |
 | 2026-10-28 | `atr_breakout_scalper` | explore-20261028-0021#1 | archived: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0 |
 | 2026-10-28 | `gold_overnight_to_ny_momentum` | explore-20261027-2344#3 | archived: 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on  |

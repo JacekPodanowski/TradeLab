@@ -1,4 +1,4 @@
-# GATE  2026-10-28 09:45 UTC
+# GATE  2026-10-28 11:12 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -76,7 +76,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v3 | 2024 45% | 7 of 10 | +36.6R 288tr | -0.5R 14tr | weak | keep: 3Y +0.341R/tr on 115, 10Y +40.1R (+0.14R/tr) on 288 |
 | keltner_d1_trend@v4 | 2024 74% | 5 of 10 | +16.1R 400tr | +0.2R 18tr | pass | archive: 10Y: only 5 of 10 years positive (under 60%) |
 | keltner_d1_trend@v5 | 2021 34% | 7 of 10 | +52.6R 299tr | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
-| keltner_d1_trend@v6 | 2024 54% | 7 of 11 | - | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
+| keltner_d1_trend@v6 | 2024 54% | 7 of 11 | +33.3R 375tr | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
 | nas100_macd_session@v1 | - | 4 of 11 | - | -13.3R 57tr | fail | - |
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_macd_session@v3 | 2024 44% | 7 of 10 | +23.5R 337tr | -4.5R 26tr | weak | - |

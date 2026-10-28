@@ -604,3 +604,4 @@
 {"name": "atr_breakout_scalper", "kind": "strategy", "source": "explore-20261028-0021#1", "date": "2026-10-28", "state": "archived", "why": "3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0"}
 {"name": "liquidity_grab_fvg_mss", "kind": "formation", "source": "", "date": "2026-10-28", "state": "archived", "why": "rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250"}
 {"name": "us_index_overnight_reversal", "kind": "formation", "source": "explore-20261028-1025#1", "title": "Overnight-return reversal in the first half-hour (US indices)", "date": "2026-10-28", "state": "imported", "why": "", "file": "formations/us_index_overnight_reversal.yaml", "fingerprint": "f43a0ecc3a534e68"}
+{"name": "us_index_overnight_reversal", "kind": "formation", "source": "", "date": "2026-10-28", "state": "archived", "why": "rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894"}
