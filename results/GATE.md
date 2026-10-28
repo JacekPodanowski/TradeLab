@@ -1,4 +1,4 @@
-# GATE  2026-10-28 13:16 UTC
+# GATE  2026-10-28 13:56 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -19,7 +19,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v4 | 2018 47% | 5 of 11 | +59.8R 575tr | +5.4R 21tr | pass | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
-| eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | archive: 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02 |
+| eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | weak | keep: 3Y +0.256R/tr on 283, 10Y +102.2R (+0.11R/tr) on 950 |
@@ -103,6 +103,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v3 | 2025 45% | 7 of 11 | +45.0R 1755tr | +8.8R 84tr | pass | keep: 3Y +0.177R/tr on 531, 10Y +135.3R (+0.08R/tr) on 1755 |
 | tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | +10.5R 81tr | pass | archive: 10Y at 3x slippage +22.2R (+0.014R/tr) on 1629: under the +0.03R a tra |
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass | keep: 3Y +0.130R/tr on 492, 10Y +95.4R (+0.06R/tr) on 1629 |
+| tokyo_fix_gotobi_fade@v1 | - | - | - | +11.0R 112tr | pass | wait: its periods are not finished |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
