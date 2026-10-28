@@ -44,7 +44,8 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - nothing waiting for the Inventor in the archive rule
 
-## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 4 file(s) waiting → research/inbox/free/<name>.md
 - book-diversifiers-fx-rates-commodity-trend-after-costs-2: testable 3 (3 formation), files imported 3
 - explore-20261028-1025: testable 2 (1 formation, 1 rule), files imported 1
+- repo-strategy-search-overfitting-controls-2: testable 5 (5 rule), files imported 0
 - strong-year-trend-gate-time-series-momentum-evidence-2: testable 2 (2 rule), files imported 0

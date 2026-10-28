@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `repo-strategy-search-overfitting-controls-2` since 2026-10-28T13:19:19Z
+**Agent:** running `tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi` since 2026-10-28T13:37:05Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -12,11 +12,10 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-10-28T12:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `strong-year-trend-gate-time-series-momentum-evidence-2` | result in research/inbox/free/strong-year-trend-gate-time-series-momentum-evidence-2.md (2026-10-28) · 19 searches of about 10 |
 | ↳ 2026-10-28T12:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `repo-strategy-search-overfitting-controls-2` | running |
+| `repo-strategy-search-overfitting-controls-2` | result in research/inbox/free/repo-strategy-search-overfitting-controls-2.md (2026-10-28) · 1 searches of about 10 |
+| ↳ 2026-10-28T13:19 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `crypto-daily-bollinger-breakout-regime-evidence-2` | failed (2 tries): runs again 2026-10-28 13:27 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-27T13:11 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-27T13:27 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `crypto-daily-bollinger-breakout-regime-evidence-2` | queued |
 | `month-end-fix-equity-hedge-flow-evidence-2` | failed (2 tries): runs again 2026-10-28 13:57 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T13:42 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T13:57 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
