@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261028-1025` since 2026-10-28T10:40:31Z
+**Agent:** running `news-20261022` since 2026-10-28T11:00:20Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261028-0943` | failed (2 tries): runs again 2026-10-29 09:59 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T09:44 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-28T09:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261028-1025` | running |
+| `explore-20261028-1025` | result in research/inbox/free/explore-20261028-1025.md (2026-10-28) · 8 searches of about 15 |
 | ↳ 2026-10-28T10:25 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-10-28T10:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
 
@@ -48,6 +49,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-28 | `formations/us_index_overnight_reversal.yaml` | explore-20261028-1025#1 | testing |
 | 2026-10-28 | `liquidity_grab_fvg_mss` |  | archived: rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250 |
 | 2026-10-28 | `atr_breakout_scalper` | explore-20261028-0021#1 | archived: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0 |
 | 2026-10-28 | `gold_overnight_to_ny_momentum` | explore-20261027-2344#3 | archived: 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on  |
@@ -67,4 +69,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
 | 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
 | 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | archived |
-| 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | archived |
