@@ -1,0 +1,22 @@
+# Written by the Formationer (formations/widen.py): event_pre_holiday_pre on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: event_pre_holiday_pre_wide
+name: The drift into the last US trading day before a market closure (closes 16:00 New York) (widened)
+kind: timing
+source: {type: widened, ref: event_pre_holiday_pre, summary: 'event_pre_holiday_pre on more data: + AUDUSD, BTCUSD,
+    ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF, USDJPY, XAGUSD,
+    XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years: inconclusive: excess
+    +0.28 R, q 0.314; as a trade +0.08R after costs on 180). Written by the Formationer 2026-10-28, tested like
+    any formation.'}
+description: Long from 24 hours before the last US trading day before a market closure (closes 16:00 New York) until
+  just before it; the market falling into it instead is the inverse.
+market:
+  symbols: [US500, NAS100, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H1]
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: minutes_to(PRE_HOLIDAY) <= 1440 and minutes_to(PRE_HOLIDAY) > 1380}
+claim: {horizon: 23h, direction: with, move_atr: 2.0}
+status: testing

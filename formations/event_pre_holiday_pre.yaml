@@ -1,0 +1,51 @@
+# Written by the Lab (formations/eventlab.py, the Event Lab part 3): the pre window of PRE_HOLIDAY, fixed in advance.
+# Never edited by hand; a re-test is `status: untested`.
+formation: '1'
+id: event_pre_holiday_pre
+name: The drift into the last US trading day before a market closure (closes 16:00 New York)
+kind: timing
+source:
+  type: lead
+  ref: Ariel (1990), A Monthly Turn-of-the-Month and Pre-Holiday Effect, Journal of Finance
+  summary: US stocks earned a large share of their return on the trading day before a market holiday (Ariel 1990)
+description: Long from 24 hours before the last US trading day before a market closure (closes 16:00 New York) until
+  just before it; the market falling into it instead is the inverse.
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H1
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: minutes_to(PRE_HOLIDAY) <= 1440 and minutes_to(PRE_HOLIDAY) > 1380
+claim:
+  horizon: 23h
+  direction: with
+  move_atr: 2.0
+status: needs_more_data
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 180
+  excess_r: 0.277
+  ci: [0.039, 0.516]
+  p: 0.05673
+  q: 0.3135
+  hit: 0.417
+  baseline_hit: 0.29
+  backtest:
+    trades: 180
+    e_r: 0.085
+    ci: [-0.131, 0.3]
+    pf: 1.14
+    total_r: 15.3
+    cost_atr: 0.153
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180'
+  report: results/formations/event_pre_holiday_pre.md

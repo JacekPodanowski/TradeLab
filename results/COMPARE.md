@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-10-28 01:18 UTC)
+# Strategies against their yardsticks (2026-10-28 22:15 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -17,6 +17,8 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | eu_close_selloff_continuation_f@v6 | trading |  | – | +0.099 vs -0.076, p 0.006 · +0.155 vs -0.139, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v7 | drift |  | beats holding: 1 (tracks) | +0.284 vs +0.081, p 0.001 · +0.143 vs +0.023, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | gold_friday_calendar_long@v1 | drift |  | mixed: 1 (tracks) | +0.061 vs +0.061, p 1.000 · +0.058 vs +0.058, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
+| gold_friday_calendar_long@v2 | drift |  | mixed: 1 (tracks) | +0.086 vs +0.086, p 1.000 · +0.058 vs +0.058, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
+| gold_friday_calendar_long@v3 | drift |  | beats holding: 1 (tracks) | +0.109 vs +0.109, p 1.000 · +0.087 vs +0.087, p 1.000 | not measurable: a fixed-time entry | not measured yet |
 | golden_master@v1 | drift |  | mixed: 1 (tracks) | +0.208 vs -0.135, p 0.002 · +0.061 vs -0.193, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v10 | drift |  | beats holding: 1 (tracks) | +0.362 vs -0.144, p 0.001 · +0.178 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v4 | drift |  | mixed: 1 (tracks) | +0.220 vs -0.152, p 0.001 · +0.061 vs -0.206, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -31,11 +33,14 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | keltner_d1_trend@v2 | drift |  | under 50 trades | +0.285 vs +0.711, p 0.599 · +0.122 vs +0.256, p 0.510 | no better than random entries: the filters' drift | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v3 | drift |  | under 50 trades | +0.321 vs +0.049, p 0.004 · +0.190 vs +0.026, p 0.011 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v4 | trading |  | – | +0.202 vs +0.032, p 0.017 · +0.085 vs +0.000, p 0.051 | mixed | 5Y luck can explain it · 10Y luck can explain it |
+| keltner_d1_trend@v5 | drift |  | under 50 trades | +0.399 vs +0.064, p 0.004 · +0.265 vs +0.045, p 0.003 | beats random entries | not measured yet |
+| keltner_d1_trend@v6 | drift |  | under 50 trades | +0.142 vs +0.010, p 0.007 · +0.087 vs +0.000, p 0.017 | beats random entries | not measured yet |
 | supertrend_ema200_trend@v14 | trading |  | – | +0.275 vs -0.012, p 0.001 · +0.267 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v15 | trading |  | – | +0.425 vs -0.009, p 0.001 · +0.453 vs -0.038, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
+| tokyo_fix_gotobi_fade@v1 | trading |  | – | +0.168 vs -0.041, p 0.001 · +0.091 vs -0.056, p 0.001 | beats random entries | not measured yet |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | mixed: 1 (tracks) | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | beats holding: 1 (tracks) | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 
@@ -86,6 +91,20 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | XAUUSD H1 | 151 · 254 · 507 | 1.42 / 1.67 · dd -18 / -23 · trend 1.72 | 1.34 / 1.54 · dd -26 / -28 · trend 1.68 | 1.88 / 1.24 · dd -28 / -38 · trend 1.46 | mixed |
 | whole version | 151 · 254 · 507 | 1.42 · dd -18 | 1.34 · dd -26 | 1.88 · dd -28 | no single yardstick |
+
+### gold_friday_calendar_long@v2
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H1 | 130 · 138 · 234 | 1.45 / 1.67 · dd -18 / -23 · trend 1.72 | 1.35 / 1.54 · dd -23 / -28 · trend 1.68 | 1.29 / 1.24 · dd -27 / -38 · trend 1.46 | mixed |
+| whole version | 130 · 138 · 234 | 1.45 · dd -18 | 1.35 · dd -23 | 1.29 · dd -27 | no single yardstick |
+
+### gold_friday_calendar_long@v3
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H1 | 108 · 184 · 358 | 2.11 / 1.67 · dd -15 / -23 · trend 1.72 | 1.92 / 1.54 · dd -23 / -28 · trend 1.68 | 2.28 / 1.24 · dd -26 / -38 · trend 1.46 | beats holding |
+| whole version | 108 · 184 · 358 | 2.11 · dd -15 | 1.92 · dd -23 | 2.28 · dd -26 | no single yardstick |
 
 ### golden_master@v1
 
@@ -189,6 +208,34 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XAUUSD H4 | 21 · 26 · 38 | 0.56 / 1.67 · dd -13 / -23 · trend 1.72 | 0.79 / 1.54 · dd -16 / -28 · trend 1.68 | 1.04 / 1.24 · dd -20 / -38 · trend 1.46 | under 50 trades |
 | whole version | 115 · 152 · 288 | 2.02 · dd -15 | 2.03 · dd -16 | 1.46 · dd -46 | no single yardstick |
 
+### keltner_d1_trend@v5
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 22 · 25 · 39 | 0.97 / 0.12 · dd -7 / -36 · trend 0.67 | 1.14 / -0.65 · dd -9 / -38 · trend 0.41 | 1.42 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 14 · 14 · 30 | 0.03 / -0.41 · dd -24 / -33 · trend 0.06 | 0.03 / -0.56 · dd -30 / -47 · trend 0.14 | 0.95 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 21 · 26 · 39 | -0.30 / 0.70 · dd -23 / -18 · trend 0.62 | -0.74 / 0.33 · dd -46 / -27 · trend 0.30 | -1.17 / 0.26 · dd -85 / -45 · trend 0.20 | under 50 trades |
+| NAS100 H4 | 19 · 25 · 55 | 0.12 / 0.99 · dd -28 / -22 · trend 1.06 | 0.46 / 0.48 · dd -32 / -32 · trend 1.10 | -0.53 / 0.69 · dd -60 / -40 · trend 1.09 | under 50 trades |
+| US500 H4 | 17 · 17 · 48 | 0.76 / 0.90 · dd -17 / -24 · trend 0.95 | 0.76 / 0.36 · dd -22 / -29 · trend 0.54 | -0.17 / 0.36 · dd -59 / -35 · trend 0.16 | under 50 trades |
+| USDJPY H4 | 9 · 20 · 23 | 0.11 / 1.01 · dd -13 / -24 · trend 0.51 | 1.28 / 1.53 · dd -10 / -26 · trend 1.12 | 1.32 / 1.25 · dd -14 / -30 · trend 1.06 | under 50 trades |
+| XAGUSD H4 | 13 · 14 · 23 | 1.15 / 0.77 · dd -4 / -26 · trend 0.71 | 1.17 / 0.64 · dd -5 / -33 · trend 0.58 | 0.92 / 0.54 · dd -21 / -45 · trend 0.56 | under 50 trades |
+| XAUUSD H4 | 26 · 29 · 42 | 0.60 / 1.67 · dd -13 / -23 · trend 1.72 | 0.40 / 1.54 · dd -24 / -28 · trend 1.68 | 0.53 / 1.24 · dd -46 / -38 · trend 1.46 | under 50 trades |
+| whole version | 141 · 170 · 299 | 1.54 · dd -11 | 1.90 · dd -13 | 1.62 · dd -36 | no single yardstick |
+
+### keltner_d1_trend@v6
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 18 · 28 · 45 | 0.43 / 0.12 · dd -24 / -36 · trend 0.67 | -0.02 / -0.65 · dd -28 / -38 · trend 0.41 | 1.03 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 19 · 27 · 40 | 0.29 / -0.41 · dd -18 / -33 · trend 0.06 | 0.56 / -0.56 · dd -22 / -47 · trend 0.14 | 0.92 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 15 · 24 · 47 | 0.39 / 0.70 · dd -18 / -18 · trend 0.62 | -0.30 / 0.33 · dd -39 / -27 · trend 0.30 | -0.85 / 0.26 · dd -85 / -45 · trend 0.20 | under 50 trades |
+| NAS100 H4 | 18 · 27 · 55 | 0.40 / 0.99 · dd -27 / -22 · trend 1.06 | 0.04 / 0.48 · dd -33 / -32 · trend 1.10 | -0.80 / 0.69 · dd -74 / -40 · trend 1.09 | under 50 trades |
+| US500 H4 | 16 · 25 · 52 | 0.68 / 0.90 · dd -16 / -24 · trend 0.95 | -0.17 / 0.36 · dd -38 / -29 · trend 0.54 | -1.01 / 0.36 · dd -89 / -35 · trend 0.16 | under 50 trades |
+| USDJPY H4 | 13 · 24 · 47 | 1.78 / 1.01 · dd -5 / -24 · trend 0.51 | 1.80 / 1.53 · dd -9 / -26 · trend 1.12 | 0.76 / 1.25 · dd -55 / -30 · trend 1.06 | under 50 trades |
+| XAGUSD H4 | 13 · 21 · 41 | 1.29 / 0.77 · dd -9 / -26 · trend 0.71 | 0.91 / 0.64 · dd -25 / -33 · trend 0.58 | 0.94 / 0.54 · dd -40 / -45 · trend 0.56 | under 50 trades |
+| XAUUSD H4 | 17 · 27 · 48 | 0.90 / 1.67 · dd -19 / -23 · trend 1.72 | 0.56 / 1.54 · dd -34 / -28 · trend 1.68 | 0.48 / 1.24 · dd -50 / -38 · trend 1.46 | under 50 trades |
+| whole version | 129 · 203 · 375 | 1.89 · dd -17 | 1.27 · dd -32 | 1.15 · dd -46 | no single yardstick |
+
 ### usdjpy_spx_selloff_rebound@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
@@ -232,6 +279,8 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 | ger40_h1_dual_ma_long_trend@v7 | 10Y | 642 | +0.110 | 0.50 · 0.10 (209 · 16589) | 0.542 · 0.044 (620 · 25) | luck can explain it |
 | gold_friday_calendar_long@v1 | 5Y | 254 | +0.084 | 0.07 · 0.00 (211 · 16591) | 1.000 · 0.228 (642 · 10) | luck can explain it |
 | gold_friday_calendar_long@v1 | 10Y | 507 | +0.084 | 0.18 · 0.02 (209 · 16589) | 0.975 · 0.082 (620 · 10) | luck can explain it |
+| gold_friday_calendar_long@v2 | 5Y | 138 | +0.115 | 0.07 · 0.00 (211 · 16591) | 1.000 · 0.228 (642 · 10) | luck can explain it |
+| gold_friday_calendar_long@v2 | 10Y | 234 | +0.084 | 0.06 · 0.00 (209 · 16589) | 0.999 · 0.202 (620 · 10) | luck can explain it |
 | golden_master@v1 | 5Y | 228 | +0.125 | 0.17 · 0.01 (211 · 16591) | 0.986 · 0.150 (642 · 22) | luck can explain it |
 | golden_master@v1 | 10Y | 429 | +0.038 | 0.02 · 0.00 (209 · 16589) | 1.000 · 0.631 (620 · 22) | luck can explain it |
 | golden_master@v10 | 5Y | 183 | +0.190 | 0.41 · 0.06 (211 · 16591) | 0.715 · 0.043 (642 · 22) | luck can explain it |

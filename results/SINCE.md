@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-28 10:17, 28893fa)
 - backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -11,7 +11,7 @@ Research queue: empty: the cores are free.
   - bb_squeeze_breakout_6m_low_f@v1 (new): 3Y +0.11R/tr ±0.20 on 80 · 5Y +0.05R/tr ±0.14 on 141 · 10Y -0.01R/tr ±0.12 on 195
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - bb_squeeze_breakout_6m_low: needs_more_data (edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0)
-  - month_end_post_fix_reversal: rejected (doesn't pay: excess +0.02 R (q 1.000), but as a trade -0.21R after costs, 90% CI top -0.12)
+  - event_pre_holiday_pre: needs_more_data (inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180)
 - job answers: 22 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v6, auto-news-tokyo_fix_gotobi_fade-v1, auto-placebo-chandelier_exit_trend-v1 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - tokyo_fix_gotobi_fade: nothing (no evolution: no step better on train, at full and half steps)
@@ -37,7 +37,7 @@ Decisions left for the Executor:
   - … 2 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - bb_squeeze_breakout_6m_low: needs_more_data (edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0)
-  - month_end_post_fix_reversal: rejected (doesn't pay: excess +0.02 R (q 1.000), but as a trade -0.21R after costs, 90% CI top -0.12)
+  - event_pre_holiday_pre: needs_more_data (inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180)
 - job answers: 26 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-news-keltner_d1_trend-v6, auto-news-tokyo_fix_gotobi_fade-v1 …
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - gold_friday_calendar_long: too_few (too few trades to check (each evolution under 100 on check))
