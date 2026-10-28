@@ -67,7 +67,7 @@ Web research runs on **free agents** (OpenCode's free models) that the Lab launc
 16:00 Developer  (when on) the next marked build
 19:00 Executor   ... (the Inventor reads all of it at 01:00)
 the Lab, all day: backfill, formations, jobs, evolver, imports, archive, version switches → results/ (SINCE.md)
-the Trader: takes new code at 00:07, 03:07, 08:07, 13:07, 18:07 UTC when idle
+the Trader: takes new code at 07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC when idle
 ```
 
 **Who hands what to whom** (all through files on `main`):
@@ -173,7 +173,7 @@ The AI never touches the Trader or the Lab's processes; everything goes **throug
 - **Up:** the Lab publishes what it writes: `results/` (the brief every 4 hours, the nightly reports, `LAB.md`), formation verdicts, evolver versions, partner messages ([GITHUB.md §3](GITHUB.md#3-rules)).
 - **Gate:** removed 2026-10-14 (owner: the routines used up the free GitHub Actions minutes); the routines run on their schedules, and nothing runs on GitHub Actions: every agent tests on its own machine (CLAUDE.md, Never).
 - **Engine:** five Claude Code **routines** on the Pro subscription (cloud session credits first, until 2026-11-05): the Inventor on **Opus, effort medium** (23:00 UTC), the Executor on **Sonnet 5.5, effort medium** (01:00, 07:00, 12:00, 17:00 UTC), the Developer on **Opus, effort medium** (02:00, 14:00 UTC, switched on by the owner when the plan's usage is free), the Keeper on **Haiku 5.5** (22:00, 10:00 UTC) and the Researcher on **Sonnet 5.5** (04:00 UTC); summer time, each an hour later in UTC from 2026-10-25. No API key, **$0** paid usage, 8 to 10 runs a day.
-- **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (00:07, 03:07, 08:07, 13:07, 18:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
+- **Down:** each agent commits its work (code included, after its tests pass) and pushes straight to `main` (owner, 2026-10-05, 2026-10-09). The Trader picks up new code an hour after each run (07:07, 09:07, 11:07, 15:07, 17:07, 23:07 UTC) when it is idle ([DOCKER.md](DOCKER.md#the-trader-updates-itself)).
 - **Apply:** the Lab pulls `main` every 5 minutes (its own unpushed commits replayed on top; a conflict changes nothing and is an alert), validates, and sends the settings to the Trader. A bad file is refused and reported. New `src/` restarts the Lab's workers on it ([GITHUB.md §5](GITHUB.md#5-cloud-sessions-and-the-lab)).
 - **Guards:** the AI never sees `.env` and never edits `control/safety.yaml`.
 - **The Lab runs 24/7 on the VPS** ([VPS.md](VPS.md)), so results arrive whether the PC is on or not. If the VPS Lab stops, the Trader keeps trading on its last settings and the Keeper's health check (KEEPER.md Task 1) reports it.

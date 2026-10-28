@@ -16,10 +16,8 @@ for the owner to choose from (step 2), and **improve the AI team** (section 3: o
 **The goal behind every task is profit** (CLAUDE.md): what you build helps find, prove or trade profitable
 strategies, and it must never make our results look better than they are.
 
-**How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **at 02:00 and 14:00 UTC** (04:00 and 16:00 Polish time), when the
-owner switches it on ([control/agents.yaml](control/agents.yaml)). The Inventor ([INVENTOR.md](INVENTOR.md), 23:00 and 11:00 UTC
-Polish time, just before you) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 00:00 and 12:00 Polish time) checks the Lab after your push
-and the Executor ([EXECUTOR.md](EXECUTOR.md), 09:00 Polish time) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
+**How you run:** a claude.ai routine ("TradeLab Developer", Opus, effort medium) **once a night at 22:00 UTC** ([control/agents.yaml](control/agents.yaml); owner, 2026-10-28). The Inventor ([INVENTOR.md](INVENTOR.md), 08:00 and 14:00 UTC) marks and ranks the tasks; the Keeper ([KEEPER.md](KEEPER.md), 06:00 UTC) checks the Lab after your push
+and the Executor ([EXECUTOR.md](EXECUTOR.md), 10:00 UTC) finds your work on `main`. [CLAUDE.md](CLAUDE.md) is your manual: its "Never" list and "Your options" table are hard limits.
 
 ## 1 · Start and take the task
 
@@ -35,8 +33,14 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 09:00 Polish time) finds your work
      a `high` item in research/TOOLS_AUDIT.md with a clear fix (one that could flatter our results beats a feature).
      It must be a **build** (code, a tool, a fix, a report), finishable and testable in one run, worth doing for
      profit. Take it and go on with step 4; no inventing and no AI-team step in this run (owner, 2026-10-18).
-   - **Mode B · Invent: no work fits your role** (only research reviews, the Executor's chores or small tasks left) →
-     the run is for **new tools and big ideas** (step 3) and **the AI-team step** (section 3). Mode B never skips the run.
+   - **Mode B · Invent: there is really nothing to build** (only research reviews, the Executor's chores or small tasks
+     left; check PLAN.md, the chosen development, TODO.md Opus and Later, Directions and TOOLS_AUDIT first: inventing is the
+     last resort, not the default) → the run is for **new tools and big ideas** (step 3) and **the AI-team step** (section 3).
+   - **Skip: ideas are waiting for the owner** (owner, 2026-10-28). Before Mode B, look at IDEAS.md → Big developments and
+     `BIG · PROPOSED`: when any item from an earlier run is still `PROPOSED` (the owner has not marked it `CHOSEN` or
+     `REJECTED`), **do not invent**: end the run at once with only the RAPORT.md entry and the PLAN.md → Last runs line
+     `Developer (<model>) · <UTC time> · skipped: <n> idea(s) wait for the owner (<ids>)`. A Mode A run (work to build) is
+     never skipped.
 
    Either way, leave the Inventor's own work alone: an item its last run (PLAN.md → Last runs) or an open Inventions
    line says it is building.
@@ -56,8 +60,8 @@ and the Executor ([EXECUTOR.md](EXECUTOR.md), 09:00 Polish time) finds your work
      each a project: `### D-nn · <title> · PROPOSED`, then **Problem**, **The subsystem** (what it is, its parts in
      order, the code and services it touches), **Why it makes money**, **Effort** (runs) · **Risk**, and the
      plain-Polish paragraph. A Mode B run may sharpen one, add one while fewer than three wait, or replace the weakest
-     with a clearly better idea (the replaced one goes to IDEAS.md → Ideas for later, one line). **You choose** (owner, 2026-10-27: no asking): when no development is `CHOSEN` or being built, mark the best one
-     `CHOSEN (Developer, <date>)` with why; the owner may still mark one `CHOSEN` or `REJECTED` and that wins. The chosen one
+     with a clearly better idea (the replaced one goes to IDEAS.md → Ideas for later, one line). **The owner chooses** (owner, 2026-10-28; was the Developer's own choice): you never mark a development `CHOSEN` or
+     `REJECTED` yourself; it stays `PROPOSED` until the owner marks it (the skip rule above stops new inventing meanwhile). The chosen one
      becomes Mode A work: split it into parts in PLAN.md → Directions, build it part by part, one part a run, and
      its place on the list frees for a new idea when one comes.
 4. **Never take** a task in a `· WORKING` slot or anything on the "Never" list or the hard stops (live mode,
@@ -136,7 +140,7 @@ its build and skips this section. In a Mode B run it is part of the work, before
 ## Approvals: you never wait for the owner (owner, 2026-10-15; no asking since 2026-10-27)
 
 Nobody waits for the owner (CLAUDE.md, at the top); these override CLAUDE.md task G and "Your options":
-1. **Every big idea is yours to decide.** An IDEAS.md `PROPOSED` item gets `APPROVED (Developer, <date>)` or
+1. **Every big idea is yours to decide, except the big developments (D-nn), which the owner chooses (2026-10-28).** An IDEAS.md `PROPOSED` item gets `APPROVED (Developer, <date>)` or
    `REJECTED (Developer, <date>: why)` in your run; an approved one you build now when one run finishes it, else split it
    into parts (PLAN.md → For the Developer or Opus tasks in TODO.md), one part a run. Each part: finished, tested (the
    full suite for shared code), pushed; the Lab and the Trader keep working; no secret, token, account number or
@@ -167,8 +171,8 @@ newest first: `- <date and UTC time> · <3–5 sentences: the task you built, ho
    ends with `· AI team: <what this run added, or the one already waiting>`.
 3. **The review: `research/review.md`**, overwritten, the shape of EXECUTOR.md (End of every run 2) with
    `by: Developer`: a title and at most 5 sentences, what now works that didn't, in **bold**.
-4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 02:00)`. Run `tradelab check` before the commit; fix what it names. A rejected push →
-   `git pull --rebase origin main`, test again, push. Code the Trader runs reaches it by itself at 07:07 UTC when it
+4. **Commit and push to `main`**: one commit, `developer: <task title> (<UTC date> 22:00)`. Run `tradelab check` before the commit; fix what it names. A rejected push →
+   `git pull --rebase origin main`, test again, push. Code the Trader runs reaches it by itself at 23:07 UTC when it
    is idle (docs/DOCKER.md); the Lab's workers restart on new code within minutes.
 5. **Leave the next one ready:** a tough task you met on the way and couldn't take (a bug beside yours, a missing
    piece the next part will need) → one line at the end of PLAN.md → For the Developer, `(Developer) <task>: why`;

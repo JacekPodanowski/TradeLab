@@ -13,6 +13,8 @@
 # Inventor, Executor, Executor, Inventor, Executor, Executor (UTC crons; the clock change is not adjusted):
 #   22:00 Keeper, 23:00 INVENTOR, 01:00 Executor, 02:00 Developer, 04:00 Researcher, 07:00 Executor, 10:00 Keeper,
 #   11:00 INVENTOR, 13:00 Executor, 14:00 Developer, 17:00 Executor
+# Owner, 2026-10-28: the day is Keeper, Inventor, Executor, Inventor, Executor, Developer (UTC crons), the Researcher is gone:
+#   06:00 Keeper, 08:00 INVENTOR, 10:00 Executor, 14:00 INVENTOR, 16:00 Executor, 22:00 Developer (once, at night)
 # Every run ends within 1 hour, so no two runs overlap.
 # Editable by you. The agent may read it, never loosen it.
 
@@ -25,9 +27,9 @@ paid_usd_per_month: 0              # no API key, no purchased credits: stay insi
 executor:                          # builds the Inventor's day plan, keeps the app healthy and the research flowing (EXECUTOR.md; owner, 2026-10-18: was the Manager)
   model: sonnet                    # Claude Sonnet (currently Sonnet 5.5)
   effort: medium
-  routine: "0 1,7,13,17 * * *"     # a claude.ai routine at 01:00, 07:00, 13:00 and 17:00 UTC: two runs after each Inventor run (owner, 2026-10-27; 12:00 moved to 13:00)
+  routine: "0 10,16 * * *"         # a claude.ai routine at 10:00 and 16:00 UTC: one run after each Inventor run (owner, 2026-10-28; was 01, 07, 13, 17)
   routine_name: "TradeLab Executor" # https://claude.ai/code/routines/trig_01KPfqSEA7LeR4iY9ygXKjsy (the Manager's routine, renamed)
-  max_runs_per_day: 4              # = the schedule; no extra wakes
+  max_runs_per_day: 2              # = the schedule; no extra wakes
   lands_on: main                   # commits and pushes straight to main after its tests pass (owner, 2026-10-05)
   day_plan: builds                 # PLAN.md -> Day plan: every build line, the next step by the plan's decision rules, within its budget
   invents: false                   # anything the plan didn't foresee -> PLAN.md -> For the Inventor
@@ -47,11 +49,11 @@ executor:                          # builds the Inventor's day plan, keeps the a
 
 keeper:                            # keeps the VPS Lab healthy between the Executor's runs, does the Haiku slots (KEEPER.md; owner, 2026-10-11)
   model: haiku                     # Claude Haiku (currently Haiku 5.5)
-  routine: "0 10,22 * * *"         # a claude.ai routine at 10:00 and 22:00 UTC (12:00 and 00:00 Polish time) (owner, 2026-10-12)
+  routine: "0 6 * * *"             # a claude.ai routine once a day at 06:00 UTC, the morning check after the Developer's night run (owner, 2026-10-28; was 10:00 and 22:00)
   routine_name: "TradeLab Keeper"  # https://claude.ai/code/routines/trig_012tefiXMJ2vA3KPw9iXMR5f (created 2026-10-11)
-  max_runs_per_day: 2
+  max_runs_per_day: 1
   lands_on: main
-  todo_tasks: haiku_slots          # at most 3 a run; never a task marked "PC only." (needs ssh vps1 or the PC)
+  todo_tasks: haiku_slots         # at most 3 a run; never a task marked "PC only." (needs ssh vps1 or the PC)
   decides_research: false          # no keep / archive, formations, strategies, knowledge, inbox review: PLAN.md -> For the Executor
   may_do_without_asking:           # demo account only
     - health_checks_and_ops_files    # tradelab ops ask (CLAUDE.md -> Managing the VPS): restart, research_sleep by its rules; the only agent that checks health (owner, 2026-10-18)
@@ -60,7 +62,7 @@ keeper:                            # keeps the VPS Lab healthy between the Execu
 inventor:                          # plans: reads the day, decides, writes the day plan (INVENTOR.md; owner, 2026-10-06, 2026-10-18)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium                   # a short run: read, decide, plan (owner, 2026-10-18)
-  routine: "0 11,23 * * *"         # a claude.ai routine at 11:00 and 23:00 UTC (owner, 2026-10-27: twice a day, brain and worker; was once a night)
+  routine: "0 8,14 * * *"          # a claude.ai routine at 08:00 and 14:00 UTC (owner, 2026-10-28; 2026-10-27: twice a day, brain and worker; was 11:00 and 23:00)
   routine_name: "TradeLab Inventor" # https://claude.ai/code/routines/trig_014AoyCrVnZvSipuDWx4E4wq (effort: set on the routine page)
   max_runs_per_day: 2
   lands_on: main
@@ -83,10 +85,9 @@ inventor:                          # plans: reads the day, decides, writes the d
 researcher:                        # writes the compendium, "The Nature of Money" (RESEARCHER.md; owner, 2026-10-12)
   model: sonnet                    # Claude Sonnet (currently Sonnet 5.5): what its routine runs (checked 2026-10-18; was written as opus)
   effort: medium
-  routine: "0 4 * * *"             # a claude.ai routine at 04:00 UTC (06:00 Polish time; "0 5 * * *" from 2026-10-25),
-                                   # an hour after the Lab reads the Fear & Greed indexes and queues the day's news (05:00)
-  routine_name: "TradeLab Researcher" # https://claude.ai/code/routines/trig_01WUhVojwpGnygrWyNw7HoaC (created 2026-10-12; effort: set on the routine page)
-  max_runs_per_day: 1
+  enabled: false                   # owner, 2026-10-28: the Researcher routine is removed (no `routine:` = no schedule)
+  routine_name: "TradeLab Researcher" # https://claude.ai/code/routines/trig_01WUhVojwpGnygrWyNw7HoaC (disabled; delete it on that page)
+  max_runs_per_day: 0
   lands_on: main
   decides_research: false          # no keep / archive, strategies, portfolio, rule moves: the Executor's
   may_do_without_asking:           # demo account only
@@ -98,12 +99,12 @@ researcher:                        # writes the compendium, "The Nature of Money
 developer:                         # the Inventor's builder for the toughest work: one marked task a run, finished and tested (DEVELOPER.md; owner, 2026-10-09)
   model: opus                      # Claude Opus (currently Opus 5.5)
   effort: medium
-  routine: "0 2,14 * * *"           # a claude.ai routine at 02:00 and 14:00 UTC (04:00 and 16:00 Polish time; owner, 2026-10-18: the routine's two runs kept, moved off the Executor's)
+  routine: "0 22 * * *"             # a claude.ai routine once a night at 22:00 UTC (owner, 2026-10-28; was 02:00 and 14:00). Builds; invents only when nothing is left to build; skips the run while ideas wait for the owner (DEVELOPER.md)
   routine_name: "TradeLab Developer" # https://claude.ai/code/routines/trig_01U5gjdLJRBJCeJhULK4f1SZ (effort: set on the routine page);
                                    # switched on by the owner on the nights the plan's usage is free (off otherwise)
-  max_runs_per_day: 2
+  max_runs_per_day: 1
   lands_on: main
-  tasks_per_run: 1                 # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: a sensible build from TODO.md (Opus, Later) or PLAN.md; none fits: the run is skipped
+  tasks_per_run: 1               # the top of PLAN.md -> For the Developer (the Inventor ranks it); empty: a sensible build from TODO.md (Opus, Later) or PLAN.md; none fits: the run is skipped
   own_web_research: small
   may_do_without_asking:           # demo account only
     - small_and_medium_improvements  # any code, foundation included, with tests (CLAUDE.md task G)
