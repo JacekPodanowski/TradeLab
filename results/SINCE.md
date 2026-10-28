@@ -7,7 +7,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 ## Executor: since its last run (2026-10-28 01:09, 237293f)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v5 (new): 3Y +0.31R/tr ±0.32 on 141 · 5Y +0.35R/tr ±0.29 on 170 · 10Y +0.19R/tr ±0.19 on 299
-- job answers: 2 new → results/jobs/<name>.md: gold-friday-gates, usdjpy-spx-rebound-regime
+- job answers: 4 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v5, auto-placebo-keltner_d1_trend-v5, gold-friday-gates …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
@@ -26,7 +26,7 @@ Decisions left for the Executor:
   - … 5 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - liquidity_grab_fvg_mss: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.20R after costs on 41250)
-- job answers: 21 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
+- job answers: 23 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-keltner_d1_trend-v5 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
