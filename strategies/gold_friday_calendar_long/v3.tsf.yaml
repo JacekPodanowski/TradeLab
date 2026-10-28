@@ -1,0 +1,81 @@
+# v3 (Inventor, 2026-10-28): v1 + skip weeks of expanding volatility (the Lab's regime job), one change.
+tsf: '1.2'
+meta:
+  id: gold_friday_calendar_long
+  version: 3
+  name: Gold Friday Calendar Long, not in an expanding-volatility week
+  author: inventor
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Buy gold at Thursday''s US close (~21:00 UTC) and hold through Friday, exit at
+    Friday''s close, but not when the last 14 hours run more than 1.1x the last 100 hours'' range (a news-driven week).
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  - vol-regime
+  - invented
+  lineage:
+    parent: gold_friday_calendar_long@v1
+    origin: lab
+    changes:
+    - path: filters.not_vol_expanding
+      from: null
+      to: vr_fast <= 1.1 * vr_slow
+    evidence:
+      why: 'The Lab''s regime job auto-regime-gold_friday_calendar_long-v1: the Thursdays with expanding H1 volatility
+        (ATR 14 > 1.1x ATR 100) earn +0.012R on 192 over 10Y, the rest +0.087 ±0.062 on 358 (5Y +0.109 ±0.093 on 184).
+        Mechanism: the Friday drift is a quiet positioning flow (weekend hedges and physical demand bought before the close);
+        in a week already driven by news (payrolls, a Fed shock) the Friday move is the news, not the calendar, and its
+        fat losers drown the drift. One of 6 regime splits tried (counted in the ledger). Proves: 3Y, 5Y, 10Y each
+        >= 100 trades with intervals above 0 and a score above v1; kills: 3Y under 100 or a 3Y interval below 0.'
+  source: gold-session-and-calendar-rules-after-costs#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - thu
+  entry_windows:
+  - - '21:00'
+    - '23:00'
+  flatten:
+    before_weekend: true
+  max_hold: 28h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  vr_fast:
+    fn: atr
+    length: 14
+  vr_slow:
+    fn: atr
+    length: 100
+filters:
+- name: not_vol_expanding
+  when: vr_fast <= 1.1 * vr_slow
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default

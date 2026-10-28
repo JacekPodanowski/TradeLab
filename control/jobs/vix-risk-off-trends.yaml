@@ -1,0 +1,15 @@
+# Inventor, 2026-10-28 (day plan bet 3): do our trend rules lose in the VIX's stress regime?
+# Hypothesis: when the VIX is high or its term inverted (vix > vix3m), dealers and vol-target funds de-lever and
+# breakouts reverse (forced sellers, then short-covering); a daily index breakout then is a squeeze, not a trend.
+# keltner_d1_trend v2's 10Y losers are the indices (GER40 -0.17, US500 -0.13). Proves: a `+` filter with >= 100 trades
+# on 3Y, 5Y, 10Y above base, its `-` side below; kills: every `+` at or under base.
+job: filter
+question: "Does the VIX's stress regime (high, or the term inverted) sort our trend rules' losers?"
+strategies: [keltner_d1_trend@v2, index_orb@v7, ger40_h1_dual_ma_long_trend@v6]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  vix_c: {fn: vix}
+  vix_3m: {fn: vix, field: vix3m}
+filters:
+  vix_calm: "vix_c < 25"
+  vix_contango: "vix_c < vix_3m"
