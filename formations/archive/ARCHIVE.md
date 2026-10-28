@@ -491,3 +491,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 - 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
 - 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
+- 2026-10-28 · **btc_donchian_trend** · rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176
+- 2026-10-28 · **commodity_trend_breakout** · rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480

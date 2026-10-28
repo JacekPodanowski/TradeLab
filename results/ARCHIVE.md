@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **btc_donchian_trend**: rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176
+- formation **commodity_trend_breakout**: rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
@@ -157,6 +158,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
+- formation: 2026-10-28 · **commodity_trend_breakout** · rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480
+- formation: 2026-10-28 · **btc_donchian_trend** · rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176
 - formation: 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
 - formation: 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 - formation: 2026-10-26 · **vol_control_relever_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)

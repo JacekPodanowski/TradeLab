@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): eurjpy_donchian_breakout on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: eurjpy_donchian_breakout_wide
+name: EURJPY H4 Donchian channel breakout (carry-cross trend) (widened)
+kind: breakout
+source: {type: widened, ref: eurjpy_donchian_breakout, summary: 'eurjpy_donchian_breakout on more data: + AUDUSD,
+    BTCUSD, ETHUSD, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCAD, USDCHF,
+    USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years:
+    inconclusive: excess +0.08 R, q 0.347; as a trade -0.02R after costs on 1381). Written by the Formationer 2026-10-28,
+    tested like any formation.'}
+description: 'H4 breakout continuation on EURJPY using a 20-bar Donchian channel. Both directions; the edge is thin
+  and the midline trend filter hurts on this carry cross.
+
+  '
+market:
+  symbols: [EURJPY, AUDUSD, BTCUSD, ETHUSD, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100,
+    US500, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc: {fn: donchian, length: 20}
+detect: {long: 'close > dc.upper[1]', short: 'close < dc.lower[1]'}
+claim: {horizon: 80h, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 11799
+  excess_r: 0.042
+  ci: [0.023, 0.06]
+  p: 0.00026
+  q: 0.0078
+  hit: 0.512
+  baseline_hit: 0.49
+  backtest:
+    trades: 28370
+    e_r: -0.11
+    ci: [-0.124, -0.095]
+    pf: 0.8
+    total_r: -3115.5
+    cost_atr: 0.132
+    bracket: not needed
+  why: 'edge +0.04 R (q 0.008) doesn''t pay: -0.11R after costs'
+  report: results/formations/eurjpy_donchian_breakout_wide.md

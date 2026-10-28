@@ -10,6 +10,7 @@ The Lab writes a strategy from a formation's verdict by EXECUTOR.md task 4's rec
 | disc_usdjpy_h1_252699_up06 | more_data | disc_usdjpy_h1_252699_up06_f |
 | eu_close_selloff_continuation |  | eu_close_selloff_continuation_f |
 | eu_close_selloff_continuation | edge | eu_close_selloff_continuation_f |
+| eurjpy_donchian_breakout | more_data | eurjpy_donchian_breakout_f |
 | lw_vol_breakout | more_data | lw_vol_breakout_f |
 | pgo_breakout | edge | pgo_breakout_f |
 | pgo_exact | edge | pgo_exact_f |

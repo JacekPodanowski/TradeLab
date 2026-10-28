@@ -2,17 +2,16 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `book-diversifiers-fx-rates-commodity-trend-after-costs-2` since 2026-10-28T12:40:15Z
+**Agent:** running `strong-year-trend-gate-time-series-momentum-evidence-2` since 2026-10-28T12:59:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
-| `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | running |
-| `strong-year-trend-gate-time-series-momentum-evidence-2` | queued |
-| `repo-strategy-search-overfitting-controls-2` | failed (2 tries): runs again 2026-10-28 12:56 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-27T12:41 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-27T12:56 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | result in research/inbox/free/book-diversifiers-fx-rates-commodity-trend-after-costs-2.md (2026-10-28) · 9 searches of about 10 |
+| ↳ 2026-10-28T12:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `strong-year-trend-gate-time-series-momentum-evidence-2` | running |
+| `repo-strategy-search-overfitting-controls-2` | queued |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence-2` | failed (2 tries): runs again 2026-10-28 13:27 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T13:11 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -45,6 +44,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-28 | `commodity_trend_breakout` |  | archived: rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480 |
+| 2026-10-28 | `formations/eurjpy_donchian_breakout.yaml` | book-diversifiers-fx-rates-commodity-trend-after-costs-2#2 | testing |
+| 2026-10-28 | `btc_donchian_trend` |  | archived: rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176 |
 | 2026-10-28 | `us_index_overnight_reversal` |  | archived: rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894 |
 | 2026-10-28 | `liquidity_grab_fvg_mss` |  | archived: rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250 |
 | 2026-10-28 | `atr_breakout_scalper` | explore-20261028-0021#1 | archived: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0 |
@@ -62,6 +64,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-23 | `fx_weekend_gap_fill_settled` |  | archived: rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061 |
 | 2026-10-26 | `xauusd_forecast_to_fill` | explore-20261017-2341#1 | archived: 10Y: 2025 is 85% of the total (at 40% or more the profit rests on one year) |
 | 2026-10-23 | `london_open_liquidity_sweep` |  | archived: rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854 |
-| 2026-10-23 | `ny_orb_xauusd` | explore-20261017-2240#1 | archived: 3Y -0.063R/tr on 550 (not above +0.02: no edge now), 10Y -302.8R (-0.17R/tr) on  |
-| 2026-10-22 | `nas100_stress_day_peak_fade` |  | archived: superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rej |
-| 2026-10-22 | `strategies/xauusd_rsi_mr_scalp/v1.tsf.yaml` | explore-20261017-0929 | archived |
