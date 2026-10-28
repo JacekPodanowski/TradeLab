@@ -1,4 +1,4 @@
-# GATE  2026-10-28 13:06 UTC
+# GATE  2026-10-28 13:16 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -19,7 +19,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v4 | 2018 47% | 5 of 11 | +59.8R 575tr | +5.4R 21tr | pass | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
-| eurjpy_donchian_breakout_f@v1 | - | - | - | -11.9R 66tr | weak | - |
+| eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | archive: 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02 |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | weak | keep: 3Y +0.256R/tr on 283, 10Y +102.2R (+0.11R/tr) on 950 |

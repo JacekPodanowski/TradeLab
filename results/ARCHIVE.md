@@ -3,11 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **btc_donchian_trend**: rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176
-- formation **commodity_trend_breakout**: rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
+- strategy: 2026-10-28 · **eurjpy_donchian_breakout_f** · 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 1381: none overall
 - strategy: 2026-10-28 · **atr_breakout_scalper** · 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0
 - strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
@@ -158,6 +158,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
+- formation: 2026-10-28 · **eurjpy_donchian_breakout_wide** · rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370
+- formation: 2026-10-28 · **eurjpy_donchian_breakout** · superseded by eurjpy_donchian_breakout_wide (the same claim on more data: rejected); 500 events; excess +0.08 R; as a trade -0.02R after costs on 1,381
 - formation: 2026-10-28 · **commodity_trend_breakout** · rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480
 - formation: 2026-10-28 · **btc_donchian_trend** · rejected; 748 events; excess +0.04 R; as a trade -0.08R after costs on 2,176
 - formation: 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297

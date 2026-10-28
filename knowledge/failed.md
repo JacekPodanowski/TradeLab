@@ -336,6 +336,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **A one-way, efficient H1 path keeps going (a large order worked over hours)** · formation efficient_move_continuation → archived: rejected; 18,155 events; excess +0.01 R; as a trade -0.11R after costs on 21,590 (2026-10-26)
 - **A strong FX week gives back on Friday afternoon (weekend de-risking)** · formation fx_friday_week_unwind → archived: rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297 (2026-10-27)
 - **The drift into the monthly option expiry** · formation event_opex_pre → archived: rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236 (2026-10-27)
+- **EURJPY H4 Donchian channel breakout (carry-cross trend) (widened)** · formation eurjpy_donchian_breakout_wide → archived: rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370 (2026-10-28)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
@@ -402,6 +403,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Pretty Good Oscillator breakout (as a strategy)** · strategy pgo_breakout_f → archived: 10Y: 2024 is 44% of the total (at 40% or more the profit rests on one year) (2026-10-26)
 - **Pretty Good Oscillator breakout (exact pgo) (as a strategy)** · strategy pgo_exact_f → archived: 10Y: 2020 is 43% of the total (at 40% or more the profit rests on one year) (2026-10-26)
 - **Month-end dollar hedge flow into the London 4 pm fix** · strategy usd_month_end_hedge_flow → archived: 10Y: only 5 of 11 years positive (under 60%) (2026-10-26)
+- **EURJPY H4 Donchian channel breakout (carry-cross trend) (as a strategy)** · strategy eurjpy_donchian_breakout_f → archived: 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 1381: none overall (2026-10-28)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)
