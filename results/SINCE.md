@@ -8,7 +8,9 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v5 (new): 3Y +0.31R/tr ±0.32 on 141 · 5Y +0.35R/tr ±0.29 on 170 · 10Y +0.19R/tr ±0.19 on 299
 - job answers: 2 new → results/jobs/<name>.md: gold-friday-gates, usdjpy-spx-rebound-regime
-- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
+- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (69 in all) → results/BACKFILL.md, results/jobs/
@@ -25,6 +27,8 @@ Decisions left for the Executor:
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - liquidity_grab_fvg_mss: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.20R after costs on 41250)
 - job answers: 21 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
+- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
+  - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
 - archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on
@@ -32,7 +36,7 @@ Decisions left for the Executor:
   - … 1 more
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
   - xauusd_h4_donchian: now trades
-- nothing new: evolver searches, strategies from formations
+- nothing new: strategies from formations
 
 Decisions left for the Inventor:
 - nothing waiting for the Inventor in the archive rule
