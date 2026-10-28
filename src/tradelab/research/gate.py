@@ -291,13 +291,22 @@ def _report(rows: dict[str, dict], now: datetime, verdicts: dict[str, tuple[str,
 
 def enable(root: Path) -> list[str]:
     """Enable (demo) every family with a version that passed the 6-month check: the best passing version becomes its
-    champion (one trading version per family), the versions that failed are pruned. Returns what was changed."""
+    champion (one trading version per family), the versions that failed are pruned. A passing version is a champion only
+    when the Lab's whole rule (archive.judge) says `keep` (T-209: the 6 months alone must not put a family the rule would
+    archive, or one without its backfill row, on the demo). Returns what was changed."""
     from ..evolver import portfolio
     rows, done = read(root), []
+    try:
+        verdicts = judged(root, rows)
+    except Exception as e:                           # noqa: BLE001  no verdicts: nothing is enabled
+        log.warning("gate: enable verdicts: %s", e)
+        verdicts = {}
     fams: dict[str, dict[str, list[tuple[float, int]]]] = {}
     for name, r in rows.items():
         fam, v = name.split("@v")
-        if r.get("ho_verdict") in ("pass", "fail"):
+        if r.get("ho_verdict") == "pass" and verdicts.get(name, ("",))[0] != "keep":
+            done.append(f"{name}: not enabled (the Lab's rule says {verdicts.get(name, ('no backfill row',))[0]})")
+        elif r.get("ho_verdict") in ("pass", "fail"):
             fams.setdefault(fam, {"pass": [], "fail": []})[r["ho_verdict"]].append((r.get("ho_r") or 0.0, int(v)))
     for fam, d in sorted(fams.items()):
         try:

@@ -33,7 +33,7 @@ def test_stress_and_yearly_read_what_the_lab_wrote(tmp_path):
     assert gate.yearly(tmp_path / "data") == {"fam@v2": {"years": 2, "years_pos": 1, "best_year": "2020", "best_share": 1.5, "r_sd": ""}}
 
 
-def test_csv_round_trip_and_enable(tmp_path):
+def test_csv_round_trip_and_enable(tmp_path, monkeypatch):
     (tmp_path / "control").mkdir()
     (tmp_path / "control" / "portfolio.yaml").write_text(
         "families:\n  fam: {enabled: false}\n  other: {enabled: false}\n", encoding="utf-8")
@@ -43,10 +43,23 @@ def test_csv_round_trip_and_enable(tmp_path):
     (tmp_path / "results" / "data").mkdir(parents=True)
     (tmp_path / gate.CSV).write_text(gate.csv_text(rows), encoding="utf-8")
     assert gate.read(tmp_path)["fam@v1"]["ho_r"] == 4.0
+    monkeypatch.setattr(gate, "judged", lambda root, rows: {"fam@v1": ("keep", "ok")})
     out = gate.enable(tmp_path)
     text = (tmp_path / "control" / "portfolio.yaml").read_text(encoding="utf-8")
     assert "fam: {" in text and "enabled: true" in text and "champion: v1" in text and "prune: [v2]" in text
     assert "other: {enabled: false}" in text and len(out) == 2
+
+
+def test_enable_skips_a_pass_the_rule_would_archive(tmp_path, monkeypatch):
+    (tmp_path / "control").mkdir()
+    (tmp_path / "control" / "portfolio.yaml").write_text("families:\n  fam: {enabled: false}\n", encoding="utf-8")
+    (tmp_path / "results" / "data").mkdir(parents=True)
+    (tmp_path / gate.CSV).write_text(gate.csv_text(
+        {"fam@v1": {"variant": "fam@v1", "ho_n": 30, "ho_r": 4.0, "ho_verdict": "pass", "ho_at": "2026-10-27"}}), encoding="utf-8")
+    monkeypatch.setattr(gate, "judged", lambda root, rows: {"fam@v1": ("archive", "5 of 10 years")})
+    out = gate.enable(tmp_path)
+    assert "fam: {enabled: false}" in (tmp_path / "control" / "portfolio.yaml").read_text(encoding="utf-8")
+    assert out == ["fam@v1: not enabled (the Lab's rule says archive)"]
 
 
 def test_open_all_lists_every_visible_version(tmp_path):

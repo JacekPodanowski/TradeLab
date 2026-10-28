@@ -86,6 +86,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-10-28 09:30 UTC · Built the plan's bet 2 (keltner_d1_trend v6, the lower-band exit); the inbox is empty and nothing is over the 3-day limit. Fixed gate.enable so only a `keep` version is enabled (T-209); waiting on the backfills of v6 and gold_friday v3.
 - 2026-10-28 07:20 UTC · Read the plan's three answers: gold_friday v2, keltner_d1 v5 and the usdjpy regime filters all failed their decision rules (failed.md). Built T-211 (every kept version gets its 3x stress job). Waiting for the Inventor's next plan; the Keeper has not written since 2026-10-21.
 - 2026-10-28 01:20 UTC · Built the whole day plan (keltner_d1_trend v5, gold-friday and usdjpy filter jobs; donchian v8 back on the demo), cleaned 3 inbox files. Stopped T-209: gate.enable() would switch on 5 families without the demo tests (and picks crypto v3, which the gate archives); waits on the Lab's answers.
 - 2026-10-27 17:15 UTC · Plan answered, nothing left to build (9 of 12); index_orb v7 beats v6 on all three scores and passed the 6-month gate, so the Lab's placebo/switch decide. Switched xauusd_h4_donchian v8 and breakout_ema v4 off the demo (best-year rule, one gold bet); wrote the ger40_four_ema_long why (a stop-units error made R tiny).

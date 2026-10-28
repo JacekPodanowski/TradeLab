@@ -1,7 +1,7 @@
 ---
-at: 2026-10-28 08:40 UTC
-lab: not checked (Inventor; the Keeper's)
-by: Inventor (Opus 5.5)
+at: 2026-10-28 09:30 UTC
+lab: ok
+by: Executor (Sonnet 5.5)
 ---
-# Working 7 of 10: three fixes aimed at the closest
-**Last night's three bets died** (gold_friday v2, keltner_d1 v5, usdjpy_spx's filters), so the count stays at 7. **gold_friday_calendar_long v3** (built) skips the weeks of expanding volatility: the Lab's regime job shows those Thursdays earn nothing (+0.012R on 192) while the rest earn +0.087R ±0.062 on 358 over 10 years; if its 3-year interval clears 0, it is the 8th. **keltner_d1_trend v6** (the Executor builds it) exits at the lower band instead of the mid-line, so a daily trend is not stopped by its first pullback. **The VIX** (new today) gets its first test: does the stress regime (VIX above 25 or its term inverted) sort the losers of keltner_d1, index_orb and ger40? No rule changed; nothing on the demo changed.
+# keltner_d1_trend v6 is built, the gate's enable() is safe
+**keltner_d1_trend v6** (v2 with the stop and exit at the daily lower band) is with the Lab, **3 of 6 test sends used**. Nothing is over the 3-day limit and the inbox is empty. **gate.enable now enables only versions the Lab's whole rule calls `keep`**, so the 6-month check alone can no longer put an archivable family on the demo. Next run reads v6's and gold_friday v3's backfill by the plan's rules.

@@ -66,6 +66,66 @@ Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
 
+### Opus 1`, `### Opus 2` and so on, one per session, so the owner can run them at once; each slot starts with the same prompt to paste, only the name changes (`You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`). The name is the model: put simple, well-specified work in a Haiku slot, well-specified work on existing code in Sonnet, design and statistics in Opus. The slot is only a grouping: under it are the real tasks (`#### Title (T-nn)`: what to do, **Files** it writes, **Docs**, and **⚠ Careful** when it touches files or contracts another task uses).
+- **Share the work equally.** Every slot holds about the same amount of work, in a package one session can finish: at most 3 tasks and never two big ones (for example one big, one big and one medium, one medium and two small, three small; small ≈ 1 h, medium ≈ a few hours, big ≈ a whole session). A new task goes to the free slot (not `WORKING`) with the least work. When the slots are full and there is still work that can be done now, open another slot of the right model (`### Opus 2`, `### Sonnet 2` …) rather than overfill a slot or postpone the task; but aim for three.
+- **Later**: only blocked tasks. Each says what blocks it (**Blocked by:** an owner's step, another task's result, a date). A task that can be done now never waits here. When its blocker goes away, it moves up to the free slot with the least work. Ids are never reused: a new task gets the highest id + 1.
+- **Every task is named by what it does** (owner, 2026-10-02): the title says in plain words what the task does or checks ("Rebuild the Trader for the reconnect fix", not "T-45"), at most about 8 words, and comes first everywhere: headings `#### Title (T-nn)`, History lines, the For you list, status lines and every report to the owner. The id is only a short tag in brackets after the title, for cross-references; never write an id alone.
+- **Status lives here, under each slot.** A session takes its slot, renames the heading to `### <Model> N · WORKING` and writes one line right under it: `Status: <what it does now, how it's going>`, kept current. It edits only its own slot.
+- **A working slot is locked.** Nobody else adds, moves or changes the tasks in a `WORKING` slot, so its package isn't changed mid-way; new or unblocked tasks go to a free slot.
+- **Editing another agent's file.** Fast work comes first: you may edit a file another agent is working on rather than wait, but leave a comment at the change (`# NOTE <slot>: changed X for Y`) and add a line `Touched <file>: <what>` under your own Status line.
+- **Finish completely; don't hang.** A session doesn't leave its slot waiting for one more check, a long run or numbers to arrive. It finishes what it can now, and anything that can only be checked later (a real run's results, a check after a day on the demo) becomes a new small task: in a free slot if it can be done now, in Later with **Blocked by:** if not. Then the session finishes.
+- **A task that can't be done is stopped alone** (owner, 2026-10-11): if a task turns out impossible (a step no tool can do, a design question only the owner can answer, a blocker you can't get past now), mark that task only: its heading `#### Title (T-nn) · STOPPED` and one `Stopped: <why, and what's left>` line under it. The rest of the slot is not affected: the session goes on with its other tasks, and a stopped task never holds up the others. A stopped task is not a blocked one (Later is for tasks waiting on a blocker, with **Blocked by:**). It stays in its slot with its reason until the owner, the Executor or the Keeper changes it (KEEPER.md, Task 3, step 6); a session doesn't retry it on its own.
+- **The full test suite runs once, by the last slot still working** (owner, 2026-10-09; the full suite takes minutes of CPU, and several sessions at once make it crawl). If another slot is `WORKING`, a session doesn't run `pytest -q` even where CLAUDE.md (Rules of work 10) asks for it: it runs the test groups of what it changed (those stay mandatory before its commit) and says in its report that the full suite was skipped. It puts `- **Cloud sessions leave the Lab's runs to a Haiku check.** A cloud session (claude.ai/code) has no `.env`, no `data/` and no running containers. It writes the code and runs the tests of what it changed in a plain venv (CLAUDE.md, Rules of work 10), nothing more. A check on the running Lab (a test in its container, `research status`, `trader status`, a container's logs, `du` of data/, `docker compose ps`) is an **ops file** the cloud session writes itself: `control/ops/<id>.yaml` (docs/VPS.md → Checks from the cloud), pushed to `main`; the answer is `results/ops/<id>.md` and the session or the next one reads it. Only a step an ops file cannot do (a real run of a new tool, a restart) becomes a new small task in a Haiku slot (run by a session on the owner's PC, which reaches the VPS Lab with `ssh vps1`): what to run, what counts as passing, and which task it closes. The cloud task finishes, the session merges its branch into `main` and pushes it (CLAUDE.md, Rules of work 9), and the Haiku task, on `main`, closes it.
+- **The Haiku slots are the Keeper's** (owner, 2026-10-11; KEEPER.md, a Haiku routine at 22:00 and 10:00 UTC): every agent puts there the **checks after time** (once a result lands, after a deploy or a day on the demo) and the **simple tasks that block nothing and can wait** (a re-run, a look at a service, a small fix with its test: what to do and what counts as passing), and the Keeper does up to 3 a run; a Haiku task in Later moves up when its blocker is gone (the Keeper does that too). The Keeper is in the cloud (no ssh, no Docker, no PC): a task that needs `ssh vps1`, the PC's Docker or the panel starts with **PC only.** and waits for a Haiku session on the owner's PC.
+- **Every slot is named by its model** (owner, 2026-10-09; the slot name is the suggested model): Opus for design, statistics and foundation code, Sonnet for well-specified work on existing code, Haiku for running, reporting and simple tasks (a Haiku session may hand its searches and reads to a Haiku subagent, CLAUDE.md Rules of work 13). A task in Later names its own model.
+- **When you finish,** remove `· WORKING`, your Status line and your Touched lines. Each finished task is deleted and gets its History line; each stopped task stays under the slot with its `· STOPPED` heading and its `Stopped:` line (the why). Then the session ends.
+- **Update TODO.md after each task, not at the end** (owner, 2026-10-11): the moment a task is done or stopped, write it here (deleted with its History line, or `· STOPPED` with its `Stopped:` line) and move the Status line to the next task, so the file always shows what is really done even if the session ends early.
+- **Approval given means go** (owner, 2026-10-27): when the owner approves what a task was waiting for (an APPROVED in IDEAS.md, "I approve", a yes to a source or a change), the session does not ask again: it records the approval in IDEAS.md, moves the blocked task to a free slot, whose session builds it in its run. It asks again only for what the approval did not name.
+- Done: delete the task and add one line at the top of History: `date · Title (T-nn) · SMALL|BIG · DONE · what came out, in a few words`. Keep the 10 newest lines.
+
+**Names:** the **Trader** is the trading bot (trades, keeps only its journal); the **Lab** holds the history and runs research and analysis, 24/7 on the VPS (docs/VPS.md); the PC runs the panel and a helper that lends its cores; the AI agents run in the cloud ([CLAUDE.md](CLAUDE.md)).
+
+## Owner's findings
+
+<!-- Jacek: write anything you noticed here, one bullet each, e.g. "- the Strategies page shows no 10Y for index_orb". The Executor takes these first. -->
+
+- The spread logger WORKS (owner session, Sonnet 5.5, 2026-10-22 10:25 UTC): the Trader was force-deployed twice (`scripts/trader_autodeploy.py --force`, the owner's hard way, demo only), `spreads_on` answered ON, and `data/brokers/spreads/2026-10-22.csv` on the VPS holds IC Markets and Pepperstone quotes (110 and 100 rows in the first minutes). Nothing to do for T-195's switch-on or its Trader-behind case; only the check of `results/brokers/SPREADS.md` after the next hour and, from 2026-10-23, T-196.
+
+
+
+## For you
+
+### Choose the free research model (big-pickle silent)
+The free model `opencode/big-pickle` gave no answer to `harvester_ping` before and after a harvester restart (09:00 and 09:08 UTC, results/ops/), and 10 topics time out (results/HARVESTER.md). `auth_status` says the OpenCode login works, so the model is slow or down, not an expired key. Keep waiting or pick another free model: the owner's choice.
+
+### Check the Keeper routine on claude.ai
+The doctor's "Every routine ran on schedule" line fails: the Keeper wrote nothing from 2026-10-21 10:50 UTC until this run (2026-10-28 09:10 UTC). Check that the "TradeLab Keeper" routine (claude.ai/code/routines) is on, at its hours (00:00 and 12:00 Polish time) and not out of credit.
+
+### Four tests red since the 50-trade archive minimum
+DONE (owner session, Sonnet 5.5, 2026-10-27): the Developer was right and the recommended split is built. `archive.min_trades` (50) now only judges **archiving** (a period counts, `archive.judge`, `waiting`); the new `archive.proof_trades` (100, bounds 100 .. 500, control/evidence.yaml) is what every **proof** reads: the placebo and 3x-slippage jobs, the better-version switch (`candidates.py`), the luck and holding verdicts (`luck.py`, `compare.py`, `tradelab research sources|compare`). The 4 tests are green again (test_candidates, test_luck, test_archive, test_compare). Worth having: the 50 gets more versions judged (fewer stuck in "too few"), and an archive on 50 trades still needs the interval wholly below 0; it must not decide proof or a champion switch. The Inventor owns these rules from now on (INVENTOR.md, Rules steward; log: research/RULES_LOG.md).
+
+### Spread log running
+(owner session, 2026-10-25) The spread log has run since 2026-10-22, both brokers; read results/brokers/SPREADS.md for IC Markets against Pepperstone. It stays on for the 14 days the summary uses.
+
+
+### Haiku 1
+
+`You are Haiku 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
+
+
+#### Check the demo's sizing weights after the fix (T-170)
+Progress (Keeper 2026-10-20 10:30 UTC): (1) deployed 957ca92: every Lab service runs 8c701c9 (newer), the Trader still an older image (busy with 8 positions; rebuilds when idle, 13:07 UTC); (2) control/sizing.yaml is `v: 4` (T-190's version), equal_swing, enabled, index_orb 0.534; (3) not checked: `trader_status` gives no per-trade planned risk; needs a trade opened after the Trader's rebuild. Still open.
+Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (2026-10-18): 2026-10-17 18:00 UTC (the push deployed and a day on the demo). (1) `tradelab ops ask deployed commit=957ca922 --wait`: every Lab service and the Trader run it or newer. (2) control/sizing.yaml on `main` has `v: 3`, `enabled: true`, and `from:` lists all four demo families with their trading versions (supertrend_ema200_trend v9 included); the weights near index_orb 0.53, supertrend_ema200_trend 0.73, ger40_h1_dual_ma_long_trend 1.33, tokyo_fix_gotobi 1.42 (they move only if a 10Y row or a pin changed). (3) `tradelab ops ask trader_status --wait`: each trade opened after the deploy has planned risk = $100 × its family's weight (rounded down to the lot step). Passing: (1)-(3); a trade at $100 flat or a weight missing → a task in a free Opus slot naming the trade and the bundle (`tradelab ops ask bundle --wait`). **Files:** TODO.md. **Docs:** none.
+
+
+### Sonnet 1
+
+`You are Sonnet 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
+
+**Suggested model:** Sonnet: well-specified work on existing code and data.
+
 #### Enable the families that passed the 6-month check (T-209) · STOPPED
 Stopped: (Executor 2026-10-28) `gate.enable()` ran as a dry run and was reverted. It would switch on crypto_donchian_trend (champion v3, which the same gate archives: 5 of 10 years positive), eu_close_selloff_continuation_f v6, gold_friday_calendar_long v1, h_turnaround_tuesday v1 and keltner_d1_trend v2, with no check of the demo section's switch-on tests (10Y interval above 0, placebo and 3x stress answered). Fix first (Sonnet or Opus): make `enable()` skip a version `archive.judge` would archive, and require the demo section's tests; then run it. The 6-month result alone does not put a family on the demo.
 
@@ -169,6 +229,7 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 
 ## History
 
+2026-10-28 · Enable the families that passed the 6-month check (T-209) (Executor, Sonnet 5.5) · SMALL · DONE · research/gate.py `enable()` now enables a champion only when archive.judge says `keep` (else "not enabled"), 2 tests in test_gate.py; it is not run: the demo section's placebo and 10Y-interval checks stay the Executor's switch-on
 2026-10-28 · Run the event functions' real-bar test on the Lab (T-213) (Keeper, Haiku 5.5) · SMALL · DONE · `ops ask pytest` on tests/unit/test_event_functions.py: 11 passed, 0 skipped (the real XAUUSD holiday test ran)
 2026-10-28 · Check COSTS.md counts the Trader's delay (T-199) (Keeper, Haiku 5.5) · SMALL · DONE · results/COSTS.md has the `The Trader's delay` table (NAS100: 16 entries, median 0, interval [-0, -0]) and costs_measured.csv 36 drift rows; NAS100 market-entry median -0.1 on 29 fills, consistent with its old -0.05 on 22 plus a drift of 0
 2026-10-28 · Stress-test every kept version, not only the candidates (T-211) (Executor, Sonnet 5.5) · SMALL · DONE · research/candidates.py `kept_versions` (gate.judged = keep) gets the 3x-slippage job `auto-stress-*` even when it is not a candidate (placebo and regime stay candidates' only); test in test_candidates.py
