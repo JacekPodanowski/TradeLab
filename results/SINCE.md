@@ -5,7 +5,7 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-28 10:17, 28893fa)
-- job answers: 1 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v6
+- job answers: 15 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v6, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -17,7 +17,7 @@ Decisions left for the Executor:
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v6 (new): 3Y +0.25R/tr ±0.20 on 129 · 5Y +0.12R/tr ±0.15 on 203 · 10Y +0.10R/tr ±0.13 on 375
   - gold_friday_calendar_long@v3 (new): 3Y +0.16R/tr ±0.12 on 108 · 5Y +0.11R/tr ±0.09 on 184 · 10Y +0.09R/tr ±0.06 on 358
-- job answers: 18 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-news-keltner_d1_trend-v6, auto-placebo-chandelier_exit_trend-v1 …
+- job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-news-keltner_d1_trend-v6, auto-placebo-chandelier_exit_trend-v1 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - gold_friday_calendar_long: too_few (too few trades to check (each evolution under 100 on check))
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations

@@ -1,3 +1,3 @@
-# JOB auto-stress-crypto_ma_momentum_d1-v1 | REFUSED | 2026-10-28 09:27 UTC
+# JOB auto-stress-crypto_ma_momentum_d1-v1 | REFUSED | 2026-10-28 10:23 UTC
 reason: crypto_ma_momentum_d1@v1: no file strategies/crypto_ma_momentum_d1/v1.tsf.yaml
 Fix control/jobs/auto-stress-crypto_ma_momentum_d1-v1.yaml; the job runs again once the file changes.
