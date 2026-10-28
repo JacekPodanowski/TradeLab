@@ -3,11 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **bollinger_state_breakout_4h**: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1429: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
 - strategy: 2026-10-28 · **eurjpy_donchian_breakout_f** · 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 1381: none overall
+- strategy: 2026-10-28 · **bollinger_state_breakout_4h** · 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1429: none overall
 - strategy: 2026-10-28 · **atr_breakout_scalper** · 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0
 - strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
@@ -259,7 +260,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- nothing
+- **bb_squeeze_breakout_6m_low_f**: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck? (with the Inventor since 2026-10-28)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing

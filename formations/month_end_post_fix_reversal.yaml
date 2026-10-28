@@ -1,0 +1,46 @@
+# Harvested from month-end-fix-equity-hedge-flow-evidence-2#2 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: month_end_post_fix_reversal
+name: Month-end post-fix reversal
+kind: reversal
+source:
+  type: paper
+  ref: Ito & Yamada 2017, Did the Reform Fix the London Fix Problem? (NBER 23327); Melvin & Prins 2015, Equity hedging and
+    exchange rates at the London 4pm fix
+  link: https://www.nber.org/system/files/working_papers/w23327/w23327.pdf
+  summary: 'At month-end, after a large move into the 4pm London fix, price reverses in the minutes after the fix; profitable
+    after the bid-ask spread before and after the 2015 fix reform.
+
+    '
+  harvest: month-end-fix-equity-hedge-flow-evidence-2#2
+description: 'On the last trading day of the month, a sharp move into the 4pm London fix (15:00-16:00) is followed by a reversal
+  in the 15 minutes after the fix; the move into the fix is the hedging flow, the reversal is dealers unwinding pre-hedged
+  positions.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M1
+  - M5
+session:
+  timezone: Europe/London
+  windows:
+  - - '15:55'
+    - '16:20'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: trading_days_to_month_end() == 0 and time_is('16:00') and close[1] < open[60] - 0.5 * atr
+  short: trading_days_to_month_end() == 0 and time_is('16:00') and close[1] > open[60] + 0.5 * atr
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 1.0
+status: untested

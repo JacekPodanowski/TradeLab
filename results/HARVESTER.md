@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `month-end-fix-equity-hedge-flow-evidence-2` since 2026-10-28T14:18:29Z
+**Agent:** running `buy-and-forget-simple-holding-results` since 2026-10-28T14:36:48Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -17,10 +17,9 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
 | `crypto-daily-bollinger-breakout-regime-evidence-2` | result in research/inbox/free/crypto-daily-bollinger-breakout-regime-evidence-2.md (2026-10-28) · 15 searches of about 10 |
 | ↳ 2026-10-28T13:55 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `month-end-fix-equity-hedge-flow-evidence-2` | running |
-| `buy-and-forget-simple-holding-results` | failed (2 tries): runs again 2026-10-28 14:27 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-27T14:12 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-27T14:27 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `month-end-fix-equity-hedge-flow-evidence-2` | result in research/inbox/free/month-end-fix-equity-hedge-flow-evidence-2.md (2026-10-28) · 3 searches of about 10 |
+| ↳ 2026-10-28T14:18 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `buy-and-forget-simple-holding-results` | running |
 | `explore-20261028-0728` | failed (2 tries): runs again 2026-10-29 07:43 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T07:28 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-28T07:43 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -43,7 +42,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-28 | `strategies/bollinger_state_breakout_4h/v1.tsf.yaml` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | testing |
+| 2026-10-28 | `formations/month_end_post_fix_reversal.yaml` | month-end-fix-equity-hedge-flow-evidence-2#2 | testing |
+| 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |
 | 2026-10-28 | `formations/bb_squeeze_breakout_6m_low.yaml` | crypto-daily-bollinger-breakout-regime-evidence-2#3 | testing |
 | 2026-10-28 | `strategies/tokyo_fix_gotobi_fade/v1.tsf.yaml` | tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1 | testing |
 | 2026-10-28 | `commodity_trend_breakout` |  | archived: rejected; 422 events; excess +0.02 R; as a trade -0.31R after costs on 1,480 |
@@ -62,4 +62,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-25 | `h_vol_squeeze_breakout` |  | archived: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528 |
 | 2026-10-25 | `vol_squeeze_breakout` | explore-20261025-0009 | archived: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0 |
 | 2026-10-24 | `engulfing_zone_retest` | explore-20261018-1057#1 | archived: 3Y -0.13R/tr ±0.03 on 3556: loses now, the interval is below 0 |
-| 2026-10-23 | `xagusd_weekend_gap_fill` |  | archived: rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257 |
