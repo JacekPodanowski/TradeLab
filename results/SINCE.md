@@ -7,14 +7,14 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 ## Executor: since its last run (2026-10-28 01:09, 237293f)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v5 (new): 3Y +0.31R/tr ±0.32 on 141 · 5Y +0.35R/tr ±0.29 on 170 · 10Y +0.19R/tr ±0.19 on 299
-- job answers: 4 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v5, auto-placebo-keltner_d1_trend-v5, gold-friday-gates …
+- job answers: 17 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v5, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (69 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.6 days old, limit 25 h)
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.7 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: none
 
