@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-27 17:12, 12cd1c4)
 - backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -10,7 +10,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
-- job answers: 14 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
+- job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **keltner_d1_trend** · restored
   - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
@@ -28,7 +28,7 @@ Decisions left for the Executor:
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
-- job answers: 14 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
+- job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
 - nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
