@@ -5,16 +5,17 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-27 17:12, 12cd1c4)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v2 (new): 3Y +0.31R/tr ±0.26 on 184 · 5Y +0.29R/tr ±0.20 on 280 · 10Y +0.12R/tr ±0.13 on 539
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
-  - … 3 more
+  - … 5 more
 - job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
-- drafts from the free agents → research/intake.jsonl: 2 imported, 1 invalid
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 1 archived, 2 imported, 1 invalid
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **keltner_d1_trend** · restored
   - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
+  - … 1 more
 - nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -24,14 +25,16 @@ Decisions left for the Executor:
 - 'looks broken' items: none
 
 ## Inventor: since its last run (2026-10-27 23:11, 5b1d600)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v2 (new): 3Y +0.31R/tr ±0.26 on 184 · 5Y +0.29R/tr ±0.20 on 280 · 10Y +0.12R/tr ±0.13 on 539
   - keltner_d1_trend@v1 (new): 3Y +0.29R/tr ±0.25 on 131 · 5Y +0.28R/tr ±0.20 on 197 · 10Y +0.12R/tr ±0.13 on 377
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
-  - … 3 more
+  - … 5 more
 - job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
-- drafts from the free agents → research/intake.jsonl: 2 imported, 1 invalid
-- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 1 archived, 2 imported, 1 invalid
+- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+  - 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on
+- nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - nothing waiting for the Inventor in the archive rule

@@ -1,0 +1,63 @@
+# Harvested from explore-20261028-0021#1 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: atr_breakout_scalper
+  version: 1
+  name: ATR Breakout Scalper
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. Breakout on large range candle vs ATR.
+
+    '
+  tags:
+  - breakout
+  - scalping
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0021#1
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '21:00'
+  max_hold: 4h
+params:
+  atr_len: 12
+  atr_mult: 2.0
+  sl_pips: 4.0
+  tp_pips: 12.0
+indicators:
+  atr_ind:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: close > open and (high - low) > atr_ind * $atr_mult
+    order:
+      type: market
+  short:
+    trigger: close < open and (high - low) > atr_ind * $atr_mult
+    order:
+      type: market
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips

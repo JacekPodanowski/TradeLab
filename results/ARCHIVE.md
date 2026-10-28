@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
 - strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)

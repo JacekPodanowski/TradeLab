@@ -256,3 +256,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - 2026-10-27 · **keltner_d1_trend** · restored
 - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
+- 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall

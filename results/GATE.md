@@ -1,4 +1,4 @@
-# GATE  2026-10-27 23:55 UTC
+# GATE  2026-10-28 00:16 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -32,6 +32,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_friday_calendar_long@v1 | 2017 28% | 9 of 11 | +24.0R 507tr | +0.1R 26tr | pass | keep: 3Y +0.085R/tr on 151, 10Y +29.5R (+0.06R/tr) on 507 |
 | gold_friday_calendar_long@v2 | 2024 47% | 7 of 10 | +11.7R 234tr | -0.9R 20tr | weak | keep: 3Y +0.097R/tr on 130, 10Y +13.6R (+0.06R/tr) on 234 |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - | - |
+| gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
+| gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | archive: 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.9 |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | - | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | weak | archive: 10Y: 2024 is 105% of the total and the other years earn -0.003R/tr (th |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | -5.0R 12tr | weak | keep: 3Y +0.429R/tr on 141, 10Y +55.4R (+0.18R/tr) on 311 |

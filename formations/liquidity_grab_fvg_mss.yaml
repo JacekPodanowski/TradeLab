@@ -1,0 +1,45 @@
+# Harvested from explore-20261028-0021#3 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: liquidity_grab_fvg_mss
+name: Liquidity Grab with FVG and MSS
+kind: reversal
+source:
+  type: practitioner
+  ref: ICT-style, MilanaArsenovna TradingView
+  link: https://www.tradingview.com/script/xThrpnsH-ICT-Liquidity-Grab-FVG-MSS-BOS/
+  summary: 'Liquidity grab above/below swing high/low followed by FVG and market structure shift.
+
+    '
+  harvest: explore-20261028-0021#3
+description: 'Price takes liquidity beyond recent swing extreme and fails to hold, with FVG formation and MSS/BOS confirmation.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  move_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  structure:
+    fn: structure
+detect:
+  long: close > structure.last_high[1] and close[1] < structure.last_high[1] and structure.bos == 1
+  short: close < structure.last_low[1] and close[1] > structure.last_low[1] and structure.bos == -1
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: untested
