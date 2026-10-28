@@ -1,0 +1,11 @@
+# Executor, 2026-10-28 (day plan 10-27 bet 2): which year gate lifts the gold Friday drift?
+job: filter
+question: "Which year gate lifts gold_friday_calendar_long v1?"
+strategies: [gold_friday_calendar_long@v1]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+  sma_d: {fn: sma, length: 200, tf: D1}
+filters:
+  y0: {long: "mom_d > 0"}
+  sma200: {long: "close > sma_d"}

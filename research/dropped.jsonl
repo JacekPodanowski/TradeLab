@@ -337,3 +337,10 @@
 {"fingerprint": "explore-20261027-0020#2", "title": "Twelve commodity rules none pass", "reason": "negative benchmark", "date": "2026-10-27"}
 {"fingerprint": "explore-20261027-0020#3", "title": "Liquidation bias nearby-deferred spread", "reason": "needs deferred contracts we do not have", "date": "2026-10-27"}
 {"fingerprint": "explore-20261027-0020#4", "title": "Energy spread stat-arb", "reason": "needs RBOB/heating oil/Brent series we do not have", "date": "2026-10-27"}
+{"fingerprint": "explore-20261028-0039#1", "title": "Fibonacci pullbacks no edge", "reason": "negative benchmark", "date": "2026-10-28"}
+{"fingerprint": "explore-20261028-0039#2", "title": "Gaps fill slowly (descriptive)", "reason": "descriptive, no tradable rule", "date": "2026-10-28"}
+{"fingerprint": "explore-20261028-0039#3", "title": "Retail strategies fail under costs", "reason": "no rules, methodology only", "date": "2026-10-28"}
+{"fingerprint": "explore-20261027-2344#4", "title": "Half-hour momentum below costs", "reason": "negative result", "date": "2026-10-28"}
+{"fingerprint": "explore-20261027-2344#2", "title": "Gold safe-haven after equity shock", "reason": "draft invalid (never fires); rule vague", "date": "2026-10-28"}
+{"fingerprint": "explore-20261028-0021#2", "title": "Liquidity grab FVG MSS", "reason": "formation rejected by the Lab", "date": "2026-10-28"}
+{"fingerprint": "explore-20261028-0021#3", "title": "Bollinger M5 averaging scalper", "reason": "grid-like, no stop", "date": "2026-10-28"}

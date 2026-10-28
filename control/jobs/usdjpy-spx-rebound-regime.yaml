@@ -1,0 +1,12 @@
+# Executor, 2026-10-28 (day plan 10-27 bet 4): why did the last half-year lose? v1 is long only.
+job: filter
+question: "Does the dollar-yen year or calm daily ranges sort usdjpy_spx_selloff_rebound v1?"
+strategies: [usdjpy_spx_selloff_rebound@v1]
+periods: [3Y, 5Y, 10Y]
+indicators:
+  mom_d: {fn: roc, length: 252, tf: D1}
+  atr_f: {fn: atr, length: 20, tf: D1}
+  atr_s: {fn: atr, length: 120, tf: D1}
+filters:
+  y0: {long: "mom_d > 0"}
+  calm: {long: "atr_f < atr_s"}

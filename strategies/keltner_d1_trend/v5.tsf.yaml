@@ -1,0 +1,105 @@
+# Executor, 2026-10-28 (day plan 10-27 bet 3). One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 5
+  name: The daily Keltner breakout (1.5 ATR band), held to the daily mid-line, only in a year that rose half its volatility
+  author: inventor
+  created: '2026-10-16'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context. Long
+    only. v1 (the first H4 close above the daily Keltner band, out on a close below its mid-line) and one change: no entry unless the
+    12-month return is above half the year volatility (in vol units).'
+  tags:
+  - trend
+  - breakout
+  - slow
+  - invented
+  - d1-gate
+  lineage:
+    parent: keltner_d1_trend@v2
+    origin: lab
+    changes:
+    - path: filters.mom12_up
+      from: null
+      to: mom_d * close > 0.5 * 1587 * mom_atr
+    evidence:
+      why: 'v2 3Y +0.31 on 184, 5Y +0.28, 10Y +0.12 ±0.13 on 539: one fix from proven. Its 10Y losers are the indices (GER40
+        -0.17, US500 -0.13, NAS100 -0.05) in years they went nowhere; v3''s % gate cut too much of 5Y. The gate in vol units
+        (the year''s return above half its own volatility, mom_atr = ATR 63 on D1) removed -0.109R on 491 breaks on
+        keltner_breakout v13 and kept 50% more trades than the % gate. Proves: a higher swing score than v2 on 3Y, 5Y and 10Y
+        with 3Y at 100 trades or more; kills: a lower 10Y score or 3Y under 100 trades.'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  kc_len: 20
+  kc_mult: 1.5
+indicators:
+  mom_d:
+    fn: roc
+    length: 252
+    tf: D1
+  mom_atr:
+    fn: atr
+    length: 63
+    tf: D1
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+filters:
+- name: mom12_up
+  when: mom_d * close > 0.5 * 1587 * mom_atr
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: kc_d.mid
+  exit_when: close < kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

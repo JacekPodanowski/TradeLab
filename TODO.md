@@ -66,8 +66,8 @@ Haiku. Small. Built by the Developer (T-199, 2026-10-23: analyzer/costs.py). **M
 
 **Suggested model:** Sonnet: well-specified work on existing code and data.
 
-#### Enable the families that passed the 6-month check (T-209)
-Sonnet. Small. **Met 2026-10-27:** the Lab running research/gate.py on the new code (it opens the sealed 6 months once per candidate, 2 a cycle, and writes results/data/gate.csv and results/GATE.md). Then run `from tradelab.research.gate import enable; enable(root)`: it makes the best passing version of each family its champion, enables the family (demo only) and prunes the failed versions. Check results/GATE.md first and tell the owner which families it enables and how to undo (`enabled: false` in control/portfolio.yaml). A version that failed is archived by `archive auto` by itself.
+#### Enable the families that passed the 6-month check (T-209) · STOPPED
+Stopped: (Executor 2026-10-28) `gate.enable()` ran as a dry run and was reverted. It would switch on crypto_donchian_trend (champion v3, which the same gate archives: 5 of 10 years positive), eu_close_selloff_continuation_f v6, gold_friday_calendar_long v1, h_turnaround_tuesday v1 and keltner_d1_trend v2, with no check of the demo section's switch-on tests (10Y interval above 0, placebo and 3x stress answered). Fix first (Sonnet or Opus): make `enable()` skip a version `archive.judge` would archive, and require the demo section's tests; then run it. The 6-month result alone does not put a family on the demo.
 
 #### Stress-test every kept version, not only the candidates (T-211)
 Sonnet. Medium. research/candidates.py writes the 3x-slippage job only for versions profitable in all four periods; a kept version without it is judged on the normal run. Write the job for every version archive.judge keeps.
