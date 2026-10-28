@@ -19,4 +19,26 @@ indicators:
   atr: {fn: atr, length: 14}
 detect: {long: minutes_to(PRE_HOLIDAY) <= 1440 and minutes_to(PRE_HOLIDAY) > 1380}
 claim: {horizon: 23h, direction: with, move_atr: 2.0}
-status: testing
+status: rejected
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 1866
+  excess_r: 0.006
+  ci: [-0.075, 0.087]
+  p: 0.90624
+  q: 1.0
+  hit: 0.325
+  baseline_hit: 0.289
+  backtest:
+    trades: 1867
+    e_r: -0.219
+    ci: [-0.292, -0.146]
+    pf: 0.7
+    total_r: -408.6
+    cost_atr: 0.2
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.09 < 0.1; as a trade -0.22R after costs on 1867'
+  report: results/formations/event_pre_holiday_pre_wide.md
