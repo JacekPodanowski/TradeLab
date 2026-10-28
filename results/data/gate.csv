@@ -5,6 +5,7 @@ armani_formula_xauusd@v1,11,2,2025,,0.966,,,,,,
 aroon_cross@v1,11,2,2026,,1.753,,,,,,
 asian_session_fakeout@v1,11,0,2026,,1.183,,,,,,
 atcandle_breakout_trail@v1,11,4,2021,,1.952,,,,,,
+atr_breakout_scalper@v1,11,0,2016,,1.65,,,110,-33.73,fail,2026-10-28
 atr_daily_range_reversion@v1,11,0,2019,,0.981,,,,,,
 band_ibs_daily_reversion@v1,11,8,2017,0.275,0.335,289,9.4,7,1.03,few,2026-10-26
 bb_rsi_mean_reversion_h4@v1,11,6,2023,5.428,0.883,1302,-6.6,,,,

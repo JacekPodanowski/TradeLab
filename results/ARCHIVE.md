@@ -3,10 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **atr_breakout_scalper**: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0
+- formation **liquidity_grab_fvg_mss**: rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
+- strategy: 2026-10-28 · **atr_breakout_scalper** · 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0
 - strategy: 2026-10-27 · **nas100_macd_session** · 6-month check failed: -13.3R on 57 trades
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout_wide** · 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year)
 - strategy: 2026-10-26 · **xrp_d1_bb_breakout** · owner cleanup 2026-10-26: best version 10Y +39.5R on 60 trades, under the +10R bar (or 3Y/5Y not positive, or under 100 trades)
@@ -154,6 +156,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
 - strategy: 2026-10-14 · **beanbag_xauusd_m5_trend** · 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0
 - strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
+- formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
 - formation: 2026-10-27 · **fx_friday_week_unwind** · rejected; 824 events; excess +0.00 R; as a trade -0.11R after costs on 1,297
 - formation: 2026-10-27 · **event_opex_pre** · rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236
 - formation: 2026-10-26 · **vol_control_relever_wide** · inconclusive on all 10 years after its widened copy: no edge to sharpen (excess +0.17R q 0.587 / +0.08R q 0.767 / 70 events); archived by the 3-day rule (Executor 2026-10-26)

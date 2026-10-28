@@ -257,3 +257,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-27 · **keltner_d1_trend** · restored
 - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
 - 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
+- 2026-10-28 · **atr_breakout_scalper** · 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0

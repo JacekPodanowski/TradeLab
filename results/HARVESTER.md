@@ -27,9 +27,6 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `buy-and-forget-simple-holding-results` | failed (2 tries): runs again 2026-10-28 14:27 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T14:12 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T14:27 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-2134` | failed (2 tries): runs again 2026-10-28 21:50 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-27T21:35 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-27T21:50 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261027-2216` | failed (2 tries): runs again 2026-10-28 22:37 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T22:22 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T22:37 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -39,6 +36,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261027-2344` | result in research/inbox/free/explore-20261027-2344.md (2026-10-28) · 26 searches of about 15 |
 | ↳ 2026-10-27T23:44 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261028-0021` | result in research/inbox/free/explore-20261028-0021.md (2026-10-28) · 8 searches of about 15 |
+| `explore-20261028-0039` | result in research/inbox/free/explore-20261028-0039.md (2026-10-28) · 0 searches of about 15 |
 
 ## Imports
 
@@ -46,8 +44,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-28 | `formations/liquidity_grab_fvg_mss.yaml` | explore-20261028-0021#3 | testing |
-| 2026-10-28 | `strategies/atr_breakout_scalper/v1.tsf.yaml` | explore-20261028-0021#1 | testing |
+| 2026-10-28 | `liquidity_grab_fvg_mss` |  | archived: rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250 |
+| 2026-10-28 | `atr_breakout_scalper` | explore-20261028-0021#1 | archived: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0 |
 | 2026-10-28 | `gold_overnight_to_ny_momentum` | explore-20261027-2344#3 | archived: 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on  |
 | 2026-10-28 | `gold_safe_haven_after_us_equity_shock` | explore-20261027-2344#2 | invalid: dry run: never fires: true on 0 of 249 XAUUSD H1 bars in the last year (a condit |
 | 2026-10-28 | `strategies/gold_offcalendar_shock_absorption/v1.tsf.yaml` | explore-20261027-2344#1 | testing |
