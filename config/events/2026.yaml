@@ -1,40 +1,51 @@
 # The event calendar for 2026 (the Event Lab, docs/EVENTS.md). Times only, never a forecast or a value.
 #
-# The derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2026 --write`;
+# The derived kinds (US_HOLIDAY, US_HALF_DAY, PRE_HOLIDAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2026 --write`;
 # every other kind is entered from its official schedule with `tradelab events add` and keeps its URL in `sources:`.
 # `tradelab events check` must stay clean: it is the guard against a wrong event time, which is a wrong test.
 year: 2026
 sources:
   INDEX_REBALANCE: https://www.nyse.com/markets/hours-calendars
   OPEX: https://www.nyse.com/markets/hours-calendars
+  PRE_HOLIDAY: https://www.nyse.com/markets/hours-calendars
   US_HALF_DAY: https://www.nyse.com/markets/hours-calendars
   US_HOLIDAY: https://www.nyse.com/markets/hours-calendars
 events:
   - {kind: US_HOLIDAY, date: 2026-01-01, time: "00:00", name: "New Year's Day"}
   - {kind: OPEX, date: 2026-01-16, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-01-16, time: "16:00", name: "before Martin Luther King Jr. Day"}
   - {kind: US_HOLIDAY, date: 2026-01-19, time: "00:00", name: "Martin Luther King Jr. Day"}
+  - {kind: PRE_HOLIDAY, date: 2026-02-13, time: "16:00", name: "before Washington's Birthday"}
   - {kind: US_HOLIDAY, date: 2026-02-16, time: "00:00", name: "Washington's Birthday"}
   - {kind: OPEX, date: 2026-02-20, time: "16:00"}
   - {kind: INDEX_REBALANCE, date: 2026-03-20, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2026-03-20, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-04-02, time: "16:00", name: "before Good Friday"}
   - {kind: US_HOLIDAY, date: 2026-04-03, time: "00:00", name: "Good Friday"}
   - {kind: OPEX, date: 2026-04-17, time: "16:00"}
   - {kind: OPEX, date: 2026-05-15, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-05-22, time: "16:00", name: "before Memorial Day"}
   - {kind: US_HOLIDAY, date: 2026-05-25, time: "00:00", name: "Memorial Day"}
   - {kind: INDEX_REBALANCE, date: 2026-06-18, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2026-06-18, time: "16:00", name: "moved to Thursday (Juneteenth)"}
+  - {kind: PRE_HOLIDAY, date: 2026-06-18, time: "16:00", name: "before Juneteenth"}
   - {kind: US_HOLIDAY, date: 2026-06-19, time: "00:00", name: "Juneteenth"}
+  - {kind: PRE_HOLIDAY, date: 2026-07-02, time: "16:00", name: "before Independence Day (observed)"}
   - {kind: US_HOLIDAY, date: 2026-07-03, time: "00:00", name: "Independence Day (observed)"}
   - {kind: OPEX, date: 2026-07-17, time: "16:00"}
   - {kind: OPEX, date: 2026-08-21, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-09-04, time: "16:00", name: "before Labor Day"}
   - {kind: US_HOLIDAY, date: 2026-09-07, time: "00:00", name: "Labor Day"}
   - {kind: INDEX_REBALANCE, date: 2026-09-18, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2026-09-18, time: "16:00"}
   - {kind: OPEX, date: 2026-10-16, time: "16:00"}
   - {kind: OPEX, date: 2026-11-20, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-11-25, time: "16:00", name: "before Thanksgiving"}
   - {kind: US_HOLIDAY, date: 2026-11-26, time: "00:00", name: "Thanksgiving"}
   - {kind: US_HALF_DAY, date: 2026-11-27, time: "13:00", name: "the day after Thanksgiving"}
   - {kind: INDEX_REBALANCE, date: 2026-12-18, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2026-12-18, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2026-12-24, time: "13:00", name: "before Christmas"}
   - {kind: US_HALF_DAY, date: 2026-12-24, time: "13:00", name: "Christmas Eve"}
   - {kind: US_HOLIDAY, date: 2026-12-25, time: "00:00", name: "Christmas"}
+  - {kind: PRE_HOLIDAY, date: 2026-12-31, time: "16:00", name: "before New Year's Day"}

@@ -7,7 +7,7 @@ so the calendar is not a second price source.
 
 Two kinds of line live in those files:
 
-* **derived** (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE): a rule writes them (`derive_year`), so they can be
+* **derived** (US_HOLIDAY, US_HALF_DAY, PRE_HOLIDAY, OPEX, INDEX_REBALANCE): a rule writes them (`derive_year`), so they can be
   rebuilt for any year and a hand edit is caught by `tradelab events check`. The NYSE rules here were checked once,
   on 2026-10-26, against `exchange_calendars` 4.13.2 (XNYS): the 105 closures and 23 early closes of 2016-2026 match
   one for one (docs/EVENTS.md).
@@ -70,6 +70,8 @@ KINDS: dict[str, Kind] = {
                        "https://www.nyse.com/markets/hours-calendars", derived=True, day_event=True),
     "US_HALF_DAY": Kind("US equity market closes early (13:00 New York)", NY, "13:00", (), (1, 31), 0,
                         "https://www.nyse.com/markets/hours-calendars", derived=True),
+    "PRE_HOLIDAY": Kind("last US trading day before a market closure (closes 16:00 New York)", NY, "16:00", (0, 1, 2, 3, 4),
+                        (1, 31), 0, "https://www.nyse.com/markets/hours-calendars", derived=True),
     "OPEX": Kind("monthly option expiry", NY, "16:00", (3, 4), (14, 22), 12,
                  "https://www.cboe.com/exchange_calendar/", derived=True),
     "INDEX_REBALANCE": Kind("quarterly expiry (triple witching) and index rebalance", NY, "16:00", (3, 4), (14, 22), 4,
@@ -477,6 +479,23 @@ def us_market_half_days(year: int) -> dict[date, str]:
     return {d: why for d, why in sorted(out.items()) if d not in closed}
 
 
+def pre_holidays(year: int) -> dict[date, str]:
+    """The last trading day before each closure that falls in or just after `year` (the Ariel 1990 pre-holiday
+    effect): the closure's day minus the weekends and the closures before it. A closure on 1 January belongs to the
+    previous year's file, so the neighbouring years' closures are read too. Two closures in a row give one day."""
+    closed: dict[date, str] = {}
+    for y in (year - 1, year, year + 1):
+        closed.update(us_market_holidays(y))
+    out: dict[date, str] = {}
+    for holiday, why in closed.items():
+        d = holiday - timedelta(days=1)
+        while d.weekday() >= 5 or d in closed:
+            d -= timedelta(days=1)
+        if d.year == year:
+            out.setdefault(d, f"before {why}")
+    return dict(sorted(out.items()))
+
+
 def _expiry_friday(year: int, month: int, closed: dict[date, str]) -> tuple[date, str]:
     """The third Friday and why it moved: a holiday on it (Good Friday, Juneteenth) expires the Thursday before."""
     d = _nth_weekday(year, month, 4, 3)
@@ -484,11 +503,14 @@ def _expiry_friday(year: int, month: int, closed: dict[date, str]) -> tuple[date
 
 
 def derive_year(year: int) -> list[Event]:
-    """Every derived event of that year: the US market's holidays and half days, the option expiries, the
+    """Every derived event of that year: the US market's holidays, half days and pre-holiday days, the option expiries, the
     quarterly expiry and index rebalance."""
     closed = us_market_holidays(year)
     events = [make_event("US_HOLIDAY", d, name=why) for d, why in closed.items()]
     events += [make_event("US_HALF_DAY", d, name=why) for d, why in us_market_half_days(year).items()]
+    halves = us_market_half_days(year)
+    events += [make_event("PRE_HOLIDAY", d, "13:00" if d in halves else None, name=why)
+               for d, why in pre_holidays(year).items()]
     for month in range(1, 13):
         d, moved = _expiry_friday(year, month, closed)
         events.append(make_event("OPEX", d, name=moved))

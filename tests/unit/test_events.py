@@ -72,6 +72,29 @@ def test_good_friday():
     assert ev.us_market_holidays(2026)[date(2026, 4, 3)] == "Good Friday"
 
 
+def test_pre_holiday_is_the_last_trading_day_before_a_closure():
+    pre = ev.pre_holidays(2026)
+    assert date(2026, 4, 2) in pre and pre[date(2026, 4, 2)] == "before Good Friday"    # Thursday before a Friday
+    assert date(2026, 5, 22) in pre                                                    # Friday before Memorial Day
+    assert date(2026, 7, 2) in pre                                                     # July 3 is the closure
+    assert date(2026, 12, 31) in pre                                                   # before 1 Jan 2027
+    assert all(d.weekday() < 5 and d not in ev.us_market_holidays(2026) for d in pre)
+
+
+def test_pre_holiday_crosses_the_year_and_skips_back_over_closures():
+    assert date(2016, 12, 30) in ev.pre_holidays(2016)             # 1 Jan 2017 is a Sunday: the Monday 2nd is shut
+    assert date(2016, 12, 30) not in ev.pre_holidays(2017)
+    assert not any(d.year == 2015 for d in ev.pre_holidays(2016))  # 2016-01-01's pre day is before our data
+    assert date(2018, 12, 4) in ev.pre_holidays(2018)               # Dec 5 2018 national day of mourning
+    assert date(2021, 12, 23) in ev.pre_holidays(2021)              # Christmas observed Fri Dec 24
+
+
+def test_pre_holiday_closes_early_on_a_half_day():
+    got = {e.day: e for e in ev.derive_year(2017) if e.kind == "PRE_HOLIDAY"}
+    assert got[date(2017, 7, 3)].time == "13:00"                    # the eve of Independence Day
+    assert got[date(2017, 2, 17)].time == "16:00"
+
+
 def test_expiry_is_the_third_friday_and_moves_off_a_holiday():
     opex = {e.day: e for e in ev.derive_year(2019) if e.kind == "OPEX"}
     assert date(2019, 1, 18) in opex and len(opex) == 12
