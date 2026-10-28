@@ -51,6 +51,7 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261027-2344: testable 3 (3 strategy), files imported 2
 - explore-20261028-0021: testable 3 (2 strategy, 1 formation), files imported 2
+- explore-20261028-0039: testable 1 (1 rule), files imported 0
