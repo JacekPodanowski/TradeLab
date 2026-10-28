@@ -1,4 +1,4 @@
-# GATE  2026-10-28 13:56 UTC
+# GATE  2026-10-28 14:06 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -103,7 +103,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v3 | 2025 45% | 7 of 11 | +45.0R 1755tr | +8.8R 84tr | pass | keep: 3Y +0.177R/tr on 531, 10Y +135.3R (+0.08R/tr) on 1755 |
 | tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | +10.5R 81tr | pass | archive: 10Y at 3x slippage +22.2R (+0.014R/tr) on 1629: under the +0.03R a tra |
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass | keep: 3Y +0.130R/tr on 492, 10Y +95.4R (+0.06R/tr) on 1629 |
-| tokyo_fix_gotobi_fade@v1 | - | - | - | +11.0R 112tr | pass | wait: its periods are not finished |
+| tokyo_fix_gotobi_fade@v1 | 2025 37% | 8 of 11 | - | +11.0R 112tr | pass | keep: 3Y +0.177R/tr on 708, 10Y +213.8R (+0.09R/tr) on 2340 |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |

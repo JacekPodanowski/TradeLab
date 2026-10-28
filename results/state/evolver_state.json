@@ -1546,9 +1546,20 @@
    "backtest_s": 1567.1,
    "backtests": 779,
    "from_cells": 10
+  },
+  "tokyo_fix_gotobi_fade": {
+   "key": "tokyo_fix_gotobi_fade@v1|costs_v3|climb4",
+   "at": "2026-10-28T14:04:37+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0330",
+   "duration_s": 228.3,
+   "backtest_s": 658.5,
+   "backtests": 128,
+   "from_cells": 4
   }
  },
- "seq": 329,
+ "seq": 330,
  "lifecycle_day": "2026-10-28",
  "noise_done": [
   "C-0141"

@@ -114,6 +114,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | three_down_close_50sma | three_down_close_50sma@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | refused | 0.00 | 2 | 0 | the base on train: 95 trades < 100 |
 | three_red_vol_reversion | three_red_vol_reversion@v1 · costs_v3 · climb4 | 2026-10-21T05:57 | refused | 0.00 | 2 | 2 | the base on train: 75 trades < 100 |
 | tokyo_fix_gotobi | tokyo_fix_gotobi@v1 · costs_v3 · climb4 | 2026-10-14T13:46 | nothing | 0.00 | 93 | 0 | no evolution: no step better on train, at full and half steps |
+| tokyo_fix_gotobi_fade | tokyo_fix_gotobi_fade@v1 · costs_v3 · climb4 | 2026-10-28T14:04 | nothing | 0.06 | 128 | 4 | no evolution: no step better on train, at full and half steps |
 | tsmom_12m | tsmom_12m@v1 · costs_v3 · climb4 | 2026-10-15T06:43 | too_few | 0.08 | 492 | 7 | too few trades to check (each evolution under 100 on check) |
 | tsmom_sign_12m_monthly | tsmom_sign_12m_monthly@v1 · costs_v3 · climb4 | 2026-10-15T11:07 | nothing | 0.10 | 176 | 0 | no evolution: no step better on train, at full and half steps |
 | turtle_fixed_bracket | turtle_fixed_bracket@v2 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.01 | 66 | 0 | no evolution: no step better on train, at full and half steps |
@@ -138,8 +139,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-19T07:24 SEARCH xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: climb (10Y +64.7R on 189): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
-- 2026-10-19T07:24 REFUSED xauusd_h4_donchian variant=xauusd_h4_donchian@v8 search=C-0315: the base on train: 77 trades < 100
 - 2026-10-20T16:44 SEARCH gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-20T16:46 REFUSED gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: no evolution: no step better on train, at full and half steps
 - 2026-10-20T17:10 SEARCH crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: climb (10Y +11.8R on 171): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -168,3 +167,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
 - 2026-10-28T09:20 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: climb (10Y +31.0R on 358): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)
+- 2026-10-28T14:00 SEARCH tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: climb (10Y +213.8R on 2340): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
+- 2026-10-28T14:04 REFUSED tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: no evolution: no step better on train, at full and half steps
