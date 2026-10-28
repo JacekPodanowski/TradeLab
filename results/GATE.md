@@ -1,4 +1,4 @@
-# GATE  2026-10-28 02:42 UTC
+# GATE  2026-10-28 07:30 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -8,7 +8,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
-| crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | - | +7.2R 8tr | few | keep: 5Y +0.741R/tr on 69, 10Y +73.7R (+0.62R/tr) on 119 |
+| crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | +69.5R 119tr | +7.2R 8tr | few | keep: 5Y +0.741R/tr on 69, 10Y +73.7R (+0.62R/tr) on 119 |
 | crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few | keep: 3Y +0.534R/tr on 50, 10Y +67.8R (+0.54R/tr) on 126 |
 | crypto_donchian_trend@v3 | 2021 89% | 5 of 10 | - | +7.7R 10tr | pass | archive: 10Y: only 5 of 10 years positive (under 60%) |
 | crypto_donchian_trend@v4 | 2021 40% | 7 of 10 | +50.0R 163tr | +7.9R 9tr | few | keep: 3Y +0.537R/tr on 57, 10Y +55.0R (+0.34R/tr) on 163 |
@@ -35,7 +35,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - | - |
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
-| gold_turn_of_month@v1 | 2025 37% | 8 of 11 | - | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
+| gold_turn_of_month@v1 | 2025 37% | 8 of 11 | +19.1R 150tr | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | weak | archive: 10Y: 2024 is 105% of the total and the other years earn -0.003R/tr (th |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | -5.0R 12tr | weak | keep: 3Y +0.429R/tr on 141, 10Y +55.4R (+0.18R/tr) on 311 |
 | golden_master@v2 | 2024 63% | 6 of 11 | +21.7R 369tr | -0.3R 7tr | few | keep: 3Y +0.274R/tr on 133, 10Y +38.1R (+0.10R/tr) on 369 |
@@ -44,7 +44,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v5 | 2024 248% | 5 of 11 | -10.8R 437tr | -4.5R 19tr | weak | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | golden_master@v6 | - | 5 of 11 | - | -6.2R 19tr | weak | inventor: 3Y +0.372R/tr on 87 works now, but 10Y -1.2R (-0.00R/tr) on 303: a new |
 | golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | -4.2R 19tr | weak | archive: 10Y: 2024 is 80% of the total and the other years earn +0.020R/tr (the |
-| golden_master@v8 | 2024 73% | 7 of 11 | - | -4.8R 19tr | weak | keep: 3Y +0.432R/tr on 138, 10Y +58.7R (+0.14R/tr) on 430 |
+| golden_master@v8 | 2024 73% | 7 of 11 | +35.0R 431tr | -4.8R 19tr | weak | keep: 3Y +0.432R/tr on 138, 10Y +58.7R (+0.14R/tr) on 430 |
 | golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | weak | inventor: 3Y +0.055R/tr on 152 works now, but 10Y -14.8R (-0.03R/tr) on 471: a n |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |

@@ -23,7 +23,7 @@ concretum_donchian_trend@v1,10,5,2021,0.867,11.814,41,110.6,,,,
 concretum_donchian_trend_wide@v1,11,4,2021,0.866,5.607,,,,,,
 crypto_coin_rotation@v1,7,1,2021,,0.569,,,,,,
 crypto_donchian_sma_trail_h4@v1,10,6,2018,0.528,1.433,,,,,,
-crypto_donchian_trend@v1,10,6,2021,0.347,3.063,,,8,7.17,few,2026-10-27
+crypto_donchian_trend@v1,10,6,2021,0.347,3.063,119,69.5,8,7.17,few,2026-10-27
 crypto_donchian_trend@v2,10,6,2021,0.325,2.646,126,63.5,8,4.97,few,2026-10-26
 crypto_donchian_trend@v3,10,5,2021,0.887,2.766,,,10,7.72,pass,2026-10-27
 crypto_donchian_trend@v4,10,7,2021,0.4,2.447,163,50.0,9,7.89,few,2026-10-27
@@ -96,7 +96,7 @@ gold_offcalendar_shock_absorption@v1,,,,,,,,0,0.0,few,2026-10-28
 gold_overnight_to_ny_momentum@v1,11,1,2024,,4.723,,,26,-32.26,weak,2026-10-28
 gold_pullback_window@v1,11,3,2025,,2.009,,,,,,
 gold_treasury_regime_momentum@v1,7,3,2020,4.793,,,,,,,
-gold_turn_of_month@v1,11,8,2025,0.37,1.052,,,9,-0.74,few,2026-10-27
+gold_turn_of_month@v1,11,8,2025,0.37,1.052,150,19.1,9,-0.74,few,2026-10-27
 gold_zscore_reversion@v1,11,0,2026,,0.032,,,,,,
 golden_cross_h1_gold@v1,11,6,2024,0.822,0.888,,,,,,
 golden_master@v1,11,6,2024,1.054,1.615,429,7.7,19,-8.5,weak,2026-10-27
@@ -107,7 +107,7 @@ golden_master@v4,11,7,2024,1.115,1.58,436,5.1,19,-6.23,weak,2026-10-27
 golden_master@v5,11,5,2024,2.48,1.536,437,-10.8,19,-4.52,weak,2026-10-27
 golden_master@v6,11,5,2024,,1.576,,,19,-6.23,weak,2026-10-27
 golden_master@v7,11,6,2024,0.805,1.786,435,17.4,19,-4.24,weak,2026-10-27
-golden_master@v8,11,7,2024,0.729,2.03,,,19,-4.77,weak,2026-10-27
+golden_master@v8,11,7,2024,0.729,2.03,431,35.0,19,-4.77,weak,2026-10-27
 golden_master@v9,11,5,2025,,1.01,,,24,-3.33,weak,2026-10-27
 h_eu_open_index_long@v1,11,0,2020,,0.435,,,,,,
 h_ichimoku_tk_cloud@v1,11,7,2020,0.662,1.534,7282,-93.6,,,,

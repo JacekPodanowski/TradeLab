@@ -1,3 +1,3 @@
-# JOB auto-stress-crypto_multi_lookback_trend-v1 | REFUSED | 2026-10-28 02:24 UTC
+# JOB auto-stress-crypto_multi_lookback_trend-v1 | REFUSED | 2026-10-28 07:24 UTC
 reason: crypto_multi_lookback_trend@v1: no file strategies/crypto_multi_lookback_trend/v1.tsf.yaml
 Fix control/jobs/auto-stress-crypto_multi_lookback_trend-v1.yaml; the job runs again once the file changes.

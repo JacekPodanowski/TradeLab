@@ -2,10 +2,11 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-28 07:14, 815e7b4)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 17 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (69 in all) → results/BACKFILL.md, results/jobs/
@@ -21,7 +22,7 @@ Decisions left for the Executor:
   - … 5 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - liquidity_grab_fvg_mss: rejected (no edge: excess -0.01 R, 90% CI top -0.00 < 0.1; as a trade -0.20R after costs on 41250)
-- job answers: 25 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-keltner_d1_trend-v5 …
+- job answers: 29 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-keltner_d1_trend-v5 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - drafts from the free agents → research/intake.jsonl: 3 archived, 4 imported, 1 invalid
