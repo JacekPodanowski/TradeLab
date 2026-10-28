@@ -1,11 +1,10 @@
-# BACKFILL  2026-10-28 00:32 UTC
-cells 1224: done 1224
+# BACKFILL  2026-10-28 01:18 UTC
+cells 1252: done 1240, empty 12
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| atr_breakout_scalper@v1 | -56.7R 197tr (-0.29R/tr ±0.19) score -2.47 | -241.3R 809tr (-0.30R/tr ±0.10) score -5.23 | -425.6R 1382tr (-0.31R/tr ±0.07) score -6.89 | -793.8R 2713tr (-0.29R/tr ±0.05) score -9.08 |
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
@@ -63,6 +62,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v2 | +26.4R 60tr (+0.44R/tr ±0.62) score +1.16 n<100 | +56.9R 184tr (+0.31R/tr ±0.26) score +1.82 | +79.8R 280tr (+0.29R/tr ±0.20) score +2.22 | +65.5R 539tr (+0.12R/tr ±0.13) score +1.48 ! |
 | keltner_d1_trend@v3 | +12.3R 41tr (+0.30R/tr ±0.52) score +0.96 n<100 | +39.2R 115tr (+0.34R/tr ±0.27) score +2.02 | +46.3R 152tr (+0.30R/tr ±0.24) score +2.03 | +40.1R 288tr (+0.14R/tr ±0.16) score +1.46 ! |
 | keltner_d1_trend@v4 | +15.3R 46tr (+0.33R/tr ±0.47) score +1.16 n<100 | +40.6R 126tr (+0.32R/tr ±0.25) score +2.06 | +36.5R 206tr (+0.18R/tr ±0.19) score +1.54 | +21.5R 400tr (+0.05R/tr ±0.12) score +0.73 ! |
+| keltner_d1_trend@v5 | +23.3R 39tr (+0.60R/tr ±0.91) score +1.08 n<100 | +44.0R 141tr (+0.31R/tr ±0.32) score +1.54 | 4/8 empty | 0/8 empty |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
 | supertrend_ema200_trend@v11 | +22.7R 91tr (+0.25R/tr ±0.26) score +1.56 n<100 | +78.4R 247tr (+0.32R/tr ±0.21) score +2.54 | +89.2R 381tr (+0.23R/tr ±0.15) score +2.62 | +143.6R 707tr (+0.20R/tr ±0.11) score +2.91 ! |
