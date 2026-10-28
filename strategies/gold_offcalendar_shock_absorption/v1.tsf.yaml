@@ -1,0 +1,104 @@
+# Harvested from explore-20261027-2344#1 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_offcalendar_shock_absorption
+  version: 1
+  name: Gold off-calendar 1H down-shock absorption
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long-only mean reversion after an unusually large 1H down bar in spot gold, but
+    only outside the US macro-release windows where a drop is more likely to carry information. A bar is a shock when its
+    1H return z-score against the trailing N H1 returns is <= -shock_k. Bars whose close falls in 08:00-11:00 or 14:00-15:00
+    New York are excluded (the macro data morning and the 14:00 release slot). Enter at the next H1 bar open, hold 18 H1 bars,
+    stop 2 ATR(14), no target. Source: Stratmill, "Spot Gold Off-Calendar Liquidity-Shock Absorption", https://stratmill.com/research/en/strategies/df7c0264-892a-41a0-ae71-58e12525035a
+    (hypothesis/pre-study; the source reports no PnL).
+
+    '
+  tags:
+  - mean-reversion
+  - gold
+  - session
+  - shock
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2344#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 06:00
+  - - '11:00'
+    - '12:00'
+  - - '15:00'
+    - '23:00'
+  flatten:
+    before_weekend: false
+  max_hold: 18h
+params:
+  shock_k: 3.0
+  sigma_lookback: 1500
+  hold_bars: 18
+  stop_atr: 2.0
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: zscore(close / close[1] - 1, $sigma_lookback) <= -$shock_k
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    shock_k:
+      role: entry
+      min: 2.0
+      max: 3.5
+      step: 0.25
+    sigma_lookback:
+      role: entry
+      min: 500
+      max: 2500
+      step: 250
+    hold_bars:
+      role: exit
+      min: 12
+      max: 24
+      step: 2
+    stop_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.25
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+risk:
+  size: default

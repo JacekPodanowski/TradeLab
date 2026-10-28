@@ -1,14 +1,6 @@
 {
 "peaks": {
 "backfill": [
-189,
-202,
-182,
-189,
-89,
-108,
-124,
-131,
 141,
 144,
 150,
@@ -20,17 +12,17 @@
 562,
 561,
 521,
-151
+151,
+88,
+89,
+125,
+124,
+132,
+135,
+145,
+145
 ],
 "backfill|*|H1|*": [
-558,
-400,
-601,
-537,
-161,
-510,
-299,
-551,
 231,
 430,
 413,
@@ -42,11 +34,17 @@
 562,
 561,
 521,
-151
+151,
+88,
+89,
+125,
+124,
+132,
+135,
+145,
+145
 ],
 "backfill|*|H1|10Y": [
-173,
-475,
 160,
 149,
 155,
@@ -64,11 +62,11 @@
 166,
 193,
 182,
-151
+151,
+145,
+145
 ],
 "backfill|*|H1|1Y": [
-169,
-212,
 96,
 89,
 89,
@@ -86,11 +84,11 @@
 583,
 465,
 558,
-562
+562,
+88,
+89
 ],
 "backfill|*|H1|3Y": [
-202,
-180,
 134,
 131,
 134,
@@ -108,11 +106,11 @@
 537,
 161,
 510,
-561
+561,
+125,
+124
 ],
 "backfill|*|H1|5Y": [
-180,
-238,
 147,
 144,
 163,
@@ -130,7 +128,9 @@
 430,
 413,
 189,
-521
+521,
+132,
+135
 ],
 "backfill|*|H4|*": [
 530,
@@ -2152,6 +2152,30 @@
 ],
 "backfill|gold_h4_donchian_2r|H4|5Y": [
 236
+],
+"backfill|gold_offcalendar_shock_absorption|H1|10Y": [
+145
+],
+"backfill|gold_offcalendar_shock_absorption|H1|1Y": [
+88
+],
+"backfill|gold_offcalendar_shock_absorption|H1|3Y": [
+125
+],
+"backfill|gold_offcalendar_shock_absorption|H1|5Y": [
+132
+],
+"backfill|gold_overnight_to_ny_momentum|H1|10Y": [
+145
+],
+"backfill|gold_overnight_to_ny_momentum|H1|1Y": [
+89
+],
+"backfill|gold_overnight_to_ny_momentum|H1|3Y": [
+124
+],
+"backfill|gold_overnight_to_ny_momentum|H1|5Y": [
+135
 ],
 "backfill|gold_pullback_window|M5|10Y": [
 148

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261027-2344` since 2026-10-27T23:59:34Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,7 +39,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `explore-20261027-2302` | failed (2 tries): runs again 2026-10-28 23:18 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-27T23:03 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-27T23:18 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261027-2344` | running |
+| `explore-20261027-2344` | result in research/inbox/free/explore-20261027-2344.md (2026-10-28) · 26 searches of about 15 |
 | ↳ 2026-10-27T23:44 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 
 ## Imports
@@ -48,6 +48,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-28 | `strategies/gold_overnight_to_ny_momentum/v1.tsf.yaml` | explore-20261027-2344#3 | testing |
+| 2026-10-28 | `gold_safe_haven_after_us_equity_shock` | explore-20261027-2344#2 | invalid: dry run: never fires: true on 0 of 249 XAUUSD H1 bars in the last year (a condit |
+| 2026-10-28 | `strategies/gold_offcalendar_shock_absorption/v1.tsf.yaml` | explore-20261027-2344#1 | testing |
 | 2026-10-26 | `xrp_d1_bb_breakout_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | archived: 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year) |
 | 2026-10-26 | `xrp_d1_adx_directional_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#2 | archived: 10Y: 2024 is 57% of the total (at 40% or more the profit rests on one year) |
 | 2026-10-26 | `us500_lunch_effect` | explore-20261026-0015#1 | archived: 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0 |
@@ -65,6 +68,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-22 | `strategies/vwap_mean_reversion/v1.tsf.yaml` | explore-20261017-0929 | archived |
 | 2026-10-22 | `xauusd_orb_m15ny` | explore-20261017-0929 | archived: 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0 |
 | 2026-10-22 | `xauusd_round20_approach_rejection` |  | archived: rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907 |
-| 2026-10-22 | `formations/eu_close_selloff_continuation.yaml` | explore-20261017-0325#1 | testing |
-| 2026-10-22 | `wvf_fear_regime` | explore-20261016-2018#1 | archived: 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0 |
-| 2026-10-21 | `gap_up_tuesday_pdh` | explore-20261016-0340#1 | archived: 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on  |

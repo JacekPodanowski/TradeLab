@@ -1,4 +1,4 @@
-# SINCE · 2026-10-27
+# SINCE · 2026-10-28
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
@@ -11,14 +11,15 @@ Research queue: empty: the cores are free.
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
 - job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
+- drafts from the free agents → research/intake.jsonl: 2 imported, 1 invalid
 - archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-27 · **keltner_d1_trend** · restored
   - 2026-10-27 · **usdjpy_spx_selloff_rebound** · restored
-- nothing new: formation verdicts, evolver searches, imports, version switches, strategies from formations
+- nothing new: formation verdicts, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (68 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.5 days old, limit 25 h)
+- routine stopped (tradelab doctor): Keeper last wrote 2026-10-21 10:50 UTC (6.6 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: none
 
@@ -29,7 +30,8 @@ Decisions left for the Executor:
   - usdjpy_spx_selloff_rebound@v1 (new): 3Y +0.12R/tr ±0.16 on 179 · 5Y +0.06R/tr ±0.12 on 311 · 10Y +0.07R/tr ±0.09 on 593
   - … 3 more
 - job answers: 19 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v2, auto-news-keltner_d1_trend-v4, auto-news-usdjpy_spx_selloff_rebound-v1 …
-- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 2 imported, 1 invalid
+- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - nothing waiting for the Inventor in the archive rule
@@ -40,4 +42,5 @@ Decisions left for the Inventor:
 Decisions left for the Researcher:
 - rules whose every test has answered (RESEARCHER.md 3): none
 
-## Inbox: nothing waiting
+## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+- explore-20261027-2344: testable 3 (3 strategy), files imported 2

@@ -2,10 +2,10 @@
 # manual = enabled / scheme (equal_swing, cluster, hrp) as written. enabled: false = every family at 1.
 v: 4
 mode: auto
-enabled: true
+enabled: false
 scheme: equal_swing
 cluster_budget: false
-why: 'auto: the risk book''s demo verdict is equal_swing'
+why: 'auto: the risk book''s demo verdict is equal R'
 target_sd_day: 1.5934
 weights:
   index_orb: 0.634
@@ -13,7 +13,7 @@ weights:
   ger40_h1_dual_ma_long_trend: 1.219
   keltner_breakout: 0.604
   tokyo_fix_gotobi: 1.651
-updated: '2026-10-27'
+updated: '2026-10-28'
 from:
   index_orb:
     version: v5

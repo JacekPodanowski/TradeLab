@@ -1,0 +1,98 @@
+# Harvested from explore-20261027-2344#3 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_overnight_to_ny_momentum
+  version: 1
+  name: Gold overnight-to-New-York session momentum carry-over
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. At the close of the 07:00 New York H1 bar (08:00 NY), compute the overnight return
+    from the 18:00 New York open (13 H1 bars back) to the current close and its z-score against the trailing lookback H1 observations.
+    If the z-score is >= +z_min, buy at the 08:00 open; if <= -z_min, sell. Exit at 16:00 New York (8 H1 bars), stop 1.5%
+    of entry. Source: Stratmill, "Spot Gold Overnight-to-New-York Session Momentum Carry-Over", https://stratmill.com/research/en/strategies/d0e8958f-b980-437a-b4b5-f326484cd167
+    (pre-study; the source reports three samples and a ~1.5 bp cost assumption, no PnL table).
+
+    '
+  tags:
+  - momentum
+  - gold
+  - session
+  - overnight
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2344#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - 07:00
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  z_min: 0.5
+  lookback: 480
+  hold_bars: 8
+  stop_pct: 0.015
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: zscore(close / open[13] - 1, $lookback) >= $z_min
+    order:
+      type: market
+  short:
+    trigger: zscore(close / open[13] - 1, $lookback) <= -$z_min
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pct: $stop_pct
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    z_min:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    lookback:
+      role: entry
+      min: 240
+      max: 960
+      step: 120
+    hold_bars:
+      role: exit
+      min: 6
+      max: 10
+      step: 1
+    stop_pct:
+      role: stop
+      min: 0.01
+      max: 0.02
+      step: 0.0025
+risk:
+  size: default

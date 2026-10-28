@@ -22,6 +22,8 @@ families:
 # Example of later entries written by the Manager:
   band_ibs_daily_reversion: {enabled: false}   # harvested explore-20261013-1506#1 2026-10-21
   eu_close_selloff_continuation_f: {enabled: false}   # from formation eu_close_selloff_continuation 2026-10-22
+  gold_offcalendar_shock_absorption: {enabled: false}   # harvested explore-20261027-2344#1 2026-10-28
+  gold_overnight_to_ny_momentum: {enabled: false}   # harvested explore-20261027-2344#3 2026-10-28
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

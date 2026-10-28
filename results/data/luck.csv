@@ -1,71 +1,67 @@
 version,period,n,sr,n_families,dsr_families,n_tries,dsr_tries,library_p,library_k,sweeps,family_p,family_k,verdict,at
-band_ibs_daily_reversion@v1,5Y,159,0.1746,211,0.3051,16547,0.0606,0.9930,598,307,0.0460,5,luck can explain it,2026-10-27 luck v3
-crypto_donchian_trend@v2,5Y,75,0.2123,211,0.1084,16547,0.0027,0.9910,598,307,0.2817,17,luck can explain it,2026-10-27 luck v3
-crypto_donchian_trend@v4,5Y,100,0.1551,211,0.0650,16547,0.0014,0.9990,598,307,0.3287,17,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v1,5Y,183,0.1070,211,0.0847,16547,0.0046,1.0000,598,307,0.3786,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v2,5Y,516,0.0378,211,0.0257,16547,0.0008,1.0000,598,307,0.7832,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v3,5Y,192,0.1346,211,0.1711,16547,0.0145,0.9990,598,307,0.2308,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v4,5Y,329,0.0554,211,0.0355,16547,0.0013,1.0000,598,307,0.7123,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v5,5Y,140,0.1857,211,0.2706,16547,0.0325,0.9890,598,307,0.1259,19,luck can explain it,2026-10-27 luck v3
-ger40_h1_dual_ma_long_trend@v6,5Y,477,0.1346,211,0.5651,16547,0.1313,0.4116,598,307,0.0500,25,luck can explain it,2026-10-27 luck v3
-ger40_h1_dual_ma_long_trend@v7,5Y,300,0.1896,211,0.7058,16547,0.2204,0.2817,598,307,0.0270,25,luck can explain it,2026-10-27 luck v3
-gold_friday_calendar_long@v1,5Y,254,0.0842,211,0.0692,16547,0.0033,1.0000,598,307,0.0829,1,luck can explain it,2026-10-27 luck v3
-golden_master@v1,5Y,228,0.1246,211,0.1712,16547,0.0136,0.9860,598,307,0.1499,20,luck can explain it,2026-10-27 luck v3
-golden_master@v10,5Y,183,0.1903,211,0.4062,16547,0.0594,0.7143,598,307,0.0430,20,luck can explain it,2026-10-27 luck v3
-golden_master@v4,5Y,231,0.1343,211,0.2155,16547,0.0201,0.9491,598,307,0.1109,20,luck can explain it,2026-10-27 luck v3
-golden_master@v7,5Y,230,0.1671,211,0.3907,16547,0.0561,0.7323,598,307,0.0470,20,luck can explain it,2026-10-27 luck v3
-h_turnaround_tuesday@v1,5Y,171,0.1904,211,0.3902,16547,0.0825,0.9730,598,307,0.1079,5,luck can explain it,2026-10-27 luck v3
-index_orb@v4,5Y,860,0.0698,211,0.2130,16547,0.0184,0.9391,598,307,0.0629,26,luck can explain it,2026-10-27 luck v3
-index_orb@v5,5Y,628,0.0877,211,0.2607,16547,0.0255,0.8811,598,307,0.0470,26,luck can explain it,2026-10-27 luck v3
-index_orb@v6,5Y,400,0.1430,211,0.5330,16547,0.1006,0.5145,598,307,0.0120,26,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v10,5Y,1728,0.0555,211,0.3031,16547,0.0353,0.9471,598,307,0.3327,54,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v12,5Y,877,0.1196,211,0.8101,16547,0.3036,0.3137,598,307,0.0689,54,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v13,5Y,937,0.1159,211,0.8125,16547,0.3055,0.3397,598,307,0.0729,54,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v9,5Y,1212,0.0868,211,0.6054,16547,0.1408,0.6014,598,307,0.1409,54,luck can explain it,2026-10-27 luck v3
-nas100_macd_session@v3,5Y,187,0.1395,211,0.1924,16547,0.0201,0.9710,598,307,0.0769,13,luck can explain it,2026-10-27 luck v3
-supertrend_ema200_trend@v13,5Y,512,0.1716,211,0.9182,16547,0.4476,0.1648,598,307,0.0300,58,luck can explain it,2026-10-27 luck v3
-supertrend_ema200_trend@v14,5Y,438,0.1725,211,0.8528,16547,0.3154,0.2188,598,307,0.0350,58,luck can explain it,2026-10-27 luck v3
-supertrend_ema200_trend@v15,5Y,297,0.2465,211,0.9772,16547,0.6385,0.0899,598,307,0.0100,58,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v2,5Y,1071,0.2156,211,1.0000,16547,0.9993,0.0779,598,307,0.0170,33,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v3,5Y,873,0.2515,211,1.0000,16547,0.9998,0.0559,598,307,0.0140,33,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v4,5Y,813,0.1750,211,0.9891,16547,0.8519,0.4106,598,307,0.0619,33,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v5,5Y,813,0.2776,211,1.0000,16547,1.0000,0.0410,598,307,0.0120,33,beats luck,2026-10-27 luck v3
-w52wh_long@v1,5Y,105,0.1505,211,0.0985,16547,0.0057,0.9990,598,307,0.1109,5,luck can explain it,2026-10-27 luck v3
-xauusd_h4_breakout_ema@v4,5Y,134,0.3589,211,0.8975,16547,0.5584,0.1119,598,307,0.0140,22,luck can explain it,2026-10-27 luck v3
-xauusd_h4_donchian@v7,5Y,100,0.3580,211,0.7761,16547,0.3411,0.2597,598,307,0.0330,21,luck can explain it,2026-10-27 luck v3
-xauusd_h4_donchian@v8,5Y,117,0.4214,211,0.9426,16547,0.6915,0.0689,598,307,0.0130,21,luck can explain it,2026-10-27 luck v3
-band_ibs_daily_reversion@v1,10Y,289,0.1118,209,0.2103,16545,0.0286,0.9950,576,287,0.0759,5,luck can explain it,2026-10-27 luck v3
-crypto_donchian_trend@v2,10Y,126,0.2033,209,0.2645,16545,0.0169,0.8881,576,287,0.1279,15,luck can explain it,2026-10-27 luck v3
-crypto_donchian_trend@v4,10Y,163,0.1379,209,0.1148,16545,0.0045,0.9890,576,287,0.2138,15,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v1,10Y,313,0.1681,209,0.5775,16545,0.1486,0.7373,576,287,0.0779,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v2,10Y,881,0.0505,209,0.0966,16545,0.0059,0.9990,576,287,0.4456,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v3,10Y,334,0.1592,209,0.5513,16545,0.1337,0.8112,576,287,0.0949,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v4,10Y,575,0.1246,209,0.5837,16545,0.1538,0.7253,576,287,0.0779,19,luck can explain it,2026-10-27 luck v3
-eu_close_selloff_continuation_f@v5,10Y,237,0.2043,209,0.6439,16545,0.1926,0.6533,576,287,0.0659,19,luck can explain it,2026-10-27 luck v3
-ger40_h1_dual_ma_long_trend@v6,10Y,950,0.0951,209,0.5629,16545,0.1343,0.4216,576,287,0.0310,23,luck can explain it,2026-10-27 luck v3
-ger40_h1_dual_ma_long_trend@v7,10Y,642,0.1096,209,0.4980,16545,0.1004,0.5355,576,287,0.0440,23,luck can explain it,2026-10-27 luck v3
-gold_friday_calendar_long@v1,10Y,507,0.0837,209,0.1774,16545,0.0152,0.9730,576,287,0.0240,1,luck can explain it,2026-10-27 luck v3
-golden_master@v1,10Y,429,0.0379,209,0.0212,16545,0.0006,1.0000,576,287,0.6314,20,luck can explain it,2026-10-27 luck v3
-golden_master@v10,10Y,311,0.0973,209,0.1296,16545,0.0082,0.9910,576,287,0.2577,20,luck can explain it,2026-10-27 luck v3
-golden_master@v4,10Y,436,0.0388,209,0.0224,16545,0.0006,1.0000,576,287,0.6224,20,luck can explain it,2026-10-27 luck v3
-golden_master@v7,10Y,435,0.0572,209,0.0499,16545,0.0019,0.9990,576,287,0.4565,20,luck can explain it,2026-10-27 luck v3
-h_turnaround_tuesday@v1,10Y,350,0.1204,209,0.3068,16545,0.0496,0.9780,576,287,0.0889,5,luck can explain it,2026-10-27 luck v3
-index_orb@v4,10Y,1676,0.0688,209,0.5161,16545,0.1042,0.5455,576,287,0.0190,24,luck can explain it,2026-10-27 luck v3
-index_orb@v5,10Y,1116,0.0962,209,0.6833,16545,0.1965,0.3137,576,287,0.0060,24,luck can explain it,2026-10-27 luck v3
-index_orb@v6,10Y,706,0.1376,209,0.8422,16545,0.3536,0.1668,576,287,0.0020,24,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v10,10Y,3139,0.0452,209,0.3974,16545,0.0627,0.8881,576,287,0.1938,50,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v12,10Y,1620,0.0920,209,0.8477,16545,0.3771,0.2767,576,287,0.0240,50,luck can explain it,2026-10-27 luck v3
-keltner_breakout@v13,10Y,1721,0.1065,209,0.9690,16545,0.6895,0.1239,576,287,0.0080,50,mixed,2026-10-27 luck v3
-keltner_breakout@v9,10Y,2205,0.0726,209,0.7547,16545,0.2652,0.4505,576,287,0.0460,50,luck can explain it,2026-10-27 luck v3
-nas100_macd_session@v3,10Y,337,0.0946,209,0.1493,16545,0.0128,0.9850,576,287,0.1768,13,luck can explain it,2026-10-27 luck v3
-supertrend_ema200_trend@v13,10Y,815,0.1479,209,0.9664,16545,0.6191,0.1069,576,287,0.0120,54,mixed,2026-10-27 luck v3
-supertrend_ema200_trend@v14,10Y,717,0.1461,209,0.9239,16545,0.4628,0.1558,576,287,0.0220,54,luck can explain it,2026-10-27 luck v3
-supertrend_ema200_trend@v15,10Y,440,0.2186,209,0.9953,16545,0.8057,0.0549,576,287,0.0080,54,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v2,10Y,2139,0.0467,209,0.0041,16545,0.0000,0.9820,576,287,0.2607,33,luck can explain it,2026-10-27 luck v3
-tokyo_fix_gotobi@v3,10Y,1755,0.1359,209,0.9986,16545,0.9609,0.2228,576,287,0.0380,33,mixed,2026-10-27 luck v3
-tokyo_fix_gotobi@v4,10Y,1629,0.0988,209,0.8932,16545,0.5017,0.7522,576,287,0.0919,33,luck can explain it,2026-10-27 luck v3
-tokyo_fix_gotobi@v5,10Y,1629,0.1559,209,0.9998,16545,0.9907,0.1379,576,287,0.0220,33,mixed,2026-10-27 luck v3
-w52wh_long@v1,10Y,227,0.0977,209,0.0884,16545,0.0048,0.9980,576,287,0.1239,5,luck can explain it,2026-10-27 luck v3
-xauusd_h4_breakout_ema@v4,10Y,212,0.2351,209,0.7334,16545,0.2892,0.2478,576,287,0.0330,20,luck can explain it,2026-10-27 luck v3
-xauusd_h4_donchian@v7,10Y,160,0.2139,209,0.4668,16545,0.0968,0.6374,576,287,0.0829,19,luck can explain it,2026-10-27 luck v3
-xauusd_h4_donchian@v8,10Y,189,0.2806,209,0.8480,16545,0.4487,0.1489,576,287,0.0250,19,luck can explain it,2026-10-27 luck v3
+eu_close_selloff_continuation_f@v2,5Y,516,0.0378,211,0.0257,16591,0.0008,1.0000,642,348,0.8012,26,luck can explain it,2026-10-28 luck v3
+eu_close_selloff_continuation_f@v4,5Y,329,0.0554,211,0.0355,16591,0.0012,1.0000,642,348,0.7243,26,luck can explain it,2026-10-28 luck v3
+eu_close_selloff_continuation_f@v6,5Y,258,0.0892,211,0.0837,16591,0.0046,1.0000,642,348,0.4076,26,luck can explain it,2026-10-28 luck v3
+ger40_h1_dual_ma_long_trend@v6,5Y,477,0.1346,211,0.5651,16591,0.1312,0.4136,642,348,0.0500,27,luck can explain it,2026-10-28 luck v3
+ger40_h1_dual_ma_long_trend@v7,5Y,300,0.1896,211,0.7058,16591,0.2202,0.2827,642,348,0.0270,27,luck can explain it,2026-10-28 luck v3
+gold_friday_calendar_long@v1,5Y,254,0.0842,211,0.0692,16591,0.0033,1.0000,642,348,0.2278,10,luck can explain it,2026-10-28 luck v3
+gold_friday_calendar_long@v2,5Y,138,0.1151,211,0.0674,16591,0.0030,1.0000,642,348,0.2278,10,luck can explain it,2026-10-28 luck v3
+golden_master@v1,5Y,228,0.1246,211,0.1712,16591,0.0136,0.9860,642,348,0.1499,22,luck can explain it,2026-10-28 luck v3
+golden_master@v10,5Y,183,0.1903,211,0.4062,16591,0.0593,0.7153,642,348,0.0430,22,luck can explain it,2026-10-28 luck v3
+golden_master@v4,5Y,231,0.1343,211,0.2155,16591,0.0201,0.9520,642,348,0.1109,22,luck can explain it,2026-10-28 luck v3
+golden_master@v7,5Y,230,0.1671,211,0.3907,16591,0.0560,0.7323,642,348,0.0470,22,luck can explain it,2026-10-28 luck v3
+index_orb@v4,5Y,860,0.0698,211,0.2130,16591,0.0183,0.9421,642,348,0.0649,31,luck can explain it,2026-10-28 luck v3
+index_orb@v5,5Y,628,0.0877,211,0.2607,16591,0.0255,0.8841,642,348,0.0480,31,luck can explain it,2026-10-28 luck v3
+index_orb@v6,5Y,400,0.1430,211,0.5330,16591,0.1005,0.5155,642,348,0.0140,31,luck can explain it,2026-10-28 luck v3
+index_orb@v7,5Y,261,0.2412,211,0.9095,16591,0.4549,0.1459,642,348,0.0020,31,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v10,5Y,1728,0.0555,211,0.3031,16591,0.0353,0.9500,642,348,0.3327,58,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v12,5Y,877,0.1196,211,0.8101,16591,0.3033,0.3137,642,348,0.0689,58,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v13,5Y,937,0.1159,211,0.8125,16591,0.3052,0.3397,642,348,0.0729,58,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v9,5Y,1212,0.0868,211,0.6054,16591,0.1406,0.6014,642,348,0.1409,58,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v1,5Y,197,0.1667,211,0.2848,16591,0.0184,0.8422,642,348,0.1608,24,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v2,5Y,280,0.1418,211,0.2905,16591,0.0159,0.8661,642,348,0.1698,24,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v3,5Y,152,0.1669,211,0.1760,16591,0.0070,0.9431,642,348,0.2248,24,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v4,5Y,206,0.1089,211,0.0728,16591,0.0020,0.9990,642,348,0.3467,24,luck can explain it,2026-10-28 luck v3
+supertrend_ema200_trend@v13,5Y,512,0.1716,211,0.9182,16591,0.4473,0.1658,642,348,0.0300,62,luck can explain it,2026-10-28 luck v3
+supertrend_ema200_trend@v14,5Y,438,0.1725,211,0.8528,16591,0.3151,0.2198,642,348,0.0350,62,luck can explain it,2026-10-28 luck v3
+supertrend_ema200_trend@v15,5Y,297,0.2465,211,0.9772,16591,0.6382,0.0909,642,348,0.0110,62,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v2,5Y,1071,0.2156,211,1.0000,16591,0.9993,0.0779,642,348,0.0170,35,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v3,5Y,873,0.2515,211,1.0000,16591,0.9998,0.0569,642,348,0.0140,35,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v4,5Y,813,0.1750,211,0.9891,16591,0.8518,0.4116,642,348,0.0619,35,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v5,5Y,813,0.2776,211,1.0000,16591,1.0000,0.0410,642,348,0.0120,35,beats luck,2026-10-28 luck v3
+usdjpy_spx_selloff_rebound@v1,5Y,311,0.0495,211,0.0253,16591,0.0007,1.0000,642,348,0.2338,3,luck can explain it,2026-10-28 luck v3
+xauusd_h4_breakout_ema@v4,5Y,134,0.3589,211,0.8975,16591,0.5581,0.1129,642,348,0.0140,24,luck can explain it,2026-10-28 luck v3
+xauusd_h4_donchian@v8,5Y,117,0.4214,211,0.9426,16591,0.6913,0.0689,642,348,0.0130,23,luck can explain it,2026-10-28 luck v3
+eu_close_selloff_continuation_f@v2,10Y,881,0.0505,209,0.0966,16589,0.0058,0.9990,620,328,0.4615,26,luck can explain it,2026-10-28 luck v3
+eu_close_selloff_continuation_f@v4,10Y,575,0.1246,209,0.5837,16589,0.1536,0.7333,620,328,0.1229,26,luck can explain it,2026-10-28 luck v3
+eu_close_selloff_continuation_f@v6,10Y,438,0.1356,209,0.5223,16589,0.1196,0.7942,620,328,0.1259,26,luck can explain it,2026-10-28 luck v3
+ger40_h1_dual_ma_long_trend@v6,10Y,950,0.0951,209,0.5629,16589,0.1341,0.4306,620,328,0.0310,25,luck can explain it,2026-10-28 luck v3
+ger40_h1_dual_ma_long_trend@v7,10Y,642,0.1096,209,0.4980,16589,0.1003,0.5425,620,328,0.0440,25,luck can explain it,2026-10-28 luck v3
+gold_friday_calendar_long@v1,10Y,507,0.0837,209,0.1774,16589,0.0152,0.9750,620,328,0.0819,10,luck can explain it,2026-10-28 luck v3
+gold_friday_calendar_long@v2,10Y,234,0.0842,209,0.0621,16589,0.0028,0.9990,620,328,0.2018,10,luck can explain it,2026-10-28 luck v3
+golden_master@v1,10Y,429,0.0379,209,0.0212,16589,0.0006,1.0000,620,328,0.6314,22,luck can explain it,2026-10-28 luck v3
+golden_master@v10,10Y,311,0.0973,209,0.1296,16589,0.0082,0.9910,620,328,0.2577,22,luck can explain it,2026-10-28 luck v3
+golden_master@v4,10Y,436,0.0388,209,0.0224,16589,0.0006,1.0000,620,328,0.6224,22,luck can explain it,2026-10-28 luck v3
+golden_master@v7,10Y,435,0.0572,209,0.0499,16589,0.0019,0.9990,620,328,0.4565,22,luck can explain it,2026-10-28 luck v3
+index_orb@v4,10Y,1676,0.0688,209,0.5161,16589,0.1041,0.5534,620,328,0.0190,29,luck can explain it,2026-10-28 luck v3
+index_orb@v5,10Y,1116,0.0962,209,0.6833,16589,0.1963,0.3247,620,328,0.0070,29,luck can explain it,2026-10-28 luck v3
+index_orb@v6,10Y,706,0.1376,209,0.8422,16589,0.3533,0.1748,620,328,0.0030,29,luck can explain it,2026-10-28 luck v3
+index_orb@v7,10Y,464,0.1838,209,0.9189,16589,0.4865,0.1249,620,328,0.0020,29,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v10,10Y,3139,0.0452,209,0.3974,16589,0.0626,0.8931,620,328,0.1938,54,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v12,10Y,1620,0.0920,209,0.8477,16589,0.3768,0.2897,620,328,0.0240,54,luck can explain it,2026-10-28 luck v3
+keltner_breakout@v13,10Y,1721,0.1065,209,0.9690,16589,0.6893,0.1339,620,328,0.0080,54,mixed,2026-10-28 luck v3
+keltner_breakout@v9,10Y,2205,0.0726,209,0.7547,16589,0.2650,0.4575,620,328,0.0460,54,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v1,10Y,377,0.0751,209,0.0710,16589,0.0025,0.9990,620,328,0.3327,22,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v2,10Y,539,0.0677,209,0.0842,16589,0.0030,0.9990,620,328,0.3247,22,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v3,10Y,288,0.0871,209,0.0698,16589,0.0023,0.9990,620,328,0.3287,22,luck can explain it,2026-10-28 luck v3
+keltner_d1_trend@v4,10Y,400,0.0369,209,0.0155,16589,0.0003,1.0000,620,328,0.4765,22,luck can explain it,2026-10-28 luck v3
+supertrend_ema200_trend@v13,10Y,815,0.1479,209,0.9664,16589,0.6188,0.1189,620,328,0.0120,58,mixed,2026-10-28 luck v3
+supertrend_ema200_trend@v14,10Y,717,0.1461,209,0.9239,16589,0.4625,0.1628,620,328,0.0220,58,luck can explain it,2026-10-28 luck v3
+supertrend_ema200_trend@v15,10Y,440,0.2186,209,0.9953,16589,0.8054,0.0589,620,328,0.0080,58,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v2,10Y,2139,0.0467,209,0.0041,16589,0.0000,0.9830,620,328,0.2607,35,luck can explain it,2026-10-28 luck v3
+tokyo_fix_gotobi@v3,10Y,1755,0.1359,209,0.9986,16589,0.9608,0.2328,620,328,0.0380,35,mixed,2026-10-28 luck v3
+tokyo_fix_gotobi@v4,10Y,1629,0.0988,209,0.8932,16589,0.5014,0.7592,620,328,0.0919,35,luck can explain it,2026-10-28 luck v3
+tokyo_fix_gotobi@v5,10Y,1629,0.1559,209,0.9998,16589,0.9907,0.1449,620,328,0.0220,35,mixed,2026-10-28 luck v3
+usdjpy_spx_selloff_rebound@v1,10Y,593,0.0561,209,0.0709,16589,0.0033,0.9990,620,328,0.1079,3,luck can explain it,2026-10-28 luck v3
+xauusd_h4_breakout_ema@v4,10Y,212,0.2351,209,0.7334,16589,0.2890,0.2607,620,328,0.0350,22,luck can explain it,2026-10-28 luck v3
+xauusd_h4_donchian@v8,10Y,189,0.2806,209,0.8480,16589,0.4484,0.1558,620,328,0.0250,21,luck can explain it,2026-10-28 luck v3
