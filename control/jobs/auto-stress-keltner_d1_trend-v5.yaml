@@ -1,0 +1,26 @@
+# Written by the Lab (research/candidates.py; owner, 2026-10-06): keltner_d1_trend@v5 is profitable in every
+# backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+job: backtest
+question: Does keltner_d1_trend@v5 keep its result at 3 times the model's slippage?
+strategies:
+- keltner_d1_trend@v5
+periods:
+- 5Y
+- 10Y
+costs:
+  BTCUSD:
+    slippage: 30.0
+  XAUUSD:
+    slippage: 0.3
+  NAS100:
+    slippage: 1.5
+  GER40:
+    slippage: 1.8
+  US500:
+    slippage: 0.9
+  XAGUSD:
+    slippage: 0.045
+  ETHUSD:
+    slippage: 3.0
+  USDJPY:
+    slippage: 0.009

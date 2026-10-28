@@ -658,3 +658,4 @@
 {"at":"2026-10-26T08:00:24+00:00","event":"REFUSED","family":"eu_close_selloff_continuation_f","search":"C-0326","why":"no evolution holds on check: at least the base's score there, on a total above 0","variant":"eu_close_selloff_continuation_f@v4"}
 {"at":"2026-10-26T17:17:29+00:00","event":"SEARCH","family":"eu_close_selloff_continuation_f","variant":"eu_close_selloff_continuation_f@v5","search":"C-0327","why":"climb (10Y +59.3R on 237): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
 {"at":"2026-10-26T17:21:40+00:00","event":"REFUSED","family":"eu_close_selloff_continuation_f","search":"C-0327","why":"no evolution: no step better on train, at full and half steps","variant":"eu_close_selloff_continuation_f@v5"}
+{"at":"2026-10-28T01:26:26+00:00","event":"SEARCH","family":"keltner_d1_trend","variant":"keltner_d1_trend@v5","search":"C-0328","why":"climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks"}

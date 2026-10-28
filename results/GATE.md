@@ -1,9 +1,9 @@
-# GATE  2026-10-28 00:37 UTC
+# GATE  2026-10-28 01:28 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
 |---|---|---|---|---|---|---|
-| atr_breakout_scalper@v1 | - | 0 of 11 | - | -33.7R 110tr | fail | archive: 3Y -0.30R/tr ±0.10 on 809: loses now, the interval is below 0 |
+| atr_breakout_scalper@v1 | - | 0 of 11 | - | -33.7R 110tr | fail | - |
 | band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | +9.4R 289tr | +1.0R 7tr | few | keep: 3Y +0.063R/tr on 82, 10Y +10.8R (+0.04R/tr) on 289 |
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - | - |
@@ -74,6 +74,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v2 | 2024 43% | 7 of 11 | +56.3R 539tr | +3.9R 27tr | pass | keep: 3Y +0.309R/tr on 184, 10Y +65.5R (+0.12R/tr) on 539 |
 | keltner_d1_trend@v3 | 2024 45% | 7 of 10 | +36.6R 288tr | -0.5R 14tr | weak | keep: 3Y +0.341R/tr on 115, 10Y +40.1R (+0.14R/tr) on 288 |
 | keltner_d1_trend@v4 | 2024 74% | 5 of 10 | +16.1R 400tr | +0.2R 18tr | pass | archive: 10Y: only 5 of 10 years positive (under 60%) |
+| keltner_d1_trend@v5 | 2021 34% | 7 of 10 | - | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
 | nas100_macd_session@v1 | - | 4 of 11 | - | -13.3R 57tr | fail | - |
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_macd_session@v3 | 2024 44% | 7 of 10 | +23.5R 337tr | -4.5R 26tr | weak | - |
