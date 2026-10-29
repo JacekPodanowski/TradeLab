@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1937` since 2026-10-29T07:55:27Z
+**Agent:** running `explore-20261017-1937` since 2026-10-29T08:40:33Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -22,9 +22,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | `buy-and-forget-simple-holding-results` | result in research/inbox/free/buy-and-forget-simple-holding-results.md (2026-10-28) · 5 searches of about 10 |
 | ↳ 2026-10-28T14:36 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `explore-20261028-0728` | queued |
-| `explore-20261028-0808` | failed (2 tries): runs again 2026-10-29 08:24 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-28T08:09 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-28T08:24 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261028-0808` | queued |
 | `explore-20261028-0849` | failed (2 tries): runs again 2026-10-29 09:18 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-28T09:03 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-28T09:18 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
