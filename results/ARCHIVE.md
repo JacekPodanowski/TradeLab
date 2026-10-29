@@ -149,14 +149,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
 - strategy: 2026-10-15 · **ewmac_slow_250_20** · 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall
 - strategy: 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
-- strategy: 2026-10-14 · **usdjpy_dom7_short** · 85 trades over 10Y (one a month, can never reach 100); same TDOM family, 0 of 285 slots real in the source's null
-- strategy: 2026-10-14 · **pivot_boundary_breakout** · 3Y -0.030R/tr on 1697 (not above +0.02: no edge now), 10Y -660.8R (-0.12R/tr) on 5678: none overall
-- strategy: 2026-10-14 · **fractal_bos_displacement** · 3Y -0.14R/tr ±0.03 on 3818: loses now, the interval is below 0
-- strategy: 2026-10-14 · **fib_retracement_pullback** · 3Y -0.07R/tr ±0.05 on 1435: loses now, the interval is below 0
-- strategy: 2026-10-14 · **eurusd_dom16_long** · 85 trades over 10Y (one a month, can never reach 100); the source's own clean test finds 0 of 285 day-of-month slots real
-- strategy: 2026-10-14 · **dax_h4_trend_ma200_macd** · 3Y -0.020R/tr on 658 (not above +0.02: no edge now), 10Y -85.2R (-0.04R/tr) on 2293: none overall
-- strategy: 2026-10-14 · **beanbag_xauusd_m5_trend** · 3Y -0.19R/tr ±0.04 on 1549: loses now, the interval is below 0
-- strategy: 2026-10-14 · **armani_formula_xauusd** · 3Y -0.008R/tr on 862 (not above +0.02: no edge now), 10Y -194.4R (-0.08R/tr) on 2346: none overall
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
@@ -240,21 +232,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-15 · **fear_index_mild_fear_control_wide** · rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657
 - formation: 2026-10-15 · **fear_index_mild_fear_control** · superseded by fear_index_mild_fear_control_wide (the same claim on more data: rejected); 66 events; excess -0.43 R
 - formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
-- formation: 2026-10-14 · **sr_touch_count_bounce** (+ its inverse) · rejected (its inverse too); 1,806,159 events; excess -0.00 R
-- formation: 2026-10-14 · **sr_level_age_decay** · rejected; 264,519 events; excess +0.01 R; as a trade -0.31R after costs on 344,510
-- formation: 2026-10-14 · **opening_week_tuesday_tell_wide** · rejected; 11,613 events; excess -0.00 R; as a trade -0.20R after costs on 12,892
-- formation: 2026-10-14 · **opening_week_tuesday_tell** · superseded by opening_week_tuesday_tell_wide (the same claim on more data: rejected); 251 events; excess +0.05 R; as a trade -0.06R after costs on 252
-- formation: 2026-10-14 · **open_test_drive_reversal** · rejected; 5,550 events; excess +0.02 R; as a trade -0.22R after costs on 7,471
-- formation: 2026-10-14 · **open_drive_continuation** · rejected; 2,673 events; excess +0.05 R; as a trade -0.18R after costs on 2,644
-- formation: 2026-10-14 · **modified_hikkake** · rejected; 30,182 events; excess -0.00 R; as a trade -0.10R after costs on 40,832
-- formation: 2026-10-14 · **gold_comex_open_decline** · rejected; 2,580 events; excess +0.02 R; as a trade -0.20R after costs on 4,293
-- formation: 2026-10-14 · **fib_retracement_reaction** · rejected; 95,050 events; excess -0.01 R; as a trade -0.22R after costs on 127,117
-- formation: 2026-10-14 · **fear_index_extreme_greed_pullback_wide** · rejected; 180 events; excess -0.05 R; as a trade -0.25R after costs on 444
-- formation: 2026-10-14 · **fear_index_extreme_greed_pullback** · superseded by fear_index_extreme_greed_pullback_wide (the same claim on more data: rejected); 20 events; excess +0.69 R
-- formation: 2026-10-14 · **daily_abnormal_return_reversal** · rejected; 962 events; excess +0.00 R; as a trade -0.12R after costs on 956
-- formation: 2026-10-14 · **daily_abnormal_return_continuation** · rejected; 803 events; excess -0.05 R; as a trade -0.22R after costs on 808
-- formation: 2026-10-14 · **crypto_extreme_greed_pullback** · superseded by crypto_extreme_greed_pullback_wide (the same claim on more data: needs_more_data); 42 events; excess +0.16 R
-- formation: 2026-10-14 · **cross_session_momentum_gold** · rejected; 4,120 events; excess -0.01 R; as a trade -0.33R after costs on 3,961
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
