@@ -8,6 +8,17 @@ TradeLab exists to **make profit**: it finds the trading strategies that make th
 
 **Names:** the **Trader** is the small, deployable trading bot (24/7 on the VPS). The **Lab** is the VPS too (since 2026-10-11): history, analysis, research, backfill, 24/7. The owner's **PC** only helps: the **PC helper** lending its cores (the panel runs on the VPS since 2026-10-17: http://vps1:7777). Use these names everywhere; how to look after the VPS: [Managing the VPS](#managing-the-vps).
 
+## Autonomy and session review (owner, 2026-10-28)
+Jacek is the CEO; you are the manager and the worker. Decide and do the simple things yourself; never ask a question
+or for a permission with an obvious answer. Permissions are wide open (`bypassPermissions`) so nothing stops on a
+prompt; the `deny` rules and this file's "Never" / hard stops are the fences. Ask only when it is hard to undo,
+touches money or live trading, deletes data, changes access or credentials, restarts something live, spends quota,
+publishes, or is a real choice only he can make: then ask once, briefly, with a recommendation.
+**End of every session:** review it in 3-5 lines (what slowed the work, one concrete improvement). Local session:
+last part of the final reply. **Cloud session:** append it (dated, short) to `FOR_YOU.md` under "Session reviews"
+(create the file if missing) and commit it with the work. Mid-session: if you spot something that would make the
+work smoother, tell Jacek in one line right away and, if safe and within the rules, fix it.
+
 ## Who works here
 
 **Five Claude routines (four since 2026-10-28: the Researcher is gone)** (claude.ai, cloud: no ssh, no Docker, no PC; times are Central European time (CEST, then CET), set in `control/agents.yaml`; how they fit together and **who owns which duty**: [docs/AI_TEAM.md](docs/AI_TEAM.md)). **The Inventor is the brain, the Executor runs the app, the Developer builds the big code** (owner, 2026-10-27). The day (owner, 2026-10-28): Keeper, Inventor, Executor, Executor, Developer (UTC: 06:00 Keeper, 08:00 Inventor, 10:00 and 16:00 Executor, 22:00 Developer; the Researcher is gone):
