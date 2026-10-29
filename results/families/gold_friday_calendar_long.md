@@ -1,5 +1,5 @@
-# FAMILY gold_friday_calendar_long | GENERAL | versions 3/10
-[GENERAL] Works on: XAUUSD. Buy gold at Thursday's US close (~21:00 UTC) and hold through Friday, exit at Friday's close, but not when the last 14 hours run more than 1.1x the last 100 hours' range (a news-driven week).
+# FAMILY gold_friday_calendar_long | GENERAL | versions 4/10
+[GENERAL] Works on: XAUUSD. The control of v3: buy gold at Monday's, Tuesday's or Wednesday's US close (~21:00 UTC), hold 24 hours, not when the last 14 hours run more than 1.1x the last 100 hours' range. If these days earn what Thursday earns, v3 is gold's drift, not the Friday calendar.
 
 ## LINEAGE (live)
 -
@@ -27,6 +27,10 @@
 |gold_friday_calendar_long@v3|XAUUSD@H1|10Y|358|+0.09|+0.02..+0.15|1.4|FAV|
 |gold_friday_calendar_long@v2|XAUUSD@H1|5Y|138|+0.09|-0.02..+0.19|1.3|OPEN|
 |gold_friday_calendar_long@v1|XAUUSD@H1|3Y|151|+0.08|-0.01..+0.18|1.4|OPEN|
+|gold_friday_calendar_long@v4|XAUUSD@H1|3Y|301|+0.08|+0.02..+0.15|1.4|FAV|
+|gold_friday_calendar_long@v4|XAUUSD@H1|1Y|97|+0.08|-0.03..+0.19|1.4|n<100|
 |gold_friday_calendar_long@v1|XAUUSD@H1|5Y|254|+0.06|-0.01..+0.14|1.2|OPEN|
 |gold_friday_calendar_long@v1|XAUUSD@H1|10Y|507|+0.06|+0.01..+0.11|1.2|FAV|
 |gold_friday_calendar_long@v2|XAUUSD@H1|10Y|234|+0.06|-0.02..+0.13|1.2|OPEN|
+|gold_friday_calendar_long@v4|XAUUSD@H1|5Y|502|+0.04|-0.01..+0.09|1.2|OPEN|
+|gold_friday_calendar_long@v4|XAUUSD@H1|10Y|999|0.00|-0.04..+0.03|1.0|OPEN|
