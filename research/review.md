@@ -1,6 +1,6 @@
 ---
 at: 2026-10-28 22:30 UTC
-lab: not checked (the Keeper's)
+lab: broken: the harvester's free models stall, a restart did not help (Keeper, 2026-10-29 06:35 UTC)
 by: Developer
 ---
 # The calendar knows the day before a market holiday

@@ -62,6 +62,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Keeper
 
+- 2026-10-29 06:35 UTC · broken: the harvester's free models stall (0 searches in 15 min on every topic); the restart at 06:23 did not help (ping timed out at 06:16 and 06:25; the free model is the owner's choice). T-145 closed, T-210 and T-212 moved from Later to Sonnet 1, T-217 progress, PLAN.md Done trimmed to 200 lines
 - 2026-10-28 09:10 UTC · broken, two asks for the owner: the free research model (`opencode/big-pickle`) stays silent after a harvester restart, and the Keeper routine wrote nothing 10-21 → 10-28 (For you). Done: T-213 (the real-bar event test passes on the Lab) and T-199 (COSTS checks); T-127 part-checked. The Lab's code lag (workers on 815e7b4) closed by itself.
 - 2026-10-21 10:50 UTC · broken: the harvester's free model gives no answer after one restart (the login works; the model is the owner's choice); T-184 and T-191 checked and done, T-193 part-checked (its dashboard version still open); the nightly reds are T-188's
 - 2026-10-20 10:30 UTC · broken: harvester's OpenCode key expired (owner's; no restart), two nightly reds (T-188 for Opus 1), the Trader on its older image until idle; T-171, T-189, T-190 checked and closed, T-170 still open; a formation gave up on memory (For the Executor)

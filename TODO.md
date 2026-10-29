@@ -36,6 +36,9 @@
 
 ## For you
 
+### The free research model is silent (Keeper, 2026-10-29)
+The harvester's free models all stall (0 searches in 15 min, every topic since 2026-10-28; `harvester_ping` timed out at 06:16 and 06:25 UTC, after one restart at 06:23). Pick the model to use, or whether to pause the free research: the owner's choice (CLAUDE.md, B; docs/FREE_RESEARCH.md). Evidence: results/HARVESTER.md, `tradelab ops ask logs service=harvester --wait`.
+
 ### Check the Keeper routine on claude.ai
 The doctor's "Every routine ran on schedule" line fails: the Keeper wrote nothing from 2026-10-21 10:50 UTC until this run (2026-10-28 09:10 UTC). Check that the "TradeLab Keeper" routine (claude.ai/code/routines) is on, at its hours (00:00 and 12:00 Polish time) and not out of credit.
 
@@ -54,6 +57,7 @@ DONE (owner session, Sonnet 5.5, 2026-10-27): the Developer was right and the re
 
 
 #### Ping the harvester after the fallback deploy (T-217)
+Progress (Keeper 2026-10-29 06:35 UTC): `harvester_ping` at 06:16 and again at 06:25 after one `restart service=harvester` (06:23, OK): both FAILED (timed out, 180 s, no answer). The harvester log shows every free model stalled (0 searches in 15 min) and HARVESTER.md's topics failing again. Not passing yet: the ping gave no answer, not a named OK or NO ANSWER. PLAN.md → For the Executor has the line.
 Haiku. Small. Built by the Executor 2026-10-28 (T-216): when `opencode/big-pickle` is silent the harvester tries the free models `opencode models` lists. Once `tradelab ops ask deployed commit=<this task's commit> --wait` says the harvester runs it: `tradelab ops ask harvester_ping --wait` (the line names every model tried), then look in results/HARVESTER.md for a topic with searches > 0 within 2 hours. Passing: a ping OK on some model, or the line "NO ANSWER" for all (then the free service is down: say so in the Keeper's RAPORT entry, nothing more to do).
 
 #### Check the demo's sizing weights after the fix (T-170)
@@ -69,6 +73,13 @@ Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (
 
 #### Show the demo account's balance in the daily report (T-205)
 Sonnet. Small. Owner order (2026-10-25): the report tells the current balance of the account, updated every day by the Keeper. The Trader already writes an equity row (balance, equity, currency) every 15 minutes (node/runtime.py) and `tradelab/ops.py` MONEY_RE hides money in ops answers, as CLAUDE.md Never asks (no money amounts or account numbers in anything that leaves the repo). Build: (1) an ops kind `balance` (or a line in the analyzer's nightly run) that reads the latest equity row and writes one line, the balance and equity of the demo account, with its time; (2) KEEPER.md Task 1: once a day the Keeper asks it and puts the line in its RAPORT.md entry; (3) CLAUDE.md Never: one exception for this one line (the demo account's balance and equity, never the login, a token or the live account), only if the owner confirms where it may appear: git (RAPORT.md) or only the panel and a file on the VPS. Passing: the line appears with today's time; tests for the new kind; no login or token in any output. **Files:** ops.py, scripts/lab_ops.py, KEEPER.md, CLAUDE.md. **Docs:** VPS.md.
+
+
+#### Check the new rules on the Lab's numbers (T-210)
+Sonnet. Small. Read what archive auto archived under the best-year (under 40%), positive-years (6 of 10) and 0.03R-at-3x-slippage rules and list any family that looks wrong; the numbers are control/evidence.yaml → archive. Only 61 of the versions had trade logs on the PC, so the full effect is not known yet.
+
+#### Start new versions at a quarter of the risk until 100 trades (T-212)
+Sonnet. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. No owner's yes needed (owner, 2026-10-27: nobody waits for the owner): the Developer decides the sizing change itself (IDEAS.md `APPROVED (Developer, <date>)`).
 
 ### Opus 1
 
@@ -99,10 +110,6 @@ Haiku. Small. Built by Sonnet 1 (T-152, 2026-10-16). **Met 2026-10-27:** the Lab
 #### Check the luck bootstrap holds the sweeps (T-164)
 Haiku. Small. **Met 2026-10-27:** 2026-10-17 (the Lab's next daily luck run after the Developer's push of 2026-10-16) for part 1; a sweep or filter job on 5Y or 10Y answered after 2026-10-16 (results/jobs/<id>.md dated after it) for part 2. (1) results/data/luck.csv on `main`: every row's `at` ends `luck v3` and the header has the `sweeps` column; results/COMPARE.md → Against luck still lists every trading version. (2) once such a job is answered: luck.csv's `sweeps` > 0 on that period, and `tradelab ops ask logs service=research lines=300 --wait` shows no `luck` or `daily` error. Passing: both; a fail → a task in a free Opus slot naming the line. **Files:** TODO.md. **Docs:** none.
 
-#### Observe the free research topics that timed out on 2026-10-12 (T-145)
-Haiku (the Keeper). Small. Owner: ignore for now, keep it in mind and observe. **Met 2026-10-27:** 2026-10-20 (a week of results). The Keeper restarts the harvester container when free topics time out (KEEPER.md, Task 1). The three explore topics `explore-20261012-1552`, `-1752` and `-1954` timed out on the free model ("free limit?", results/HARVESTER.md). Passing: one History line saying whether their results arrived (how many) or are still missing, and whether the restarts helped. If still missing after the date, one For you line: the free research model needs changing, the owner's choice. **Files:** TODO.md. **Docs:** none.
-
-
 ### Haiku 4
 
 `You are Haiku 4: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -115,14 +122,6 @@ Progress (Keeper 2026-10-28 09:10 UTC): results/DATA.md (pass of 2026-10-23) lis
 Haiku (the Keeper). Small. T-124's download finished 2026-10-12 01:32 UTC (all seven 100%; XNGUSD starts 2017-07, 113 months; UK100's M1 folder holds 253 files, 131 expected: check for stray files). Passing: results/DATA.md shows each new symbol from 2016 (about 120 months or more; JP225, UK100 and XNGUSD may start later: write when), no broken bars, the suspect months noted; results/VPS.md's data/ under about 5.5 GB. Report the months and sizes in History. Failing: a symbol stuck or missing → a Sonnet task with the log lines.
 
 ## Later
-
-### The 6-month gate (owner, 2026-10-26)
-
-#### Check the new rules on the Lab's numbers (T-210)
-Sonnet. Small. **Blocked by:** T-209 (gate.csv has every version's years and 3x-slippage 10Y). Read what archive auto archived under the best-year (under 40%), positive-years (6 of 10) and 0.03R-at-3x-slippage rules and list any family that looks wrong; the numbers are control/evidence.yaml → archive. Only 61 of the versions had trade logs on the PC, so the full effect is not known yet.
-
-#### Start new versions at a quarter of the risk until 100 trades (T-212)
-Sonnet. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. No owner's yes needed (owner, 2026-10-27: nobody waits for the owner): the Developer decides the sizing change itself (IDEAS.md `APPROVED (Developer, <date>)`).
 
 ### The event calendar's other kinds
 
@@ -166,6 +165,7 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 
 ## History
 
+2026-10-29 · Observe the free topics that timed out on 2026-10-12 (T-145) (Keeper, Haiku 5.5) · SMALL · DONE · their results arrived: the three explore topics (-1552, -1752, -1954) were reviewed by the Executor on 2026-10-21 (dropped.jsonl: imported drafts, one archived as xauusd_m1_momentum); the harvester restarts did not decide it either way, no For you line needed
 2026-10-28 · Add the pre-holiday event kind (Developer, Sonnet 5.5) · MEDIUM · DONE · events.py `PRE_HOLIDAY` (derived: the last trading day before each NYSE closure, 13:00 on a half day; `pre_holidays`), written into config/events/2016-2026 (9-11 a year), `event_pre_holiday_pre` study on US500 / NAS100 in eventlab.STUDIES; docs/EVENTS.md.
 2026-10-28 · Fix the harvester's silent free model (T-216) (Executor, Sonnet 5.5) · MEDIUM · DONE · research/harvester.py: `free_models` = Big Pickle then up to 2 free models from `opencode models` (never a guessed name), the next one first after 2 silent topics in a row (`silent_in_row`), `ping` tries them all and names each; 3 new tests (36 pass); the Keeper's check is T-217.
 2026-10-28 · Enable the families that passed the 6-month check (T-209) (Executor, Sonnet 5.5) · SMALL · DONE · research/gate.py `enable()` now enables a champion only when archive.judge says `keep` (else "not enabled"), 2 tests in test_gate.py; it is not run: the demo section's placebo and 10Y-interval checks stay the Executor's switch-on
@@ -175,4 +175,3 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 2026-10-28 · Load the VIX and its sibling indexes from Cboe (T-153) (Developer, Opus 5.5) · MEDIUM · DONE · research/vix.py reads Cboe's daily VIX (1990 →), VIX3M, VXN, GVZ, OVX once a day into results/data/vix.csv (FRED VIXCLS the backup); the `vix` indicator reads it point in time (`vol: {fn: vix}` → `vol > 25`), Lab only like `sentiment`; part (a) the six indicators was done 2026-10-22; Lab check T-215
 2026-10-27 · Build the Event Lab, part 3: event studies and news-avoid jobs (Developer, Opus 5.5) · MEDIUM · DONE · `formations/eventlab.py`, run by the research worker every 10 min, writes only what is missing: an event study per covered kind (formations/event_<kind>_<window>.yaml, H1, windows fixed in advance: `pre` long 24 h into the event, `post` the release bar's direction for 4 h; a kind only when the calendar holds it in every year of the 10Y period and it has ≥ 100 events over its symbols) and a news-avoid filter job per candidate family (control/jobs/auto-news-<family>-v<N>.yaml: `avoid_<kind>` 30 min around each release, `no_holiday_day`, `no_opex_day`; rewritten only when the covered kinds change). Filed today: event_opex_pre and 10 family jobs (only the derived kinds are covered); FOMC, CPI, NFP enter by themselves with T-206. 22 new tests (tests/unit/test_eventlab.py); docs/EVENTS.md. The Lab check: T-214
 2026-10-27 · Remove the PC helper containers check (T-165) (owner) · SMALL · CANCELLED · owner: no PC helper any more, so the check of the PC's containers is dropped
-2026-10-27 · Remove the detectors v2 task (T-56) (owner) · MEDIUM · CANCELLED · owner: dropped; its blocker topic trend-detection-market-structure is not in research/topics.yaml

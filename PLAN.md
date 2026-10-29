@@ -41,6 +41,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Keeper (Haiku 5.5) · 2026-10-29 06:35 UTC · Lab: the harvester FAILED (doctor), not restarted before: its free models stalled (0 searches in 15 min, every topic); one `restart service=harvester` (06:23, OK); `harvester_ping` timed out at 06:16 and 06:25 (no answer) · did T-145 (closed: the three 10-12 topics were reviewed 10-21); T-217 progress only · left: the free model (For the Executor, For you), T-169, T-164 for the next run
 - Developer (Sonnet 5.5) · 2026-10-28 22:00 UTC · The pre-holiday kind (Event Lab, D-02): done · `PRE_HOLIDAY` derived kind (last NYSE trading day before a closure, 13:00 on a half day) in events.derive_year and the 2016-2026 files, `event_pre_holiday_pre` study on US500 / NAS100 · tested: 3 new tests, events / eventlab / event-function tests, `tradelab events check` 0 errors · left: Event Lab part 4 (the calendar in the Trader's bundle), no Haiku check
 - Executor (Sonnet 5.5) · 2026-10-28 10:30 UTC · Lab not checked (Keeper's) · read bets 1 and 2: keltner_d1 v6 dead (failed.md), gold_friday v3 passes (For the Inventor); inbox empty, 0 on the 3-day list; T-216 done (harvester fallback models) · waits on the VIX job and the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-28 09:30 UTC · Lab not checked (Keeper's) · built bet 2 (keltner_d1_trend v6, 3 of 6 sent); inbox empty, 0 on the 3-day list; T-209 fixed (gate.enable needs `keep`) · waits on v6's and gold_friday v3's backfill and the VIX job
@@ -84,7 +85,7 @@ working strategy, code to build) and proven laws that could trade (`(Executor)` 
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
-- (Keeper 2026-10-28 09:10) Free research: `harvester_ping` NO ANSWER before and after a harvester restart (results/ops/harvester-ping-20261028-090424.md); topics keep timing out. The free model's choice is the owner's (For you); nothing to build here.
+- (Keeper 2026-10-29 06:35) Free research: `harvester_ping` timed out before and after a harvester restart (06:16, 06:25; results/ops/harvester-ping-20261029-061621.md, harvester-ping-20261029-062544.md); every free model stalls with 0 searches in 15 min (research/harvester logs). The free model's choice is the owner's (For you); nothing to build here.
 - (Keeper 2026-10-21 10:50) Bar top-up: four warnings at 04:16 UTC, `HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited` (GBPUSD, GER40, JP225, NAS100; research log). Bars stay fresh (doctor passes); watch whether it repeats. PLAN.md was 203 lines without the Day plan (limit 200): the Keeper cut its oldest Done block (2026-10-18 23:10, the dead items are in knowledge/failed.md and git).
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 
@@ -220,5 +221,4 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 - 2026-10-28 08:40 · Taken: the VIX handoff (Bet 3). Read: gold_friday v2, keltner_d1 v5, usdjpy_spx regime dead (failed.md, the Executor's).
 - 2026-10-27 23:20 · Declined: a USDJPY keltner family (1 of 28 groups at ~1 se on 155 trades: chance); eu_close widening (the other closes died 10-25). Fixed: the best-year rule (RULES_LOG); the gold breakouts count again.
-- 2026-10-26 23:15 · Decided: golden_master (7-day list) gets no version: a gold long, one bet with the breakouts, timing p 0.085 on 10Y; the archive rule decides.
 
