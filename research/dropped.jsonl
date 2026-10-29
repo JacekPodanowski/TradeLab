@@ -344,3 +344,11 @@
 {"fingerprint": "explore-20261027-2344#2", "title": "Gold safe-haven after equity shock", "reason": "draft invalid (never fires); rule vague", "date": "2026-10-28"}
 {"fingerprint": "explore-20261028-0021#2", "title": "Liquidity grab FVG MSS", "reason": "formation rejected by the Lab", "date": "2026-10-28"}
 {"fingerprint": "explore-20261028-0021#3", "title": "Bollinger M5 averaging scalper", "reason": "grid-like, no stop", "date": "2026-10-28"}
+{"fingerprint": "book-diversifiers-2#4,#5", "title": "Gold Donchian/chandelier (not to trade)", "reason": "costs eat it, 0 of 36 settings pass", "date": "2026-10-29"}
+{"fingerprint": "buy-and-forget#1,#2,#5,#4", "title": "Buy-and-hold of index/gold/FX; annual rebalancing", "reason": "swap eats the hold; a portfolio rule, not a trade", "date": "2026-10-29"}
+{"fingerprint": "crypto-bollinger-2#1,#2,#5", "title": "Daily Bollinger crypto breakout / squeeze / per-asset", "reason": "PF 0.61 after costs; in-sample only", "date": "2026-10-29"}
+{"fingerprint": "explore-20261028-1025#2,#3", "title": "Month-end vol sizing; Asia range cascade", "reason": "no trade defined", "date": "2026-10-29"}
+{"fingerprint": "month-end-fix-2#1,#3", "title": "Month-end hedge-flow momentum", "reason": "already failed in TradeLab", "date": "2026-10-29"}
+{"fingerprint": "repo-search-overfitting-2#1-5", "title": "Overfitting-control repos (DSR/PBO/FDR)", "reason": "we have DSR, ledger and FDR already; rewrite-only, nothing to take", "date": "2026-10-29"}
+{"fingerprint": "strong-year-gate-2#1-5", "title": "12-month trend gate, sigmoid, cap", "reason": "Sharpe unchanged; matches failed tsmom_12m", "date": "2026-10-29"}
+{"fingerprint": "tokyo-fix-usdjpy#2,#3,#4,#5", "title": "Ordinary-day Tokyo fix; pre-fix long", "reason": "failed tokyo_fix_runup_long, ordinary days below round trip", "date": "2026-10-29"}

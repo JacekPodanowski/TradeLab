@@ -1,0 +1,8 @@
+# Inventor 2026-10-29, bet 2 (built by the Executor): h_turnaround_tuesday@v1 earns on NAS100 / US500 (10Y +0.066 on 350,
+# 3Y only 85 trades). Monday's forced de-risking should reverse on any cash index; three more give the 3Y its count.
+job: backtest
+question: "Does the down-Monday bounce hold on the European and Tokyo indices?"
+strategies: [h_turnaround_tuesday@v1]
+symbols: [GER40, UK100, JP225]
+timeframes: [H4]
+periods: [3Y, 5Y, 10Y]

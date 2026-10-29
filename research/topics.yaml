@@ -21,20 +21,8 @@ topics:
   # Keeper 2026-10-13: direction 2 (slow, low-turnover designs: the one database scan of this batch)
   # Manager 2026-10-14 01:00: new gaps (strategy databases, our symbols)
   # Executor 2026-10-20: the Book's lesson (gold and NAS100 are full): edges that do not move with them, direction 11
-  - id: book-diversifiers-fx-rates-commodity-trend-after-costs-2
-    topic: "Published trend, carry-free momentum or seasonality rules on FX majors, silver, oil, natural gas or equity indices other than NAS100 (GER40, UK100, JP225) on H1 to D1 with out-of-sample results after costs: exact rules, trade counts (100+), years covered, correlation to gold or Nasdaq if reported."
-    focus: "exact rules, trade count, years, costs, whether the edge holds in 2020-22 when gold longs lost"
-    searches: 10
   # Executor 2026-10-20: the strength law (K-trends-011) and the 12-month gate: evidence for or against it
-  - id: strong-year-trend-gate-time-series-momentum-evidence-2
-    topic: "Papers and tested rule sets on conditioning trend following on the size of the trailing 12-month return in volatility units (strong trends pay, weak ones do not) for commodities, FX, indices and crypto: sample, costs, whether the gate beats plain time-series momentum out of sample."
-    focus: "the exact gate, the markets, the years, after-cost Sharpe with and without the gate"
-    searches: 10
   # Executor 2026-10-20: direction 6 (the evolver): a method for the app
-  - id: repo-strategy-search-overfitting-controls-2
-    topic: "GitHub repos with code for controlling overfitting in automated trading strategy search (deflated Sharpe, probability of backtest overfitting, combinatorial purged cross-validation, reality check, white noise or shuffled-path tests): licence, the method in steps, tests, what it found."
-    focus: "the code link, licence, the method in steps"
-    searches: 10
 
 # Keeper 2026-10-15: direction 6 (the evolver's robustness test, T-82): a method for the app
 # Keeper 2026-10-15: direction 8 (formation discovery: which of the many scan lines are luck): a method for the app
@@ -51,20 +39,30 @@ topics:
 
 # Executor 2026-10-21: bet 1 (tokyo_fix_gotobi v6 / v7): does the 09:55 JST fix pay on ordinary weekdays too
   # Executor 2026-10-21: bet 3 (the coins' daily band break): a method for sharpening it
-  - id: crypto-daily-bollinger-breakout-regime-evidence-2
-    topic: "Published tests of daily Bollinger or volatility-band breakout rules on large crypto coins (XRP, ETH, SOL, BTC): band width, holding rule, years including the 2018 and 2022 bear markets, costs, trade counts, whether the edge holds out of sample."
-    focus: "exact band length and multiple, exits, trade count, years, costs, a code link"
-    where: "SSRN, arXiv q-fin, GitHub, QuantPedia, TradingView"
-    searches: 10
   # Executor 2026-10-22: bet 2 (the hedgers' dollar into the month-end fix): evidence for or against
-  - id: month-end-fix-equity-hedge-flow-evidence-2
-    topic: "Evidence that foreign holders of US stocks re-balance their currency hedge at the London 4 pm fix on the month's last day, so the dollar is sold into the fix after a month the US market rose: Melvin and Prins 2015, Evans 2018, later work; which pairs, the size in basis points, the years, whether it survives dealers' pre-positioning and costs."
-    focus: "exact windows, which pairs, size of the move, sample years, whether the sign follows the month's US stock return"
-    where: "SSRN, BIS and central-bank working papers, Journal of Financial Markets"
-    searches: 10
   # Owner 2026-10-27: the baseline. Buy one market and do nothing, whatever it does: the simple rules to beat
-  - id: buy-and-forget-simple-holding-results
-    topic: "The result of simple buy-and-hold: buying one market (gold, the S&P 500 or another index, a major FX pair) and doing nothing, whatever the market does, with published long-run results: the yearly return, the worst drawdown and the years to recover from it, and the return after costs. Also the simple buy-and-hold rules others have tested (hold with no stop, a plain trend filter, a rebalance once a year), and how they compare with doing nothing."
-    focus: "return and max drawdown per market and period, years underwater, cost of the entry only, the plain trend filter and the yearly rebalance against doing nothing"
-    where: "index and gold data publications, SSRN, the Journal of Portfolio Management, QuantPedia"
+
+  # Executor 2026-10-29: bet 2 (turnaround Tuesday on GER40 / UK100 / JP225): the mechanism and the evidence
+  - id: turnaround-tuesday-index-evidence
+    topic: "Published tests of the Turnaround Tuesday effect (buy after a down Monday) on the DAX, FTSE, Nikkei and other non-US indices, after costs"
+    focus: "exact rule, markets, years, trade count, costs, whether the edge survived 2020-2025"
+    where: "SSRN, QuantifiedStrategies, QuantPedia, GitHub"
+    searches: 10
+  # Executor 2026-10-29: direction 11 (the Book): edges off gold and NAS100
+  - id: usdjpy-h1-breakout-trend-evidence
+    topic: "Published or forum-tested volatility-channel (Keltner, Donchian, ATR) breakout rules on USDJPY and JPY crosses on H1, with the year or efficiency-ratio gates, after costs"
+    focus: "exact rules, trade count, years, costs, a code link"
+    where: "GitHub, TradingView, MQL5 CodeBase, SSRN"
+    searches: 10
+  # Executor 2026-10-29: bet 1 (gold_friday_calendar_long): is a weekday drift in gold real
+  - id: gold-day-of-week-drift-evidence
+    topic: "Evidence on day-of-week or Thursday-to-Friday return patterns in gold (XAUUSD), their mechanism (fixing, US data, positioning) and whether they survive out of sample"
+    focus: "which weekday, years, t-stat, costs, the mechanism"
+    where: "SSRN, Journal of Futures Markets, QuantPedia, GitHub"
+    searches: 10
+  # Executor 2026-10-29: direction 2 (slow designs): the 200-day filter as a regime gate
+  - id: index-200dma-regime-gate-h4-evidence
+    topic: "Tested rule sets that use a long moving average (100-200 day) as a regime gate on a breakout or mean-reversion entry for indices and gold, after costs"
+    focus: "exact gate, the base rule, years, drawdown and R per trade with and without the gate"
+    where: "SSRN, QuantPedia, GitHub, TradingView"
     searches: 10
