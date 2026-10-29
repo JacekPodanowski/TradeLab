@@ -8,19 +8,11 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 
 | topic | state |
 |---|---|
-| `book-diversifiers-fx-rates-commodity-trend-after-costs-2` | result in research/inbox/free/book-diversifiers-fx-rates-commodity-trend-after-costs-2.md (2026-10-28) · 9 searches of about 10 |
-| ↳ 2026-10-28T12:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `strong-year-trend-gate-time-series-momentum-evidence-2` | result in research/inbox/free/strong-year-trend-gate-time-series-momentum-evidence-2.md (2026-10-28) · 19 searches of about 10 |
-| ↳ 2026-10-28T12:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `repo-strategy-search-overfitting-controls-2` | result in research/inbox/free/repo-strategy-search-overfitting-controls-2.md (2026-10-28) · 1 searches of about 10 |
-| ↳ 2026-10-28T13:19 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `crypto-daily-bollinger-breakout-regime-evidence-2` | result in research/inbox/free/crypto-daily-bollinger-breakout-regime-evidence-2.md (2026-10-28) · 15 searches of about 10 |
-| ↳ 2026-10-28T13:55 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `month-end-fix-equity-hedge-flow-evidence-2` | result in research/inbox/free/month-end-fix-equity-hedge-flow-evidence-2.md (2026-10-28) · 3 searches of about 10 |
-| ↳ 2026-10-28T14:18 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `buy-and-forget-simple-holding-results` | result in research/inbox/free/buy-and-forget-simple-holding-results.md (2026-10-28) · 5 searches of about 10 |
-| ↳ 2026-10-28T14:36 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `turnaround-tuesday-index-evidence` | queued |
+| `usdjpy-h1-breakout-trend-evidence` | queued |
+| `gold-day-of-week-drift-evidence` | queued |
+| `index-200dma-regime-gate-h4-evidence` | queued |
 | `explore-20261028-0728` | queued |
 | `explore-20261028-0808` | queued |
 | `explore-20261028-0849` | queued |

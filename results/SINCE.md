@@ -4,26 +4,9 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-10-28 10:17, 28893fa)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - tokyo_fix_gotobi_fade@v1 (new): 3Y +0.18R/tr ±0.04 on 708 · 5Y +0.17R/tr ±0.03 on 1164 · 10Y +0.09R/tr ±0.02 on 2340
-  - trend_filter_200dma_h4@v1 (new): 3Y +0.05R/tr ±0.13 on 10 · 5Y -0.01R/tr ±0.05 on 28 · 10Y +0.00R/tr ±0.04 on 48
-  - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
-  - … 1 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - bb_squeeze_breakout_6m_low: needs_more_data (edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0)
-  - event_pre_holiday_pre: needs_more_data (inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180)
-  - … 1 more
-- job answers: 22 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v6, auto-news-tokyo_fix_gotobi_fade-v1, auto-placebo-chandelier_exit_trend-v1 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - tokyo_fix_gotobi_fade: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 6 archived, 9 imported
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-28 · **eurjpy_donchian_breakout_f** · 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 138
-  - 2026-10-28 · **bollinger_state_breakout_4h** · 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 14
-  - … 8 more
-- strategies made from formations: bb_squeeze_breakout_6m_low_f → strategies/
-- nothing new: version switches
+## Executor: since its last run (2026-10-29 10:15, 8adc1d8)
+- job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
+- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
@@ -34,17 +17,10 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-29 08:07, 0750db5)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
-- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
+- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
-## Inbox: 8 file(s) waiting → research/inbox/free/<name>.md
-- book-diversifiers-fx-rates-commodity-trend-after-costs-2: testable 3 (3 formation), files imported 3
-- buy-and-forget-simple-holding-results: testable 2 (2 rule), files imported 1
-- crypto-daily-bollinger-breakout-regime-evidence-2: testable 2 (1 strategy, 1 formation), files imported 2
-- explore-20261028-1025: testable 2 (1 formation, 1 rule), files imported 1
-- month-end-fix-equity-hedge-flow-evidence-2: testable 2 (1 formation, 1 rule), files imported 1
-- repo-strategy-search-overfitting-controls-2: testable 5 (5 rule), files imported 0
-- strong-year-trend-gate-time-series-momentum-evidence-2: testable 2 (2 rule), files imported 0
-- tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi: testable 3 (1 strategy, 2 rule), files imported 1
+## Inbox: nothing waiting
