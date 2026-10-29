@@ -1,0 +1,86 @@
+# v4 (Inventor, 2026-10-29): the weekday control of v3: the same entry on Monday-Wednesday instead of Thursday, one change.
+# A fixed-time entry's timing placebo is not measurable (its anytime twin takes the same trades); this is tokyo v6's test for gold.
+tsf: '1.2'
+meta:
+  id: gold_friday_calendar_long
+  version: 4
+  name: Gold Friday Calendar Long, the weekday control (Mon-Wed entries)
+  author: inventor
+  created: '2026-10-29'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. The control of v3: buy gold at Monday''s, Tuesday''s or Wednesday''s US close
+    (~21:00 UTC), hold 24 hours, not when the last 14 hours run more than 1.1x the last 100 hours'' range. If these days
+    earn what Thursday earns, v3 is gold''s drift, not the Friday calendar.
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  - vol-regime
+  - invented
+  - control
+  lineage:
+    parent: gold_friday_calendar_long@v3
+    origin: lab
+    changes:
+    - path: session.days
+      from: [thu]
+      to: [mon, tue, wed]
+    evidence:
+      why: 'v3 passes every check but the timing placebo, which reads "not measurable" for a fixed-time entry (the anytime
+        twin takes the same trades), so a long-only gold rule could be gold''s +10%-a-year drift held one day a week. The
+        control: the same 24-hour hold from the other weekdays'' US close. Proves the calendar (v3 counts as working, as
+        tokyo v6 / v7 did for the gotobi fix): v4''s 10Y mean R under +0.03 and its 90% interval''s top under v3''s 10Y mean
+        (+0.087). Kills it (v3 stays a drift candidate): v4''s 10Y mean at or above v3''s 10Y interval bottom (+0.024).
+        A control, never traded: archived once it answers.'
+  source: gold-session-and-calendar-rules-after-costs#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  entry_windows:
+  - - '21:00'
+    - '23:00'
+  flatten:
+    before_weekend: true
+  max_hold: 28h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  vr_fast:
+    fn: atr
+    length: 14
+  vr_slow:
+    fn: atr
+    length: 100
+filters:
+- name: not_vol_expanding
+  when: vr_fast <= 1.1 * vr_slow
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+risk:
+  size: default
