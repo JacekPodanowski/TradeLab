@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-2038` since 2026-10-29T10:10:44Z
+**Agent:** running `turnaround-tuesday-index-evidence` since 2026-10-29T10:55:49Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `turnaround-tuesday-index-evidence` | queued |
+| `turnaround-tuesday-index-evidence` | running |
 | `usdjpy-h1-breakout-trend-evidence` | queued |
 | `gold-day-of-week-drift-evidence` | queued |
 | `index-200dma-regime-gate-h4-evidence` | queued |
