@@ -94,6 +94,7 @@ gold_day_session_trend@v1,10,4,2025,,0.852,,,,,,
 gold_friday_calendar_long@v1,11,9,2017,0.275,0.697,507,24.0,26,0.11,pass,2026-10-26
 gold_friday_calendar_long@v2,10,7,2024,0.471,0.689,234,11.7,20,-0.93,weak,2026-10-27
 gold_friday_calendar_long@v3,11,9,2017,0.325,0.716,358,26.8,22,-0.67,weak,2026-10-28
+gold_friday_calendar_long@v4,11,6,2025,,0.673,,,58,-5.79,weak,2026-10-29
 gold_friday_reversal@v1,11,7,2023,0.418,1.119,,,,,,
 gold_h4_donchian_2r@v1,11,8,2025,0.7,0.986,405,21.9,,,,
 gold_offcalendar_shock_absorption@v1,,,,,,,,0,0.0,few,2026-10-28

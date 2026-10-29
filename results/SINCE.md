@@ -5,10 +5,11 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-28 10:17, 28893fa)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - tokyo_fix_gotobi_fade@v1 (new): 3Y +0.18R/tr ±0.04 on 708 · 5Y +0.17R/tr ±0.03 on 1164 · 10Y +0.09R/tr ±0.02 on 2340
   - trend_filter_200dma_h4@v1 (new): 3Y +0.05R/tr ±0.13 on 10 · 5Y -0.01R/tr ±0.05 on 28 · 10Y +0.00R/tr ±0.04 on 48
-  - bb_squeeze_breakout_6m_low_f@v1 (new): 3Y +0.11R/tr ±0.20 on 80 · 5Y +0.05R/tr ±0.14 on 141 · 10Y -0.01R/tr ±0.12 on 195
+  - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
+  - … 1 more
 - formation verdicts: 3 new or moved → results/formations/INDEX.md:
   - bb_squeeze_breakout_6m_low: needs_more_data (edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0)
   - event_pre_holiday_pre: needs_more_data (inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180)
@@ -30,27 +31,10 @@ Decisions left for the Executor:
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
-## Inventor: since its last run (2026-10-28 09:11, 3a60729)
-- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - tokyo_fix_gotobi_fade@v1 (new): 3Y +0.18R/tr ±0.04 on 708 · 5Y +0.17R/tr ±0.03 on 1164 · 10Y +0.09R/tr ±0.02 on 2340
-  - keltner_d1_trend@v6 (new): 3Y +0.25R/tr ±0.20 on 129 · 5Y +0.12R/tr ±0.15 on 203 · 10Y +0.10R/tr ±0.13 on 375
-  - gold_friday_calendar_long@v3 (new): 3Y +0.16R/tr ±0.12 on 108 · 5Y +0.11R/tr ±0.09 on 184 · 10Y +0.09R/tr ±0.06 on 358
-  - … 2 more
-- formation verdicts: 3 new or moved → results/formations/INDEX.md:
-  - bb_squeeze_breakout_6m_low: needs_more_data (edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0)
-  - event_pre_holiday_pre: needs_more_data (inconclusive: excess +0.28 R, q 0.314; as a trade +0.08R after costs on 180)
-  - … 1 more
-- job answers: 26 new → results/jobs/<name>.md: auto-news-gold_friday_calendar_long-v3, auto-news-keltner_d1_trend-v6, auto-news-tokyo_fix_gotobi_fade-v1 …
-- evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
-  - gold_friday_calendar_long: too_few (too few trades to check (each evolution under 100 on check))
-  - tokyo_fix_gotobi_fade: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 6 archived, 9 imported
-- archived: 10 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
-  - 2026-10-28 · **eurjpy_donchian_breakout_f** · 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 138
-  - 2026-10-28 · **bollinger_state_breakout_4h** · 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 14
-  - … 8 more
-- strategies made from formations: bb_squeeze_breakout_6m_low_f → strategies/
-- nothing new: version switches
+## Inventor: since its last run (2026-10-29 08:07, 0750db5)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
+- nothing new: formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
