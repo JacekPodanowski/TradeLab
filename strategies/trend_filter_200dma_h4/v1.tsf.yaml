@@ -1,0 +1,73 @@
+# Harvested from buy-and-forget-simple-holding-results#3 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: trend_filter_200dma_h4
+  version: 1
+  name: Plain 200-day (H4 ~1200-bar) MA trend filter long
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. Long-only trend filter: hold the index when price is above its ~200-day (1200 H4-bar)
+    SMA, exit to cash when it drops below. Approximates the published 200-day SMA risk-on/risk-off rule on H4.
+
+    '
+  tags:
+  - trend
+  - filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: buy-and-forget-simple-holding-results#3
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  ma_len: 1200
+  sl_atr: 20.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sma200:
+    fn: sma
+    length: $ma_len
+filters: []
+open:
+  long:
+    trigger: cross_above(close, sma200)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close < sma200
+evolution:
+  tune:
+    ma_len:
+      role: filter
+      choices:
+      - 600
+      - 1200
+risk:
+  size: default

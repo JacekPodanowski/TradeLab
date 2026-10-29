@@ -1,4 +1,5 @@
 variant,period,mode,n,e,hi,cost_r,flip_r,passed,why
+bb_squeeze_breakout_6m_low_f@v1,10Y,as_is,195,-0.0125,0.1131,0.1790,-0.4711,0,"E -0.01, 90% high +0.11 ≥ 0"
 eu_close_selloff_continuation_f@v1,10Y,as_is,313,0.2060,0.3401,0.0462,-0.4324,0,"E +0.21, 90% high +0.34 ≥ 0"
 eu_close_selloff_continuation_f@v2,10Y,as_is,881,0.0606,0.1442,0.0600,-0.2642,0,"E +0.06, 90% high +0.14 ≥ 0"
 eu_close_selloff_continuation_f@v3,10Y,as_is,334,0.1932,0.3247,0.0454,-0.4155,0,"E +0.19, 90% high +0.32 ≥ 0"

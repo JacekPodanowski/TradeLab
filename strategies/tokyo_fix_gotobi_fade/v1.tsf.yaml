@@ -1,0 +1,92 @@
+# Harvested from tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1 by the free research agents (2026-10-28); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: tokyo_fix_gotobi_fade
+  version: 1
+  name: Tokyo-fix gotobi/month-end post-fix fade (short USDJPY/EURJPY after 09:55)
+  author: webharvester
+  created: '2026-10-28'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY. Short JPY crosses at the 09:55 JST Tokyo fix on settlement days only (gotobi:
+    5/10/15/20/25, plus the last business day of the month), exit ~30 min later. Evidence: 1kPips (2019-Sep2026, 549 events)
+    short at 09:55 exit 25 min: USDJPY +3.7 pips mean, t=7.4, 7/7 years positive; EURJPY +4.0 pips, t=8.2. Krueger (2015-2022,
+    holdout 2023-06/2026): gotobi rise +2.74 bp over 2h pre-fix vs +0.23 other days; month-end rule +4.35 bp, t=4.9 (8/8 years);
+    gotobi rule +3.35 bp, t=3.0. Real-tick spread median 0.3 pips. Ordinary (non-settlement) days: after-fix move <0.5 pip,
+    not tradeable (1kPips); pre-fix long on all days died 2018-26 (PF 0.97). Shifted gotobi (preceding business day when the
+    5/10 date falls on a weekend) are omitted here because the engine has no preceding-business-day mapping; they are the
+    strongest subset in practitioner samples and should be added if supported. Source: https://kruegeralgorithms.com/en/research/tokyo-fix-usdjpy-forward-test
+    ; https://1kpips.com/en/blog/four-techniques-one-survivor ; https://simplemarkets.io/strategies/research-log/tokyo-fix-gotobi-effect
+
+    '
+  tags:
+  - fx
+  - fix
+  - gotobi
+  - mean-reversion
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  timeframes:
+  - M1
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:50
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 60m
+params:
+  sl_pips: 20
+  hold_min: 30
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: time_is('09:55') and (day_of_month() == 5 or day_of_month() == 10 or day_of_month() == 15 or day_of_month() ==
+      20 or day_of_month() == 25 or day_of_month() == 30 or trading_days_to_month_end() == 0)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  time_exit: 30m
+evolution:
+  tune:
+    sl_pips:
+      role: stop
+      min: 15
+      max: 30
+      step: 5
+    hold_min:
+      role: exit
+      choices:
+      - 25
+      - 30
+      - 45
+      - 60
+  constraints: []
+risk:
+  size: default

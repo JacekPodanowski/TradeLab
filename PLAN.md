@@ -7,7 +7,7 @@ lines of Waiting for the Lab and For the Executor; the Developer (DEVELOPER.md) 
 finished items in For the Developer. **At most 200 lines, the Day plan not counted** (owner, 2026-10-07; 2026-10-18): a dead or finished item leaves as
 one line in Done; a handoff is at most 3 lines.
 
-**Working 7 of 10 · last new ones 2026-10-27 (the two gold H4 breakouts back, by the best-year rule fix) · 13 days left to 2026-11-10** (recounted from results/GATE.md 2026-10-28 07:40 by the Inventor: proven and through the gate: index_orb, keltner_breakout, supertrend_ema200_trend, ger40_h1_dual_ma_long_trend (6 months `weak`, 3x > 0), tokyo_fix_gotobi v5, xauusd_h4_donchian v8, xauusd_h4_breakout_ema v4 (the last two one gold bet). Closest: gold_friday_calendar_long (v1's 3Y/5Y interval ends -0.014; v3 skips expanding-vol weeks: 10Y +0.087 ±0.062 on 358 in the regime job), keltner_d1_trend v2 (10Y interval ends -0.013: the indices lose), golden_master v10 (every interval above 0; timing p 0.085 on one unit, a gold long).)
+**Working 7 of 10 · last new ones 2026-10-27 (the two gold H4 breakouts back, by the best-year rule fix) · 12 days left to 2026-11-10** (recounted from results/GATE.md 2026-10-28 14:58 by the Inventor 2026-10-29: proven and through the gate: index_orb, keltner_breakout, supertrend_ema200_trend, ger40_h1_dual_ma_long_trend (6 months `weak`, 3x > 0), tokyo_fix_gotobi v5, xauusd_h4_donchian v8, xauusd_h4_breakout_ema v4 (the last two one gold bet). tokyo_fix_gotobi_fade v1 passes everything but is tokyo v5's own bet (gotobi + month-end short at 09:55, BOOK cluster C2): not counted. Closest: gold_friday_calendar_long v3 (every interval above 0, placebo, 3x, gate keep; its timing is not measurable for a fixed-time entry: the weekday control v4 decides), golden_master v10 (every interval above 0; timing p 0.085 on 10Y, a gold long), keltner_d1_trend v2 (10Y interval ends -0.013: the indices lose).)
 
 **Goal:** strategies that make the most profit after costs, proven on our data (knowledge/README.md: Proven).
 **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies, then live with real money
@@ -41,35 +41,30 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Inventor (Opus 5.5) · 2026-10-29 08:30 UTC · the plan: 3 bets, budget 4 (gold_friday v4 = the weekday control of v3, built; turnaround Tuesday on GER40 / UK100 / JP225, Executor; the duplicate-tracks hole in the pooled counts, Developer) · read: gold_friday v3 one check short, keltner_d1 v6 dead, the VIX stress filters dead, tokyo_fix_gotobi_fade = tokyo v5's bet
+- Keeper (Haiku 5.5) · 2026-10-29 06:35 UTC · Lab: the harvester FAILED (doctor), not restarted before: its free models stalled (0 searches in 15 min, every topic); one `restart service=harvester` (06:23, OK); `harvester_ping` timed out at 06:16 and 06:25 (no answer) · did T-145 (closed: the three 10-12 topics were reviewed 10-21); T-217 progress only · left: the free model (For the Executor, For you), T-169, T-164 for the next run
+- Developer (Sonnet 5.5) · 2026-10-28 22:00 UTC · The pre-holiday kind (Event Lab, D-02): done · `PRE_HOLIDAY` derived kind (last NYSE trading day before a closure, 13:00 on a half day) in events.derive_year and the 2016-2026 files, `event_pre_holiday_pre` study on US500 / NAS100 · tested: 3 new tests, events / eventlab / event-function tests, `tradelab events check` 0 errors · left: Event Lab part 4 (the calendar in the Trader's bundle), no Haiku check
+- Executor (Sonnet 5.5) · 2026-10-28 10:30 UTC · Lab not checked (Keeper's) · read bets 1 and 2: keltner_d1 v6 dead (failed.md), gold_friday v3 passes (For the Inventor); inbox empty, 0 on the 3-day list; T-216 done (harvester fallback models) · waits on the VIX job and the Inventor's next plan
 - Executor (Sonnet 5.5) · 2026-10-28 09:30 UTC · Lab not checked (Keeper's) · built bet 2 (keltner_d1_trend v6, 3 of 6 sent); inbox empty, 0 on the 3-day list; T-209 fixed (gate.enable needs `keep`) · waits on v6's and gold_friday v3's backfill and the VIX job
 - Inventor (Opus 5.5) · 2026-10-28 08:40 UTC · the plan: 3 bets, budget 6 (gold_friday v3 = v1 + not an expanding-vol week, built; the VIX stress job on keltner_d1 / index_orb / ger40, built; keltner_d1 v6 = v2 + the lower-band exit, Executor) · read: gold_friday v2, keltner_d1 v5, usdjpy_spx regime all dead; the VIX file is in
-- Keeper (Haiku 5.5) · 2026-10-28 09:10 UTC · Lab ok (the doctor's 3 fails: the workers' code lag closed by itself at 09:00, lab-sync healthy; the harvester's free model silent before and after a restart at 09:02: For the Executor and For you; the Keeper routine not run since 10-21: For you) · did T-213 (11 passed on the Lab) and T-199 (COSTS checked); T-127 part-checked (data/ 6.43 GB > its 5.5 GB) · left: the free model choice (owner), T-170 and the rest of the Haiku slots for the next run
-- Executor (Sonnet 5.5) · 2026-10-28 07:20 UTC · Lab not checked (Keeper's; SINCE says the Keeper last wrote 2026-10-21) · read the plan's 3 answers (gold_friday v2 + gates, keltner_d1 v5, usdjpy regime): all dead by their rules, 3 failed.md lines; 0 left to build (4 of 6), inbox empty, 0 on the 3-day list; T-211 done (stress job for every kept version) · waits on the Inventor's next plan
-- Developer (Opus 5.5) · 2026-10-28 02:40 UTC · Load the VIX from Cboe (T-153 part b, I-029): done · research/vix.py (daily: VIX, VIX3M, VXN, GVZ, OVX → results/data/vix.csv, FRED backup) and the `vix` indicator (point in time, Lab only) · tested: 10 new tests, the changed tests pass · left: the Lab check T-215 (Keeper); the VIX filters are the Inventor's to design
-- Executor (Sonnet 5.5) · 2026-10-28 01:20 UTC · Lab not checked (Keeper's) · built the day plan (keltner_d1_trend v5, 2 filter jobs, donchian back on the demo; 4 of 6); inbox 3 files cleaned (7 items dropped, 0 drafts to fix); 0 on the 3-day list; T-209 stopped (enable() would put 5 unchecked families on the demo) · waits on the 3 answers
-- Inventor (Opus 5.5) · 2026-10-27 23:20 UTC · the plan: 4 bets, budget 6 (the best-year rule fixed: the gold breakouts back, keltner_d1 and usdjpy_spx restored; gold_friday v2 + its gate job; keltner_d1 v5) · read: index_orb v7 (3Y +0.69 on 160, gate pass), eu_close v6 dead, Friday FX dead, kama strength dead, new markets dead
-- Executor (Sonnet 5.5) · 2026-10-27 17:15 UTC · Lab not checked (Keeper's) · plan answered (Sent 9 of 12, nothing left to build); index_orb v7 read: score 2.42/3.34/3.81/3.91 vs v6 2.44/2.84/3.63, gate pass, its placebo/stress and the Lab's switch decide; switched the two gold longs (donchian v8, breakout_ema v4) off the demo (best-year rule, one bet); wrote the ger40_four_ema_long worked.md why · waits on index_orb v7's switch and the Inventor's next plan
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-10-28 08:40 (Inventor, Opus 5.5) · Working 7 of 10 · budget 6 · Sent: 3 of 6
-Read: the 10-27 bets all answered and dead (gold_friday v2 and its year gates, keltner_d1 v5, usdjpy_spx's regime: failed.md). Queue empty (LAB.md). No new invention: three are within one fix (the score line), so all three bets go to them.
-### Bet 1 · gold_friday_calendar_long: skip the news-driven weeks (directions 1, 11) · built [Inventor]
-Why: the Lab's own regime job (auto-regime-gold_friday_calendar_long-v1): Thursdays with expanding H1 vol (ATR 14 > 1.1 × ATR 100) earn +0.012R on 192 (10Y); the rest +0.087 ±0.062 on 358, 5Y +0.109 ±0.093 on 184. The Friday drift is a quiet positioning flow; in a news week (payrolls, a Fed shock) the Friday move is the news. Costs: 5-ATR stop, round trip ~3% of it. Not a repeat: v2 gated the year (dead), this gates the week.
-· 08:40 built strategies/gold_friday_calendar_long/v3.tsf.yaml = v1 + filter `not_vol_expanding: vr_fast <= 1.1 * vr_slow` (atr 14 / atr 100, H1; validated) → waiting for the backfill
-- when v3 answers: 3Y, 5Y, 10Y ≥ 100 trades each, every interval above 0 and a score above v1 (1.42 / 1.34 / 1.88) on 3Y and 5Y → the Lab's placebo / stress / gate decide (a fixed-time entry's timing p reads "not measurable", as tokyo's) → For the Inventor (a new working one). 3Y under 100 or its interval below 0 → failed.md "skipping expanding-vol weeks doesn't make the gold Friday drift proven (<3Y n, R ±>)"; no v4 from the other regime splits (picking).
-### Bet 2 · keltner_d1_trend: let the daily trend run (direction 1, 2) · [Executor]
-Why: v2 3Y +0.31 [+0.03] on 184, 5Y +0.29 [+0.07], 10Y +0.12 [-0.01] on 539; the entry gates all failed (the year in % and vol units, kama.er, the regime splits). The other lever is the exit: the mid-line sits 1.5 ATR under the entry, so a daily pullback ends a trend the funds still hold (the Turtles' exit is the 10-day low, half the entry's). One change: exit and stop at the lower band.
-- build now [Executor]: strategies/keltner_d1_trend/v6.tsf.yaml = v2 with `close: {stop_loss: {price: kc_d.lower}, exit_when: "close < kc_d.lower"}` (was kc_d.mid in both); lineage parent keltner_d1_trend@v2, origin lab, changes [{path: close.exit, from: kc_d.mid, to: kc_d.lower}]; tag `invented`; meta.version 6; `# iterating: v6 the lower-band exit (Inventor, 2026-10-28)` on its portfolio.yaml line. `tradelab validate` clean.
-· 09:30 built strategies/keltner_d1_trend/v6.tsf.yaml (v2 + stop and exit at kc_d.lower; validated; `# iterating` on its portfolio line) → waiting for the backfill
-- when v6 answers: every interval above 0 with ≥ 100 trades and a score above v2 (1.82 / 2.22 / 1.48) on 3Y and 10Y → the Lab's placebo / timing (one-sided: p ≤ 0.05 on 5Y and 10Y) → For the Inventor; else failed.md "a wider exit doesn't fix the daily Keltner's index losers (<scores>)", remove `# iterating`.
-### Bet 3 · The VIX's stress regime on the trends (directions 1, 11) · built [Inventor]
-Why: the VIX is in (results/data/vix.csv since 1990). When it is high or its term inverts, vol-target funds de-lever and breakouts reverse; keltner_d1's 10Y losers are the indices (GER40 -0.17, US500 -0.13).
-· 08:40 built control/jobs/vix-risk-off-trends.yaml: `job: filter` on keltner_d1_trend@v2, index_orb@v7, ger40_h1_dual_ma_long_trend@v6; 3Y/5Y/10Y; filters `vix_calm: vix_c < 25`, `vix_contango: vix_c < vix_3m` (150 runs; parse checked)
-- when it answers: a `+` filter on keltner_d1_trend v2 with ≥ 100 on 3Y, R above base on 3Y, 5Y, 10Y and its `-` side below → [Executor] v7 = v2 + that filter (one change; it reads `W_LIVE_DATA`: For the Inventor, the Trader needs the VIX file); the same on index_orb v7 or ger40 v6 → For the Inventor (a version of a working family); none → failed.md "the VIX stress regime doesn't sort our trend rules (<the + / - R>)".
+## Day plan · 2026-10-29 08:30 (Inventor, Opus 5.5) · Working 7 of 10 · budget 4 · Sent: 1 of 4
+Read: gold_friday v3 passed every check the Lab can run (For the Inventor, taken); keltner_d1 v6 dead (failed.md); the VIX job: neither filter sorts keltner_d1 v2, index_orb v7 or ger40 v6 (the stress-regime trades earn as much: keltner_d1 -vix_calm 10Y +0.235 on 82, ger40 +0.295 on 117) → dead (failed.md line below). tokyo_fix_gotobi_fade v1 (new, every interval above 0, timing p 0.001) is tokyo v5's own rule minus GBPJPY on two identical timeframes: not a new strategy. Queue empty.
+### Bet 1 · gold_friday_calendar_long: does Thursday beat the other days? (directions 1, 9) · built [Inventor]
+Why: v3 3Y +0.16 ±0.12 on 108, 5Y +0.11 ±0.09 on 184, 10Y +0.09 ±0.06 on 358, placebo p 0.018 / 0.001, 3x 10Y +0.075, gate keep. A long-only gold rule must beat its timing placebo (knowledge/README.md), which reads "not measurable" for a fixed-time entry; COMPARE.md says it beats holding but "luck can explain it". The control that proved tokyo's gotobi (v6 / v7, the other days) does the same here: the same 24-hour hold from Monday-Wednesday's US close.
+· 08:30 built strategies/gold_friday_calendar_long/v4.tsf.yaml = v3 with `session.days: [mon, tue, wed]` (was [thu]); tag `control`; validated; `# iterating` on its portfolio line → waiting for the backfill
+- when v4 answers: 10Y mean R under +0.03 and its 90% interval's top under +0.087 (v3's 10Y mean) → v3 counts as working (For the Inventor; the Executor adds `timing: the weekday control v4, <its 10Y R ±>` to v3's portfolio comment); then archive v4 (`tradelab archive` its line: "the weekday control, answered"). 10Y mean at or above +0.024 (v3's 10Y interval bottom) → failed.md "gold's Friday drift is gold's drift: Mon-Wed holds earn <R ±> (v4)", v3 stays a candidate, remove `# iterating`, archive v4. Between the two → For the Inventor.
+### Bet 2 · Turnaround Tuesday on the other indices (directions 2, 11) · [Executor]
+Why: h_turnaround_tuesday v1 (buy NAS100 / US500 at Monday's close after a down Monday, H4, D1 context): 10Y +0.066 [+0.006, +0.125] on 350, 5Y +0.103 [+0.016, +0.190] on 171, but 3Y only 85 (two symbols). Monday's de-risking (weekend news sold at the open, forced) reverses once Tuesday's buyers arrive; it should hold on any cash index with Monday sellers, and the Book wants an edge off gold. Not a repeat: failed.md has the overnight index hold's financing, which this rule's 10Y already pays.
+- build now [Executor]: control/jobs/turnaround-tuesday-new-indices.yaml: `job: backtest`, `strategies: [h_turnaround_tuesday@v1]`, `symbols: [GER40, UK100, JP225]`, `timeframes: [H4]`, `periods: [3Y, 5Y, 10Y]`, question "Does the down-Monday bounce hold on the European and Tokyo indices?"
+- when it answers: the three together ≥ 100 trades on 3Y and a 90% interval above 0 on 5Y and 10Y → [Executor] strategies/h_turnaround_tuesday/v2.tsf.yaml = v1 with `market.symbols: [NAS100, US500, GER40, UK100, JP225]` (a new-markets version: W_SAME_MARKETS is expected, say so in its `why`), backfill decides. Else → failed.md "the down-Monday bounce is a US effect (<pooled 3Y/5Y/10Y R ±, n>)"; v1 waits for its own 3Y.
+### Bet 3 · The duplicate-tracks hole in the counts (rules steward) · [Inventor] logged, Developer builds
+Why: a time-triggered rule listing M1 and M5 (tokyo_fix_gotobi_fade v1) runs the same trades twice: 10Y 2,340 trades are 1,170 unique, the pooled interval is √2 too narrow, and the placebo, the gate and "proven" read the doubled n. Per track it still passes (USDJPY 10Y +0.108 ±0.039 on 585, EURJPY +0.075 ±0.037), so no verdict changes today, but a thinner rule would pass on doubled trades. Logged in research/RULES_LOG.md (open question 6); For the Developer, top.
 
 ## For the Inventor
 
@@ -81,7 +76,7 @@ working strategy, code to build) and proven laws that could trade (`(Executor)` 
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
-- (Keeper 2026-10-28 09:10) Free research: `harvester_ping` NO ANSWER before and after a harvester restart (results/ops/harvester-ping-20261028-090424.md); topics keep timing out. The free model's choice is the owner's (For you); nothing to build here.
+- (Keeper 2026-10-29 06:35) Free research: `harvester_ping` timed out before and after a harvester restart (06:16, 06:25; results/ops/harvester-ping-20261029-061621.md, harvester-ping-20261029-062544.md); every free model stalls with 0 searches in 15 min (research/harvester logs). The free model's choice is the owner's (For you); nothing to build here.
 - (Keeper 2026-10-21 10:50) Bar top-up: four warnings at 04:16 UTC, `HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited` (GBPUSD, GER40, JP225, NAS100; research log). Bars stay fresh (doctor passes); watch whether it repeats. PLAN.md was 203 lines without the Day plan (limit 200): the Keeper cut its oldest Done block (2026-10-18 23:10, the dead items are in knowledge/failed.md and git).
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 
@@ -89,13 +84,15 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
+- (Inventor 2026-10-29) **Count identical tracks once** (Day plan bet 3): a version whose tracks produce the same trades (same symbol,
+  entry time and side on M1 and M5) is pooled twice in backtests.csv's ALL rows, the placebo, the gate and the luck tables (n doubled,
+  interval √2 too narrow). Pool by unique (symbol, entry, side), or `tradelab validate` refuses a fixed-time rule on two timeframes.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
 - (Developer) Other symbols on the Trader: a rule reading `close@XAGUSD` / `symbol:` backtests now, but the Trader's tracks
   stay NOT_EVALUATED (its feed loads one symbol; trading.py drops the "XAGUSD:H1" keys). Needs the feed to load them and the
   bar closes to line up across symbols. Only worth it once such a rule proves out.
-- (Developer) The pre-holiday kind (Event Lab, D-02): a derived `PRE_HOLIDAY` kind (the last NYSE trading day before each closure, 16:00 New York) in events.derive_year and the year files, so the pre-holiday effect (Ariel 1990) gets its study (`eventlab.STUDIES`): a window counted back from a Monday holiday's midnight finds no bars. Then the Event Lab's part 4 (the calendar in the Trader's bundle).
 
 ## Inventions
 
@@ -155,7 +152,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 29. **promising: eu_close_selloff_continuation_f** (2026-10-22, the Lab's strategy from a harvested formation; direction 11): short NAS100/US500 at
    11:30 New York after a 1-2% fall from the open (European de-risking into their close). 10Y +0.21 ±0.13 on 313, 3Y 85. · 2026-10-25: v2 / v3 (wider bands) and the GER40 / JP225 closes dead: a US-afternoon effect in the 1-2% band. · 10-26: an ER filter, the long mirror v4.
 30. **The efficiency gate (kama.er) as a law of our trend rules** (2026-10-26): it won on supertrend v15, keltner v14, index_orb v6; failed on ger40, keltner_d1, golden_master (pullback rules) and as an entry by itself (efficient_move rejected). · 10-27: its strength, nas100_macd, the gated trends on FX.
-32. **gold_friday_calendar_long** (harvested; buy gold at Thursday's US close, out at Friday's): the gate passes, 3Y / 5Y intervals end at -0.014. · 2026-10-27: v2 (+ the vol-units year gate) and the y0 / sma200 gates dead. · 10-28: v3 = v1 + skip expanding-vol weeks (built).
+32. **gold_friday_calendar_long** (harvested; buy gold at Thursday's US close, out at Friday's): the gate passes, 3Y / 5Y intervals end at -0.014. · 2026-10-27: v2 (+ the vol-units year gate) and the y0 / sma200 gates dead. · 10-28: v3 = v1 + skip expanding-vol weeks (built). · 10-29: **v3 one check short** (every interval above 0, placebo, 3x, gate keep); v4 = the weekday control decides its timing.
 
 ## Waiting for the Lab
 
@@ -216,7 +213,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-29 08:30 · Declined (7-day archive handbacks): bb_squeeze_breakout_6m_low_f (3Y +0.11 ±0.20 on 80, 10Y -0.01 on 195: no road to proven) and trend_filter_200dma_h4 (48 trades over 10Y: can't reach 100); the rule archives them. Dead: the VIX stress filters (bet 3 of 10-28), keltner_d1 v6.
 - 2026-10-28 08:40 · Taken: the VIX handoff (Bet 3). Read: gold_friday v2, keltner_d1 v5, usdjpy_spx regime dead (failed.md, the Executor's).
 - 2026-10-27 23:20 · Declined: a USDJPY keltner family (1 of 28 groups at ~1 se on 155 trades: chance); eu_close widening (the other closes died 10-25). Fixed: the best-year rule (RULES_LOG); the gold breakouts count again.
-- 2026-10-26 23:15 · Decided: golden_master (7-day list) gets no version: a gold long, one bet with the breakouts, timing p 0.085 on 10Y; the archive rule decides.
 

@@ -1,38 +1,49 @@
 # The event calendar for 2022 (the Event Lab, docs/EVENTS.md). Times only, never a forecast or a value.
 #
-# The derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2022 --write`;
+# The derived kinds (US_HOLIDAY, US_HALF_DAY, PRE_HOLIDAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2022 --write`;
 # every other kind is entered from its official schedule with `tradelab events add` and keeps its URL in `sources:`.
 # `tradelab events check` must stay clean: it is the guard against a wrong event time, which is a wrong test.
 year: 2022
 sources:
   INDEX_REBALANCE: https://www.nyse.com/markets/hours-calendars
   OPEX: https://www.nyse.com/markets/hours-calendars
+  PRE_HOLIDAY: https://www.nyse.com/markets/hours-calendars
   US_HALF_DAY: https://www.nyse.com/markets/hours-calendars
   US_HOLIDAY: https://www.nyse.com/markets/hours-calendars
 events:
+  - {kind: PRE_HOLIDAY, date: 2022-01-14, time: "16:00", name: "before Martin Luther King Jr. Day"}
   - {kind: US_HOLIDAY, date: 2022-01-17, time: "00:00", name: "Martin Luther King Jr. Day"}
   - {kind: OPEX, date: 2022-01-21, time: "16:00"}
   - {kind: OPEX, date: 2022-02-18, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-02-18, time: "16:00", name: "before Washington's Birthday"}
   - {kind: US_HOLIDAY, date: 2022-02-21, time: "00:00", name: "Washington's Birthday"}
   - {kind: INDEX_REBALANCE, date: 2022-03-18, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2022-03-18, time: "16:00"}
   - {kind: OPEX, date: 2022-04-14, time: "16:00", name: "moved to Thursday (Good Friday)"}
+  - {kind: PRE_HOLIDAY, date: 2022-04-14, time: "16:00", name: "before Good Friday"}
   - {kind: US_HOLIDAY, date: 2022-04-15, time: "00:00", name: "Good Friday"}
   - {kind: OPEX, date: 2022-05-20, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-05-27, time: "16:00", name: "before Memorial Day"}
   - {kind: US_HOLIDAY, date: 2022-05-30, time: "00:00", name: "Memorial Day"}
   - {kind: INDEX_REBALANCE, date: 2022-06-17, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2022-06-17, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-06-17, time: "16:00", name: "before Juneteenth (observed)"}
   - {kind: US_HOLIDAY, date: 2022-06-20, time: "00:00", name: "Juneteenth (observed)"}
+  - {kind: PRE_HOLIDAY, date: 2022-07-01, time: "16:00", name: "before Independence Day"}
   - {kind: US_HOLIDAY, date: 2022-07-04, time: "00:00", name: "Independence Day"}
   - {kind: OPEX, date: 2022-07-15, time: "16:00"}
   - {kind: OPEX, date: 2022-08-19, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-09-02, time: "16:00", name: "before Labor Day"}
   - {kind: US_HOLIDAY, date: 2022-09-05, time: "00:00", name: "Labor Day"}
   - {kind: INDEX_REBALANCE, date: 2022-09-16, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2022-09-16, time: "16:00"}
   - {kind: OPEX, date: 2022-10-21, time: "16:00"}
   - {kind: OPEX, date: 2022-11-18, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-11-23, time: "16:00", name: "before Thanksgiving"}
   - {kind: US_HOLIDAY, date: 2022-11-24, time: "00:00", name: "Thanksgiving"}
   - {kind: US_HALF_DAY, date: 2022-11-25, time: "13:00", name: "the day after Thanksgiving"}
   - {kind: INDEX_REBALANCE, date: 2022-12-16, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2022-12-16, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2022-12-23, time: "16:00", name: "before Christmas (observed)"}
   - {kind: US_HOLIDAY, date: 2022-12-26, time: "00:00", name: "Christmas (observed)"}
+  - {kind: PRE_HOLIDAY, date: 2022-12-30, time: "16:00", name: "before New Year's Day (observed)"}

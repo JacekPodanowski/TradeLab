@@ -1,39 +1,49 @@
 # The event calendar for 2017 (the Event Lab, docs/EVENTS.md). Times only, never a forecast or a value.
 #
-# The derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2017 --write`;
+# The derived kinds (US_HOLIDAY, US_HALF_DAY, PRE_HOLIDAY, OPEX, INDEX_REBALANCE) are written by `tradelab events derive --year 2017 --write`;
 # every other kind is entered from its official schedule with `tradelab events add` and keeps its URL in `sources:`.
 # `tradelab events check` must stay clean: it is the guard against a wrong event time, which is a wrong test.
 year: 2017
 sources:
   INDEX_REBALANCE: https://www.nyse.com/markets/hours-calendars
   OPEX: https://www.nyse.com/markets/hours-calendars
+  PRE_HOLIDAY: https://www.nyse.com/markets/hours-calendars
   US_HALF_DAY: https://www.nyse.com/markets/hours-calendars
   US_HOLIDAY: https://www.nyse.com/markets/hours-calendars
 events:
   - {kind: US_HOLIDAY, date: 2017-01-02, time: "00:00", name: "New Year's Day (observed)"}
+  - {kind: PRE_HOLIDAY, date: 2017-01-13, time: "16:00", name: "before Martin Luther King Jr. Day"}
   - {kind: US_HOLIDAY, date: 2017-01-16, time: "00:00", name: "Martin Luther King Jr. Day"}
   - {kind: OPEX, date: 2017-01-20, time: "16:00"}
   - {kind: OPEX, date: 2017-02-17, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-02-17, time: "16:00", name: "before Washington's Birthday"}
   - {kind: US_HOLIDAY, date: 2017-02-20, time: "00:00", name: "Washington's Birthday"}
   - {kind: INDEX_REBALANCE, date: 2017-03-17, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2017-03-17, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-04-13, time: "16:00", name: "before Good Friday"}
   - {kind: US_HOLIDAY, date: 2017-04-14, time: "00:00", name: "Good Friday"}
   - {kind: OPEX, date: 2017-04-21, time: "16:00"}
   - {kind: OPEX, date: 2017-05-19, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-05-26, time: "16:00", name: "before Memorial Day"}
   - {kind: US_HOLIDAY, date: 2017-05-29, time: "00:00", name: "Memorial Day"}
   - {kind: INDEX_REBALANCE, date: 2017-06-16, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2017-06-16, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-07-03, time: "13:00", name: "before Independence Day"}
   - {kind: US_HALF_DAY, date: 2017-07-03, time: "13:00", name: "the eve of Independence Day"}
   - {kind: US_HOLIDAY, date: 2017-07-04, time: "00:00", name: "Independence Day"}
   - {kind: OPEX, date: 2017-07-21, time: "16:00"}
   - {kind: OPEX, date: 2017-08-18, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-09-01, time: "16:00", name: "before Labor Day"}
   - {kind: US_HOLIDAY, date: 2017-09-04, time: "00:00", name: "Labor Day"}
   - {kind: INDEX_REBALANCE, date: 2017-09-15, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2017-09-15, time: "16:00"}
   - {kind: OPEX, date: 2017-10-20, time: "16:00"}
   - {kind: OPEX, date: 2017-11-17, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-11-22, time: "16:00", name: "before Thanksgiving"}
   - {kind: US_HOLIDAY, date: 2017-11-23, time: "00:00", name: "Thanksgiving"}
   - {kind: US_HALF_DAY, date: 2017-11-24, time: "13:00", name: "the day after Thanksgiving"}
   - {kind: INDEX_REBALANCE, date: 2017-12-15, time: "16:00", name: "triple witching; the S&P rebalance takes effect"}
   - {kind: OPEX, date: 2017-12-15, time: "16:00"}
+  - {kind: PRE_HOLIDAY, date: 2017-12-22, time: "16:00", name: "before Christmas"}
   - {kind: US_HOLIDAY, date: 2017-12-25, time: "00:00", name: "Christmas"}
+  - {kind: PRE_HOLIDAY, date: 2017-12-29, time: "16:00", name: "before New Year's Day"}

@@ -27,7 +27,7 @@ For the Executor and every agent session the WebHarvester is a **black box**: ne
 1. **The `harvester` service** (docker-compose.yml) runs one agent at a time, all the time: the first topic
    in `queue/` **in the Executor's order** (its place in `research/topics.yaml`, top first; the idle topic last)
    → `opencode run -m opencode/big-pickle`, told to read `researcher.md` and `brief/`, write
-   `results/<id>.md` and each draft file, and check the drafts with `tools/check_draft.py`. **One model: Big Pickle** (owner, 2026-10-07: no switching between models). **The first attempt
+   `results/<id>.md` and each draft file, and check the drafts with `tools/check_draft.py`. **Big Pickle first** (owner, 2026-10-07); since 2026-10-28 (T-216) a silent Big Pickle (0 searches in 15 min) falls to the free models `opencode models` lists (up to 2, never a guessed name), and after 2 silent topics in a row the next model goes first; `harvester_ping` tries them all. **The first attempt
    gets 60 minutes, the second 90** (owner, 2026-10-22: was an hour each; a topic once cycled 12 h through the free models). **The first failed attempt resets it**
    (owner, 2026-10-07): the runner exits, Docker restarts the container with a fresh OpenCode, and the same topic
    runs again; its second failed attempt → `failed/`, and it runs again by itself **24 h later** (owner, 2026-10-27), each

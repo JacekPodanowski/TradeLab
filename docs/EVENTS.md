@@ -49,6 +49,7 @@ without it is an error, because a date nobody can trace is a date we may have in
 | `BOJ` | Tokyo | varies | 8 | boj.or.jp MPM schedule |
 | `US_HOLIDAY` | New York | the day | ~10 | **derived**: the NYSE's rules |
 | `US_HALF_DAY` | New York | 13:00 | 1-3 | **derived** |
+| `PRE_HOLIDAY` | New York | 16:00 (13:00 on a half day) | ~9-11 | **derived**: the last trading day before a closure (a 1 January closure sits in the year before) |
 | `OPEX` | New York | 16:00 | 12 | **derived**: the third Friday |
 | `INDEX_REBALANCE` | New York | 16:00 | 4 | **derived**: the quarterly expiry (triple witching) |
 
@@ -129,7 +130,7 @@ filters:
 **Unknown, never false or far away:** an answer is known only when the bar's year, the event's year and every year
 between hold events of that kind; elsewhere it is unknown (the engine's third truth value), so a condition on it
 opens nothing and `not` keeps it unknown. Until T-206 enters the release dates, `minutes_to(FOMC)` is unknown on
-every bar and a rule using it trades nothing: the derived kinds (US_HOLIDAY, US_HALF_DAY, OPEX, INDEX_REBALANCE) are
+every bar and a rule using it trades nothing: the derived kinds (US_HOLIDAY, US_HALF_DAY, PRE_HOLIDAY, OPEX, INDEX_REBALANCE) are
 already in for 2016-2026. A calendar file that doesn't load leaves every event unknown (and a warning in the log);
 `tradelab events check` is the guard.
 
@@ -144,10 +145,11 @@ holds it in every year of the Formationer's 10-year period; anything else would 
   `pre` (long from 24 h before the event until just before it, closed 0-60 min ahead of it: the pre-FOMC drift,
   Lucca & Moench 2015) and `post` (the hour bar holding the release closes up or down: 4 hours its way). The
   falling-into-the-event and the fade are the Formationer's own inverse tests. Which kind gets which window and on
-  which symbols is `eventlab.STUDIES` (FOMC, ECB, BOE, BOJ: both; CPI, NFP, PCE, GDP: post; OPEX: pre). A kind with
+  which symbols is `eventlab.STUDIES` (FOMC, ECB, BOE, BOJ: both; CPI, NFP, PCE, GDP: post; OPEX and PRE_HOLIDAY: pre). A kind with
   fewer than 100 events over its symbols in the period is not filed (no trial spent), nor a file that exists or is
-  archived. Filed today: `event_opex_pre` (US500, NAS100); US_HOLIDAY waits for a pre-holiday kind (the last
-  trading day before a closure), since a window counted back from a Monday holiday's midnight finds no bars.
+  archived. Filed today: `event_opex_pre` and `event_pre_holiday_pre` (US500, NAS100; the pre-holiday session of Ariel 1990:
+  PRE_HOLIDAY is the last trading day before a closure, since a window counted back from a Monday holiday's midnight
+  finds no bars).
 - **News-avoid jobs:** `control/jobs/auto-news-<family>-v<N>.yaml`, a filter job (RESEARCH.md → Research jobs) for
   every family with a candidate version (research/candidates.py: profitable in every period; its pin, else its
   newest): `avoid_<kind>` (`minutes_to(K) > 30 and minutes_since(K) > 30`) per covered release, `avoid_releases`

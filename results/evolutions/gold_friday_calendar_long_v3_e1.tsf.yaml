@@ -1,0 +1,73 @@
+# Evolution e1 of gold_friday_calendar_long@v3 (C-0329): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/gold_friday_calendar_long/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: gold_friday_calendar_long
+  version: 3e1
+  name: Gold Friday Calendar Long, not in an expanding-volatility week
+  author: inventor
+  created: 2026-10-28
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Buy gold at Thursday''s US close (~21:00 UTC) and hold through Friday,
+    exit at Friday''s close, but not when the last 14 hours run more than 1.1x the last 100 hours'' range (a news-driven
+    week).
+
+    '
+  tags: [calendar, seasonality, vol-regime, invented]
+  lineage:
+    parent: gold_friday_calendar_long@v3
+    origin: evolver
+    created: 2026-10-28T09:42Z
+    changes:
+    - path: evolution.optional_filters.inv_range100_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: <=, cut: 0.65, side: null}
+    evidence:
+      chain: C-0329
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_max [invented: range100 <= 0.65]']
+      window:
+        train: ['2016-04-01', '2023-04-01']
+        check: ['2023-04-01', '2026-04-01']
+      train:
+        base: {n: 250, total_r: 13.75, r_per_trade: 0.055, score: 1.262}
+        new: {n: 154, total_r: 21.32, r_per_trade: 0.139, score: 2.49}
+      check: {base: null, new: null}
+      invented: ['+inv_range100_max [invented: range100 <= 0.65]']
+  source: gold-session-and-calendar-rules-after-costs#1
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+session:
+  timezone: UTC
+  days: [thu]
+  entry_windows:
+  - ['21:00', '23:00']
+  flatten: {before_weekend: true}
+  max_hold: 28h
+params: {sl_atr: 5.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  vr_fast: {fn: atr, length: 14}
+  vr_slow: {fn: atr, length: 100}
+filters:
+- {name: not_vol_expanding, when: vr_fast <= 1.1 * vr_slow}
+- {name: inv_range100_max, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) <= 0.65'}
+open:
+  long:
+    trigger: close > 0
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr: {role: stop}
+  optional_filters:
+  - {name: inv_range100_max, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) <= 0.65'}
+risk: {size: default}

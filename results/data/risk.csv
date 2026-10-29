@@ -1,253 +1,284 @@
 book,kind,a,b,value,note
 demo,verdict,,,,no scheme the Trader can apply beats equal R at the same swing on the second half
 demo,cluster,keltner_breakout@v13;supertrend_ema200_trend@v13,,2,
-demo,oos,equal_r,sharpe,2.435,
-demo,oos,equal_r,total,88.13,
-demo,oos,equal_r,max_dd,3.16,
-demo,oos,equal_r,worst_year,0.12,
-demo,oos,equal_swing,sharpe,2.834,
-demo,oos,equal_swing,total,102.57,
+demo,oos,equal_r,sharpe,2.594,
+demo,oos,equal_r,total,93.89,
+demo,oos,equal_r,max_dd,3.36,
+demo,oos,equal_r,worst_year,0.23,
+demo,oos,equal_swing,sharpe,3.231,
+demo,oos,equal_swing,total,116.94,
 demo,oos,equal_swing,max_dd,3.71,
-demo,oos,equal_swing,worst_year,4.15,
-demo,oos,cluster,sharpe,2.834,
-demo,oos,cluster,total,102.57,
-demo,oos,cluster,max_dd,3.71,
-demo,oos,cluster,worst_year,4.15,
-demo,oos,erc,sharpe,2.873,
-demo,oos,erc,total,103.98,
-demo,oos,erc,max_dd,3.9,
-demo,oos,erc,worst_year,4.49,
-demo,oos,hrp,sharpe,2.865,
-demo,oos,hrp,total,103.69,
-demo,oos,hrp,max_dd,5.34,
-demo,oos,hrp,worst_year,6.71,
-demo,stress,gold fall 2020-08..2022-09,equal_r,23.67,
-demo,stress,gold fall 2020-08..2022-09,equal_swing,23.69,
-demo,stress,gold fall 2020-08..2022-09,cluster,23.09,
-demo,stress,gold fall 2020-08..2022-09,erc,24.81,
-demo,stress,gold fall 2020-08..2022-09,hrp,20.85,
-demo,stress,bear 2022,equal_r,2.52,
-demo,stress,bear 2022,equal_swing,5.88,
-demo,stress,bear 2022,cluster,7.3,
-demo,stress,bear 2022,erc,6.73,
-demo,stress,bear 2022,hrp,11.34,
-demo,stress,covid crash 2020-02..04,equal_r,7.14,
-demo,stress,covid crash 2020-02..04,equal_swing,7.22,
-demo,stress,covid crash 2020-02..04,cluster,6.99,
-demo,stress,covid crash 2020-02..04,erc,6.86,
-demo,stress,covid crash 2020-02..04,hrp,4.83,
+demo,oos,equal_swing,worst_year,4.1,
+demo,oos,cluster,sharpe,3.237,
+demo,oos,cluster,total,117.16,
+demo,oos,cluster,max_dd,3.97,
+demo,oos,cluster,worst_year,5.25,
+demo,oos,erc,sharpe,3.246,
+demo,oos,erc,total,117.5,
+demo,oos,erc,max_dd,3.83,
+demo,oos,erc,worst_year,4.47,
+demo,oos,hrp,sharpe,3.275,
+demo,oos,hrp,total,118.52,
+demo,oos,hrp,max_dd,5.22,
+demo,oos,hrp,worst_year,7.25,
+demo,stress,gold fall 2020-08..2022-09,equal_r,22.11,
+demo,stress,gold fall 2020-08..2022-09,equal_swing,18.26,
+demo,stress,gold fall 2020-08..2022-09,cluster,17.09,
+demo,stress,gold fall 2020-08..2022-09,erc,19.46,
+demo,stress,gold fall 2020-08..2022-09,hrp,10.26,
+demo,stress,bear 2022,equal_r,2.78,
+demo,stress,bear 2022,equal_swing,6.15,
+demo,stress,bear 2022,cluster,7.42,
+demo,stress,bear 2022,erc,7.15,
+demo,stress,bear 2022,hrp,9.9,
+demo,stress,covid crash 2020-02..04,equal_r,7.85,
+demo,stress,covid crash 2020-02..04,equal_swing,9.16,
+demo,stress,covid crash 2020-02..04,cluster,9.25,
+demo,stress,covid crash 2020-02..04,erc,8.81,
+demo,stress,covid crash 2020-02..04,hrp,8.54,
 demo,pair,ger40_h1_dual_ma_long_trend@v6,index_orb@v5,0.023909189451125544,quarter 0.011
 demo,pair,ger40_h1_dual_ma_long_trend@v6,keltner_breakout@v13,0.27757333785891264,quarter 0.392
 demo,pair,ger40_h1_dual_ma_long_trend@v6,supertrend_ema200_trend@v13,0.0857616826850101,quarter 0.120
 demo,pair,ger40_h1_dual_ma_long_trend@v6,tokyo_fix_gotobi@v5,0.08555775792906928,quarter 0.355
+demo,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_donchian@v8,0.004416920781395711,quarter 0.185
 demo,pair,index_orb@v5,keltner_breakout@v13,0.04266808685183752,quarter -0.125
 demo,pair,index_orb@v5,supertrend_ema200_trend@v13,0.010556190104075235,quarter -0.045
 demo,pair,index_orb@v5,tokyo_fix_gotobi@v5,-0.020777464280500847,quarter -0.060
+demo,pair,index_orb@v5,xauusd_h4_donchian@v8,0.030778523162022283,quarter 0.141
 demo,pair,keltner_breakout@v13,supertrend_ema200_trend@v13,0.1405463559033105,quarter 0.410
 demo,pair,keltner_breakout@v13,tokyo_fix_gotobi@v5,0.04341502719530887,quarter 0.398
+demo,pair,keltner_breakout@v13,xauusd_h4_donchian@v8,0.2503021961977743,quarter 0.308
 demo,pair,supertrend_ema200_trend@v13,tokyo_fix_gotobi@v5,-0.013482630363299213,quarter 0.245
-demo,factor,ger40_h1_dual_ma_long_trend@v6,,1.154,
-demo,factor,index_orb@v5,,1.154,
-demo,factor,keltner_breakout@v13,,0.764,
-demo,factor,supertrend_ema200_trend@v13,,0.764,
-demo,factor,tokyo_fix_gotobi@v5,,1.154,
-demo,weight,ger40_h1_dual_ma_long_trend@v6,equal_r,0.1486,
-demo,weight,index_orb@v5,equal_r,0.1486,
-demo,weight,keltner_breakout@v13,equal_r,0.1486,
-demo,weight,supertrend_ema200_trend@v13,equal_r,0.1486,
-demo,weight,tokyo_fix_gotobi@v5,equal_r,0.1486,
-demo,weight,ger40_h1_dual_ma_long_trend@v6,equal_swing,0.2062,
-demo,weight,index_orb@v5,equal_swing,0.1264,
-demo,weight,keltner_breakout@v13,equal_swing,0.1043,
-demo,weight,supertrend_ema200_trend@v13,equal_swing,0.1567,
-demo,weight,tokyo_fix_gotobi@v5,equal_swing,0.3599,
-demo,weight,ger40_h1_dual_ma_long_trend@v6,cluster,0.238,
-demo,weight,index_orb@v5,cluster,0.1459,
-demo,weight,keltner_breakout@v13,cluster,0.0797,
-demo,weight,supertrend_ema200_trend@v13,cluster,0.1198,
-demo,weight,tokyo_fix_gotobi@v5,cluster,0.4153,
-demo,weight,ger40_h1_dual_ma_long_trend@v6,erc,0.1898,
-demo,weight,index_orb@v5,erc,0.1394,
-demo,weight,keltner_breakout@v13,erc,0.0945,
-demo,weight,supertrend_ema200_trend@v13,erc,0.1614,
-demo,weight,tokyo_fix_gotobi@v5,erc,0.3912,
-demo,weight,ger40_h1_dual_ma_long_trend@v6,hrp,0.1709,
-demo,weight,index_orb@v5,hrp,0.0951,
-demo,weight,keltner_breakout@v13,hrp,0.0363,
-demo,weight,supertrend_ema200_trend@v13,hrp,0.1004,
-demo,weight,tokyo_fix_gotobi@v5,hrp,0.7149,
+demo,pair,supertrend_ema200_trend@v13,xauusd_h4_donchian@v8,0.18033617606892788,quarter 0.368
+demo,pair,tokyo_fix_gotobi@v5,xauusd_h4_donchian@v8,0.03335301803821604,quarter 0.275
+demo,factor,ger40_h1_dual_ma_long_trend@v6,,1.135,
+demo,factor,index_orb@v5,,1.135,
+demo,factor,keltner_breakout@v13,,0.752,
+demo,factor,supertrend_ema200_trend@v13,,0.752,
+demo,factor,tokyo_fix_gotobi@v5,,1.135,
+demo,factor,xauusd_h4_donchian@v8,,1.135,
+demo,weight,ger40_h1_dual_ma_long_trend@v6,equal_r,0.1438,
+demo,weight,index_orb@v5,equal_r,0.1438,
+demo,weight,keltner_breakout@v13,equal_r,0.1438,
+demo,weight,supertrend_ema200_trend@v13,equal_r,0.1438,
+demo,weight,tokyo_fix_gotobi@v5,equal_r,0.1438,
+demo,weight,xauusd_h4_donchian@v8,equal_r,0.1438,
+demo,weight,ger40_h1_dual_ma_long_trend@v6,equal_swing,0.1798,
+demo,weight,index_orb@v5,equal_swing,0.1102,
+demo,weight,keltner_breakout@v13,equal_swing,0.0909,
+demo,weight,supertrend_ema200_trend@v13,equal_swing,0.1367,
+demo,weight,tokyo_fix_gotobi@v5,equal_swing,0.3139,
+demo,weight,xauusd_h4_donchian@v8,equal_swing,0.4352,
+demo,weight,ger40_h1_dual_ma_long_trend@v6,cluster,0.2042,
+demo,weight,index_orb@v5,cluster,0.1252,
+demo,weight,keltner_breakout@v13,cluster,0.0684,
+demo,weight,supertrend_ema200_trend@v13,cluster,0.1028,
+demo,weight,tokyo_fix_gotobi@v5,cluster,0.3564,
+demo,weight,xauusd_h4_donchian@v8,cluster,0.4942,
+demo,weight,ger40_h1_dual_ma_long_trend@v6,erc,0.1753,
+demo,weight,index_orb@v5,erc,0.1258,
+demo,weight,keltner_breakout@v13,erc,0.0784,
+demo,weight,supertrend_ema200_trend@v13,erc,0.1376,
+demo,weight,tokyo_fix_gotobi@v5,erc,0.3525,
+demo,weight,xauusd_h4_donchian@v8,erc,0.4205,
+demo,weight,ger40_h1_dual_ma_long_trend@v6,hrp,0.1122,
+demo,weight,index_orb@v5,hrp,0.0659,
+demo,weight,keltner_breakout@v13,hrp,0.0241,
+demo,weight,supertrend_ema200_trend@v13,hrp,0.0729,
+demo,weight,tokyo_fix_gotobi@v5,hrp,0.5049,
+demo,weight,xauusd_h4_donchian@v8,hrp,0.8037,
 wide,verdict,,,,no scheme the Trader can apply beats equal R at the same swing on the second half
-wide,cluster,gold_friday_calendar_long@v2;keltner_breakout@v13;xauusd_h4_breakout_ema@v4;xauusd_h4_donchian@v8,,4,
-wide,oos,equal_r,sharpe,2.983,
-wide,oos,equal_r,total,107.95,
-wide,oos,equal_r,max_dd,3.1,
-wide,oos,equal_r,worst_year,0.84,
-wide,oos,equal_swing,sharpe,3.206,
-wide,oos,equal_swing,total,116.03,
-wide,oos,equal_swing,max_dd,3.39,
-wide,oos,equal_swing,worst_year,0.52,
-wide,oos,cluster,sharpe,3.244,
-wide,oos,cluster,total,117.43,
-wide,oos,cluster,max_dd,4.0,
-wide,oos,cluster,worst_year,1.88,
-wide,oos,erc,sharpe,3.095,
-wide,oos,erc,total,112.02,
-wide,oos,erc,max_dd,4.35,
-wide,oos,erc,worst_year,-0.75,
-wide,oos,hrp,sharpe,2.924,
-wide,oos,hrp,total,105.83,
-wide,oos,hrp,max_dd,4.35,
-wide,oos,hrp,worst_year,2.28,
-wide,stress,gold fall 2020-08..2022-09,equal_r,22.47,
-wide,stress,gold fall 2020-08..2022-09,equal_swing,14.85,
-wide,stress,gold fall 2020-08..2022-09,cluster,22.16,
-wide,stress,gold fall 2020-08..2022-09,erc,19.0,
-wide,stress,gold fall 2020-08..2022-09,hrp,22.98,
-wide,stress,bear 2022,equal_r,8.36,
-wide,stress,bear 2022,equal_swing,12.09,
-wide,stress,bear 2022,cluster,16.43,
-wide,stress,bear 2022,erc,14.5,
-wide,stress,bear 2022,hrp,21.06,
-wide,stress,covid crash 2020-02..04,equal_r,8.16,
-wide,stress,covid crash 2020-02..04,equal_swing,7.96,
-wide,stress,covid crash 2020-02..04,cluster,7.09,
-wide,stress,covid crash 2020-02..04,erc,7.28,
-wide,stress,covid crash 2020-02..04,hrp,4.51,
+wide,cluster,gold_friday_calendar_long@v3;keltner_breakout@v13,,2,
+wide,cluster,tokyo_fix_gotobi@v5;tokyo_fix_gotobi_fade@v1,,2,
+wide,cluster,xauusd_h4_breakout_ema@v4;xauusd_h4_donchian@v8,,2,
+wide,oos,equal_r,sharpe,3.335,
+wide,oos,equal_r,total,120.71,
+wide,oos,equal_r,max_dd,3.51,
+wide,oos,equal_r,worst_year,5.25,
+wide,oos,equal_swing,sharpe,3.523,
+wide,oos,equal_swing,total,127.52,
+wide,oos,equal_swing,max_dd,3.68,
+wide,oos,equal_swing,worst_year,6.26,
+wide,oos,cluster,sharpe,3.274,
+wide,oos,cluster,total,118.5,
+wide,oos,cluster,max_dd,4.14,
+wide,oos,cluster,worst_year,4.74,
+wide,oos,erc,sharpe,3.346,
+wide,oos,erc,total,121.1,
+wide,oos,erc,max_dd,4.05,
+wide,oos,erc,worst_year,5.37,
+wide,oos,hrp,sharpe,2.467,
+wide,oos,hrp,total,89.27,
+wide,oos,hrp,max_dd,5.55,
+wide,oos,hrp,worst_year,0.83,
+wide,stress,gold fall 2020-08..2022-09,equal_r,23.47,
+wide,stress,gold fall 2020-08..2022-09,equal_swing,15.69,
+wide,stress,gold fall 2020-08..2022-09,cluster,19.14,
+wide,stress,gold fall 2020-08..2022-09,erc,18.38,
+wide,stress,gold fall 2020-08..2022-09,hrp,18.12,
+wide,stress,bear 2022,equal_r,10.21,
+wide,stress,bear 2022,equal_swing,11.84,
+wide,stress,bear 2022,cluster,11.32,
+wide,stress,bear 2022,erc,12.49,
+wide,stress,bear 2022,hrp,13.51,
+wide,stress,covid crash 2020-02..04,equal_r,8.52,
+wide,stress,covid crash 2020-02..04,equal_swing,8.85,
+wide,stress,covid crash 2020-02..04,cluster,8.49,
+wide,stress,covid crash 2020-02..04,erc,8.59,
+wide,stress,covid crash 2020-02..04,hrp,7.17,
 wide,pair,ger40_h1_dual_ma_long_trend@v6,index_orb@v5,0.023909189451125544,quarter 0.011
 wide,pair,ger40_h1_dual_ma_long_trend@v6,keltner_breakout@v13,0.27757333785891264,quarter 0.392
 wide,pair,ger40_h1_dual_ma_long_trend@v6,supertrend_ema200_trend@v13,0.0857616826850101,quarter 0.120
 wide,pair,ger40_h1_dual_ma_long_trend@v6,tokyo_fix_gotobi@v5,0.08555775792906928,quarter 0.355
+wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_donchian@v8,0.004416920781395711,quarter 0.185
 wide,pair,ger40_h1_dual_ma_long_trend@v6,eu_close_selloff_continuation_f@v6,-0.004259152877831873,quarter -0.221
-wide,pair,ger40_h1_dual_ma_long_trend@v6,gold_friday_calendar_long@v2,-0.0022121833486108263,quarter 0.116
+wide,pair,ger40_h1_dual_ma_long_trend@v6,gold_friday_calendar_long@v3,-0.00810042167851024,quarter 0.114
 wide,pair,ger40_h1_dual_ma_long_trend@v6,golden_master@v10,-0.012958692886112394,quarter 0.106
-wide,pair,ger40_h1_dual_ma_long_trend@v6,keltner_d1_trend@v4,0.0217363179270279,quarter 0.132
+wide,pair,ger40_h1_dual_ma_long_trend@v6,keltner_d1_trend@v6,0.05231758063618712,quarter 0.118
+wide,pair,ger40_h1_dual_ma_long_trend@v6,tokyo_fix_gotobi_fade@v1,0.06789601649938681,quarter 0.362
 wide,pair,ger40_h1_dual_ma_long_trend@v6,usdjpy_spx_selloff_rebound@v1,-0.018513944637856734,quarter 0.019
 wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_breakout_ema@v4,0.007832478077495849,quarter 0.155
-wide,pair,ger40_h1_dual_ma_long_trend@v6,xauusd_h4_donchian@v8,0.004416920781395711,quarter 0.185
 wide,pair,index_orb@v5,keltner_breakout@v13,0.04266808685183752,quarter -0.125
 wide,pair,index_orb@v5,supertrend_ema200_trend@v13,0.010556190104075235,quarter -0.045
 wide,pair,index_orb@v5,tokyo_fix_gotobi@v5,-0.020777464280500847,quarter -0.060
+wide,pair,index_orb@v5,xauusd_h4_donchian@v8,0.030778523162022283,quarter 0.141
 wide,pair,index_orb@v5,eu_close_selloff_continuation_f@v6,0.10237010484359156,quarter 0.116
-wide,pair,index_orb@v5,gold_friday_calendar_long@v2,0.048105775353718766,quarter -0.067
+wide,pair,index_orb@v5,gold_friday_calendar_long@v3,0.003534965182156681,quarter -0.220
 wide,pair,index_orb@v5,golden_master@v10,0.02569230556081824,quarter -0.174
-wide,pair,index_orb@v5,keltner_d1_trend@v4,-0.06527678558399366,quarter 0.121
+wide,pair,index_orb@v5,keltner_d1_trend@v6,-0.03248471349446898,quarter -0.066
+wide,pair,index_orb@v5,tokyo_fix_gotobi_fade@v1,-0.013789238960941641,quarter -0.063
 wide,pair,index_orb@v5,usdjpy_spx_selloff_rebound@v1,0.0696014335495227,quarter 0.258
 wide,pair,index_orb@v5,xauusd_h4_breakout_ema@v4,0.03648999920110402,quarter 0.125
-wide,pair,index_orb@v5,xauusd_h4_donchian@v8,0.030778523162022283,quarter 0.141
 wide,pair,keltner_breakout@v13,supertrend_ema200_trend@v13,0.1405463559033105,quarter 0.410
 wide,pair,keltner_breakout@v13,tokyo_fix_gotobi@v5,0.04341502719530887,quarter 0.398
+wide,pair,keltner_breakout@v13,xauusd_h4_donchian@v8,0.2503021961977743,quarter 0.308
 wide,pair,keltner_breakout@v13,eu_close_selloff_continuation_f@v6,-0.01659707008685908,quarter 0.010
-wide,pair,keltner_breakout@v13,gold_friday_calendar_long@v2,0.19007583855285617,quarter 0.571
+wide,pair,keltner_breakout@v13,gold_friday_calendar_long@v3,0.146511593119795,quarter 0.446
 wide,pair,keltner_breakout@v13,golden_master@v10,0.04517816077166904,quarter 0.264
-wide,pair,keltner_breakout@v13,keltner_d1_trend@v4,-0.05020425878797059,quarter -0.048
+wide,pair,keltner_breakout@v13,keltner_d1_trend@v6,-0.0012273809399645159,quarter 0.301
+wide,pair,keltner_breakout@v13,tokyo_fix_gotobi_fade@v1,0.04703008159206211,quarter 0.349
 wide,pair,keltner_breakout@v13,usdjpy_spx_selloff_rebound@v1,-0.06199933392555476,quarter -0.112
 wide,pair,keltner_breakout@v13,xauusd_h4_breakout_ema@v4,0.241730771705831,quarter 0.400
-wide,pair,keltner_breakout@v13,xauusd_h4_donchian@v8,0.2503021961977743,quarter 0.308
 wide,pair,supertrend_ema200_trend@v13,tokyo_fix_gotobi@v5,-0.013482630363299213,quarter 0.245
+wide,pair,supertrend_ema200_trend@v13,xauusd_h4_donchian@v8,0.18033617606892788,quarter 0.368
 wide,pair,supertrend_ema200_trend@v13,eu_close_selloff_continuation_f@v6,0.04852425143736413,quarter 0.080
-wide,pair,supertrend_ema200_trend@v13,gold_friday_calendar_long@v2,-0.043978085329235285,quarter 0.288
+wide,pair,supertrend_ema200_trend@v13,gold_friday_calendar_long@v3,-0.02824668521136345,quarter 0.205
 wide,pair,supertrend_ema200_trend@v13,golden_master@v10,-0.016520101638739407,quarter 0.069
-wide,pair,supertrend_ema200_trend@v13,keltner_d1_trend@v4,0.0002568362787693163,quarter 0.141
+wide,pair,supertrend_ema200_trend@v13,keltner_d1_trend@v6,0.02053391858775043,quarter 0.271
+wide,pair,supertrend_ema200_trend@v13,tokyo_fix_gotobi_fade@v1,0.0006917833358791299,quarter 0.185
 wide,pair,supertrend_ema200_trend@v13,usdjpy_spx_selloff_rebound@v1,0.010129615935945085,quarter -0.020
 wide,pair,supertrend_ema200_trend@v13,xauusd_h4_breakout_ema@v4,0.14926016248700785,quarter 0.414
-wide,pair,supertrend_ema200_trend@v13,xauusd_h4_donchian@v8,0.18033617606892788,quarter 0.368
+wide,pair,tokyo_fix_gotobi@v5,xauusd_h4_donchian@v8,0.03335301803821604,quarter 0.275
 wide,pair,tokyo_fix_gotobi@v5,eu_close_selloff_continuation_f@v6,-0.05454243859270827,quarter -0.129
-wide,pair,tokyo_fix_gotobi@v5,gold_friday_calendar_long@v2,0.12069462612351183,quarter 0.104
+wide,pair,tokyo_fix_gotobi@v5,gold_friday_calendar_long@v3,0.08124464579715944,quarter 0.109
 wide,pair,tokyo_fix_gotobi@v5,golden_master@v10,0.04975471827042844,quarter 0.206
-wide,pair,tokyo_fix_gotobi@v5,keltner_d1_trend@v4,0.024266197965893667,quarter 0.109
+wide,pair,tokyo_fix_gotobi@v5,keltner_d1_trend@v6,0.014680934151702399,quarter 0.247
+wide,pair,tokyo_fix_gotobi@v5,tokyo_fix_gotobi_fade@v1,0.8749802203878566,quarter 0.902
 wide,pair,tokyo_fix_gotobi@v5,usdjpy_spx_selloff_rebound@v1,-0.011154958529101915,quarter 0.108
 wide,pair,tokyo_fix_gotobi@v5,xauusd_h4_breakout_ema@v4,0.02685771062883972,quarter 0.283
-wide,pair,tokyo_fix_gotobi@v5,xauusd_h4_donchian@v8,0.03335301803821604,quarter 0.275
-wide,pair,eu_close_selloff_continuation_f@v6,gold_friday_calendar_long@v2,-0.003099796361384916,quarter 0.011
+wide,pair,xauusd_h4_donchian@v8,eu_close_selloff_continuation_f@v6,0.03171254741567219,quarter 0.159
+wide,pair,xauusd_h4_donchian@v8,gold_friday_calendar_long@v3,0.07580776738467196,quarter 0.226
+wide,pair,xauusd_h4_donchian@v8,golden_master@v10,0.2248106762996316,quarter 0.338
+wide,pair,xauusd_h4_donchian@v8,keltner_d1_trend@v6,0.07342709403918182,quarter 0.228
+wide,pair,xauusd_h4_donchian@v8,tokyo_fix_gotobi_fade@v1,0.009405491040956806,quarter 0.184
+wide,pair,xauusd_h4_donchian@v8,usdjpy_spx_selloff_rebound@v1,0.013147660128122185,quarter 0.214
+wide,pair,xauusd_h4_donchian@v8,xauusd_h4_breakout_ema@v4,0.8876796237262137,quarter 0.967
+wide,pair,eu_close_selloff_continuation_f@v6,gold_friday_calendar_long@v3,-0.00022178370802993834,quarter -0.366
 wide,pair,eu_close_selloff_continuation_f@v6,golden_master@v10,-0.012132798292967468,quarter -0.168
-wide,pair,eu_close_selloff_continuation_f@v6,keltner_d1_trend@v4,-0.07289902007337447,quarter 0.061
+wide,pair,eu_close_selloff_continuation_f@v6,keltner_d1_trend@v6,-0.030930372176677996,quarter -0.070
+wide,pair,eu_close_selloff_continuation_f@v6,tokyo_fix_gotobi_fade@v1,-0.04077630567519731,quarter -0.073
 wide,pair,eu_close_selloff_continuation_f@v6,usdjpy_spx_selloff_rebound@v1,-0.04305760138190608,quarter 0.037
 wide,pair,eu_close_selloff_continuation_f@v6,xauusd_h4_breakout_ema@v4,0.030385184433727903,quarter 0.257
-wide,pair,eu_close_selloff_continuation_f@v6,xauusd_h4_donchian@v8,0.03171254741567219,quarter 0.159
-wide,pair,gold_friday_calendar_long@v2,golden_master@v10,0.11916928866189734,quarter 0.167
-wide,pair,gold_friday_calendar_long@v2,keltner_d1_trend@v4,-0.08450208048730465,quarter 0.121
-wide,pair,gold_friday_calendar_long@v2,usdjpy_spx_selloff_rebound@v1,0.005611263336707653,quarter -0.048
-wide,pair,gold_friday_calendar_long@v2,xauusd_h4_breakout_ema@v4,0.20707623944717604,quarter 0.516
-wide,pair,gold_friday_calendar_long@v2,xauusd_h4_donchian@v8,0.1846378234275539,quarter 0.460
-wide,pair,golden_master@v10,keltner_d1_trend@v4,0.07417209209719676,quarter 0.069
+wide,pair,gold_friday_calendar_long@v3,golden_master@v10,0.15051245180131712,quarter 0.234
+wide,pair,gold_friday_calendar_long@v3,keltner_d1_trend@v6,0.025078856702645366,quarter 0.124
+wide,pair,gold_friday_calendar_long@v3,tokyo_fix_gotobi_fade@v1,0.07339271184558342,quarter 0.032
+wide,pair,gold_friday_calendar_long@v3,usdjpy_spx_selloff_rebound@v1,-0.09828960252773805,quarter -0.104
+wide,pair,gold_friday_calendar_long@v3,xauusd_h4_breakout_ema@v4,0.09934280568110454,quarter 0.258
+wide,pair,golden_master@v10,keltner_d1_trend@v6,0.08105043097701489,quarter 0.026
+wide,pair,golden_master@v10,tokyo_fix_gotobi_fade@v1,0.050017471630855674,quarter 0.068
 wide,pair,golden_master@v10,usdjpy_spx_selloff_rebound@v1,-0.008206148038558325,quarter -0.061
 wide,pair,golden_master@v10,xauusd_h4_breakout_ema@v4,0.17154380367363284,quarter 0.367
-wide,pair,golden_master@v10,xauusd_h4_donchian@v8,0.2248106762996316,quarter 0.338
-wide,pair,keltner_d1_trend@v4,usdjpy_spx_selloff_rebound@v1,0.045253744019416904,quarter 0.116
-wide,pair,keltner_d1_trend@v4,xauusd_h4_breakout_ema@v4,0.010841327446095112,quarter 0.263
-wide,pair,keltner_d1_trend@v4,xauusd_h4_donchian@v8,0.02923264986919742,quarter 0.324
+wide,pair,keltner_d1_trend@v6,tokyo_fix_gotobi_fade@v1,0.03598357830153731,quarter 0.177
+wide,pair,keltner_d1_trend@v6,usdjpy_spx_selloff_rebound@v1,-0.04710718230718793,quarter -0.074
+wide,pair,keltner_d1_trend@v6,xauusd_h4_breakout_ema@v4,0.08191939892099862,quarter 0.206
+wide,pair,tokyo_fix_gotobi_fade@v1,usdjpy_spx_selloff_rebound@v1,0.028922147620898744,quarter 0.078
+wide,pair,tokyo_fix_gotobi_fade@v1,xauusd_h4_breakout_ema@v4,0.0012005844804054914,quarter 0.195
 wide,pair,usdjpy_spx_selloff_rebound@v1,xauusd_h4_breakout_ema@v4,0.023663054436289306,quarter 0.208
-wide,pair,usdjpy_spx_selloff_rebound@v1,xauusd_h4_donchian@v8,0.013147660128122185,quarter 0.214
-wide,pair,xauusd_h4_breakout_ema@v4,xauusd_h4_donchian@v8,0.8876796237262137,quarter 0.967
-wide,factor,eu_close_selloff_continuation_f@v6,,1.354,
-wide,factor,ger40_h1_dual_ma_long_trend@v6,,1.354,
-wide,factor,gold_friday_calendar_long@v2,,0.481,
-wide,factor,golden_master@v10,,1.354,
-wide,factor,index_orb@v5,,1.354,
-wide,factor,keltner_breakout@v13,,0.481,
-wide,factor,keltner_d1_trend@v4,,1.354,
-wide,factor,supertrend_ema200_trend@v13,,1.354,
-wide,factor,tokyo_fix_gotobi@v5,,1.354,
-wide,factor,usdjpy_spx_selloff_rebound@v1,,1.354,
-wide,factor,xauusd_h4_breakout_ema@v4,,0.481,
-wide,factor,xauusd_h4_donchian@v8,,0.481,
-wide,weight,eu_close_selloff_continuation_f@v6,equal_r,0.1259,
-wide,weight,ger40_h1_dual_ma_long_trend@v6,equal_r,0.1259,
-wide,weight,gold_friday_calendar_long@v2,equal_r,0.1259,
-wide,weight,golden_master@v10,equal_r,0.1259,
-wide,weight,index_orb@v5,equal_r,0.1259,
-wide,weight,keltner_breakout@v13,equal_r,0.1259,
-wide,weight,keltner_d1_trend@v4,equal_r,0.1259,
-wide,weight,supertrend_ema200_trend@v13,equal_r,0.1259,
-wide,weight,tokyo_fix_gotobi@v5,equal_r,0.1259,
-wide,weight,usdjpy_spx_selloff_rebound@v1,equal_r,0.1259,
-wide,weight,xauusd_h4_breakout_ema@v4,equal_r,0.1259,
-wide,weight,xauusd_h4_donchian@v8,equal_r,0.1259,
-wide,weight,eu_close_selloff_continuation_f@v6,equal_swing,0.181,
-wide,weight,ger40_h1_dual_ma_long_trend@v6,equal_swing,0.117,
-wide,weight,gold_friday_calendar_long@v2,equal_swing,0.488,
-wide,weight,golden_master@v10,equal_swing,0.1571,
-wide,weight,index_orb@v5,equal_swing,0.0717,
-wide,weight,keltner_breakout@v13,equal_swing,0.0591,
-wide,weight,keltner_d1_trend@v4,equal_swing,0.1562,
-wide,weight,supertrend_ema200_trend@v13,equal_swing,0.0889,
-wide,weight,tokyo_fix_gotobi@v5,equal_swing,0.2041,
-wide,weight,usdjpy_spx_selloff_rebound@v1,equal_swing,0.1654,
-wide,weight,xauusd_h4_breakout_ema@v4,equal_swing,0.2738,
-wide,weight,xauusd_h4_donchian@v8,equal_swing,0.2831,
-wide,weight,eu_close_selloff_continuation_f@v6,cluster,0.245,
-wide,weight,ger40_h1_dual_ma_long_trend@v6,cluster,0.1583,
-wide,weight,gold_friday_calendar_long@v2,cluster,0.2347,
-wide,weight,golden_master@v10,cluster,0.2127,
-wide,weight,index_orb@v5,cluster,0.097,
-wide,weight,keltner_breakout@v13,cluster,0.0284,
-wide,weight,keltner_d1_trend@v4,cluster,0.2114,
-wide,weight,supertrend_ema200_trend@v13,cluster,0.1203,
-wide,weight,tokyo_fix_gotobi@v5,cluster,0.2763,
-wide,weight,usdjpy_spx_selloff_rebound@v1,cluster,0.2238,
-wide,weight,xauusd_h4_breakout_ema@v4,cluster,0.1317,
-wide,weight,xauusd_h4_donchian@v8,cluster,0.1361,
-wide,weight,eu_close_selloff_continuation_f@v6,erc,0.2355,
-wide,weight,ger40_h1_dual_ma_long_trend@v6,erc,0.1256,
-wide,weight,gold_friday_calendar_long@v2,erc,0.4952,
-wide,weight,golden_master@v10,erc,0.1616,
-wide,weight,index_orb@v5,erc,0.0815,
-wide,weight,keltner_breakout@v13,erc,0.0524,
-wide,weight,keltner_d1_trend@v4,erc,0.2071,
-wide,weight,supertrend_ema200_trend@v13,erc,0.0953,
-wide,weight,tokyo_fix_gotobi@v5,erc,0.237,
-wide,weight,usdjpy_spx_selloff_rebound@v1,erc,0.2096,
-wide,weight,xauusd_h4_breakout_ema@v4,erc,0.1983,
-wide,weight,xauusd_h4_donchian@v8,erc,0.198,
-wide,weight,eu_close_selloff_continuation_f@v6,hrp,0.3509,
-wide,weight,ger40_h1_dual_ma_long_trend@v6,hrp,0.0675,
-wide,weight,gold_friday_calendar_long@v2,hrp,0.3865,
-wide,weight,golden_master@v10,hrp,0.1598,
-wide,weight,index_orb@v5,hrp,0.0551,
-wide,weight,keltner_breakout@v13,hrp,0.0038,
-wide,weight,keltner_d1_trend@v4,hrp,0.2732,
-wide,weight,supertrend_ema200_trend@v13,hrp,0.0803,
-wide,weight,tokyo_fix_gotobi@v5,hrp,0.4341,
-wide,weight,usdjpy_spx_selloff_rebound@v1,hrp,0.3134,
-wide,weight,xauusd_h4_breakout_ema@v4,hrp,0.0522,
-wide,weight,xauusd_h4_donchian@v8,hrp,0.0558,
+wide,factor,eu_close_selloff_continuation_f@v6,,1.316,
+wide,factor,ger40_h1_dual_ma_long_trend@v6,,1.316,
+wide,factor,gold_friday_calendar_long@v3,,0.869,
+wide,factor,golden_master@v10,,1.316,
+wide,factor,index_orb@v5,,1.316,
+wide,factor,keltner_breakout@v13,,0.869,
+wide,factor,keltner_d1_trend@v6,,1.316,
+wide,factor,supertrend_ema200_trend@v13,,1.316,
+wide,factor,tokyo_fix_gotobi@v5,,0.68,
+wide,factor,tokyo_fix_gotobi_fade@v1,,0.68,
+wide,factor,usdjpy_spx_selloff_rebound@v1,,1.316,
+wide,factor,xauusd_h4_breakout_ema@v4,,0.677,
+wide,factor,xauusd_h4_donchian@v8,,0.677,
+wide,weight,eu_close_selloff_continuation_f@v6,equal_r,0.1146,
+wide,weight,ger40_h1_dual_ma_long_trend@v6,equal_r,0.1146,
+wide,weight,gold_friday_calendar_long@v3,equal_r,0.1146,
+wide,weight,golden_master@v10,equal_r,0.1146,
+wide,weight,index_orb@v5,equal_r,0.1146,
+wide,weight,keltner_breakout@v13,equal_r,0.1146,
+wide,weight,keltner_d1_trend@v6,equal_r,0.1146,
+wide,weight,supertrend_ema200_trend@v13,equal_r,0.1146,
+wide,weight,tokyo_fix_gotobi@v5,equal_r,0.1146,
+wide,weight,tokyo_fix_gotobi_fade@v1,equal_r,0.1146,
+wide,weight,usdjpy_spx_selloff_rebound@v1,equal_r,0.1146,
+wide,weight,xauusd_h4_breakout_ema@v4,equal_r,0.1146,
+wide,weight,xauusd_h4_donchian@v8,equal_r,0.1146,
+wide,weight,eu_close_selloff_continuation_f@v6,equal_swing,0.1684,
+wide,weight,ger40_h1_dual_ma_long_trend@v6,equal_swing,0.1088,
+wide,weight,gold_friday_calendar_long@v3,equal_swing,0.3527,
+wide,weight,golden_master@v10,equal_swing,0.1462,
+wide,weight,index_orb@v5,equal_swing,0.0667,
+wide,weight,keltner_breakout@v13,equal_swing,0.055,
+wide,weight,keltner_d1_trend@v6,equal_swing,0.1459,
+wide,weight,supertrend_ema200_trend@v13,equal_swing,0.0827,
+wide,weight,tokyo_fix_gotobi@v5,equal_swing,0.1899,
+wide,weight,tokyo_fix_gotobi_fade@v1,equal_swing,0.0906,
+wide,weight,usdjpy_spx_selloff_rebound@v1,equal_swing,0.1538,
+wide,weight,xauusd_h4_breakout_ema@v4,equal_swing,0.2547,
+wide,weight,xauusd_h4_donchian@v8,equal_swing,0.2633,
+wide,weight,eu_close_selloff_continuation_f@v6,cluster,0.2216,
+wide,weight,ger40_h1_dual_ma_long_trend@v6,cluster,0.1432,
+wide,weight,gold_friday_calendar_long@v3,cluster,0.3066,
+wide,weight,golden_master@v10,cluster,0.1924,
+wide,weight,index_orb@v5,cluster,0.0878,
+wide,weight,keltner_breakout@v13,cluster,0.0478,
+wide,weight,keltner_d1_trend@v6,cluster,0.1921,
+wide,weight,supertrend_ema200_trend@v13,cluster,0.1089,
+wide,weight,tokyo_fix_gotobi@v5,cluster,0.1291,
+wide,weight,tokyo_fix_gotobi_fade@v1,cluster,0.0616,
+wide,weight,usdjpy_spx_selloff_rebound@v1,cluster,0.2025,
+wide,weight,xauusd_h4_breakout_ema@v4,cluster,0.1726,
+wide,weight,xauusd_h4_donchian@v8,cluster,0.1784,
+wide,weight,eu_close_selloff_continuation_f@v6,erc,0.2229,
+wide,weight,ger40_h1_dual_ma_long_trend@v6,erc,0.1182,
+wide,weight,gold_friday_calendar_long@v3,erc,0.3999,
+wide,weight,golden_master@v10,erc,0.1509,
+wide,weight,index_orb@v5,erc,0.0783,
+wide,weight,keltner_breakout@v13,erc,0.0494,
+wide,weight,keltner_d1_trend@v6,erc,0.1788,
+wide,weight,supertrend_ema200_trend@v13,erc,0.0901,
+wide,weight,tokyo_fix_gotobi@v5,erc,0.1745,
+wide,weight,tokyo_fix_gotobi_fade@v1,erc,0.0807,
+wide,weight,usdjpy_spx_selloff_rebound@v1,erc,0.2176,
+wide,weight,xauusd_h4_breakout_ema@v4,erc,0.1919,
+wide,weight,xauusd_h4_donchian@v8,erc,0.1944,
+wide,weight,eu_close_selloff_continuation_f@v6,hrp,0.3782,
+wide,weight,ger40_h1_dual_ma_long_trend@v6,hrp,0.0748,
+wide,weight,gold_friday_calendar_long@v3,hrp,0.3735,
+wide,weight,golden_master@v10,hrp,0.1771,
+wide,weight,index_orb@v5,hrp,0.0593,
+wide,weight,keltner_breakout@v13,hrp,0.0056,
+wide,weight,keltner_d1_trend@v6,hrp,0.2845,
+wide,weight,supertrend_ema200_trend@v13,hrp,0.0653,
+wide,weight,tokyo_fix_gotobi@v5,hrp,0.1426,
+wide,weight,tokyo_fix_gotobi_fade@v1,hrp,0.0325,
+wide,weight,usdjpy_spx_selloff_rebound@v1,hrp,0.3379,
+wide,weight,xauusd_h4_breakout_ema@v4,hrp,0.139,
+wide,weight,xauusd_h4_donchian@v8,hrp,0.1486,

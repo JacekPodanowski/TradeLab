@@ -11,7 +11,7 @@
 <text x='451' y='38' font-size='10' fill='#948A87' text-anchor='middle'>18</text>
 <text x='517' y='38' font-size='10' fill='#948A87' text-anchor='middle'>21</text>
 <text x='36' y='59' font-size='10' fill='#948A87' text-anchor='end'>Mon</text>
-<rect x='45' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 00h UTC: no trades</title></rect>
+<rect x='45' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 00h UTC: E -1.01R, N 1</title></rect>
 <rect x='67' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 01h UTC: no trades</title></rect>
 <rect x='89' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 02h UTC: no trades</title></rect>
 <rect x='111' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 03h UTC: no trades</title></rect>

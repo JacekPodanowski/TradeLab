@@ -1,0 +1,68 @@
+# Harvested from book-diversifiers-fx-rates-commodity-trend-after-costs-2#2 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: eurjpy_donchian_breakout
+name: EURJPY H4 Donchian channel breakout (carry-cross trend)
+kind: breakout
+source:
+  type: practitioner
+  ref: YuRa Trading, 'We Gave a Trend System Five Years of Sample. It Gave Back a 1.17 Profit Factor' (blog, 2026-07-07)
+  link: https://yuratrading.com/blogs/eurjpy-donchian-trend
+  summary: 'H4 Donchian breakout on EURJPY (classic carry cross): buy on a close above the N-bar channel high, sell on a close
+    below the N-bar channel low, exit on the opposite channel break, ATR disaster stop, native asymmetric swap costs. 5y in-sample
+    2017-2022: 14/27 settings profitable, best PF 1.17 over 688 trades; 50-bar midline filter made it worse (PF 1.17 -> 1.10)
+    by removing crash winners. Marginal, below the 1.3 gate.
+
+    '
+  harvest: book-diversifiers-fx-rates-commodity-trend-after-costs-2#2
+description: 'H4 breakout continuation on EURJPY using a 20-bar Donchian channel. Both directions; the edge is thin and the
+  midline trend filter hurts on this carry cross.
+
+  '
+market:
+  symbols:
+  - EURJPY
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: 20
+detect:
+  long: close > dc.upper[1]
+  short: close < dc.lower[1]
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 500
+  excess_r: 0.082
+  ci: [0.008, 0.155]
+  p: 0.06719
+  q: 0.3467
+  hit: 0.542
+  baseline_hit: 0.501
+  backtest:
+    trades: 1381
+    e_r: -0.019
+    ci: [-0.065, 0.027]
+    pf: 0.96
+    total_r: -26.1
+    cost_atr: 0.071
+    bracket: not needed
+    screen: true
+  why: 'inconclusive: excess +0.08 R, q 0.347; as a trade -0.02R after costs on 1381'
+  report: results/formations/eurjpy_donchian_breakout.md

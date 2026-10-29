@@ -1,0 +1,64 @@
+# Written by the Lab from formation eurjpy_donchian_breakout (more_data, 2026-10-28); it is not edited: a change is a v2.
+# The formation's report: results/formations/eurjpy_donchian_breakout.md
+tsf: '1.1'
+meta:
+  id: eurjpy_donchian_breakout_f
+  version: 1
+  name: EURJPY H4 Donchian channel breakout (carry-cross trend) (as a strategy)
+  author: lab
+  created: '2026-10-28'
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURJPY.
+
+    From formation eurjpy_donchian_breakout, the Lab''s recipe for a formation whose interval is above 0 but not
+    yet confirmed (formations/to_strategy.py).'
+  tags: [formation, breakout]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: eurjpy_donchian_breakout
+      verdict: more_data
+      why: 'inconclusive: excess +0.08 R, q 0.347; as a trade -0.02R after costs on 1381'
+      event_study:
+        events: 500
+        excess_r: 0.082
+        ci: [0.008, 0.155]
+        q: 0.3467
+      mini_backtest:
+        trades: 1381
+        e_r: -0.019
+        ci: [-0.065, 0.027]
+      report: results/formations/eurjpy_donchian_breakout.md
+  source: formation eurjpy_donchian_breakout
+market:
+  symbols: [EURJPY]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 20
+params: {sl_atr: 1.0, tp_atr: 1.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  dc: {fn: donchian, length: 20}
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order: {type: market}
+  short:
+    trigger: close < dc.lower[1]
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 20
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 0.5, max: 1.5, step: 0.25}
+    tp_atr: {min: 0.5, max: 1.5, step: 0.25}
+  objective: expectancy_r

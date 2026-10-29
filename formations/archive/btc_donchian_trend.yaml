@@ -1,0 +1,68 @@
+# Harvested from book-diversifiers-fx-rates-commodity-trend-after-costs-2#1 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: btc_donchian_trend
+name: BTCUSD H4 Donchian trend (10-bar close breakout, 55-bar midline filter)
+kind: breakout
+source:
+  type: practitioner
+  ref: YuRa Trading, 'A Bitcoin Trend System Made $5,380 on Unseen Years' (blog, 2026-07-06)
+  link: https://yuratrading.com/blogs/btc-donchian-trend
+  summary: 'H4 Donchian-style trend on BTCUSD: buy when the last finished close is the highest close of the past 10 bars and
+    above the 55-bar Donchian midline; short the mirror. Exit on the opposite 15-bar channel; 1.5 x 20-bar ATR disaster stop.
+    OOS 2022-2025 (IC Markets costs) +$5,380 on $10,000, PF 1.173, 425 trades, 77% of in-sample PF retained, passes 3 cost-stress
+    checks; failed 3 quality gates (PF 1.173, ~30% realistic drawdown). Longs make the money, shorts lose.
+
+    '
+  harvest: book-diversifiers-fx-rates-commodity-trend-after-costs-2#1
+description: 'H4 breakout continuation on BTCUSD. Entry is a 10-bar close breakout confirmed by the 55-bar Donchian midline
+  (trend filter). Both directions; the long side carries the edge.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 20
+  dc55:
+    fn: donchian
+    length: 55
+detect:
+  long: close > highest(close, 9)[1] and close > dc55.mid
+  short: close < lowest(close, 9)[1] and close < dc55.mid
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 748
+  excess_r: 0.036
+  ci: [-0.027, 0.098]
+  p: 0.34709
+  q: 0.7497
+  hit: 0.513
+  baseline_hit: 0.498
+  backtest:
+    trades: 2176
+    e_r: -0.078
+    ci: [-0.115, -0.041]
+    pf: 0.85
+    total_r: -169.8
+    cost_atr: 0.12
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.04 R, 90% CI top +0.10 < 0.1; as a trade -0.08R after costs on 2176'
+  report: results/formations/btc_donchian_trend.md

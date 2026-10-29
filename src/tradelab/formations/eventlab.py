@@ -35,9 +35,8 @@ UTC = timezone.utc
 PERIOD = "10Y"                     # the Formationer's period (formations/run.py)
 MIN_EVENTS = 100                   # the Formationer's floor (formations/run.py MIN_EVENTS)
 US = ["US500", "NAS100", "XAUUSD", "EURUSD", "USDJPY"]
-# kind: (its symbols, its windows). US_HOLIDAY has none yet: the pre-holiday session needs the last trading day
-# before a closure as its own derived kind (PLAN.md For the Developer); a window counted back from the holiday's
-# midnight finds no bars before a Monday holiday.
+# kind: (its symbols, its windows). US_HOLIDAY has none: PRE_HOLIDAY (the last trading day before a closure) carries
+# the pre-holiday study, since a window counted back from a Monday holiday's midnight finds no bars.
 STUDIES: dict[str, tuple[list[str], tuple[str, ...]]] = {
     "FOMC": (US, ("pre", "post")),
     "CPI": (US, ("post",)),
@@ -48,6 +47,7 @@ STUDIES: dict[str, tuple[list[str], tuple[str, ...]]] = {
     "BOE": (["GBPUSD", "UK100", "GBPJPY"], ("pre", "post")),
     "BOJ": (["USDJPY", "JP225", "EURJPY"], ("pre", "post")),
     "OPEX": (["US500", "NAS100"], ("pre",)),
+    "PRE_HOLIDAY": (["US500", "NAS100"], ("pre",)),
 }
 PRE_MIN, POST_MIN = 1440, 60       # pre: the bar closing 23-24 h before the event; post: the bar holding it (H1)
 AVOID_MIN = 30                     # the news-avoid filter: no entry this many minutes before or after a release
@@ -80,8 +80,12 @@ def formation_doc(kind: str, window: str) -> dict:
             "name": f"The drift into the {label}",
             "kind": "timing",
             "source": {"type": "paper" if kind == "FOMC" else "lead",
-                       "ref": "Lucca & Moench (2015), The Pre-FOMC Announcement Drift, Journal of Finance",
-                       "summary": "US equities earned a large share of their premium in the 24 hours before FOMC "
+                       "ref": "Ariel (1990), A Monthly Turn-of-the-Month and Pre-Holiday Effect, Journal of Finance"
+                              if kind == "PRE_HOLIDAY" else
+                              "Lucca & Moench (2015), The Pre-FOMC Announcement Drift, Journal of Finance",
+                       "summary": "US stocks earned a large share of their return on the trading day before a market "
+                                  "holiday (Ariel 1990)" if kind == "PRE_HOLIDAY" else
+                                  "US equities earned a large share of their premium in the 24 hours before FOMC "
                                   "decisions, 1994-2011; the Event Lab asks the same of every scheduled event."},
             "description": f"Long from 24 hours before the {label} until just before it; the market falling into "
                            f"it instead is the inverse.",

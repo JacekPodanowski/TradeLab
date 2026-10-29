@@ -1,0 +1,63 @@
+# Written by the Lab from formation bb_squeeze_breakout_6m_low (edge, 2026-10-28); it is not edited: a change is a v2.
+# The formation's report: results/formations/bb_squeeze_breakout_6m_low.md
+tsf: '1.1'
+meta:
+  id: bb_squeeze_breakout_6m_low_f
+  version: 1
+  name: Bollinger-band squeeze breakout (bandwidth at 6-month low) (as a strategy)
+  author: lab
+  created: '2026-10-28'
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, SOLUSD, XRPUSD.
+
+    From formation bb_squeeze_breakout_6m_low, the Lab''s recipe for a real edge whose 1-ATR trade failed (formations/to_strategy.py).'
+  tags: [formation, breakout]
+  lineage:
+    parent: null
+    origin: formation
+    changes: []
+    evidence:
+      formation: bb_squeeze_breakout_6m_low
+      verdict: edge
+      why: edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0
+      event_study:
+        events: 194
+        excess_r: 0.379
+        ci: [0.198, 0.56]
+        q: 0.0151
+      mini_backtest:
+        trades: 193
+        e_r: 0.038
+        ci: [-0.132, 0.207]
+      report: results/formations/bb_squeeze_breakout_6m_low.md
+  source: formation bb_squeeze_breakout_6m_low
+market:
+  symbols: [BTCUSD, ETHUSD, SOLUSD, XRPUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  entry_windows:
+  - ['00:00', '23:59']
+  max_hold_bars: 8
+params: {sl_atr: 2.0, tp_atr: 4.0}
+indicators:
+  bb: {fn: bbands, length: 20, mult: 2.0}
+  atr: {fn: atr, length: 14}
+open:
+  long:
+    trigger: bb.width[1] <= lowest(bb.width, 120)[1] and close > bb.upper
+    order: {type: market}
+  short:
+    trigger: bb.width[1] <= lowest(bb.width, 120)[1] and close < bb.lower
+    order: {type: market}
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  take_profit: {atr: $tp_atr}
+  time_exit_bars: 8
+risk: {size: default}
+evolution:
+  tune:
+    sl_atr: {min: 1.0, max: 3.0, step: 0.5}
+    tp_atr: {min: 2.0, max: 6.0, step: 1.0}
+  objective: expectancy_r

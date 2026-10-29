@@ -1,0 +1,66 @@
+# Harvested from crypto-daily-bollinger-breakout-regime-evidence-2#3 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: bb_squeeze_breakout_6m_low
+name: Bollinger-band squeeze breakout (bandwidth at 6-month low)
+kind: breakout
+source:
+  type: practitioner
+  ref: YouPattern, Bollinger Band Squeeze Pattern — Full Backtest
+  link: https://youpattern.com/backtests/bollinger-band-squeeze/
+  summary: 'After a 20-period, 2-std Bollinger bandwidth drops to its 6-month low, price breaks out of the bands and continues
+    in that direction over the next 8 bars (2.2:1 target, 1-ATR stop). Gross backtest: 61.7% success over 445 occurrences
+    on BTC/ETH/SOL/BNB, 2018-2026; daily more reliable (64.5%) than 4h (59.2%). No costs modelled.
+
+    '
+  harvest: crypto-daily-bollinger-breakout-regime-evidence-2#3
+description: 'Bandwidth (upper-lower)/mid of a 20-period, 2-standard-deviation Bollinger Band falls to its 120-bar (about
+  6-month) minimum on the previous bar; the current bar then closes beyond the upper or lower band. Claim: the move continues
+  in that direction over the next 8 bars.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - SOLUSD
+  - XRPUSD
+  timeframes:
+  - H4
+params: {}
+indicators:
+  bb:
+    fn: bbands
+    length: 20
+    mult: 2.0
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: bb.width[1] <= lowest(bb.width, 120)[1] and close > bb.upper
+  short: bb.width[1] <= lowest(bb.width, 120)[1] and close < bb.lower
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 2.2
+status: needs_more_data
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 194
+  excess_r: 0.379
+  ci: [0.198, 0.56]
+  p: 0.00068
+  q: 0.0151
+  hit: 0.34
+  baseline_hit: 0.205
+  backtest:
+    trades: 193
+    e_r: 0.038
+    ci: [-0.132, 0.207]
+    pf: 1.06
+    total_r: 7.3
+    cost_atr: 0.29
+    bracket: not needed
+  why: edge +0.38 R (q 0.015), +0.04R/trade, CI spans 0
+  report: results/formations/bb_squeeze_breakout_6m_low.md

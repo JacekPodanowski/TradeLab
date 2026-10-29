@@ -1108,15 +1108,15 @@
    "from_cells": 0
   },
   "gold_friday_calendar_long": {
-   "key": "gold_friday_calendar_long@v1|costs_v3|climb4",
-   "at": "2026-10-14T13:54:07+00:00",
+   "key": "gold_friday_calendar_long@v3|costs_v3|climb4",
+   "at": "2026-10-28T09:55:40+00:00",
    "outcome": "too_few",
    "why": "too few trades to check (each evolution under 100 on check)",
-   "search": "C-0246",
-   "duration_s": 46.2,
-   "backtest_s": 62.2,
-   "backtests": 92,
-   "from_cells": 1
+   "search": "C-0329",
+   "duration_s": 1925.5,
+   "backtest_s": 223.2,
+   "backtests": 96,
+   "from_cells": 2
   },
   "gold_friday_reversal": {
    "key": "gold_friday_reversal@v1|costs_v3|climb4",
@@ -1546,10 +1546,21 @@
    "backtest_s": 1567.1,
    "backtests": 779,
    "from_cells": 10
+  },
+  "tokyo_fix_gotobi_fade": {
+   "key": "tokyo_fix_gotobi_fade@v1|costs_v3|climb4",
+   "at": "2026-10-28T14:04:37+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0330",
+   "duration_s": 228.3,
+   "backtest_s": 658.5,
+   "backtests": 128,
+   "from_cells": 4
   }
  },
- "seq": 328,
- "lifecycle_day": "2026-10-28",
+ "seq": 330,
+ "lifecycle_day": "2026-10-29",
  "noise_done": [
   "C-0141"
  ]

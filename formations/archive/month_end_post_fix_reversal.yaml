@@ -1,0 +1,68 @@
+# Harvested from month-end-fix-equity-hedge-flow-evidence-2#2 by the free research agents (2026-10-28); imported untested (T-64).
+formation: '1'
+id: month_end_post_fix_reversal
+name: Month-end post-fix reversal
+kind: reversal
+source:
+  type: paper
+  ref: Ito & Yamada 2017, Did the Reform Fix the London Fix Problem? (NBER 23327); Melvin & Prins 2015, Equity hedging and
+    exchange rates at the London 4pm fix
+  link: https://www.nber.org/system/files/working_papers/w23327/w23327.pdf
+  summary: 'At month-end, after a large move into the 4pm London fix, price reverses in the minutes after the fix; profitable
+    after the bid-ask spread before and after the 2015 fix reform.
+
+    '
+  harvest: month-end-fix-equity-hedge-flow-evidence-2#2
+description: 'On the last trading day of the month, a sharp move into the 4pm London fix (15:00-16:00) is followed by a reversal
+  in the 15 minutes after the fix; the move into the fix is the hedging flow, the reversal is dealers unwinding pre-hedged
+  positions.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M1
+  - M5
+session:
+  timezone: Europe/London
+  windows:
+  - - '15:55'
+    - '16:20'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: trading_days_to_month_end() == 0 and time_is('16:00') and close[1] < open[60] - 0.5 * atr
+  short: trading_days_to_month_end() == 0 and time_is('16:00') and close[1] > open[60] + 0.5 * atr
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-28'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 662
+  excess_r: 0.016
+  ci: [-0.071, 0.102]
+  p: 0.76416
+  q: 1.0
+  hit: 0.5
+  baseline_hit: 0.485
+  backtest:
+    trades: 662
+    e_r: -0.205
+    ci: [-0.29, -0.12]
+    pf: 0.65
+    total_r: -135.9
+    cost_atr: 0.266
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.02 R (q 1.000), but as a trade -0.21R after costs, 90% CI top -0.12 < 0 on 662'
+  report: results/formations/month_end_post_fix_reversal.md

@@ -322,6 +322,46 @@ def test_a_topic_gets_at_most_its_attempts_minutes_over_all_the_models(tmp_path,
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # it runs again after the reset
 
 
+LISTING = "opencode/big-pickle\nopencode/other-free\nopencode/paid-pro\nopencode/third-free\nopencode/fourth-free\n"
+
+
+def test_fallback_models_are_the_free_ones_opencode_lists_and_rotate_when_silent(monkeypatch):
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(out=LISTING))
+    assert hv.free_models() == ["opencode/big-pickle", "opencode/other-free", "opencode/third-free"]
+    assert hv.free_models(silent=2)[0] == "opencode/other-free"      # two silent topics: the next model goes first
+    assert hv.free_models(silent=6)[0] == "opencode/big-pickle"      # round the list
+    monkeypatch.setattr(hv.subprocess, "run", _fake_run(boom=FileNotFoundError("opencode")))
+    assert hv.free_models(silent=4) == ["opencode/big-pickle"]       # no listing, no guessing
+
+
+def test_topics_with_no_searches_are_counted_as_silence(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    monkeypatch.setattr(hv, "_agent", lambda cmd, work, timeout_s, info=None: "")
+    hv.step(work, models=["m1"], now=NOW)
+    assert hv.read_state(work)["silent_in_row"] == 1
+    _fake_opencode(monkeypatch, answer_on=("m1",))                   # an answer with searches ends the silence
+    hv.step(work, models=["m1"], now=NOW)
+    assert hv.read_state(work)["silent_in_row"] == 0
+
+
+def test_ping_tries_the_fallback_when_big_pickle_is_silent(monkeypatch):
+    import subprocess as sp
+
+    def run(cmd, **kw):
+        if cmd[1] == "models":
+            return sp.CompletedProcess(cmd, 0, LISTING, "")
+        if cmd[3] == "opencode/big-pickle":
+            raise sp.TimeoutExpired(cmd, 1)
+        return sp.CompletedProcess(cmd, 0, "pong", "")
+    monkeypatch.setattr(hv.subprocess, "run", run)
+    ok, line = hv.ping()
+    assert ok and "opencode/other-free answered pong" in line and "big-pickle is silent" in line
+    monkeypatch.setattr(hv.subprocess, "run", lambda cmd, **kw: (_ for _ in ()).throw(sp.TimeoutExpired(cmd, 1)))
+    ok, line = hv.ping()
+    assert not ok and "NO ANSWER" in line
+
+
 def test_progress_line_says_how_the_run_is_going():
     out = ("\x1b[0m|  Websearch  gold breakout\n|  Webfetch  https://example.org/a\n"
            "\x1b[0m|  Write    formations/cup_handle.yaml\n\x1b[0m✗ \x1b[0mRead /app/src/x.py failed\n"

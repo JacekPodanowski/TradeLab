@@ -1,3 +1,0 @@
-kind: pytest
-path: tests/unit/test_event_functions.py
-note: "Keeper: T-213 event functions real-bar test"
