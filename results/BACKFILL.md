@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-30 00:26 UTC
-cells 1360: done 1360
+# BACKFILL  2026-10-30 01:43 UTC
+cells 1340: done 1340
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -67,7 +67,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v4 | +15.3R 46tr (+0.33R/tr ±0.47) score +1.16 n<100 | +40.6R 126tr (+0.32R/tr ±0.25) score +2.06 | +36.5R 206tr (+0.18R/tr ±0.19) score +1.54 | +21.5R 400tr (+0.05R/tr ±0.12) score +0.73 ! |
 | keltner_d1_trend@v5 | +23.3R 39tr (+0.60R/tr ±0.91) score +1.08 n<100 | +44.0R 141tr (+0.31R/tr ±0.32) score +1.54 | +58.7R 170tr (+0.35R/tr ±0.29) score +1.90 | +56.7R 299tr (+0.19R/tr ±0.19) score +1.62 ! |
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
-| macd_zero_cross@v1 | -76.3R 1002tr (-0.08R/tr ±0.07) score -1.33 | -58.4R 2978tr (-0.02R/tr ±0.05) score -0.51 | -78.0R 5051tr (-0.02R/tr ±0.04) score -0.52 | -678.8R 10079tr (-0.07R/tr ±0.02) score -3.28 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
 | supertrend_ema200_trend@v11 | +22.7R 91tr (+0.25R/tr ±0.26) score +1.56 n<100 | +78.4R 247tr (+0.32R/tr ±0.21) score +2.54 | +89.2R 381tr (+0.23R/tr ±0.15) score +2.62 | +143.6R 707tr (+0.20R/tr ±0.11) score +2.91 ! |
@@ -90,6 +89,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | tokyo_fix_gotobi_fade@v1 | +52.1R 232tr (+0.22R/tr ±0.07) score +2.64 | +125.5R 708tr (+0.18R/tr ±0.04) score +3.41 | +195.8R 1164tr (+0.17R/tr ±0.03) score +4.51 | +213.8R 2340tr (+0.09R/tr ±0.02) score +4.04 |
 | trend_filter_200dma_h4@v1 | +0.0R 3tr (+0.01R/tr ±0.12) score +0.15 n<100 | +0.5R 10tr (+0.05R/tr ±0.13) score +0.63 n<100 | -0.2R 28tr (-0.01R/tr ±0.05) score -0.25 n<100 | +0.1R 48tr (+0.00R/tr ±0.04) score +0.07 n<100 |
+| us500_overnight_gap_fade@v1 | -6.8R 499tr (-0.01R/tr ±0.23) score -0.08 | -68.9R 1503tr (-0.05R/tr ±0.15) score -0.39 | -278.2R 2503tr (-0.11R/tr ±0.11) score -1.34 | -1369.2R 4950tr (-0.28R/tr ±0.07) score -5.26 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
@@ -104,6 +104,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v6 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +52.3R 103tr (+0.51R/tr ±0.24) score +3.34 | +52.2R 131tr (+0.40R/tr ±0.21) score +3.07 | +41.8R 215tr (+0.19R/tr ±0.16) score +2.00 |
 | xauusd_h4_donchian@v7 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +54.8R 95tr (+0.58R/tr ±0.25) score +3.61 n<100 | +52.6R 100tr (+0.53R/tr ±0.24) score +3.40 | +49.9R 160tr (+0.31R/tr ±0.19) score +2.69 |
 | xauusd_h4_donchian@v8 | +29.2R 46tr (+0.63R/tr ±0.28) score +3.38 n<100 | +56.8R 112tr (+0.51R/tr ±0.19) score +4.25 | +59.1R 117tr (+0.51R/tr ±0.18) score +4.26 | +64.7R 189tr (+0.34R/tr ±0.15) score +3.74 |
+| xauusd_ma_cross_rsi_h1@v1 | -1.5R 88tr (-0.02R/tr ±0.19) score -0.15 n<100 | +29.5R 252tr (+0.12R/tr ±0.12) score +1.57 | +20.9R 430tr (+0.05R/tr ±0.09) score +0.87 | -46.5R 861tr (-0.05R/tr ±0.06) score -1.42 |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).

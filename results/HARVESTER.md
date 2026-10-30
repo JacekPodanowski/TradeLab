@@ -47,8 +47,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `strategies/us500_overnight_gap_fade/v1.tsf.yaml` | explore-20261017-1331#2 | testing |
-| 2026-10-30 | `strategies/xauusd_ma_cross_rsi_h1/v1.tsf.yaml` | explore-20261017-1331#1 | testing |
+| 2026-10-30 | `us500_overnight_gap_fade` | explore-20261017-1331#2 | archived: 6-month check failed: -119.1R on 256 trades |
+| 2026-10-30 | `xauusd_ma_cross_rsi_h1` | explore-20261017-1331#1 | archived: 6-month check failed: -17.9R on 47 trades |
 | 2026-10-30 | `usdcad_oil_break_catchup` |  | archived: superseded by usdcad_oil_break_catchup_wide (the same claim on more data: reject |
 | 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
 | 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |
