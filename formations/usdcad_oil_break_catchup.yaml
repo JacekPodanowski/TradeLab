@@ -1,0 +1,54 @@
+# Harvested from explore-20261016-1817#1 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: usdcad_oil_break_catchup
+name: USD/CAD catch-up after a WTI channel break
+kind: reversal
+source:
+  type: practitioner
+  ref: 'FXNX, USD/CAD Oil Correlation: 2026 Trading Playbook, Isabella Torres'
+  link: https://fxnx.com/en/blog/usd-cad-oil-correlation-2026-trading-playbook
+  summary: 'Broker-blog claim: a decisive WTI break of a multi-week level, while USD/CAD is still consolidating, is followed
+    by USD/CAD catching up in the opposite direction within hours to several sessions. The source gives no fixed clock and
+    says the lag is regime-dependent.
+
+    '
+  harvest: explore-20261016-1817#1
+description: 'Operationalises the source''s divergence example: WTI closes beyond its prior N-bar channel while USD/CAD has
+  not made the matching opposite extreme (it is still at least a small ATR distance inside its own channel). The source calls
+  for a short USD/CAD when oil breaks up without CAD strength, and a long USD/CAD when oil breaks down without CAD weakness.
+  The source''s "multi-week" level is the default channel length; the lag is tested over a fixed horizon because the source
+  gives no clock.
+
+  '
+market:
+  symbols:
+  - USDCAD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  channel: 120
+  min_gap_atr: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  oil:
+    fn: donchian
+    length: $channel
+    symbol: XTIUSD
+  cad:
+    fn: donchian
+    length: $channel
+detect:
+  long: cross_below(close@XTIUSD, oil.lower[1]) and close < cad.upper - $min_gap_atr * atr
+  short: cross_above(close@XTIUSD, oil.upper[1]) and close > cad.lower + $min_gap_atr * atr
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: untested

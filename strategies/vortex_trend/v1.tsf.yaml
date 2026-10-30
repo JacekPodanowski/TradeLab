@@ -1,0 +1,94 @@
+# Harvested from explore-20261016-1617#2 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vortex_trend
+  version: 1
+  name: Vortex Indicator Trend
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, XAUUSD, EURUSD, GBPUSD. Vortex (VI+/VI-) crossover trend: long when VI+ crosses
+    above VI- (and VI+ > 1), short when VI- crosses above VI+ (and VI- > 1), filtered by ADX > 20; exit on opposing cross,
+    stop 1.5 ATR. Source: pinescriptforge / autoinvestment.
+
+    '
+  tags:
+  - trend
+  - vortex
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-1617#2
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  vi_period: 14
+  adx_min: 20
+  sl_atr: 1.5
+indicators:
+  vortex:
+    fn: vortex
+    length: $vi_period
+  adx:
+    fn: adx
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long:
+  - adx.adx > $adx_min
+  short:
+  - adx.adx > $adx_min
+open:
+  long:
+    trigger: cross_above(vortex.plus, vortex.minus) and vortex.plus > 1
+    order:
+      type: market
+  short:
+    trigger: cross_above(vortex.minus, vortex.plus) and vortex.minus > 1
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: (long and cross_above(vortex.minus, vortex.plus)) or (short and cross_above(vortex.plus, vortex.minus))
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    adx_min:
+      role: filter
+      min: 15
+      max: 30
+      step: 5
+risk:
+  size: default

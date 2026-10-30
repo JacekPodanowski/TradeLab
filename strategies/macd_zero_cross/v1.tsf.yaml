@@ -1,0 +1,94 @@
+# Harvested from explore-20261016-1617#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: macd_zero_cross
+  version: 1
+  name: MACD Zero-Line Cross
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, EURUSD, USDJPY. MACD (12,26,9) zero-line cross momentum flip: long when
+    MACD line crosses above zero, short when below; exit on opposite cross. Source: CE Market Solutions (NQ/ES 2024-2026)
+    and BacktestingMax.
+
+    '
+  tags:
+  - momentum
+  - macd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-1617#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  - EURUSD
+  - USDJPY
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  fast: 12
+  sl_atr: 2.0
+  slow: 26
+  signal: 9
+indicators:
+  macd:
+    fn: macd
+    fast: $fast
+    slow: $slow
+    signal: $signal
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(macd.line, 0)
+    order:
+      type: market
+  short:
+    trigger: cross_below(macd.line, 0)
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: (long and cross_below(macd.line, 0)) or (short and cross_above(macd.line, 0))
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+      - 16
+    slow:
+      role: entry
+      choices:
+      - 21
+      - 26
+      - 34
+risk:
+  size: default

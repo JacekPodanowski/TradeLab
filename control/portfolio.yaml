@@ -26,6 +26,8 @@ families:
   tokyo_fix_gotobi_fade: {enabled: false}   # harvested tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1 2026-10-28  # Inventor 2026-10-29: the same bet as tokyo_fix_gotobi v5 (gotobi + month-end short at 09:55; BOOK cluster C2), its M1 and M5 tracks are the same trades (n doubled): not counted, not for the demo
   bb_squeeze_breakout_6m_low_f: {enabled: false}   # from formation bb_squeeze_breakout_6m_low 2026-10-28
   trend_filter_200dma_h4: {enabled: false}   # harvested buy-and-forget-simple-holding-results#3 2026-10-28
+  macd_zero_cross: {enabled: false}   # harvested explore-20261016-1617#1 2026-10-30
+  vortex_trend: {enabled: false}   # harvested explore-20261016-1617#2 2026-10-30
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

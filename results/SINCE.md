@@ -2,25 +2,35 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-29 10:15, 8adc1d8)
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - macd_zero_cross@v1 (new): 3Y -0.02R/tr ±0.05 on 2978 · 5Y running · 10Y running
+  - vortex_trend@v1 (new): 3Y -0.09R/tr ±0.04 on 3645 · 5Y running · 10Y running
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 3 imported
+- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
+- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-10-29 08:07, 0750db5)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
+  - macd_zero_cross@v1 (new): 3Y -0.02R/tr ±0.05 on 2978 · 5Y running · 10Y running
+  - vortex_trend@v1 (new): 3Y -0.09R/tr ±0.04 on 3645 · 5Y running · 10Y running
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 3 imported
+- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
-## Inbox: nothing waiting
+## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
+- explore-20261016-1617: testable 3 (2 strategy, 1 rule), files imported 2
+- explore-20261016-1817: testable 1 (1 formation), files imported 1

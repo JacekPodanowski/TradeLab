@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261016-1617` since 2026-10-29T23:42:53Z
+**Agent:** running `explore-20261017-2139` since 2026-10-30T00:20:30Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `formations/usdcad_oil_break_catchup.yaml` | explore-20261016-1817#1 | testing |
+| 2026-10-30 | `strategies/vortex_trend/v1.tsf.yaml` | explore-20261016-1617#2 | testing |
+| 2026-10-30 | `strategies/macd_zero_cross/v1.tsf.yaml` | explore-20261016-1617#1 | testing |
 | 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |
 | 2026-10-28 | `month_end_post_fix_reversal` |  | archived: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662 |
 | 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |
@@ -64,6 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-26 | `xrp_d1_bb_breakout_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | archived: 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year) |
 | 2026-10-26 | `xrp_d1_adx_directional_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#2 | archived: 10Y: 2024 is 57% of the total (at 40% or more the profit rests on one year) |
 | 2026-10-26 | `us500_lunch_effect` | explore-20261026-0015#1 | archived: 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0 |
-| 2026-10-26 | `session_reopen` | explore-20261025-2347#1 | archived: 3Y +0.015R/tr on 617 (not above +0.02: no edge now), 10Y -12.3R (-0.01R/tr) on 2 |
-| 2026-10-25 | `h_vol_squeeze_breakout` |  | archived: rejected; 17,324 events; excess -0.01 R; as a trade -0.17R after costs on 17,528 |
-| 2026-10-25 | `vol_squeeze_breakout` | explore-20261025-0009 | archived: 3Y -0.12R/tr ±0.03 on 3851: loses now, the interval is below 0 |
