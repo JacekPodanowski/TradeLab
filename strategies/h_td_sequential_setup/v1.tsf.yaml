@@ -1,0 +1,105 @@
+# Harvested from explore-20261017-1532#4 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_td_sequential_setup
+  version: 1
+  name: TD Sequential setup completion reversal
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. DeMark TD Sequential: a buy setup
+    completes when 9 closes in a row are below the close 4 bars earlier (downtrend exhaustion) -> long; a sell setup completes
+    on 9 closes above -> short. Entry at the setup''s 9th bar, stop 2 x ATR, target 3 x ATR, time exit 20 bars. Source: Oxfordstrat
+    "TD Sequential (Setup & Countdown)" and DeMark Analytics "Sequential" (perfected setup, TDST).
+
+    '
+  tags:
+  - reversal
+  - demark
+  - td
+  - sequential
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1532#4
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  td_lookback: 4
+  td_setup: 9
+  td_countdown: 13
+  atr_len: 14
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  td:
+    fn: td
+    lookback: $td_lookback
+    setup: $td_setup
+    countdown: $td_countdown
+  atr:
+    fn: atr
+    length: $atr_len
+filters: {}
+open:
+  long:
+    trigger: td.buy_setup == $td_setup
+    order:
+      type: market
+  short:
+    trigger: td.sell_setup == $td_setup
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: 20
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 1.5*sl_atr
+risk:
+  size: default

@@ -1,0 +1,126 @@
+# Harvested from explore-20261017-1532#3 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: schaff_tc_cycle
+  version: 1
+  name: Schaff Trend Cycle 25/75 turn
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. STC (23/50/10): long when price
+    is above VWAP and STC crosses above 25 from below; short when price is below VWAP and STC crosses below 75 from above.
+    Stop 1.5 x ATR, target 1.5 x ATR or STC reaching the opposite extreme, exit if STC crosses back through 50. Source: nexusfi.com
+    "Schaff Trend Cycle" strategy 1 (5m, STC 23/50/10, VWAP or 20 EMA filter, ADX optional >=25) and FMZ STC momentum strategy
+    (go long when STC crosses above 25, short when STC crosses below 75).
+
+    '
+  tags:
+  - momentum
+  - schaff
+  - cycle
+  - vwap
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1532#3
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  stc_fast: 23
+  stc_slow: 50
+  stc_cycle: 10
+  atr_len: 14
+  sl_atr: 1.5
+  tp_atr: 1.5
+indicators:
+  stc:
+    fn: stc
+    fast: $stc_fast
+    slow: $stc_slow
+    length: $stc_cycle
+  vwap:
+    fn: vwap
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+  long:
+  - name: above_vwap
+    when: close > vwap.value
+  short:
+  - name: below_vwap
+    when: close < vwap.value
+open:
+  long:
+    trigger: close > vwap.value and cross_above(stc, 25)
+    order:
+      type: market
+  short:
+    trigger: close < vwap.value and cross_below(stc, 75)
+    order:
+      type: market
+  max_per_day: 8
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: stc < 50
+    short: stc > 50
+  time_exit_bars: 48
+evolution:
+  tune:
+    stc_fast:
+      role: entry
+      choices:
+      - 12
+      - 23
+    stc_slow:
+      role: entry
+      choices:
+      - 26
+      - 50
+    stc_cycle:
+      role: entry
+      choices:
+      - 10
+      - 12
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default

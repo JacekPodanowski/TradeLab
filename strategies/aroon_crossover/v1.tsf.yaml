@@ -1,0 +1,104 @@
+# Harvested from explore-20261017-1532#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: aroon_crossover
+  version: 1
+  name: Aroon up/down crossover trend
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Aroon (Chande, default 25): enter
+    when AroonUp crosses above AroonDown (long) or AroonDown crosses above AroonUp (short), i.e. a new high/low timing change.
+    Stop 6 x ATR(20), time exit up to 40 bars. Source: oxfordstrat.com "Aroon Indicator Crossover" (Aroon_Index 10-200 step
+    5, Time_Index 1-40) and FMZ Aroon strategy (7-period bars, ratio of highest-high bar).
+
+    '
+  tags:
+  - trend
+  - aroon
+  - crossover
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1532#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  aroon_len: 25
+  atr_len: 20
+  sl_atr: 6.0
+  time_exit: 40
+indicators:
+  aroon:
+    fn: aroon
+    length: $aroon_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: {}
+open:
+  long:
+    trigger: cross_above(aroon.up, aroon.down)
+    order:
+      type: market
+  short:
+    trigger: cross_below(aroon.up, aroon.down)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $time_exit
+evolution:
+  tune:
+    aroon_len:
+      role: entry
+      choices:
+      - 14
+      - 20
+      - 25
+      - 50
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+    time_exit:
+      role: exit
+      choices:
+      - 20
+      - 30
+      - 40
+  constraints: []
+risk:
+  size: default

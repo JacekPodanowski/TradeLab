@@ -265,3 +265,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **us500_overnight_gap_fade** · 6-month check failed: -119.1R on 256 trades
 - 2026-10-30 · **xauusd_ma_cross_rsi_h1** · 6-month check failed: -17.9R on 47 trades
 - 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
+- 2026-10-30 · **fusion_sniper_momentum** · 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
+- 2026-10-30 · **open_drive_displacement** · 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall

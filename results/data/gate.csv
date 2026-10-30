@@ -68,7 +68,7 @@ formed_orb@v1,10,5,2021,,3.355,,,,,,
 fractal_bos_displacement@v1,11,0,2026,,0.984,,,,,,
 ftse_rebalance_auction_short@v1,11,8,2022,0.596,1.246,,,,,,
 ftse_rebalance_auction_short_wide@v1,11,7,2020,,1.114,,,,,,
-fusion_sniper_momentum@v1,,,,,,,,145,19.64,pass,2026-10-30
+fusion_sniper_momentum@v1,11,2,2025,,2.057,,,145,19.64,pass,2026-10-30
 fx_carry_calm@v1,10,4,2021,4.903,0.776,,,,,,
 fx_ema_cross_daily_trend@v1,10,4,2023,,1.393,,,,,,
 fx_ema_cross_daily_trend@v2,10,6,2025,,2.094,,,,,,
@@ -193,7 +193,7 @@ nasdaq100_peak_hours@v1,11,4,2021,,1.039,,,,,,
 nq_intraday_breakout_fill_audit@v1,11,0,2026,,1.307,,,,,,
 nr4_breakout@v1,11,3,2024,,0.883,,,,,,
 ny_orb_xauusd@v1,11,2,2025,,1.45,,,,,,
-open_drive_displacement@v1,,,,,,,,388,-12.97,weak,2026-10-30
+open_drive_displacement@v1,11,1,2022,,0.992,,,388,-12.97,weak,2026-10-30
 opening_range_breakout@v1,11,4,2022,,1.769,,,,,,
 opex_week_long@v1,11,5,2019,,1.349,,,,,,
 orb_audit_gapthrough@v1,11,0,2026,,1.285,,,,,,

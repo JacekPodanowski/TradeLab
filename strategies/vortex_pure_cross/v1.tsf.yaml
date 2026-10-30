@@ -1,0 +1,110 @@
+# Harvested from explore-20261017-1532#2 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vortex_pure_cross
+  version: 1
+  name: Vortex plus/minus crossover with strength filter
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Pure Vortex (Botes & Siepman):
+    long when +VI crosses above -VI and the crossing line is above 1.0; short the mirror. Exit on the opposite cross. Source:
+    Definedge "Vortex Indicator" objective rules (bullish: VI+ crosses above VI-; strength filter crossing line > 1.0; long
+    exit VI- crosses back above VI+; chop filter skip if crossed >2x in 15 bars) and Oxfordstrat Vortex Indicator (setup on
+    H1, ATR stop).
+
+    '
+  tags:
+  - trend
+  - vortex
+  - crossover
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1532#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - M30
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  vortex_len: 14
+  atr_len: 14
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  vortex:
+    fn: vortex
+    length: $vortex_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: {}
+open:
+  long:
+    trigger: cross_above(vortex.plus, vortex.minus) and vortex.plus > 1.0
+    order:
+      type: market
+  short:
+    trigger: cross_below(vortex.plus, vortex.minus) and vortex.minus > 1.0
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: cross_below(vortex.plus, vortex.minus)
+    short: cross_above(vortex.plus, vortex.minus)
+  time_exit_bars: 48
+evolution:
+  tune:
+    vortex_len:
+      role: entry
+      choices:
+      - 14
+      - 21
+      - 23
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 1.5*sl_atr
+risk:
+  size: default
