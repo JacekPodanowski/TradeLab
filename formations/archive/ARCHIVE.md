@@ -498,3 +498,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 - 2026-10-28 · **event_pre_holiday_pre** · superseded by event_pre_holiday_pre_wide (the same claim on more data: rejected); 180 events; excess +0.28 R; as a trade +0.09R after costs on 180
 - 2026-10-28 · **event_pre_holiday_pre_wide** · rejected; 1,866 events; excess +0.01 R; as a trade -0.22R after costs on 1,867
+- 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
+- 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816

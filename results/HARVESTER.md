@@ -47,7 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `formations/usdcad_oil_break_catchup.yaml` | explore-20261016-1817#1 | testing |
+| 2026-10-30 | `usdcad_oil_break_catchup` |  | archived: superseded by usdcad_oil_break_catchup_wide (the same claim on more data: reject |
 | 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
 | 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |
 | 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |

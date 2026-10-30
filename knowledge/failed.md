@@ -338,6 +338,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **The drift into the monthly option expiry** · formation event_opex_pre → archived: rejected; 236 events; excess -0.19 R; as a trade -0.35R after costs on 236 (2026-10-27)
 - **EURJPY H4 Donchian channel breakout (carry-cross trend) (widened)** · formation eurjpy_donchian_breakout_wide → archived: rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370 (2026-10-28)
 - **The drift into the last US trading day before a market closure (closes 16:00 New York) (widened)** · formation event_pre_holiday_pre_wide → archived: rejected; 1,866 events; excess +0.01 R; as a trade -0.22R after costs on 1,867 (2026-10-28)
+- **USD/CAD catch-up after a WTI channel break (widened)** · formation usdcad_oil_break_catchup_wide → archived: rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816 (2026-10-30)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

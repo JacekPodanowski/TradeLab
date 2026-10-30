@@ -2,18 +2,20 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-29 10:15, 8adc1d8)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - macd_zero_cross@v1 (new): 3Y -0.02R/tr ±0.05 on 2978 · 5Y -0.02R/tr ±0.04 on 5051 · 10Y -0.07R/tr ±0.02 on 10079
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - usdcad_oil_break_catchup: needs_more_data (inconclusive: excess +0.07 R, q 0.744; as a trade -0.07R after costs on 337)
+  - usdcad_oil_break_catchup_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.14R after costs on 7816)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- drafts from the free agents → research/intake.jsonl: 2 archived, 3 imported
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 3 imported
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
+  - … 2 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -26,13 +28,15 @@ Decisions left for the Executor:
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
   - macd_zero_cross@v1 (new): 3Y -0.02R/tr ±0.05 on 2978 · 5Y -0.02R/tr ±0.04 on 5051 · 10Y -0.07R/tr ±0.02 on 10079
-- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+- formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - usdcad_oil_break_catchup: needs_more_data (inconclusive: excess +0.07 R, q 0.744; as a trade -0.07R after costs on 337)
+  - usdcad_oil_break_catchup_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.14R after costs on 7816)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- drafts from the free agents → research/intake.jsonl: 2 archived, 3 imported
-- archived: 2 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 3 imported
+- archived: 4 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
+  - … 2 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
