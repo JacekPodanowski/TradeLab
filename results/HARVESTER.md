@@ -47,7 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `strategies/adx_trend_initiation/v1.tsf.yaml` | explore-20261018-0447#2 | testing |
+| 2026-10-30 | `adx_trend_initiation` | explore-20261018-0447#2 | archived: 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on |
 | 2026-10-30 | `strategies/elder_ray_bull_bear_power/v1.tsf.yaml` | explore-20261018-0447#1 | testing |
 | 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |
 | 2026-10-30 | `strategies/pdh_failed_breakout_short/v1.tsf.yaml` | explore-20261018-0245#1 | testing |

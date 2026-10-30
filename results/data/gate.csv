@@ -1,5 +1,5 @@
 variant,years,years_pos,best_year,best_share,r_sd,stress_n,stress_r,ho_n,ho_r,ho_verdict,ho_at
-adx_trend_initiation@v1,,,,,,,,357,-21.37,weak,2026-10-30
+adx_trend_initiation@v1,11,1,2026,,1.076,,,357,-21.37,weak,2026-10-30
 apex_180d_breakout@v1,6,2,2023,2.145,4.789,,,,,,
 apex_180d_breakout_wide@v1,11,6,2025,0.519,3.886,,,,,,
 armani_formula_xauusd@v1,11,2,2025,,0.966,,,,,,
@@ -46,7 +46,7 @@ double_bottom_measured@v1,11,1,2025,,0.856,,,,,,
 dual_thrust@v1,11,4,2025,,1.248,,,,,,
 elder_impulse@v1,11,3,2020,,1.621,,,,,,
 elder_ray_bull_bear@v1,11,0,2026,,0.319,,,,,,
-elder_ray_bull_bear_power@v1,,,,,,,,57,-5.18,weak,2026-10-30
+elder_ray_bull_bear_power@v1,11,4,2024,,1.289,,,57,-5.18,weak,2026-10-30
 ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
 engulfing_zone_retest@v1,11,0,2026,,0.914,,,,,,
