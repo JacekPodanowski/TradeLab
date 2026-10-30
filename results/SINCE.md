@@ -5,20 +5,21 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-29 10:15, 8adc1d8)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - elder_ray_bull_bear_power@v1 (new): 3Y +0.06R/tr ±0.11 on 390 · 5Y -0.01R/tr ±0.09 on 625 · 10Y -0.10R/tr ±0.06 on 1212
   - pdh_failed_breakout_short@v1 (new): 3Y +0.05R/tr ±0.14 on 575 · 5Y +0.01R/tr ±0.10 on 915 · 10Y -0.10R/tr ±0.07 on 1891
-  - bhatti_vwap_regime_xauusd_m15@v1 (new): 3Y -0.09R/tr ±0.03 on 2885 · 5Y -0.09R/tr ±0.02 on 4879 · 10Y -0.12R/tr ±0.01 on 9798
+  - compression_expansion@v1 (new): 3Y -0.09R/tr ±0.02 on 11389 · 5Y -0.09R/tr ±0.01 on 18408 · 10Y -0.18R/tr ±0.01 on 34239
+  - … 2 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - h_shallow_session_extreme_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.08 < 0.1; as a trade -0.23R after costs on 223)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pdh_failed_breakout_short: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 17 archived, 22 imported, 1 invalid
-- archived: 18 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 20 archived, 22 imported, 1 invalid
+- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 16 more
+  - … 19 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -28,21 +29,21 @@ Decisions left for the Executor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-10-29 08:07, 0750db5)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
   - elder_ray_bull_bear_power@v1 (new): 3Y +0.06R/tr ±0.11 on 390 · 5Y -0.01R/tr ±0.09 on 625 · 10Y -0.10R/tr ±0.06 on 1212
   - pdh_failed_breakout_short@v1 (new): 3Y +0.05R/tr ±0.14 on 575 · 5Y +0.01R/tr ±0.10 on 915 · 10Y -0.10R/tr ±0.07 on 1891
-  - … 1 more
+  - … 3 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - h_shallow_session_extreme_fade: rejected (no edge: excess -0.01 R, 90% CI top +0.08 < 0.1; as a trade -0.23R after costs on 223)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pdh_failed_breakout_short: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 17 archived, 22 imported, 1 invalid
-- archived: 18 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 20 archived, 22 imported, 1 invalid
+- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 16 more
+  - … 19 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:

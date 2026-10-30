@@ -3,7 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **compression_expansion**: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0
+- strategy **narrow_body_candle_breakout**: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
+- strategy **range_midpoint_reversion**: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
@@ -12,10 +14,13 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-30 · **vortex_pure_cross** · 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0
 - strategy: 2026-10-30 · **us500_overnight_gap_fade** · 6-month check failed: -119.1R on 256 trades
 - strategy: 2026-10-30 · **schaff_tc_cycle** · 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0
+- strategy: 2026-10-30 · **range_midpoint_reversion** · 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0
 - strategy: 2026-10-30 · **open_drive_displacement** · 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall
+- strategy: 2026-10-30 · **narrow_body_candle_breakout** · 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
 - strategy: 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none overall
 - strategy: 2026-10-30 · **h_td_sequential_setup** · 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
 - strategy: 2026-10-30 · **fusion_sniper_momentum** · 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
+- strategy: 2026-10-30 · **compression_expansion** · 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0
 - strategy: 2026-10-30 · **bhatti_vwap_regime_xauusd_m15** · 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0
 - strategy: 2026-10-30 · **aroon_crossover** · 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on 11144: none overall
 - strategy: 2026-10-30 · **adx_trend_initiation** · 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on 5933: none overall

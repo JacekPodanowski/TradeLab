@@ -24,6 +24,7 @@ btc_ema_regime_long@v1,10,4,2023,,1.8,,,,,,
 bullion_horizon_confluence@v1,11,2,2022,,0.94,,,,,,
 chande_kroll_trend@v1,11,5,2023,,0.341,,,,,,
 chandelier_exit_trend@v1,11,7,2023,0.551,1.187,,,,,,
+compression_expansion@v1,11,0,2026,,0.979,,,1648,-98.86,fail,2026-10-30
 concretum_donchian_trend@v1,10,5,2021,0.867,11.814,41,110.6,,,,
 concretum_donchian_trend_wide@v1,11,4,2021,0.866,5.607,,,,,,
 crypto_coin_rotation@v1,7,1,2021,,0.569,,,,,,
@@ -181,6 +182,7 @@ macd_sma200_cross@v1,10,3,2018,,1.097,,,,,,
 macd_v_70_77@v1,11,6,2024,,1.337,,,,,,
 macd_zero_cross@v1,11,4,2020,,1.522,,,493,-7.32,weak,2026-10-30
 metals_january_long@v1,10,5,2025,0.817,,,,,,,
+narrow_body_candle_breakout@v1,11,0,2026,,1.296,,,1507,-164.29,fail,2026-10-30
 nas100_close_momentum@v1,11,3,2018,,0.537,,,,,,
 nas100_macd_session@v1,11,4,2024,,1.003,,,57,-13.31,fail,2026-10-27
 nas100_macd_session@v2,10,8,2024,0.752,0.993,,,37,-1.5,weak,2026-10-27
@@ -213,6 +215,7 @@ pgo_exact_f@v1,11,6,2020,0.426,1.385,,,,,,
 pivot_boundary_breakout@v1,11,2,2023,,1.478,,,,,,
 pwh_pwl_sweep_reversal_eurusd_wide_f@v1,11,4,2023,,1.176,,,,,,
 r_breaker@v1,11,3,2024,,1.561,,,,,,
+range_midpoint_reversion@v1,11,0,2026,,1.497,,,1673,-32.8,weak,2026-10-30
 rangerevert_london@v1,11,2,2016,,0.978,,,,,,
 raschke_holy_grail@v1,11,4,2018,,1.081,,,,,,
 round_level_rejection@v1,11,0,2026,,1.188,,,,,,

@@ -273,3 +273,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **aroon_crossover** · 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on 11144: none overall
 - 2026-10-30 · **adx_trend_initiation** · 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on 5933: none overall
 - 2026-10-30 · **bhatti_vwap_regime_xauusd_m15** · 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0
+- 2026-10-30 · **compression_expansion** · 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0
+- 2026-10-30 · **narrow_body_candle_breakout** · 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
+- 2026-10-30 · **range_midpoint_reversion** · 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0

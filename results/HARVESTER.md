@@ -47,9 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `strategies/narrow_body_candle_breakout/v1.tsf.yaml` | explore-20261018-0649#3 | testing |
-| 2026-10-30 | `strategies/compression_expansion/v1.tsf.yaml` | explore-20261018-0649#2 | testing |
-| 2026-10-30 | `strategies/range_midpoint_reversion/v1.tsf.yaml` | explore-20261018-0649#1 | testing |
+| 2026-10-30 | `narrow_body_candle_breakout` | explore-20261018-0649#3 | archived: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0 |
+| 2026-10-30 | `compression_expansion` | explore-20261018-0649#2 | archived: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0 |
+| 2026-10-30 | `range_midpoint_reversion` | explore-20261018-0649#1 | archived: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |
 | 2026-10-30 | `h_shallow_session_extreme_fade` |  | archived: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223 |
 | 2026-10-30 | `crabel_nr4_orb_xauusd` | explore-20261018-0548#2 | invalid: dry run: never enters: the trigger is true on 2 of 1806 XAUUSD M15 bars in the l |
 | 2026-10-30 | `bhatti_vwap_regime_xauusd_m15` | explore-20261018-0548#1 | archived: 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0 |
