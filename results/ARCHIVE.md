@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **eia_wednesday_intraday_momentum**: rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **xauusd_ma_cross_rsi_h1** · 6-month check failed: -17.9R on 47 trades
@@ -150,6 +150,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none overall
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
 - formation: 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
+- formation: 2026-10-30 · **eia_wednesday_intraday_momentum** · rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250

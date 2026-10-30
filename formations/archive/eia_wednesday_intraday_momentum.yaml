@@ -1,0 +1,65 @@
+# Harvested from explore-20261017-2139#2 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: eia_wednesday_intraday_momentum
+name: EIA announcement intraday momentum in crude oil
+kind: continuation
+source:
+  type: paper
+  ref: 'Indriawan, Lien, Wen, Xu (2021/2023), Intraday Return Predictability in the Crude Oil Market: The Role of EIA Inventory
+    Announcements, The Energy Journal'
+  link: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3822093
+  summary: 'On EIA inventory-release Wednesdays (10:30 ET) the 3rd half-hour return (10:30-11:00) predicts the last half-hour
+    return (15:30-16:00) in crude oil; on non-release days only the first half-hour predicts.
+
+    '
+  harvest: explore-20261017-2139#2
+description: 'EIA releases US crude oil inventories every Wednesday at 10:30 ET. The half-hour bar that contains the release
+  (10:30-11:00) carries information that propagates to the close: if that bar closes up, the last half-hour (15:30-16:00)
+  tends to be up; if it closes down, the last half-hour tends to be down.
+
+  '
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - '10:30'
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: weekday_in('wed') and time_is('10:30') and close > open
+  short: weekday_in('wed') and time_is('10:30') and close < open
+claim:
+  horizon_bars: 11
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 437
+  excess_r: -0.071
+  ci: [-0.15, 0.007]
+  p: 0.13573
+  q: 0.4982
+  hit: 0.46
+  baseline_hit: 0.497
+  backtest:
+    trades: 406
+    e_r: -0.298
+    ci: [-0.375, -0.222]
+    pf: 0.51
+    total_r: -121.1
+    cost_atr: 0.232
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.07 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 406'
+  report: results/formations/eia_wednesday_intraday_momentum.md

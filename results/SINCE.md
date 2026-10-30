@@ -8,15 +8,14 @@ Research queue: empty: the cores are free.
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - xauusd_ma_cross_rsi_h1@v1 (new): 3Y +0.12R/tr ±0.12 on 252 · 5Y +0.05R/tr ±0.09 on 430 · 10Y -0.05R/tr ±0.06 on 861
   - us500_overnight_gap_fade@v1 (new): 3Y -0.05R/tr ±0.15 on 1503 · 5Y -0.11R/tr ±0.11 on 2503 · 10Y -0.28R/tr ±0.07 on 4950
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - usdcad_oil_break_catchup: needs_more_data (inconclusive: excess +0.07 R, q 0.744; as a trade -0.07R after costs on 337)
-  - usdcad_oil_break_catchup_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.14R after costs on 7816)
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - eia_wednesday_intraday_momentum: rejected (no edge: excess -0.07 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 406)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- drafts from the free agents → research/intake.jsonl: 5 archived, 5 imported
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 6 archived, 6 imported
+- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 4 more
+  - … 5 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -30,21 +29,21 @@ Decisions left for the Executor:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
   - xauusd_ma_cross_rsi_h1@v1 (new): 3Y +0.12R/tr ±0.12 on 252 · 5Y +0.05R/tr ±0.09 on 430 · 10Y -0.05R/tr ±0.06 on 861
   - us500_overnight_gap_fade@v1 (new): 3Y -0.05R/tr ±0.15 on 1503 · 5Y -0.11R/tr ±0.11 on 2503 · 10Y -0.28R/tr ±0.07 on 4950
-- formation verdicts: 2 new or moved → results/formations/INDEX.md:
-  - usdcad_oil_break_catchup: needs_more_data (inconclusive: excess +0.07 R, q 0.744; as a trade -0.07R after costs on 337)
-  - usdcad_oil_break_catchup_wide: rejected (no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.14R after costs on 7816)
+- formation verdicts: 1 new or moved → results/formations/INDEX.md:
+  - eia_wednesday_intraday_momentum: rejected (no edge: excess -0.07 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 406)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
-- drafts from the free agents → research/intake.jsonl: 5 archived, 5 imported
-- archived: 6 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 6 archived, 6 imported
+- archived: 7 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 4 more
+  - … 5 more
 - nothing new: evolver searches, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
-## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 4 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-1617: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261016-1817: testable 1 (1 formation), files imported 1
 - explore-20261017-1331: testable 2 (2 strategy), files imported 2
+- explore-20261017-2139: testable 2 (1 strategy, 1 formation), files imported 1

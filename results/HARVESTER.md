@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-2139` since 2026-10-30T01:40:30Z
+**Agent:** running `explore-20261018-0144` since 2026-10-30T02:01:23Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `eia_wednesday_intraday_momentum` |  | archived: rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406 |
 | 2026-10-30 | `us500_overnight_gap_fade` | explore-20261017-1331#2 | archived: 6-month check failed: -119.1R on 256 trades |
 | 2026-10-30 | `xauusd_ma_cross_rsi_h1` | explore-20261017-1331#1 | archived: 6-month check failed: -17.9R on 47 trades |
 | 2026-10-30 | `usdcad_oil_break_catchup` |  | archived: superseded by usdcad_oil_break_catchup_wide (the same claim on more data: reject |
@@ -66,4 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-28 | `gold_overnight_to_ny_momentum` | explore-20261027-2344#3 | archived: 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on  |
 | 2026-10-28 | `gold_safe_haven_after_us_equity_shock` | explore-20261027-2344#2 | invalid: dry run: never fires: true on 0 of 249 XAUUSD H1 bars in the last year (a condit |
 | 2026-10-28 | `strategies/gold_offcalendar_shock_absorption/v1.tsf.yaml` | explore-20261027-2344#1 | testing |
-| 2026-10-26 | `xrp_d1_bb_breakout_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | archived: 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year) |
