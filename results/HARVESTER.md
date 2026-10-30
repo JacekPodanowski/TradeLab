@@ -48,8 +48,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | date | file | from | state |
 |---|---|---|---|
 | 2026-10-30 | `formations/usdcad_oil_break_catchup.yaml` | explore-20261016-1817#1 | testing |
-| 2026-10-30 | `strategies/vortex_trend/v1.tsf.yaml` | explore-20261016-1617#2 | testing |
-| 2026-10-30 | `strategies/macd_zero_cross/v1.tsf.yaml` | explore-20261016-1617#1 | testing |
+| 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
+| 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |
 | 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |
 | 2026-10-28 | `month_end_post_fix_reversal` |  | archived: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662 |
 | 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |

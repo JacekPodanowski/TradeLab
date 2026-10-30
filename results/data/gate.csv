@@ -173,6 +173,7 @@ m15_exhaustion_reversal_wide@v1,11,0,2024,,0.968,,,,,,
 macd_rsi_stoch_daily_breakout@v1,11,5,2020,,0.879,,,,,,
 macd_sma200_cross@v1,10,3,2018,,1.097,,,,,,
 macd_v_70_77@v1,11,6,2024,,1.337,,,,,,
+macd_zero_cross@v1,11,4,2020,,1.522,,,493,-7.32,weak,2026-10-30
 metals_january_long@v1,10,5,2025,0.817,,,,,,,
 nas100_close_momentum@v1,11,3,2018,,0.537,,,,,,
 nas100_macd_session@v1,11,4,2024,,1.003,,,57,-13.31,fail,2026-10-27
@@ -279,6 +280,7 @@ vol_gated_donchian@v1,11,2,2024,,1.372,,,,,,
 vol_regime_momentum_d1@v1,10,5,2025,,0.185,,,,,,
 vol_squeeze_breakout@v1,11,1,2026,,1.098,,,,,,
 volatility_regime_momentum@v1,10,6,2025,2.258,0.467,689,1.8,,,,
+vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,
 vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,

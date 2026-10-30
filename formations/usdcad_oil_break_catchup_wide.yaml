@@ -1,0 +1,57 @@
+# Written by the Formationer (formations/widen.py): usdcad_oil_break_catchup on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: usdcad_oil_break_catchup_wide
+name: USD/CAD catch-up after a WTI channel break (widened)
+kind: reversal
+source: {type: widened, ref: usdcad_oil_break_catchup, summary: 'usdcad_oil_break_catchup on more data: + AUDUSD,
+    BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500, USDCHF,
+    USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD (its own test was inconclusive on the full 10 years:
+    inconclusive: excess +0.07 R, q 0.744; as a trade -0.07R after costs on 337). Written by the Formationer 2026-10-30,
+    tested like any formation.'}
+description: 'Operationalises the source''s divergence example: WTI closes beyond its prior N-bar channel while
+  USD/CAD has not made the matching opposite extreme (it is still at least a small ATR distance inside its own channel).
+  The source calls for a short USD/CAD when oil breaks up without CAD strength, and a long USD/CAD when oil breaks
+  down without CAD weakness. The source''s "multi-week" level is the default channel length; the lag is tested over
+  a fixed horizon because the source gives no clock.
+
+  '
+market:
+  symbols: [USDCAD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {channel: 120, min_gap_atr: 0.5}
+indicators:
+  atr: {fn: atr, length: 14}
+  oil: {fn: donchian, length: $channel, symbol: XTIUSD}
+  cad: {fn: donchian, length: $channel}
+detect: {long: 'cross_below(close@XTIUSD, oil.lower[1]) and close < cad.upper - $min_gap_atr * atr', short: 'cross_above(close@XTIUSD,
+    oil.upper[1]) and close > cad.lower + $min_gap_atr * atr'}
+claim: {horizon: 80h, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 4159
+  excess_r: -0.0
+  ci: [-0.044, 0.044]
+  p: 0.9933
+  q: 1.0
+  hit: 0.487
+  baseline_hit: 0.483
+  backtest:
+    trades: 7816
+    e_r: -0.145
+    ci: [-0.175, -0.114]
+    pf: 0.74
+    total_r: -1130.7
+    cost_atr: 0.149
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.14R after costs on 7816'
+  report: results/formations/usdcad_oil_break_catchup_wide.md
