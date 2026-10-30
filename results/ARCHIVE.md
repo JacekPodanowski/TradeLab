@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **fusion_sniper_momentum**: 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
-- strategy **open_drive_displacement**: 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0

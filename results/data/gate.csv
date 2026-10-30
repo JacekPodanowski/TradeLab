@@ -3,6 +3,7 @@ apex_180d_breakout@v1,6,2,2023,2.145,4.789,,,,,,
 apex_180d_breakout_wide@v1,11,6,2025,0.519,3.886,,,,,,
 armani_formula_xauusd@v1,11,2,2025,,0.966,,,,,,
 aroon_cross@v1,11,2,2026,,1.753,,,,,,
+aroon_crossover@v1,,,,,,,,569,-17.69,weak,2026-10-30
 asian_session_fakeout@v1,11,0,2026,,1.183,,,,,,
 atcandle_breakout_trail@v1,11,4,2021,,1.952,,,,,,
 atr_breakout_scalper@v1,11,0,2016,,1.65,,,110,-33.73,fail,2026-10-28
@@ -117,6 +118,7 @@ golden_master@v8,11,7,2024,0.729,2.03,431,35.0,19,-4.77,weak,2026-10-27
 golden_master@v9,11,5,2025,,1.01,,,24,-3.33,weak,2026-10-27
 h_eu_open_index_long@v1,11,0,2020,,0.435,,,,,,
 h_ichimoku_tk_cloud@v1,11,7,2020,0.662,1.534,7282,-93.6,,,,
+h_td_sequential_setup@v1,,,,,,,,689,-44.2,fail,2026-10-30
 h_turnaround_tuesday@v1,11,8,2022,0.348,0.547,350,18.1,21,0.15,pass,2026-10-26
 halloween_index_long@v1,11,6,2024,,1.45,,,,,,
 hidden_rsi_divergence_cont@v1,11,0,2024,,0.902,,,,,,
@@ -215,6 +217,7 @@ rsi_divergence_reversal_h4@v1,10,3,2022,,0.889,,,,,,
 rsi_trend_pullback@v1,11,5,2023,,1.844,,,,,,
 rsi_trend_pullback@v2,11,5,2023,,1.629,,,,,,
 santa_claus_index_long@v1,10,6,2018,0.543,0.614,,,,,,
+schaff_tc_cycle@v1,,,,,,,,4345,-466.02,fail,2026-10-30
 second_candle_trend_us@v1,11,2,2022,,2.329,,,,,,
 session_reopen@v1,11,6,2016,,0.461,,,,,,
 silver_rsi4_recovery@v1,11,3,2016,,0.122,,,,,,
@@ -283,6 +286,7 @@ vol_gated_donchian@v1,11,2,2024,,1.372,,,,,,
 vol_regime_momentum_d1@v1,10,5,2025,,0.185,,,,,,
 vol_squeeze_breakout@v1,11,1,2026,,1.098,,,,,,
 volatility_regime_momentum@v1,10,6,2025,2.258,0.467,689,1.8,,,,
+vortex_pure_cross@v1,,,,,,,,4714,-245.1,fail,2026-10-30
 vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,

@@ -2,12 +2,14 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-10-29 10:15, 8adc1d8)
-- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - fusion_sniper_momentum@v1 (new): 3Y +0.01R/tr ±0.11 on 964 · 5Y -0.06R/tr ±0.08 on 1634 · 10Y -0.08R/tr ±0.06 on 3221
-  - open_drive_displacement@v1 (new): 3Y -0.04R/tr ±0.04 on 2309 · 5Y -0.04R/tr ±0.03 on 3853 · 10Y -0.05R/tr ±0.02 on 7121
+- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - aroon_crossover@v1 (new): 3Y -0.02R/tr ±0.02 on 3483 · 5Y running · 10Y running
+  - h_td_sequential_setup@v1 (new): 3Y running · 5Y running · 10Y running
+  - schaff_tc_cycle@v1 (new): 3Y running · 5Y running · 10Y running
+  - … 1 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - eia_wednesday_intraday_momentum: rejected (no edge: excess -0.07 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 406)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
@@ -25,10 +27,11 @@ Decisions left for the Executor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-10-29 08:07, 0750db5)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_friday_calendar_long@v4 (new): 3Y +0.08R/tr ±0.07 on 301 · 5Y +0.04R/tr ±0.05 on 502 · 10Y -0.00R/tr ±0.04 on 999
-  - fusion_sniper_momentum@v1 (new): 3Y +0.01R/tr ±0.11 on 964 · 5Y -0.06R/tr ±0.08 on 1634 · 10Y -0.08R/tr ±0.06 on 3221
-  - open_drive_displacement@v1 (new): 3Y -0.04R/tr ±0.04 on 2309 · 5Y -0.04R/tr ±0.03 on 3853 · 10Y -0.05R/tr ±0.02 on 7121
+  - aroon_crossover@v1 (new): 3Y -0.02R/tr ±0.02 on 3483 · 5Y running · 10Y running
+  - h_td_sequential_setup@v1 (new): 3Y running · 5Y running · 10Y running
+  - … 2 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - eia_wednesday_intraday_momentum: rejected (no edge: excess -0.07 R, 90% CI top +0.01 < 0.1; as a trade -0.30R after costs on 406)
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
