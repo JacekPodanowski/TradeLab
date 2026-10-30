@@ -144,11 +144,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-16 · **ema200_adx_gold_cross** · 3Y +0.129R/tr on 782 works now, but 10Y -155.8R (-0.06R/tr) on 2515: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-16 · **btc_altcoin_leadlag_m5** · 3Y -0.32R/tr ±0.03 on 1125: loses now, the interval is below 0
 - strategy: 2026-10-16 · **aroon_cross** · 3Y -0.017R/tr on 3485 (not above +0.02: no edge now), 10Y -560.7R (-0.05R/tr) on 11071: none overall
-- strategy: 2026-10-15 · **usdjpy_london_open_momentum** · 3Y +0.018R/tr on 776 (not above +0.02: no edge now), 10Y -107.5R (-0.04R/tr) on 2590: none overall
-- strategy: 2026-10-15 · **rsi_divergence_reversal_h4** · 3Y +0.004R/tr on 647 (not above +0.02: no edge now), 10Y -208.2R (-0.12R/tr) on 1742: none overall
-- strategy: 2026-10-15 · **hidden_rsi_divergence_cont** · 3Y -0.032R/tr on 2239 (not above +0.02: no edge now), 10Y -466.3R (-0.06R/tr) on 7473: none overall
-- strategy: 2026-10-15 · **ewmac_slow_250_20** · 10Y -0.049R/tr on 144 (not above +0.02: no edge now), 10Y -7.1R (-0.05R/tr) on 144: none overall
-- strategy: 2026-10-15 · **crt_sweep_entry** · 3Y -0.16R/tr ±0.01 on 28913: loses now, the interval is below 0
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
 - formation: 2026-10-28 · **liquidity_grab_fvg_mss** · rejected; 32,126 events; excess -0.01 R; as a trade -0.20R after costs on 41,250
@@ -217,21 +212,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-16 · **fear_index_sharp_drop_rebound** · superseded by fear_index_sharp_drop_rebound_wide (the same claim on more data: needs_more_data); 64 events; excess -0.27 R
 - formation: 2026-10-16 · **crypto_weekend_monday_continuation_wide** · rejected; 8,027 events; excess +0.01 R; as a trade -0.18R after costs on 7,943
 - formation: 2026-10-16 · **crypto_weekend_monday_continuation** · superseded by crypto_weekend_monday_continuation_wide (the same claim on more data: rejected); 569 events; excess +0.09 R; as a trade -0.07R after costs on 574
-- formation: 2026-10-15 · **sixty_min_range_reversal** · rejected; 80,759 events; excess +0.01 R; as a trade -0.34R after costs on 103,814
-- formation: 2026-10-15 · **silver_lags_gold_daily_break_wide** · rejected; 2,474 events; excess -0.01 R; as a trade -0.15R after costs on 4,618
-- formation: 2026-10-15 · **silver_lags_gold_daily_break** · superseded by silver_lags_gold_daily_break_wide (the same claim on more data: rejected); 91 events; excess +0.15 R
-- formation: 2026-10-15 · **session_vwap_stretch_fade** · rejected; 5,041 events; excess -0.01 R; as a trade -0.18R after costs on 9,310
-- formation: 2026-10-15 · **range20_failed_breakout** · rejected; 101,106 events; excess -0.00 R; as a trade -0.18R after costs on 124,035
-- formation: 2026-10-15 · **overnight_first_half_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
-- formation: 2026-10-15 · **nr7_compression_breakout** · rejected; 17,331 events; excess -0.01 R; as a trade -0.12R after costs on 18,474
-- formation: 2026-10-15 · **momentum12_exhaustion** · rejected; 38,249 events; excess +0.01 R; as a trade -0.17R after costs on 42,586
-- formation: 2026-10-15 · **index_daily_band_break_fade** · rejected; 612 events; excess -0.08 R; as a trade -0.09R after costs on 1,426
-- formation: 2026-10-15 · **gold_rsi_extreme_ema_reversion** · rejected; 880 events; excess +0.02 R; as a trade -0.06R after costs on 956
-- formation: 2026-10-15 · **four_bar_run_breakout** (+ its inverse) · rejected (its inverse too); 22,988 events; excess -0.04 R
-- formation: 2026-10-15 · **flip_retest_close_break** · rejected; 88,553 events; excess -0.00 R; as a trade -0.24R after costs on 148,681
-- formation: 2026-10-15 · **fear_index_mild_fear_control_wide** · rejected; 594 events; excess -0.09 R; as a trade +0.00R after costs on 1,657
-- formation: 2026-10-15 · **fear_index_mild_fear_control** · superseded by fear_index_mild_fear_control_wide (the same claim on more data: rejected); 66 events; excess -0.43 R
-- formation: 2026-10-15 · **crt_sweep_reversal** · rejected; 131,071 events; excess +0.00 R; as a trade -0.17R after costs on 136,912
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
