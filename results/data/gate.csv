@@ -15,6 +15,7 @@ bb_rsi_mean_reversion_h4@v2,11,6,2023,1.036,0.87,1319,6.9,,,,
 bb_squeeze_breakout_6m_low_f@v1,10,5,2024,,0.998,,,23,-0.52,weak,2026-10-28
 beanbag_xauusd_m5_trend@v1,11,1,2026,,0.947,,,,,,
 bear_year_breakdown_reversal@v1,10,3,2023,,0.794,,,,,,
+bhatti_vwap_regime_xauusd_m15@v1,11,0,2026,,0.831,,,443,10.39,pass,2026-10-30
 bollinger_state_breakout_4h@v1,10,5,2026,,0.799,,,100,0.15,pass,2026-10-28
 btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,

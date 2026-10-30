@@ -1,13 +1,13 @@
-# BACKFILL  2026-10-30 03:31 UTC
-cells 1392: done 1392
+# BACKFILL  2026-10-30 03:49 UTC
+cells 1356: done 1356
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| adx_trend_initiation@v1 | +6.6R 621tr (+0.01R/tr ±0.07) score +0.21 | -55.7R 1890tr (-0.03R/tr ±0.04) score -1.07 | -162.6R 3150tr (-0.05R/tr ±0.03) score -2.42 | -444.1R 5933tr (-0.07R/tr ±0.02) score -4.79 ! |
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
 | bb_squeeze_breakout_6m_low_f@v1 | +3.7R 33tr (+0.11R/tr ±0.31) score +0.48 n<100 | +9.0R 80tr (+0.11R/tr ±0.20) score +0.84 n<100 | +7.7R 141tr (+0.05R/tr ±0.14) score +0.61 ! | -2.4R 195tr (-0.01R/tr ±0.12) score -0.16 ! |
+| bhatti_vwap_regime_xauusd_m15@v1 | -46.0R 911tr (-0.05R/tr ±0.04) score -1.98 | -246.1R 2885tr (-0.09R/tr ±0.03) score -5.39 | -417.2R 4879tr (-0.09R/tr ±0.02) score -7.03 | -1131.5R 9798tr (-0.12R/tr ±0.01) score -13.24 |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
@@ -127,10 +127,6 @@ Newly last in the queue:
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
-- adx_trend_initiation@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- adx_trend_initiation@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- adx_trend_initiation@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- adx_trend_initiation@v1|XTIUSD|H4|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
 - bb_squeeze_breakout_6m_low_f@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
 - bb_squeeze_breakout_6m_low_f@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - bb_squeeze_breakout_6m_low_f@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)

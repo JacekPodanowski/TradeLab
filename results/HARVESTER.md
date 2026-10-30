@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-0548` since 2026-10-30T03:23:27Z
+**Agent:** running `explore-20261017-1733` since 2026-10-30T03:46:34Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `crabel_nr4_orb_xauusd` | explore-20261018-0548#2 | invalid: dry run: never enters: the trigger is true on 2 of 1806 XAUUSD M15 bars in the l |
+| 2026-10-30 | `bhatti_vwap_regime_xauusd_m15` | explore-20261018-0548#1 | archived: 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0 |
 | 2026-10-30 | `adx_trend_initiation` | explore-20261018-0447#2 | archived: 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on |
 | 2026-10-30 | `strategies/elder_ray_bull_bear_power/v1.tsf.yaml` | explore-20261018-0447#1 | testing |
 | 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
 | 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |
 | 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |
-| 2026-10-28 | `month_end_post_fix_reversal` |  | archived: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662 |
-| 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |

@@ -1,0 +1,110 @@
+# Harvested from explore-20261018-0548#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bhatti_vwap_regime_xauusd_m15
+  version: 1
+  name: Bhatti VWAP regime-filtered intraday gold (XAUUSD M15)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Rule-based intraday gold strategy (Bhatti, SSRN 6650958): 200-EMA regime classifier
+    (longs only above, shorts only below), entry on a pullback to the 50-EMA with a rejection candle while price is on the
+    VWAP side, initial stop 1.5 ATR, exit when a 15m close crosses the 50-EMA (close-based trailing), 3R target, hard daily
+    loss cap of 3R. Source: SSRN 6650958 and the gc-strategies reference implementation (mrZtrader68).
+
+    '
+  tags:
+  - trend
+  - vwap
+  - ema
+  - regime
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0548#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  ema_fast: 50
+  ema_regime: 200
+  atr_len: 14
+  atr_mult: 1.5
+  tp_r: 3.0
+indicators:
+  ema50:
+    fn: ema
+    length: $ema_fast
+  ema200:
+    fn: ema
+    length: $ema_regime
+  atr:
+    fn: atr
+    length: $atr_len
+  vwap:
+    fn: vwap
+filters: []
+open:
+  long:
+    trigger: close > ema200 and close > vwap.value and low[1] <= ema50[1] and close > ema50 and close > open
+    order:
+      type: market
+  short:
+    trigger: close < ema200 and close < vwap.value and high[1] >= ema50[1] and close < ema50 and close < open
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $atr_mult
+  take_profit:
+    atr: $atr_mult
+    mult: $tp_r
+  exit_when:
+    long: close < ema50
+    short: close > ema50
+  time_exit_bars: 48
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 20
+      - 50
+      - 100
+    atr_mult:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    tp_r:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_r >= 2.0
+risk:
+  size: default
