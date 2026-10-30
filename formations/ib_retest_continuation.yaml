@@ -1,0 +1,71 @@
+# Harvested from explore-20261018-0752#3 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: ib_retest_continuation
+name: Initial Balance retest continuation (shallow extension)
+kind: continuation
+source:
+  type: practitioner
+  ref: tradingstats.net Initial Balance Retest (NQ/ES, 12y)
+  link: https://tradingstats.net/initial-balance-retest-statistics/
+  summary: 'When an IB break has extended less than ~1.4x the IB range, a retest of the broken IB level continues ~52-71%
+    of the time (NQ).
+
+    '
+  harvest: explore-20261018-0752#3
+description: 'After the first-hour Initial Balance breaks and price retests the broken IB level before reaching 1.4x extension,
+  the move continues.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  ib:
+    fn: session_range
+    start: 09:30
+    end: '10:30'
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(close, ib.high) and highest(high, 20) < ib.high + 0.4 * ib.size
+  short: cross_above(close, ib.low) and lowest(low, 20) > ib.low - 0.4 * ib.size
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 9141
+  excess_r: -0.003
+  ci: [-0.018, 0.011]
+  p: 0.68822
+  q: 0.9712
+  hit: 0.66
+  baseline_hit: 0.663
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 12892
+    e_r: -0.215
+    ci: [-0.228, -0.202]
+    pf: 0.48
+    total_r: -2768.5
+    cost_atr: 0.25
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.21R after costs on 12892'
+  report: results/formations/ib_retest_continuation.md

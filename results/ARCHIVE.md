@@ -3,9 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **compression_expansion**: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0
-- strategy **narrow_body_candle_breakout**: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
-- strategy **range_midpoint_reversion**: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0

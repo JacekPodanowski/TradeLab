@@ -28,6 +28,7 @@ families:
   trend_filter_200dma_h4: {enabled: false}   # harvested buy-and-forget-simple-holding-results#3 2026-10-28
   pdh_failed_breakout_short: {enabled: false}   # harvested explore-20261018-0245#1 2026-10-30
   elder_ray_bull_bear_power: {enabled: false}   # harvested explore-20261018-0447#1 2026-10-30
+  magic_hours_mean_reversion: {enabled: false}   # harvested explore-20261018-0752#1 2026-10-30
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

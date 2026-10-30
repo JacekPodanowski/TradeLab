@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-0752` since 2026-10-30T04:32:42Z
+**Agent:** running `explore-20261018-0854` since 2026-10-30T04:51:53Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `formations/ib_retest_continuation.yaml` | explore-20261018-0752#3 | testing |
+| 2026-10-30 | `formations/london_outer_level_take.yaml` | explore-20261018-0752#2 | testing |
+| 2026-10-30 | `strategies/magic_hours_mean_reversion/v1.tsf.yaml` | explore-20261018-0752#1 | testing |
 | 2026-10-30 | `narrow_body_candle_breakout` | explore-20261018-0649#3 | archived: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0 |
 | 2026-10-30 | `compression_expansion` | explore-20261018-0649#2 | archived: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0 |
 | 2026-10-30 | `range_midpoint_reversion` | explore-20261018-0649#1 | archived: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |
@@ -64,6 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `zscore_h4_reversion` | explore-20261018-0144#3 | archived: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0 |
 | 2026-10-30 | `open_drive_displacement` | explore-20261018-0144#2 | archived: 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on |
 | 2026-10-30 | `fusion_sniper_momentum` | explore-20261018-0144#1 | archived: 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on  |
-| 2026-10-30 | `eia_wednesday_intraday_momentum` |  | archived: rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406 |
-| 2026-10-30 | `us500_overnight_gap_fade` | explore-20261017-1331#2 | archived: 6-month check failed: -119.1R on 256 trades |
-| 2026-10-30 | `xauusd_ma_cross_rsi_h1` | explore-20261017-1331#1 | archived: 6-month check failed: -17.9R on 47 trades |

@@ -1,0 +1,73 @@
+# Harvested from explore-20261018-0752#2 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: london_outer_level_take
+name: London/Asia outer level taken by NY (directional)
+kind: continuation
+source:
+  type: practitioner
+  ref: tradingstats.net Intraday Bias session analysis (2,839 NQ days)
+  link: https://tradingstats.net/intraday-bias-session-analysis/
+  summary: 'When NY open sits above the London midpoint, the outer high (max of Asia/London highs) is taken ~83% of the time;
+    below the midpoint, the outer low ~80%.
+
+    '
+  harvest: explore-20261018-0752#2
+description: 'Structural pattern: NY open relative to London midpoint predicts which outer extreme (max/min of Asia+London
+  sessions) gets taken during RTH.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:00'
+params: {}
+indicators:
+  asia:
+    fn: session_range
+    start: 00:00
+    end: 02:00
+  london:
+    fn: session_range
+    start: 02:00
+    end: 08:00
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is('09:45') and open > london.mid
+  short: time_is('09:45') and open < london.mid
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 10282
+  excess_r: -0.02
+  ci: [-0.044, 0.004]
+  p: 0.16121
+  q: 0.5368
+  hit: 0.489
+  baseline_hit: 0.5
+  backtest:
+    trades: 10244
+    e_r: -0.24
+    ci: [-0.262, -0.218]
+    pf: 0.58
+    total_r: -2457.8
+    cost_atr: 0.257
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 10244'
+  report: results/formations/london_outer_level_take.md

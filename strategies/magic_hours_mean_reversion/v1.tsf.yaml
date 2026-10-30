@@ -1,0 +1,83 @@
+# Harvested from explore-20261018-0752#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: magic_hours_mean_reversion
+  version: 1
+  name: Magic Hours Hourly-Range Mean Reversion (NQ)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Mean reversion after a breakout of a premarket hourly range (07:00-08:00 ET):
+    fade the breakout toward the hour''s midpoint, stop at 1x range beyond breakout, time stop 3h. Source: tradingstats.net
+    Magic Hours (NQ, 1,287 days, 07:00 hour 83.5% reversion to midpoint).
+
+    '
+  tags:
+  - mean-reversion
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0752#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '11:00'
+  flatten:
+    before_weekend: false
+  max_hold: 3h
+params:
+  ref_hour_start: 07:00
+  ref_hour_end: 08:00
+  sl_range_mult: 1.0
+  tp_midpoint: 0.5
+indicators:
+  sr:
+    fn: session_range
+    start: 07:00
+    end: 08:00
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: in_entry_window
+  when: time_in('08:00','11:00')
+open:
+  long:
+    trigger: cross_below(close, sr.low)
+    order:
+      type: market
+  short:
+    trigger: cross_above(close, sr.high)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_range_mult
+  take_profit:
+    atr: $sl_range_mult
+    mult: 1.0
+evolution:
+  tune:
+    sl_range_mult:
+      role: stop
+risk:
+  size: default

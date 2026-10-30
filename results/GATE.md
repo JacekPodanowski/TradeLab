@@ -1,4 +1,4 @@
-# GATE  2026-10-30 04:47 UTC
+# GATE  2026-10-30 04:58 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -12,7 +12,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bb_squeeze_breakout_6m_low_f@v1 | - | 5 of 10 | - | -0.5R 23tr | weak | inventor: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
-| compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | archive: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0 |
+| compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
 | crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | +69.5R 119tr | +7.2R 8tr | few | keep: 5Y +0.741R/tr on 69, 10Y +73.7R (+0.62R/tr) on 119 |
 | crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few | keep: 3Y +0.534R/tr on 50, 10Y +67.8R (+0.54R/tr) on 126 |
@@ -89,14 +89,15 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v5 | 2021 34% | 7 of 10 | +52.6R 299tr | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
 | keltner_d1_trend@v6 | 2024 54% | 7 of 11 | +33.3R 375tr | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
-| narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | archive: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0 |
+| magic_hours_mean_reversion@v1 | - | - | - | -64.8R 602tr | fail | wait: its periods are not finished |
+| narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
 | nas100_macd_session@v1 | - | 4 of 11 | - | -13.3R 57tr | fail | - |
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_macd_session@v3 | 2024 44% | 7 of 10 | +23.5R 337tr | -4.5R 26tr | weak | - |
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
-| range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | archive: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |
+| range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |
