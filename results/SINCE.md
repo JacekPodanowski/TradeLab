@@ -15,18 +15,17 @@ Research queue: empty: the cores are free.
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pdh_failed_breakout_short: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 20 archived, 25 imported, 1 invalid
-- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 23 archived, 25 imported, 1 invalid
+- archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 19 more
+  - … 22 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (72 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
-- archive rule lists 1 strategy family(ies), 2 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-10-29 08:07, 0750db5)
@@ -41,11 +40,11 @@ Decisions left for the Executor:
 - job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - pdh_failed_breakout_short: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 20 archived, 25 imported, 1 invalid
-- archived: 21 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 23 archived, 25 imported, 1 invalid
+- archived: 24 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
   - 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none 
-  - … 19 more
+  - … 22 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:

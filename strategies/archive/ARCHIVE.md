@@ -276,3 +276,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **compression_expansion** · 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0
 - 2026-10-30 · **narrow_body_candle_breakout** · 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
 - 2026-10-30 · **range_midpoint_reversion** · 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0
+- 2026-10-30 · **magic_hours_mean_reversion** · 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0

@@ -47,9 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `formations/ib_retest_continuation.yaml` | explore-20261018-0752#3 | testing |
-| 2026-10-30 | `formations/london_outer_level_take.yaml` | explore-20261018-0752#2 | testing |
-| 2026-10-30 | `strategies/magic_hours_mean_reversion/v1.tsf.yaml` | explore-20261018-0752#1 | testing |
+| 2026-10-30 | `ib_retest_continuation` |  | archived: rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892 |
+| 2026-10-30 | `london_outer_level_take` |  | archived: rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244 |
+| 2026-10-30 | `magic_hours_mean_reversion` | explore-20261018-0752#1 | archived: 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0 |
 | 2026-10-30 | `narrow_body_candle_breakout` | explore-20261018-0649#3 | archived: 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0 |
 | 2026-10-30 | `compression_expansion` | explore-20261018-0649#2 | archived: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0 |
 | 2026-10-30 | `range_midpoint_reversion` | explore-20261018-0649#1 | archived: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |

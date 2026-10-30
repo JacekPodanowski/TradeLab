@@ -15,6 +15,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-30 · **range_midpoint_reversion** · 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0
 - strategy: 2026-10-30 · **open_drive_displacement** · 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall
 - strategy: 2026-10-30 · **narrow_body_candle_breakout** · 3Y -0.19R/tr ±0.02 on 9037: loses now, the interval is below 0
+- strategy: 2026-10-30 · **magic_hours_mean_reversion** · 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0
 - strategy: 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none overall
 - strategy: 2026-10-30 · **h_td_sequential_setup** · 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
 - strategy: 2026-10-30 · **fusion_sniper_momentum** · 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
@@ -163,6 +164,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
 - formation: 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
 - formation: 2026-10-30 · **shallow_session_extreme_fade** · rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772
+- formation: 2026-10-30 · **london_outer_level_take** · rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244
+- formation: 2026-10-30 · **ib_retest_continuation** · rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892
 - formation: 2026-10-30 · **h_shallow_session_extreme_fade** · rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223
 - formation: 2026-10-30 · **eia_wednesday_intraday_momentum** · rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894

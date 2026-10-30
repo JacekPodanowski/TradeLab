@@ -503,3 +503,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **eia_wednesday_intraday_momentum** · rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
 - 2026-10-30 · **shallow_session_extreme_fade** · rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772
 - 2026-10-30 · **h_shallow_session_extreme_fade** · rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223
+- 2026-10-30 · **ib_retest_continuation** · rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892
+- 2026-10-30 · **london_outer_level_take** · rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244
