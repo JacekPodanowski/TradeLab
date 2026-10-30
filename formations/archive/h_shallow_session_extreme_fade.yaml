@@ -1,0 +1,72 @@
+# Harvested from explore-20261017-1733#1 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: h_shallow_session_extreme_fade
+name: Shallow early session extreme fade
+kind: reversal
+source:
+  type: practitioner
+  ref: tradingstats.net, How Often Does the NQ High of the Day Hold? 7-Year Study
+  link: https://tradingstats.net/high-of-the-day-hold/
+  summary: 'Shallow early session extremes (new running high/low within ~0.15-0.30 ATR of the session open, formed in the
+    first ~90 minutes) fade ~85% of the time; deep or late extremes do not.
+
+    '
+  harvest: explore-20261017-1733#1
+description: 'A new running high or low of the session that stays within 0.15-0.30 ATR of the session open and forms early
+  in the session tends to revert at least halfway back toward the session open before the session ends. Deep thrusts (>1 ATR)
+  or late extremes rarely revert.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: low < sr.low[1] and (sr.open - sr.low) >= 0.15 * atr and (sr.open - sr.low) < 0.30 * atr
+  short: high > sr.high[1] and (sr.high - sr.open) >= 0.15 * atr and (sr.high - sr.open) < 0.30 * atr
+claim:
+  horizon_bars: 30
+  direction: against
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 213
+  excess_r: -0.012
+  ci: [-0.099, 0.075]
+  p: 0.82196
+  q: 1.0
+  hit: 0.653
+  baseline_hit: 0.66
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 223
+    e_r: -0.227
+    ci: [-0.317, -0.138]
+    pf: 0.48
+    total_r: -50.6
+    cost_atr: 0.237
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.08 < 0.1; as a trade -0.23R after costs on 223'
+  report: results/formations/h_shallow_session_extreme_fade.md

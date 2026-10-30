@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **bhatti_vwap_regime_xauusd_m15**: 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0
+- formation **h_shallow_session_extreme_fade**: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
@@ -160,6 +160,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
 - formation: 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
 - formation: 2026-10-30 · **shallow_session_extreme_fade** · rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772
+- formation: 2026-10-30 · **h_shallow_session_extreme_fade** · rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223
 - formation: 2026-10-30 · **eia_wednesday_intraday_momentum** · rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
 - formation: 2026-10-28 · **us_index_overnight_reversal** · rejected; 5,337 events; excess -0.01 R; as a trade -0.34R after costs on 9,894
 - formation: 2026-10-28 · **month_end_post_fix_reversal** · rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662
