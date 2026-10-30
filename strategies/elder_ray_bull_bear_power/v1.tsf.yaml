@@ -1,0 +1,103 @@
+# Harvested from explore-20261018-0447#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: elder_ray_bull_bear_power
+  version: 1
+  name: Elder Ray Bull/Bear Power trend entries
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, XAUUSD, XTIUSD, US500. Elder Ray (Dr Alexander Elder): EMA(13) of close = consensus
+    value. Bull Power = High - EMA, Bear Power = Low - EMA. Long when Bear Power is negative but rising (bears weakening)
+    and EMA rising. Short when Bull Power is positive but falling (bulls weakening) and EMA falling. Source: Alexander Elder,
+    Trading for a Living; PineScriptForge Elder Ray backtests.
+
+    '
+  tags:
+  - trend
+  - momentum
+  - elder-ray
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0447#1
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  - XTIUSD
+  - US500
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  ema_len: 13
+  rise_bars: 3
+  sl_atr: 1.5
+  tp_atr: 3.0
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: low - ema < 0 and rising(low - ema, $rise_bars) and rising(ema, $rise_bars)
+    order:
+      type: market
+  short:
+    trigger: high - ema > 0 and falling(high - ema, $rise_bars) and falling(ema, $rise_bars)
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    ema_len:
+      role: entry
+      choices:
+      - 8
+      - 13
+      - 21
+    rise_bars:
+      role: entry
+      choices:
+      - 2
+      - 3
+      - 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

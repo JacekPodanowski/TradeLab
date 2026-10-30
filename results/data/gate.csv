@@ -1,9 +1,10 @@
 variant,years,years_pos,best_year,best_share,r_sd,stress_n,stress_r,ho_n,ho_r,ho_verdict,ho_at
+adx_trend_initiation@v1,,,,,,,,357,-21.37,weak,2026-10-30
 apex_180d_breakout@v1,6,2,2023,2.145,4.789,,,,,,
 apex_180d_breakout_wide@v1,11,6,2025,0.519,3.886,,,,,,
 armani_formula_xauusd@v1,11,2,2025,,0.966,,,,,,
 aroon_cross@v1,11,2,2026,,1.753,,,,,,
-aroon_crossover@v1,11,4,2021,,0.655,,,569,-17.69,weak,2026-10-30
+aroon_crossover@v1,11,2,2021,,0.623,,,569,-17.69,weak,2026-10-30
 asian_session_fakeout@v1,11,0,2026,,1.183,,,,,,
 atcandle_breakout_trail@v1,11,4,2021,,1.952,,,,,,
 atr_breakout_scalper@v1,11,0,2016,,1.65,,,110,-33.73,fail,2026-10-28
@@ -45,6 +46,7 @@ double_bottom_measured@v1,11,1,2025,,0.856,,,,,,
 dual_thrust@v1,11,4,2025,,1.248,,,,,,
 elder_impulse@v1,11,3,2020,,1.621,,,,,,
 elder_ray_bull_bear@v1,11,0,2026,,0.319,,,,,,
+elder_ray_bull_bear_power@v1,,,,,,,,57,-5.18,weak,2026-10-30
 ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
 engulfing_zone_retest@v1,11,0,2026,,0.914,,,,,,
@@ -203,7 +205,7 @@ orb_dynamic_range@v1,11,4,2021,,1.255,,,,,,
 orb_range_stop@v1,11,3,2022,,0.964,,,,,,
 outside_day@v1,11,4,2016,,0.893,,,,,,
 overnight_extreme_fade@v1,11,0,2026,,1.197,,,,,,
-pdh_failed_breakout_short@v1,11,4,2024,,1.988,,,102,12.47,pass,2026-10-30
+pdh_failed_breakout_short@v1,11,4,2021,,1.829,,,102,12.47,pass,2026-10-30
 pension_rebalance_month_end@v1,11,5,2016,35.15,0.586,,,,,,
 pgo_breakout_f@v1,11,7,2024,0.443,1.399,,,,,,
 pgo_exact_f@v1,11,6,2020,0.426,1.385,,,,,,

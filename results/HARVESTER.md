@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-0447` since 2026-10-30T03:01:15Z
+**Agent:** running `explore-20261018-0548` since 2026-10-30T03:23:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,12 +47,14 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-10-30 | `formations/shallow_session_extreme_fade.yaml` | explore-20261018-0245#2 | testing |
+| 2026-10-30 | `strategies/adx_trend_initiation/v1.tsf.yaml` | explore-20261018-0447#2 | testing |
+| 2026-10-30 | `strategies/elder_ray_bull_bear_power/v1.tsf.yaml` | explore-20261018-0447#1 | testing |
+| 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |
 | 2026-10-30 | `strategies/pdh_failed_breakout_short/v1.tsf.yaml` | explore-20261018-0245#1 | testing |
 | 2026-10-30 | `h_td_sequential_setup` | explore-20261017-1532#4 | archived: 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0 |
 | 2026-10-30 | `schaff_tc_cycle` | explore-20261017-1532#3 | archived: 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0 |
 | 2026-10-30 | `vortex_pure_cross` | explore-20261017-1532#2 | archived: 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0 |
-| 2026-10-30 | `strategies/aroon_crossover/v1.tsf.yaml` | explore-20261017-1532#1 | testing |
+| 2026-10-30 | `aroon_crossover` | explore-20261017-1532#1 | archived: 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on |
 | 2026-10-30 | `zscore_h4_reversion` | explore-20261018-0144#3 | archived: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0 |
 | 2026-10-30 | `open_drive_displacement` | explore-20261018-0144#2 | archived: 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on |
 | 2026-10-30 | `fusion_sniper_momentum` | explore-20261018-0144#1 | archived: 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on  |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-28 | `strategies/trend_filter_200dma_h4/v1.tsf.yaml` | buy-and-forget-simple-holding-results#3 | testing |
 | 2026-10-28 | `month_end_post_fix_reversal` |  | archived: rejected; 662 events; excess +0.02 R; as a trade -0.20R after costs on 662 |
 | 2026-10-28 | `bollinger_state_breakout_4h` | crypto-daily-bollinger-breakout-regime-evidence-2#4 | archived: 3Y -0.017R/tr on 593 (not above +0.02: no edge now), 10Y -63.8R (-0.04R/tr) on 1 |
-| 2026-10-28 | `formations/bb_squeeze_breakout_6m_low.yaml` | crypto-daily-bollinger-breakout-regime-evidence-2#3 | testing |
-| 2026-10-28 | `strategies/tokyo_fix_gotobi_fade/v1.tsf.yaml` | tokyo-fix-usdjpy-daily-flow-evidence-beyond-gotobi#1 | testing |

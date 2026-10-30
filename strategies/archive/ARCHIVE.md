@@ -270,3 +270,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **h_td_sequential_setup** · 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
 - 2026-10-30 · **schaff_tc_cycle** · 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0
 - 2026-10-30 · **vortex_pure_cross** · 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0
+- 2026-10-30 · **aroon_crossover** · 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on 11144: none overall
