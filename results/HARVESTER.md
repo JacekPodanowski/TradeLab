@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1331` since 2026-10-30T01:20:40Z
+**Agent:** running `explore-20261017-2139` since 2026-10-30T01:40:30Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `strategies/us500_overnight_gap_fade/v1.tsf.yaml` | explore-20261017-1331#2 | testing |
+| 2026-10-30 | `strategies/xauusd_ma_cross_rsi_h1/v1.tsf.yaml` | explore-20261017-1331#1 | testing |
 | 2026-10-30 | `usdcad_oil_break_catchup` |  | archived: superseded by usdcad_oil_break_catchup_wide (the same claim on more data: reject |
 | 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
 | 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-28 | `gold_safe_haven_after_us_equity_shock` | explore-20261027-2344#2 | invalid: dry run: never fires: true on 0 of 249 XAUUSD H1 bars in the last year (a condit |
 | 2026-10-28 | `strategies/gold_offcalendar_shock_absorption/v1.tsf.yaml` | explore-20261027-2344#1 | testing |
 | 2026-10-26 | `xrp_d1_bb_breakout_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#1 | archived: 10Y: 2024 is 48% of the total (at 40% or more the profit rests on one year) |
-| 2026-10-26 | `xrp_d1_adx_directional_wide` | crypto-eth-sol-xrp-h4-d1-published-rules#2 | archived: 10Y: 2024 is 57% of the total (at 40% or more the profit rests on one year) |
-| 2026-10-26 | `us500_lunch_effect` | explore-20261026-0015#1 | archived: 3Y -0.04R/tr ±0.02 on 1544: loses now, the interval is below 0 |

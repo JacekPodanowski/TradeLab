@@ -1,0 +1,86 @@
+# Harvested from explore-20261017-1331#2 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us500_overnight_gap_fade
+  version: 1
+  name: US500 overnight-gap fade to previous close
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Fade an overnight gap at the cash open: if the open gaps up (down) by at
+    least 0.5 ATR above (below) the previous day''s close, short (long) at the open and hold to the previous close or a 1-ATR
+    stop. Source: charlesbx/futures-backtester gapfade module (overnight gap mean reversion) and daniel100peer/stocks_master
+    gap-close family.
+
+    '
+  tags:
+  - mean-reversion
+  - gap
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1331#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:35
+  flatten:
+    before_weekend: true
+  max_hold: 390m
+params:
+  gap_min_atr: 0.5
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: pd.close - open > $gap_min_atr * atr
+    order:
+      type: market
+  short:
+    trigger: open - pd.close > $gap_min_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: abs(close - pd.close) < 0.1 * atr
+evolution:
+  tune:
+    gap_min_atr:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

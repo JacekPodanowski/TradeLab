@@ -1,0 +1,105 @@
+# Harvested from explore-20261017-1331#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_ma_cross_rsi_h1
+  version: 1
+  name: Gold H1 SMA(12)/SMA(34) cross with RSI filter
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long-only H1 trend entry on gold: buy when the 12-bar SMA crosses above the 34-bar
+    SMA while RSI(14) is below 70 (not overbought); exit on the reverse cross or when RSI exceeds 70. Stop 2 ATR. Source:
+    AluminumShark/Tick-Backtest (XAUUSD tick data, MA 12/34 golden cross, RSI 14 filter, GA-optimized, train 2024 / validate
+    2025).
+
+    '
+  tags:
+  - trend
+  - moving-average
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1331#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  fast: 12
+  slow: 34
+  rsi_len: 14
+  rsi_buy_max: 70
+  sl_atr: 2.0
+indicators:
+  sma_fast:
+    fn: sma
+    length: $fast
+  sma_slow:
+    fn: sma
+    length: $slow
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: not_overbought
+  when: rsi < $rsi_buy_max
+open:
+  long:
+    trigger: cross_above(sma_fast, sma_slow)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(sma_fast, sma_slow) or rsi > $rsi_buy_max
+evolution:
+  tune:
+    fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+      - 20
+    slow:
+      role: entry
+      choices:
+      - 21
+      - 34
+      - 55
+    rsi_buy_max:
+      role: filter
+      min: 60
+      max: 75
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
