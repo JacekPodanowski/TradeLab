@@ -1,34 +1,34 @@
-# DATA · 2026-10-23
+# DATA · 2026-10-30
 
 The research worker's weekly check of the M1 bars (tools audit A-13; src/tradelab/research/datacheck.py). Report only, nothing is changed. Spike = range over 40x the month's median M1 range (wick = body under a fifth of it: the typical bad tick); jump = consecutive minutes over 40x apart.
-Last full pass: 2026-10-23T12:28:24+00:00.
+Last full pass: 2026-10-30T12:30:45+00:00.
 
 | symbol | months | bars | broken | spikes | of them wick | jumps | unreadable |
 |---|---|---|---|---|---|---|---|
-| AUDUSD | 183 | 5,623,295 | 0 | 106 | 5 | 0 | 0 |
-| BTCUSD | 113 | 3,808,985 | 0 | 109 | 6 | 28 | 0 |
-| ETHUSD | 110 | 3,614,552 | 0 | 106 | 11 | 3 | 0 |
-| EURJPY | 183 | 5,660,966 | 0 | 102 | 3 | 0 | 0 |
-| EURUSD | 183 | 5,630,280 | 0 | 136 | 6 | 0 | 0 |
-| GBPJPY | 183 | 5,658,719 | 0 | 121 | 9 | 4 | 0 |
-| GBPUSD | 175 | 5,347,809 | 0 | 146 | 8 | 1 | 0 |
-| GER40 | 148 | 4,010,781 | 0 | 15 | 0 | 0 | 0 |
-| JP225 | 150 | 3,763,083 | 0 | 33 | 5 | 1 | 0 |
-| NAS100 | 148 | 4,242,647 | 0 | 36 | 0 | 1 | 0 |
-| NZDUSD | 160 | 4,871,483 | 0 | 105 | 6 | 3 | 0 |
-| SOLUSD | 56 | 2,335,221 | 0 | 243 | 66 | 13 | 0 |
-| UK100 | 148 | 3,949,465 | 0 | 18 | 3 | 1 | 0 |
+| AUDUSD | 183 | 5,630,400 | 0 | 106 | 5 | 0 | 0 |
+| BTCUSD | 113 | 3,818,976 | 0 | 109 | 6 | 28 | 0 |
+| ETHUSD | 110 | 3,624,545 | 0 | 106 | 11 | 3 | 0 |
+| EURJPY | 183 | 5,668,124 | 0 | 102 | 3 | 0 | 0 |
+| EURUSD | 183 | 5,637,436 | 0 | 136 | 6 | 0 | 0 |
+| GBPJPY | 183 | 5,665,892 | 0 | 121 | 9 | 4 | 0 |
+| GBPUSD | 175 | 5,354,928 | 0 | 146 | 8 | 1 | 0 |
+| GER40 | 148 | 4,017,296 | 0 | 15 | 0 | 0 | 0 |
+| JP225 | 150 | 3,769,957 | 0 | 33 | 5 | 1 | 0 |
+| NAS100 | 148 | 4,249,538 | 0 | 36 | 0 | 1 | 0 |
+| NZDUSD | 175 | 5,326,177 | 0 | 110 | 7 | 3 | 0 |
+| SOLUSD | 56 | 2,345,202 | 0 | 243 | 66 | 13 | 0 |
+| UK100 | 148 | 3,956,095 | 0 | 18 | 3 | 1 | 0 |
 | US30 | 7 | 185,839 | 0 | 1 | 0 | 0 | 0 |
-| US500 | 149 | 3,870,468 | 0 | 49 | 0 | 0 | 0 |
-| USDCAD | 151 | 4,596,591 | 0 | 116 | 3 | 1 | 0 |
-| USDCHF | 174 | 5,276,952 | 0 | 129 | 11 | 8 | 0 |
-| USDJPY | 183 | 5,637,463 | 0 | 288 | 26 | 2 | 0 |
-| XAGUSD | 173 | 4,783,554 | 0 | 89 | 10 | 2 | 0 |
-| XAUUSD | 173 | 5,023,701 | 0 | 91 | 4 | 1 | 0 |
-| XMRUSD | 23 | 970,543 | 0 | 54 | 4 | 0 | 0 |
-| XNGUSD | 112 | 2,548,985 | 0 | 102 | 6 | 53 | 0 |
-| XRPUSD | 126 | 3,029,294 | 0 | 230 | 47 | 0 | 0 |
-| XTIUSD | 112 | 3,085,918 | 0 | 17 | 2 | 2 | 0 |
+| US500 | 149 | 3,877,354 | 0 | 49 | 0 | 0 | 0 |
+| USDCAD | 151 | 4,603,703 | 0 | 116 | 3 | 1 | 0 |
+| USDCHF | 183 | 5,588,911 | 0 | 139 | 12 | 9 | 0 |
+| USDJPY | 183 | 5,644,572 | 0 | 288 | 26 | 2 | 0 |
+| XAGUSD | 173 | 4,790,433 | 0 | 89 | 10 | 2 | 0 |
+| XAUUSD | 173 | 5,030,642 | 0 | 91 | 4 | 1 | 0 |
+| XMRUSD | 23 | 980,496 | 0 | 54 | 4 | 0 | 0 |
+| XNGUSD | 112 | 2,554,936 | 0 | 102 | 6 | 53 | 0 |
+| XRPUSD | 126 | 3,039,340 | 0 | 230 | 47 | 0 | 0 |
+| XTIUSD | 112 | 3,092,847 | 0 | 17 | 2 | 2 | 0 |
 
 ## Suspect months (broken bars, wick spikes or jumps; first examples)
 
@@ -151,3 +151,43 @@ Last full pass: 2026-10-23T12:28:24+00:00.
   - 2024-06-07 21:02 spike: range 0.0214 = 71x the month's median
   - 2024-06-07 21:04 spike: range 0.0347 = 116x the month's median
   - 2024-06-07 21:05 wick spike: range 0.0155 = 52x the month's median
+
+## The Friday close and the weekend flatten (tools audit A-07)
+
+`flatten.before_weekend` without `flatten.at` closes on the last bar that closes by the symbol's cutoff: 16:45 New York, or 15 minutes before its measured close in `WEEK_CLOSE_NY` (src/tradelab/symbols.py). Each symbol's last M1 close on its last 52 Fridays (New York time; a holiday's early close counts) and the share of them on which a track of that timeframe never fires and holds over the weekend.
+
+| symbol | Fridays | close: median | earliest | latest | cutoff | misses M1 | misses M5 | misses M15 | misses M30 | misses H1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AUDUSD | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 4% | 2% | 2% | 2% | 2% |
+| BTCUSD | 52 | 24:00 | 07:38 | 24:00 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| ETHUSD | 52 | 24:00 | 07:38 | 24:00 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| EURJPY | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| EURUSD | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| GBPJPY | 52 | 16:57 | 07:38 | 16:58 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| GBPUSD | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| GER40 | 52 | 15:59 | 07:38 | 17:00 | 16:45 | 92% | 92% | 92% | 92% | 2% |
+| JP225 | 52 | 16:59 | 07:38 | 17:00 | 16:45 | 42% | 42% | 42% | 42% | 10% |
+| NAS100 | 52 | 16:59 | 07:38 | 17:00 | 16:45 | 10% | 10% | 10% | 10% | 10% |
+| NZDUSD | 52 | 16:57 | 07:38 | 16:58 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| SOLUSD | 52 | 24:00 | 07:38 | 24:00 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| UK100 | 52 | 16:00 | 07:38 | 17:00 | 16:45 | 92% | 92% | 92% | 56% | 2% |
+| US30 | 25 | 16:58 | 13:15 | 16:58 | 16:45 | 28% | 28% | 28% | 24% | 4% |
+| US500 | 52 | 16:55 | 07:38 | 16:55 | 16:45 | 10% | 10% | 10% | 10% | 10% |
+| USDCAD | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| USDCHF | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| USDJPY | 52 | 16:57 | 07:38 | 16:58 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| XAGUSD | 52 | 16:57 | 07:38 | 16:57 | 16:45 | 8% | 8% | 8% | 8% | 8% |
+| XAUUSD | 52 | 16:57 | 08:39 | 16:58 | 16:45 | 8% | 8% | 8% | 8% | 8% |
+| XMRUSD | 52 | 24:00 | 08:39 | 24:00 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| XNGUSD | 52 | 16:57 | 08:39 | 16:58 | 16:45 | 8% | 8% | 8% | 8% | 8% |
+| XRPUSD | 52 | 24:00 | 08:39 | 24:00 | 16:45 | 2% | 2% | 2% | 2% | 2% |
+| XTIUSD | 52 | 16:57 | 08:39 | 16:58 | 16:45 | 8% | 8% | 8% | 8% | 8% |
+
+**Held over the weekend on most Fridays:** GER40 (M1, M5, M15, M30); UK100 (M1, M5, M15, M30). A strategy there needs `flatten.at` before the close, or the symbol's measured close in `WEEK_CLOSE_NY` (A-07, T-200).
+
+The lines for `WEEK_CLOSE_NY` in src/tradelab/symbols.py (then a backfill of every family using `before_weekend` on them):
+
+```python
+"GER40": 15 * 60 + 59,   # 15:59 New York: median of 52 Fridays, results/DATA.md
+"UK100": 16 * 60,   # 16:00 New York: median of 52 Fridays, results/DATA.md
+```
