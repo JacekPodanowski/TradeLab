@@ -1,4 +1,4 @@
-# GATE  2026-10-30 01:43 UTC
+# GATE  2026-10-30 02:24 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -22,6 +22,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
+| fusion_sniper_momentum@v1 | - | - | - | +19.6R 145tr | pass | wait: its periods are not finished |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | weak | keep: 3Y +0.256R/tr on 283, 10Y +102.2R (+0.11R/tr) on 950 |
@@ -86,6 +87,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_macd_session@v3 | 2024 44% | 7 of 10 | +23.5R 337tr | -4.5R 26tr | weak | - |
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
+| open_drive_displacement@v1 | - | - | - | -13.0R 388tr | weak | wait: its periods are not finished |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |
 | supertrend_ema200_trend@v10 | 2023 27% | 8 of 11 | +172.4R 1635tr | +8.7R 113tr | pass | keep: 3Y +0.256R/tr on 579, 10Y +224.1R (+0.14R/tr) on 1635 |
@@ -109,7 +111,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass | keep: 3Y +0.130R/tr on 492, 10Y +95.4R (+0.06R/tr) on 1629 |
 | tokyo_fix_gotobi_fade@v1 | 2025 37% | 8 of 11 | +128.0R 2340tr | +11.0R 112tr | pass | keep: 3Y +0.177R/tr on 708, 10Y +213.8R (+0.09R/tr) on 2340 |
 | trend_filter_200dma_h4@v1 | 2019 812% | 3 of 7 | - | +0.5R 1tr | few | inventor: 10Y done with 48 trades: too few to ever conclude (more symbols?) |
-| us500_overnight_gap_fade@v1 | - | 1 of 11 | - | -119.1R 256tr | fail | archive: 6-month check failed: -119.1R on 256 trades |
+| us500_overnight_gap_fade@v1 | - | 1 of 11 | - | -119.1R 256tr | fail | - |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
@@ -130,7 +132,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_h4_donchian@v6 | 2025 53% | 4 of 10 | +39.1R 215tr | -0.2R 9tr | few | archive: 10Y: only 4 of 10 years positive (under 60%) |
 | xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | -0.2R 9tr | few | keep: 3Y +0.577R/tr on 95, 10Y +49.9R (+0.31R/tr) on 160 |
 | xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | -2.8R 10tr | weak | keep: 3Y +0.507R/tr on 112, 10Y +64.7R (+0.34R/tr) on 189 |
-| xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | archive: 6-month check failed: -17.9R on 47 trades |
+| xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | - |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | not opened | - | - |
+| zscore_h4_reversion@v1 | - | - | - | -4.4R 51tr | weak | archive: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0 |

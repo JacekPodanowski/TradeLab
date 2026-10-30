@@ -1,0 +1,98 @@
+# Harvested from explore-20261018-0144#2 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: open_drive_displacement
+  version: 1
+  name: Session-open displacement drive (joetroyer Opening Drive)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. On a 1-minute chart, when a session opens and the first minutes produce a genuine
+    displacement candle (body larger than the previous candle''s body AND close beyond the previous candle''s wick) with body
+    >= 18 points, enter in the direction of that displacement. Bracket 25pt stop / 38pt target. Sessions: NY AM 09:30, NY
+    PM 14:00, Asia 20:00 ET. One setup per session; time exit 30 minutes. Source: tradingview.com/script/Z5y0ybw1 (joetroyer),
+    which models $7/contract/side commission + 2 ticks slippage; published aggregate net is negative at the default bracket,
+    so treat as a candidate to re-test, not a proven edge.
+
+    '
+  tags:
+  - momentum
+  - session
+  - open-drive
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0144#2
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:00'
+  - - '14:00'
+    - '14:30'
+  - - '20:00'
+    - '20:30'
+  flatten:
+    before_weekend: false
+  max_hold: 30m
+params:
+  min_body_pts: 18
+  sl_pts: 25
+  tp_pts: 38
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: abs(close - open) > abs(close[1] - open[1]) and close > high[1] and abs(close - open) >= points($min_body_pts)
+    order:
+      type: market
+  short:
+    trigger: abs(close - open) > abs(close[1] - open[1]) and close < low[1] and abs(close - open) >= points($min_body_pts)
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pts
+  take_profit:
+    pips: $tp_pts
+  time_exit: 30m
+evolution:
+  tune:
+    min_body_pts:
+      role: entry
+      choices:
+      - 12
+      - 18
+      - 25
+    sl_pts:
+      role: stop
+      choices:
+      - 20
+      - 25
+      - 30
+    tp_pts:
+      role: exit
+      choices:
+      - 30
+      - 38
+      - 50
+  constraints: []
+risk:
+  size: default

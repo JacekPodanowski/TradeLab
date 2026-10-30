@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **eia_wednesday_intraday_momentum**: rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406
+- strategy **zscore_h4_reversion**: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
 - strategy: 2026-10-30 · **xauusd_ma_cross_rsi_h1** · 6-month check failed: -17.9R on 47 trades
 - strategy: 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
 - strategy: 2026-10-30 · **us500_overnight_gap_fade** · 6-month check failed: -119.1R on 256 trades

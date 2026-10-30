@@ -1,0 +1,110 @@
+# Harvested from explore-20261018-0144#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fusion_sniper_momentum
+  version: 1
+  name: H4-EMA50 filtered M15 20-bar breakout with ratcheting ATR trail
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. H4 trend filter (close above/below EMA50) gates an M15 close breaking the prior
+    20-bar high/low in the trend direction. Stop 1.5 ATR(M15), no fixed target, ratcheting ATR trail 3.0 (arms at 1.0 ATR).
+    Session 07:00-18:00 UK. Source: github.com/MrADeveci/fusion_sniper_bot (modules/momentum_strategy.py), which models spread,
+    commission, slippage, swap incl. triple Wednesday.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - trail
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0144#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H4
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '18:00'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  h4_ema_len: 50
+  breakout_lookback: 20
+  sl_atr: 1.5
+  trail_atr: 3.0
+  trail_act: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema_h4:
+    fn: ema
+    length: $h4_ema_len
+    tf: H4
+  close_h4:
+    fn: sma
+    length: 1
+    tf: H4
+filters:
+  long:
+  - name: h4_uptrend
+    when: close_h4 > ema_h4
+  short:
+  - name: h4_downtrend
+    when: close_h4 < ema_h4
+open:
+  long:
+    trigger: close > highest(high, $breakout_lookback)[1]
+    order:
+      type: market
+  short:
+    trigger: close < lowest(low, $breakout_lookback)[1]
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: $trail_act
+evolution:
+  tune:
+    breakout_lookback:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 50
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    trail_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
