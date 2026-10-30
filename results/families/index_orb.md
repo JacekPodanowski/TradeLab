@@ -5,19 +5,19 @@
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |index_orb@v1|✕|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
 |index_orb@v2|✕|4|75|+2.99|-2.86..+8.85|12.2|-1.1|-|n<100|
-|index_orb@v4|◆|5|40|+1.86|-2.72..+6.43|4.1|-3.0|-|n<100|
-|index_orb@v5|★|2|0|-1.03|-1.32..-0.74|0.0|-2.1|-|n<100|
-|index_orb@v6|◆|1|0|-1.00|-|0.0|-1.0|-|n<100|
+|index_orb@v4|◆|6|33|+1.38|-2.28..+5.04|3.1|-4.0|-|n<100|
+|index_orb@v5|★|3|0|-1.03|-1.11..-0.96|0.0|-3.1|-|n<100|
+|index_orb@v6|◆|2|0|-1.02|-1.15..-0.88|0.0|-2.0|-|n<100|
 |index_orb@v7|◆|2|0|-1.02|-1.14..-0.90|0.0|-2.0|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
 |index_orb@v2|NAS100@M5|4|+2.99|-2.86..+8.85|n<100|
-|index_orb@v4|NAS100@M5|5|+1.86|-2.72..+6.43|n<100|
+|index_orb@v4|NAS100@M5|6|+1.38|-2.28..+5.04|n<100|
 |index_orb@v1|NAS100@M5|3|-0.94|-1.27..-0.61|n<100|
-|index_orb@v6|NAS100@M5|1|-1.00|-|n<100|
+|index_orb@v6|NAS100@M5|2|-1.02|-1.15..-0.88|n<100|
 |index_orb@v7|NAS100@M5|2|-1.02|-1.14..-0.90|n<100|
-|index_orb@v5|NAS100@M5|2|-1.03|-1.32..-0.74|n<100|
+|index_orb@v5|NAS100@M5|3|-1.03|-1.11..-0.96|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
@@ -27,19 +27,19 @@
 |index_orb@v2|SL|1|-1.07|
 |index_orb@v2|TP|1|+10.20|
 |index_orb@v4|FLATTEN|1|+2.25|
-|index_orb@v4|SL|3|-1.01|
+|index_orb@v4|SL|4|-1.01|
 |index_orb@v4|TP|1|+10.06|
-|index_orb@v5|SL|2|-1.03|
-|index_orb@v6|SL|1|-1.00|
+|index_orb@v5|SL|3|-1.03|
+|index_orb@v6|SL|2|-1.02|
 |index_orb@v7|SL|2|-1.02|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
 |index_orb@v1|3|-0.94|-1.01|-0.84|+0.19|+0.01|+0.29|
 |index_orb@v2|4|+2.99|+4.65|+3.03|+4.98|+6.54|+4.97|
-|index_orb@v4|5|+1.86|+1.20|+1.88|+4.80|+4.94|+4.79|
-|index_orb@v5|2|-1.03|-1.00|-1.00|+0.06|0.00|0.00|
-|index_orb@v6|1|-1.00|-1.00|-1.00|-|-|-|
+|index_orb@v4|6|+1.38|+0.84|+1.40|+4.45|+4.51|+4.45|
+|index_orb@v5|3|-1.03|-1.00|-1.00|+0.05|0.00|0.00|
+|index_orb@v6|2|-1.02|-1.00|-1.00|+0.03|0.00|0.00|
 |index_orb@v7|2|-1.02|-1.00|-1.00|+0.03|0.00|0.00|
 
 ![equity](../charts/index_orb_equity.svg) ![hours](../charts/index_orb_hours.svg)

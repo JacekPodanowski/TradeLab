@@ -6,11 +6,11 @@
 <text x='38' y='122.8' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+4</text>
 <text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-6</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 7</text>
-<polyline points='44.0,118.8 113.4,141.1 182.9,163.3 252.3,185.7 321.7,207.6 391.1,232.0 460.6,151.4' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v7: -1.7R over 6 trades</title></polyline>
-<polyline points='44.0,118.8 113.4,40.0 182.9,61.8 252.3,83.9 321.7,106.4 391.1,127.8 460.6,152.2 530.0,70.9' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v6: +2.5R over 7 trades</title></polyline>
-<circle cx='530.0' cy='70.9' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='74.9' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v6 +2.5R</text>
-<circle cx='460.6' cy='151.4' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='155.4' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v7 -1.7R</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 8</text>
+<polyline points='44.0,118.8 104.8,141.1 165.5,163.3 226.2,185.7 287.0,207.6 347.8,232.0 408.5,151.4 469.2,175.3' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v7: -2.9R over 7 trades</title></polyline>
+<polyline points='44.0,118.8 104.8,40.0 165.5,61.8 226.2,83.9 287.0,106.4 347.8,127.8 408.5,152.2 469.2,70.9 530.0,94.8' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v6: +1.2R over 8 trades</title></polyline>
+<circle cx='530.0' cy='94.8' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='98.8' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v6 +1.2R</text>
+<circle cx='469.2' cy='175.3' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='179.3' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v7 -2.9R</text>
 </svg>
