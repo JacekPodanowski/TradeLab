@@ -1,0 +1,115 @@
+# Harvested from explore-20261018-0649#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: range_midpoint_reversion
+  version: 1
+  name: Range Midpoint Reversion (Donchian range + RSI extreme)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD. Mean reversion to the midpoint of a 20-bar Donchian range: enter
+    long in the bottom 25% of the range when RSI is oversold, short in the top 25% when RSI is overbought. Target the range
+    midpoint; stop ~1 ATR. Source: https://pinescriptforge.com/strategy/range-midpoint-reversion (entry logic: bottom/top
+    25% of 20-bar range, RSI extreme confirmation).
+
+    '
+  tags:
+  - mean-reversion
+  - range
+  - donchian
+  - rsi
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0649#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  range_len: 20
+  rsi_len: 14
+  rsi_os: 30
+  rsi_ob: 70
+  edge_pct: 0.25
+  sl_atr: 1.0
+indicators:
+  dc:
+    fn: donchian
+    length: $range_len
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close <= dc.lower + $edge_pct * (dc.upper - dc.lower) and rsi < $rsi_os
+    order:
+      type: market
+  short:
+    trigger: close >= dc.upper - $edge_pct * (dc.upper - dc.lower) and rsi > $rsi_ob
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    price: dc.mid
+  time_exit_bars: 60
+evolution:
+  tune:
+    range_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    rsi_os:
+      role: filter
+      min: 20
+      max: 40
+      step: 5
+    rsi_ob:
+      role: filter
+      min: 60
+      max: 80
+      step: 5
+    edge_pct:
+      role: entry
+      choices:
+      - 0.2
+      - 0.25
+      - 0.3
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default

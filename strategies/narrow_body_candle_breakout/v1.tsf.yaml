@@ -1,0 +1,104 @@
+# Harvested from explore-20261018-0649#3 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: narrow_body_candle_breakout
+  version: 1
+  name: Narrow-Body Candle Breakout (volatility expansion)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD. After 3+ consecutive narrow-body candles (body < 30% of ATR),
+    enter on the first wide-body candle breakout in its direction, riding volatility expansion. Target 2x ATR; stop ~1 ATR.
+    Source: https://pinescriptforge.com/strategy/narrow-body-candle (entry: first wide body after 3+ narrow bodies <30% ATR;
+    target 2x ATR; stop opposite side of cluster).
+
+    '
+  tags:
+  - volatility
+  - breakout
+  - candlestick
+  - atr
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0649#3
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  atr_len: 14
+  narrow_pct: 0.3
+  sl_atr: 1.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: abs(close[1]-open[1]) < $narrow_pct * atr[1] and abs(close[2]-open[2]) < $narrow_pct * atr[2] and abs(close[3]-open[3])
+      < $narrow_pct * atr[3] and abs(close-open) >= $narrow_pct * atr and close > open
+    order:
+      type: market
+  short:
+    trigger: abs(close[1]-open[1]) < $narrow_pct * atr[1] and abs(close[2]-open[2]) < $narrow_pct * atr[2] and abs(close[3]-open[3])
+      < $narrow_pct * atr[3] and abs(close-open) >= $narrow_pct * atr and close < open
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: 40
+evolution:
+  tune:
+    atr_len:
+      role: entry
+      choices:
+      - 10
+      - 14
+      - 20
+    narrow_pct:
+      role: filter
+      choices:
+      - 0.2
+      - 0.3
+      - 0.4
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

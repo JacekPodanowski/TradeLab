@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **h_shallow_session_extreme_fade**: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0

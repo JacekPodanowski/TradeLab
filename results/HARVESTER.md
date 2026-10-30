@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-0649` since 2026-10-30T04:07:45Z
+**Agent:** running `explore-20261018-0752` since 2026-10-30T04:32:42Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-10-30 | `strategies/narrow_body_candle_breakout/v1.tsf.yaml` | explore-20261018-0649#3 | testing |
+| 2026-10-30 | `strategies/compression_expansion/v1.tsf.yaml` | explore-20261018-0649#2 | testing |
+| 2026-10-30 | `strategies/range_midpoint_reversion/v1.tsf.yaml` | explore-20261018-0649#1 | testing |
 | 2026-10-30 | `h_shallow_session_extreme_fade` |  | archived: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223 |
 | 2026-10-30 | `crabel_nr4_orb_xauusd` | explore-20261018-0548#2 | invalid: dry run: never enters: the trigger is true on 2 of 1806 XAUUSD M15 bars in the l |
 | 2026-10-30 | `bhatti_vwap_regime_xauusd_m15` | explore-20261018-0548#1 | archived: 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0 |
@@ -64,6 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `eia_wednesday_intraday_momentum` |  | archived: rejected; 437 events; excess -0.07 R; as a trade -0.30R after costs on 406 |
 | 2026-10-30 | `us500_overnight_gap_fade` | explore-20261017-1331#2 | archived: 6-month check failed: -119.1R on 256 trades |
 | 2026-10-30 | `xauusd_ma_cross_rsi_h1` | explore-20261017-1331#1 | archived: 6-month check failed: -17.9R on 47 trades |
-| 2026-10-30 | `usdcad_oil_break_catchup` |  | archived: superseded by usdcad_oil_break_catchup_wide (the same claim on more data: reject |
-| 2026-10-30 | `vortex_trend` | explore-20261016-1617#2 | archived: 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0 |
-| 2026-10-30 | `macd_zero_cross` | explore-20261016-1617#1 | archived: 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on |

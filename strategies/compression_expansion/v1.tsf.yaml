@@ -1,0 +1,122 @@
+# Harvested from explore-20261018-0649#2 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: compression_expansion
+  version: 1
+  name: Compression-Expansion (ATR contraction then expansion)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, XAUUSD, BTCUSD. Volatility regime transition: detect ATR compression (ATR at multi-bar
+    low), then enter on ATR expansion (ATR >= 1.5x its 20-bar low). Direction from price vs 50 EMA. Exit when ATR peaks (starts
+    declining); trail 1x ATR. Source: https://pinescriptforge.com/strategy/compression-expansion (entry: ATR rises 50%+ from
+    20-period low; direction by price vs 50 EMA; exit when ATR peaks; trail 1x ATR).
+
+    '
+  tags:
+  - volatility
+  - breakout
+  - atr
+  - regime
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0649#2
+market:
+  symbols:
+  - NAS100
+  - XAUUSD
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  atr_len: 14
+  atr_lookback: 20
+  expand_mult: 1.5
+  ema_len: 50
+  sl_atr: 1.0
+  trail_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  ema:
+    fn: ema
+    length: $ema_len
+open:
+  long:
+    trigger: atr >= $expand_mult * lowest(atr, $atr_lookback) and close > ema
+    order:
+      type: market
+  short:
+    trigger: atr >= $expand_mult * lowest(atr, $atr_lookback) and close < ema
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+  exit_when: atr < atr[1]
+  time_exit_bars: 40
+evolution:
+  tune:
+    atr_len:
+      role: entry
+      choices:
+      - 10
+      - 14
+      - 20
+    atr_lookback:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 30
+    expand_mult:
+      role: entry
+      choices:
+      - 1.3
+      - 1.5
+      - 2.0
+    ema_len:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default
