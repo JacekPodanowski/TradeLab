@@ -258,9 +258,13 @@ def period_cells(data: Path, fam: str, ver: int, period: str) -> list[dict]:
 def version_period(data: Path, fam: str, ver: int, period: str) -> dict | None:
     """One version's period over all its done tracks under the current cost model: {n, total, cost_r, series, tracks}
     (series = the daily R, evolver/score.py); None without a cell or when a cell has no trade log."""
-    from ..evolver.score import cell_series, combine
+    from ..evolver.score import cell_series, combine, dedup_cells
     n, total, cost, series, k = 0, 0.0, 0.0, [], 0
-    for c in period_cells(data, fam, ver, period):
+    raw = period_cells(data, fam, ver, period)
+    for c0, c in zip(raw, dedup_cells(raw)[0]):          # the same trade on two tracks counts once
+        if c is not c0:                                  # trades dropped: the cell's R and cost follow its log
+            f = c.get("trade_fields") or ["open", "exit", "side", "r"]
+            c = {**c, "r": sum(float(t[f.index("r")]) for t in c["trade_log"])}
         sr = cell_series(c)
         if sr is None:
             return None

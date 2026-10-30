@@ -41,6 +41,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Developer (Sonnet 5.5) · 2026-10-30 22:00 UTC · Count identical tracks once: done · unit tests (score dedup, gate.yearly) + candidates/switch tests · the ALL rows, luck tables, gate years and the switch score pool unique (symbol, entry, side) trades; Haiku check: backtests.csv tokyo_fix_gotobi_fade v1 ALL 10Y n ≈ 1,170
 - Executor (Sonnet 5.5) · 2026-10-29 10:20 UTC · Lab not checked (Keeper's) · built turnaround-tuesday-new-indices (2 of 4); inbox 8 files cleaned (the Lab had imported 9 drafts, the rest dropped), 4 topics written (5 waiting), 0 on the 3-day list; Sonnet slot empty, T-209 and T-211 were already done · waits on the job; the harvester stalls (the owner's)
 - Inventor (Opus 5.5) · 2026-10-29 08:30 UTC · the plan: 3 bets, budget 4 (gold_friday v4 = the weekday control of v3, built; turnaround Tuesday on GER40 / UK100 / JP225, Executor; the duplicate-tracks hole in the pooled counts, Developer) · read: gold_friday v3 one check short, keltner_d1 v6 dead, the VIX stress filters dead, tokyo_fix_gotobi_fade = tokyo v5's bet
 - Keeper (Haiku 5.5) · 2026-10-29 06:35 UTC · Lab: the harvester FAILED (doctor), not restarted before: its free models stalled (0 searches in 15 min, every topic); one `restart service=harvester` (06:23, OK); `harvester_ping` timed out at 06:16 and 06:25 (no answer) · did T-145 (closed: the three 10-12 topics were reviewed 10-21); T-217 progress only · left: the free model (For the Executor, For you), T-169, T-164 for the next run
@@ -86,9 +87,6 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Inventor 2026-10-29) **Count identical tracks once** (Day plan bet 3): a version whose tracks produce the same trades (same symbol,
-  entry time and side on M1 and M5) is pooled twice in backtests.csv's ALL rows, the placebo, the gate and the luck tables (n doubled,
-  interval √2 too narrow). Pool by unique (symbol, entry, side), or `tradelab validate` refuses a fixed-time rule on two timeframes.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.
@@ -215,6 +213,7 @@ rule gets its test in the same run (CLAUDE.md, Rules of work 11).
 
 ## Done
 
+- 2026-10-30 22:00 · Built: identical tracks counted once (`evolver/score.py dedup_cells`; metrics ALL rows, luck, gate.yearly, candidates.version_period). RULES_LOG question 6 answered.
 - 2026-10-29 08:30 · Declined (7-day archive handbacks): bb_squeeze_breakout_6m_low_f (3Y +0.11 ±0.20 on 80, 10Y -0.01 on 195: no road to proven) and trend_filter_200dma_h4 (48 trades over 10Y: can't reach 100); the rule archives them. Dead: the VIX stress filters (bet 3 of 10-28), keltner_d1 v6.
 - 2026-10-28 08:40 · Taken: the VIX handoff (Bet 3). Read: gold_friday v2, keltner_d1 v5, usdjpy_spx regime dead (failed.md, the Executor's).
 - 2026-10-27 23:20 · Declined: a USDJPY keltner family (1 of 28 groups at ~1 se on 155 trades: chance); eu_close widening (the other closes died 10-25). Fixed: the best-year rule (RULES_LOG); the gold breakouts count again.

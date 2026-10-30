@@ -56,7 +56,7 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
 4. `supertrend_ema200_trend@v3` shows a 3x-slippage run of `+0.0R 0tr`: a stress job that found no trades is read as
    "no stress result"; find out whether the job failed.
 5. The 3x-slippage bar tests the version's total, not R a trade: keltner v7 reads -268R on 6809 trades while "passing".
-6. **Identical tracks counted twice** (Inventor 2026-10-29): a fixed-time rule on M1 and M5 (tokyo_fix_gotobi_fade v1) gives the
+6. **Identical tracks counted twice — BUILT (Developer 2026-10-30: evolver/score.py dedup_cells; ALL rows, luck, gate years, switch score)** (Inventor 2026-10-29): a fixed-time rule on M1 and M5 (tokyo_fix_gotobi_fade v1) gives the
    same trades on both; the ALL rows, placebo, gate and luck pool 2,340 trades where 1,170 are unique (interval √2 too narrow).
    On one timeframe's tracks it still passes (USDJPY M5 10Y +0.108 ±0.039 on 585, EURJPY +0.075 ±0.037), so no verdict changes today; the fix (pool unique
    trades, or validate refuses the pair) is For the Developer's top item. Until then such a version is judged on one timeframe's

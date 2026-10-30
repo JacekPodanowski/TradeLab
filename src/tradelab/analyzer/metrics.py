@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .clean import iso, ts
-from ..evolver.score import cell_series, combine, day_of, stats as score_stats
+from ..evolver.score import cell_series, combine, day_of, dedup_cells, stats as score_stats
 from .stats import MIN_TRADES, Z, summarize, verdict
 
 
@@ -175,6 +175,7 @@ def backtest_versions(cells: list[dict]) -> list[dict]:
         groups[(c["variant"], c["period"])].append(c)
     out = []
     for (variant, period), cs in sorted(groups.items()):
+        cs, _ = dedup_cells(cs)                         # the same trade on two tracks counts once
         trades, series = [], []
         for c in cs:
             f = c.get("trade_fields") or ["open", "exit", "side", "r"]

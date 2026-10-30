@@ -1,7 +1,7 @@
 ---
-at: 2026-10-29 10:20 UTC
-lab: ok
-by: Executor
+at: 2026-10-30 22:00 UTC
+lab: not checked
+by: Developer
 ---
-# The Tuesday-bounce test on three more indices is with the Lab
-Bet 2's job (**h_turnaround_tuesday on GER40, UK100, JP225**) is written; its answer decides a v2 on five indices. **8 inbox reports were cleaned**: the Lab had already imported 9 drafts (formations and strategies under test), the other items were dropped (costs, or already failed). **4 new research topics** keep the free agents' list at 5, though the harvester's free models still stall. Nothing on the 3-day list is due.
+# Trades on two timeframes are now counted once
+**A fixed-time rule listed on M1 and M5 no longer doubles its trades** in the version rows, the luck tables, the gate's year counts and the switch score: one trade per symbol, entry time and side. A cell without a symbol or trade log is never merged. Placebo jobs were not changed. The Keeper checks that tokyo_fix_gotobi_fade's ALL 10Y count falls to about 1,170.

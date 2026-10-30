@@ -97,6 +97,42 @@ def cell_series(cell: dict) -> dict[int, float] | None:
     return daily_series([(t[ie], t[ir]) for t in log], days)
 
 
+def dedup_cells(cells: list[dict]) -> tuple[list[dict], int]:
+    """A version's cells with each trade counted once: tracks of one symbol that fire the same trade (same symbol,
+    entry time and side, e.g. a fixed-time rule listed on M1 and M5) are pooled twice otherwise, doubling n and
+    narrowing every interval. The first cell keeps the trade; a later cell's copy of it is dropped from its log
+    (a cell without a log is left as it is). Returns (cells with `trade_log` filtered and `trades` set, trades dropped)."""
+    seen: set[tuple] = set()
+    out, dropped = [], 0
+    for c in cells:
+        log = c.get("trade_log")
+        if log is None:
+            out.append(c)
+            continue
+        f = c.get("trade_fields") or ["open", "exit", "side", "r"]
+        if "open" not in f or "side" not in f:
+            out.append(c)
+            continue
+        sym = c.get("symbol") or (c["cell"].split("|")[1:2] or [None])[0] if c.get("cell") else c.get("symbol")
+        if not sym:                                     # no way to tell the symbol: never merge on a guess
+            out.append(c)
+            continue
+        io, isd = f.index("open"), f.index("side")
+        keep = []
+        for t in log:
+            k = (sym, t[io], t[isd])
+            if k in seen:
+                continue
+            seen.add(k)
+            keep.append(t)
+        if len(keep) != len(log):
+            dropped += len(log) - len(keep)
+            c = {**c, "trade_log": keep, "trades": len(keep)}
+            c.pop("trades_r", None)
+        out.append(c)
+    return out, dropped
+
+
 def _mean_sd(xs: list[float]) -> tuple[float, float] | None:
     n = len(xs)
     if n < 2:

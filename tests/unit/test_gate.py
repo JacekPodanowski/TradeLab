@@ -88,3 +88,15 @@ def test_rejudge_and_sd(tmp_path):
     (tmp_path / "control" / "gate.yaml").write_text("fail_z: 1.0\n", encoding="utf-8")
     gate.rejudge(tmp_path, rows)
     assert rows["a@v1"]["ho_verdict"] == "fail"
+
+
+def test_yearly_counts_a_trade_on_two_tracks_once(tmp_path):
+    import json
+    d = tmp_path / "data" / "research" / "backfill" / "fam" / "v1"
+    d.mkdir(parents=True)
+    log = [["2020-01-02T09:55:00", "2020-01-02T10:20:00", "short", 1.0]]
+    for tf in ("M1", "M5"):
+        (d / f"USDJPY_{tf}_10Y.json").write_text(json.dumps({"trade_log": log}))
+    assert gate.yearly(tmp_path / "data")["fam@v1"]["years"] == 1
+    import tradelab.research.gate as g
+    assert g.year_stats(g.years_of([("2020-01-02", 1.0)]))["years"] == 1

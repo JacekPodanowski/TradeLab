@@ -58,6 +58,7 @@ def year_stats(by_year: dict[str, float]) -> dict:
 def yearly(data: Path) -> dict[str, dict]:
     """{family@vN: year_stats + r_sd} over the pooled trades of the version's 10Y cells."""
     pooled: dict[str, list[tuple[str, float]]] = {}
+    seen: set[tuple] = set()                            # the same trade on two tracks counts once
     for p in sorted((Path(data) / "research" / "backfill").glob("*/v*/*_10Y.json")):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
@@ -67,7 +68,15 @@ def yearly(data: Path) -> dict[str, dict]:
         if not d.get("trade_log") or "exit" not in f or "r" not in f:
             continue
         ie, ir = f.index("exit"), f.index("r")
-        pooled.setdefault(f"{p.parts[-3]}@{p.parts[-2]}", []).extend((t[ie], t[ir]) for t in d["trade_log"])
+        key, sym = f"{p.parts[-3]}@{p.parts[-2]}", p.stem.split("_")[0]
+        io, isd = (f.index("open"), f.index("side")) if "open" in f and "side" in f else (None, None)
+        for t in d["trade_log"]:
+            if io is not None:
+                k = (key, sym, t[io], t[isd])
+                if k in seen:
+                    continue
+                seen.add(k)
+            pooled.setdefault(key, []).append((t[ie], t[ir]))
     return {k: {**year_stats(years_of(v)), "r_sd": _sd([r for _, r in v])} for k, v in pooled.items()}
 
 

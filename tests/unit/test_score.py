@@ -82,3 +82,27 @@ def test_stats_rounds_and_handles_empty():
     assert S.stats(None) == {} and S.stats({}) == {}
     got = S.stats(_series([1.0, 0.0, -0.5, 2.0]))
     assert set(got) == {"score", "sd_day", "score_days"} and got["score_days"] == 4
+
+
+def _cell(sym, tf, log):
+    return {"cell": f"fam@v1|{sym}|{tf}|10Y", "start": "2024-01-01", "end": "2024-01-31", "trades": len(log),
+            "trade_log": log, "trades_r": [t[3] for t in log]}
+
+
+def test_dedup_cells_counts_the_same_trade_on_two_tracks_once():
+    a = ["2024-01-02T09:55:00+00:00", "2024-01-02T10:20:00+00:00", "short", 1.0]
+    b = ["2024-01-03T09:55:00+00:00", "2024-01-03T10:20:00+00:00", "short", -1.0]
+    m1, m5 = _cell("USDJPY", "M1", [a, b]), _cell("USDJPY", "M5", [a, b])
+    eur = _cell("EURJPY", "M5", [a])                     # another symbol: a different bet
+    out, dropped = S.dedup_cells([m1, m5, eur])
+    assert dropped == 2
+    assert [c["trades"] for c in out] == [2, 0, 1]
+    assert m5["trades"] == 2                             # the input is not changed
+
+
+def test_dedup_cells_never_merges_without_a_symbol_or_a_log():
+    a = ["2024-01-02T09:55:00+00:00", "2024-01-02T10:20:00+00:00", "long", 1.0]
+    nosym = {"trade_log": [a], "trades": 1}
+    nolog = {"cell": "x|USDJPY|M1|10Y", "trades": 5}
+    out, dropped = S.dedup_cells([nosym, dict(nosym), nolog])
+    assert dropped == 0 and len(out) == 3

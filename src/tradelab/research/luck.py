@@ -65,9 +65,9 @@ def trades(cells: list[dict]):
     """A version's period over its cells: (R of every trade, its days, their daily R summed over its tracks), numpy
     arrays (hundreds of versions are held at once); None when a cell has no trade log (an old summary)."""
     import numpy as np
-    from ..evolver.score import cell_series, combine
+    from ..evolver.score import cell_series, combine, dedup_cells
     rs, series = [], []
-    for c in cells:
+    for c in dedup_cells(cells)[0]:                     # the same trade on two tracks counts once
         log, sr = c.get("trade_log"), cell_series(c)
         if log is None or sr is None:
             return None
