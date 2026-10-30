@@ -664,3 +664,5 @@
 {"at":"2026-10-28T09:55:40+00:00","event":"REFUSED","family":"gold_friday_calendar_long","search":"C-0329","why":"too few trades to check (each evolution under 100 on check)","variant":"gold_friday_calendar_long@v3"}
 {"at":"2026-10-28T14:00:46+00:00","event":"SEARCH","family":"tokyo_fix_gotobi_fade","variant":"tokyo_fix_gotobi_fade@v1","search":"C-0330","why":"climb (10Y +213.8R on 2340): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks"}
 {"at":"2026-10-28T14:04:37+00:00","event":"REFUSED","family":"tokyo_fix_gotobi_fade","search":"C-0330","why":"no evolution: no step better on train, at full and half steps","variant":"tokyo_fix_gotobi_fade@v1"}
+{"at":"2026-10-30T03:12:46+00:00","event":"SEARCH","family":"pdh_failed_breakout_short","variant":"pdh_failed_breakout_short@v1","search":"C-0331","why":"climb (3Y +27.8R on 575, 5Y +7.7R on 915): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks"}
+{"at":"2026-10-30T03:13:56+00:00","event":"REFUSED","family":"pdh_failed_breakout_short","search":"C-0331","why":"no evolution: no step better on train, at full and half steps","variant":"pdh_failed_breakout_short@v1"}

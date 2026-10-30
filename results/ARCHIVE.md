@@ -3,15 +3,20 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **h_td_sequential_setup**: 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
+- strategy **schaff_tc_cycle**: 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0
+- strategy **vortex_pure_cross**: 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
 - strategy: 2026-10-30 · **xauusd_ma_cross_rsi_h1** · 6-month check failed: -17.9R on 47 trades
 - strategy: 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
+- strategy: 2026-10-30 · **vortex_pure_cross** · 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0
 - strategy: 2026-10-30 · **us500_overnight_gap_fade** · 6-month check failed: -119.1R on 256 trades
+- strategy: 2026-10-30 · **schaff_tc_cycle** · 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0
 - strategy: 2026-10-30 · **open_drive_displacement** · 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall
 - strategy: 2026-10-30 · **macd_zero_cross** · 3Y -0.020R/tr on 2978 (not above +0.02: no edge now), 10Y -678.8R (-0.07R/tr) on 10079: none overall
+- strategy: 2026-10-30 · **h_td_sequential_setup** · 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
 - strategy: 2026-10-30 · **fusion_sniper_momentum** · 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
 - strategy: 2026-10-28 · **gold_overnight_to_ny_momentum** · 3Y -0.347R/tr on 122 (not above +0.02: no edge now), 10Y -339.2R (-0.91R/tr) on 372: none overall
 - strategy: 2026-10-28 · **eurjpy_donchian_breakout_f** · 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 1381: none overall

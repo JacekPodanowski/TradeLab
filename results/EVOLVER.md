@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-28
+# EVOLVER · 2026-10-30
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -79,6 +79,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
 | opening_range_breakout | opening_range_breakout@v1 · costs_v3 · climb4 | 2026-10-15T04:51 | nothing | 0.06 | 72 | 2 | no evolution: no step better on train, at full and half steps |
 | orb_dynamic_range | orb_dynamic_range@v1 · costs_v3 · climb4 | 2026-10-15T05:00 | nothing | 0.11 | 72 | 2 | no evolution: no step better on train, at full and half steps |
+| pdh_failed_breakout_short | pdh_failed_breakout_short@v1 · costs_v3 · climb4 | 2026-10-30T03:13 | nothing | 0.02 | 68 | 2 | no evolution: no step better on train, at full and half steps |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:48 | refused | 0.32 | 117 | 0 | no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family) |
 | pdh_pdl_sweep>EURUSD | pdh_pdl_sweep@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:14 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00933 (85 tried in the family) |
 | pdh_pdl_sweep>GBPUSD | pdh_pdl_sweep@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:06 | refused | 0.12 | 34 | 0 | no finding: best -M5 (timeframe): d +0.10R < 0.10 p=0.00451 (73 tried in the family) |
@@ -139,8 +140,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-20T16:44 SEARCH gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: climb (10Y +17.3R on 409): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-20T16:46 REFUSED gold_btc_dual_mom variant=gold_btc_dual_mom@v1 search=C-0316: no evolution: no step better on train, at full and half steps
 - 2026-10-20T17:10 SEARCH crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: climb (10Y +11.8R on 171): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-20T17:15 REFUSED crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: too few trades to check (each evolution under 100 on check)
 - 2026-10-20T17:15 SEARCH crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -169,3 +168,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)
 - 2026-10-28T14:00 SEARCH tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: climb (10Y +213.8R on 2340): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-28T14:04 REFUSED tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: no evolution: no step better on train, at full and half steps
+- 2026-10-30T03:12 SEARCH pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: climb (3Y +27.8R on 575, 5Y +7.7R on 915): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
+- 2026-10-30T03:13 REFUSED pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: no evolution: no step better on train, at full and half steps

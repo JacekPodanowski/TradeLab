@@ -267,3 +267,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
 - 2026-10-30 · **fusion_sniper_momentum** · 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on 3221: none overall
 - 2026-10-30 · **open_drive_displacement** · 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on 7121: none overall
+- 2026-10-30 · **h_td_sequential_setup** · 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0
+- 2026-10-30 · **schaff_tc_cycle** · 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0
+- 2026-10-30 · **vortex_pure_cross** · 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0

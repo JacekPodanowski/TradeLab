@@ -1,0 +1,76 @@
+# Harvested from explore-20261018-0245#1 by the free research agents (2026-10-30); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: pdh_failed_breakout_short
+  version: 1
+  name: Failed breakout above previous-day high (short reversal)
+  author: webharvester
+  created: '2026-10-30'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Short reversal when a breakout above the previous day''s high fails on
+    the next bar. Revisits the PDH breakout family with an exhaustion entry instead of a retest. Source: anglerchampion/previous-day-reversal-strategy
+    (NIFTY 100, 2015-2026, 1415 signals, 74.3% win at 15-min hold, gross, no costs).
+
+    '
+  tags:
+  - reversal
+  - intraday
+  - mean-reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0245#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '11:00'
+  flatten:
+    before_weekend: true
+  max_hold: 120m
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+open:
+  short:
+    trigger: high[1] > pd.high and open < high[1] and close < open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > high[1]
+  time_exit: 120m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default

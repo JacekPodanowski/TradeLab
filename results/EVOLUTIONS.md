@@ -1,6 +1,15 @@
-# EVOLUTIONS · 2026-10-28
+# EVOLUTIONS · 2026-10-30
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## pdh_failed_breakout_short: C-0331 from pdh_failed_breakout_short@v1 · 2026-10-30 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +27.8R on 575, 5Y +7.7R on 915; train 2016-04-01..2023-04-01, check 2023-04-01..2026-04-01; ended: no step better on train, at full and half steps; 68 backtests (2 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -219.3R (-0.167R/tr, 1316, score -2.87) | - | 16 (invented: range20 <= 0.286, body <= -0.841, hour <= 9.5; 69 cuts made) | 0 | losers at +1R first 19%, winners' MFE 2.79R, TP 0%, stops back +1R 25% | no |
+| 2 (½ step) | e1 | - | -219.3R (-0.167R/tr, 1316, score -2.87) | - | 2 | 0 | losers at +1R first 19%, winners' MFE 2.79R, TP 0%, stops back +1R 25% | no |
 
 ## tokyo_fix_gotobi_fade: C-0330 from tokyo_fix_gotobi_fade@v1 · 2026-10-28 · **nothing**
 

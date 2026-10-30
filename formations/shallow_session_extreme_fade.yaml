@@ -1,0 +1,70 @@
+# Harvested from explore-20261018-0245#2 by the free research agents (2026-10-30); imported untested (T-64).
+formation: '1'
+id: shallow_session_extreme_fade
+name: Shallow early-session extreme fade
+kind: reversal
+source:
+  type: practitioner
+  ref: TradingStats, How Often Does the NQ High of the Day Hold? (2026)
+  link: https://tradingstats.net/high-of-the-day-hold/
+  summary: 'Shallow extremes formed in the first ~90 minutes of the session revert toward the open ~85% of the time; deep
+    late-session thrusts do not. Lows fade ~5-6pp more often than highs.
+
+    '
+  harvest: explore-20261018-0245#2
+description: 'A new session high (or low) set early in the session with a shallow extension from the session open tends to
+  revert at least halfway back toward the open by the close.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '11:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: low == sr.low and hour_of_day() < 11 and (sr.open - low) < 0.5 * atr
+  short: high == sr.high and hour_of_day() < 11 and (high - sr.open) < 0.5 * atr
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-10-30'
+  study_v: 4
+  period: 2016-04 .. 2026-04
+  events: 2453
+  excess_r: 0.015
+  ci: [-0.012, 0.043]
+  p: 0.34741
+  q: 0.7425
+  hit: 0.675
+  baseline_hit: 0.664
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 2772
+    e_r: -0.174
+    ci: [-0.199, -0.149]
+    pf: 0.55
+    total_r: -482.5
+    cost_atr: 0.226
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.04 < 0.1; as a trade -0.17R after costs on 2772'
+  report: results/formations/shallow_session_extreme_fade.md

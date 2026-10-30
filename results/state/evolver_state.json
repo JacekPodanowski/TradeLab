@@ -1557,9 +1557,20 @@
    "backtest_s": 658.5,
    "backtests": 128,
    "from_cells": 4
+  },
+  "pdh_failed_breakout_short": {
+   "key": "pdh_failed_breakout_short@v1|costs_v3|climb4",
+   "at": "2026-10-30T03:13:56+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0331",
+   "duration_s": 69.1,
+   "backtest_s": 125.6,
+   "backtests": 68,
+   "from_cells": 2
   }
  },
- "seq": 330,
+ "seq": 331,
  "lifecycle_day": "2026-10-30",
  "noise_done": [
   "C-0141"
