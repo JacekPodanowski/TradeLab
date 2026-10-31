@@ -12,7 +12,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - london_outer_level_take: rejected (no edge: excess -0.02 R, 90% CI top +0.00 < 0.1; as a trade -0.24R after costs on 10244)
   - ib_retest_continuation: rejected (no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.21R after costs on 12892)
-- job answers: 1 new → results/jobs/<name>.md: turnaround-tuesday-new-indices
+- job answers: 3 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v7, auto-placebo-keltner_d1_trend-v7, turnaround-tuesday-new-indices
 - evolver: 2 search(es) → results/EVOLVER.md: 2 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
   - pdh_failed_breakout_short: nothing (no evolution: no step better on train, at full and half steps)
@@ -25,7 +25,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Developer last wrote 2026-10-28 22:00 UTC (2.4 days old, limit 49 h); Executor last wrote 2026-10-29 10:20 UTC (46.2 h old, limit 25 h)
+- routine stopped (tradelab doctor): Developer last wrote 2026-10-28 22:00 UTC (2.5 days old, limit 49 h); Executor last wrote 2026-10-29 10:20 UTC (46.5 h old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
@@ -33,9 +33,10 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-31 08:10, b192e67)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v7 (new): 3Y +0.59R/tr ±0.41 on 207 · 5Y +0.50R/tr ±0.31 on 319 · 10Y +0.26R/tr ±0.20 on 602
+- job answers: 2 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v7, auto-placebo-keltner_d1_trend-v7
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, job answers, imports, archived, version switches, strategies from formations
+- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
