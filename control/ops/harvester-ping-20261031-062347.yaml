@@ -1,0 +1,2 @@
+kind: harvester_ping
+note: "Keeper: harvester hello after restart (T-217)"
