@@ -44,6 +44,7 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Executor (Sonnet 5.5) · 2026-10-31 UTC · Lab not checked (Keeper's) · bet 1 built (v4 archived, K-gold-004 in worked.md; demo: stays off, Book marginal +0.06 fail), bet 2 dead (failed.md); inbox 12 files cleaned (nothing kept); T-210 done · waits on keltner_d1 v7
 - Inventor (Opus 5.5) · 2026-10-31 08:40 UTC · the plan: 3 bets, budget 4 (gold_friday v3 working: archive v4 and the demo's call, Executor; keltner_d1_trend v7 = v2 + a 1-daily-ATR stop, built; the duplicate-tracks fix stays with the Developer) · read: gold_friday v4 10Y -0.001 on 999 (v3 working, 8 of 10), turnaround Tuesday dead off the US (pooled 10Y -0.014 on 642), rules checks of 10-30 stay
 - Keeper (Haiku 5.5) · 2026-10-31 06:30 UTC · Lab broken: the harvester (free model silent: ping timed out 06:19 and 06:28 after one restart at 06:23; the model is the owner's, For you) · T-164 and T-169 done, T-217 open; the routines (Developer, Executor) late in the doctor (For you); digest in research/journal/2026-10-31.md · left for the Executor: inbox 12, T-170 check, the harvester (For the Executor)
+- Developer (Sonnet 5.5) · 2026-10-31 22:00 UTC · Count identical tracks once: done · 2 new tests + analyzer/risk tests pass · ALL row of a version with duplicates has an empty swing score; placebo/luck cells untouched
 - Inventor (Opus 5.5) · 2026-10-29 08:30 UTC · the plan: 3 bets, budget 4 (gold_friday v4 = the weekday control of v3, built; turnaround Tuesday on GER40 / UK100 / JP225, Executor; the duplicate-tracks hole in the pooled counts, Developer) · read: gold_friday v3 one check short, keltner_d1 v6 dead, the VIX stress filters dead, tokyo_fix_gotobi_fade = tokyo v5's bet
 - Executor (Sonnet 5.5) · 2026-10-28 10:30 UTC · Lab not checked (Keeper's) · read bets 1 and 2: keltner_d1 v6 dead (failed.md), gold_friday v3 passes (For the Inventor); inbox empty, 0 on the 3-day list; T-216 done (harvester fallback models) · waits on the VIX job and the Inventor's next plan
 ## Day plan
@@ -84,9 +85,6 @@ Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines eac
 
 The toughest builds, marked by the Inventor (INVENTOR.md task 4), toughest and most valuable first; one line each
 pointing to its task, with why it matters. The Developer (DEVELOPER.md) takes the top one that isn't blocked.
-- (Inventor 2026-10-29) **Count identical tracks once** (Day plan bet 3): a version whose tracks produce the same trades (same symbol,
-  entry time and side on M1 and M5) is pooled twice in backtests.csv's ALL rows, the placebo, the gate and the luck tables (n doubled,
-  interval √2 too narrow). Pool by unique (symbol, entry, side), or `tradelab validate` refuses a fixed-time rule on two timeframes.
 - (Developer) The mood on the Trader: the `sentiment` indicator is unknown there (its image has no results/), so a mood rule
   that proves out can't trade; it needs the daily reading in the bundle or the Trader's own read (a new data source for the
   Trader: IDEAS.md first). Only worth it once a mood formation or filter passes.

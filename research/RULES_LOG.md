@@ -67,3 +67,4 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
    On one timeframe's tracks it still passes (USDJPY M5 10Y +0.108 ±0.039 on 585, EURJPY +0.075 ±0.037), so no verdict changes today; the fix (pool unique
    trades, or validate refuses the pair) is For the Developer's top item. Until then such a version is judged on one timeframe's
    track rows in backtests.csv, never the ALL row. Check by 2026-11-01: built, or how many kept versions carry duplicate tracks.
+   **Built 2026-10-31 (Developer):** `metrics.backtest_versions` pools unique (symbol, open, side) trades; a version with duplicates has an empty swing score on its ALL row until a track is dropped. Placebo/luck read their own cells, not covered.

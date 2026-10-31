@@ -175,19 +175,28 @@ def backtest_versions(cells: list[dict]) -> list[dict]:
         groups[(c["variant"], c["period"])].append(c)
     out = []
     for (variant, period), cs in sorted(groups.items()):
-        trades, series = [], []
+        trades, series, seen, dup = [], [], set(), 0
         for c in cs:
             f = c.get("trade_fields") or ["open", "exit", "side", "r"]
             ie, ir = f.index("exit"), f.index("r")
-            trades += [(t[ie], float(t[ir])) for t in c.get("trade_log") or []]
+            io, isd = (f.index("open") if "open" in f else None), (f.index("side") if "side" in f else None)
+            for t in c.get("trade_log") or []:
+                # The same trade on two tracks (a fixed-time rule on M1 and M5) counts once (RULES_LOG 6).
+                key = (c.get("symbol"), t[io], t[isd]) if io is not None and isd is not None else None
+                if key is not None and key in seen:
+                    dup += 1
+                    continue
+                if key is not None:
+                    seen.add(key)
+                trades.append((t[ie], float(t[ir])))
             series.append(cell_series(c))
         trades.sort()
-        n = sum(int(c.get("trades") or 0) for c in cs)
+        n = sum(int(c.get("trades") or 0) for c in cs) - dup
         if len(trades) == n:
             s = summarize([r for _, r in trades], [day_of(x) for x, _ in trades])
         else:                                           # an old cell without its trade log
             s = summarize([float(x) for c in cs for x in c.get("trades_r") or []])
-        sw = score_stats(combine(series)) if all(x is not None for x in series) else {}
+        sw = score_stats(combine(series)) if not dup and all(x is not None for x in series) else {}
         c0 = cs[0]
         warn = sorted({c["data_warning"] for c in cs if c.get("data_warning")})
         out.append({"variant": variant, "family": c0.get("family"), "version": c0.get("version"), "symbol": "ALL",
