@@ -1,0 +1,103 @@
+# Inventor, 2026-10-31. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: keltner_d1_trend
+  version: 7
+  name: The daily Keltner breakout (1.5 ATR band), a 1-daily-ATR stop, held to the daily mid-line
+  author: inventor
+  created: '2026-10-31'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, XAUUSD, NAS100, GER40, US500, XAGUSD, ETHUSD, USDJPY H4 with D1 context. Long
+    only. v2 (1.5-ATR band, out below the daily mid-line) and one change: the stop 1.0 daily ATR under the entry close
+    instead of at the mid-line (about 1.5 ATR under it); the mid-line exit stays.'
+  tags:
+  - trend
+  - breakout
+  - slow
+  - invented
+  lineage:
+    parent: keltner_d1_trend@v2
+    origin: lab
+    changes:
+    - path: close.stop_loss
+      from: 'price: kc_d.mid'
+      to: 'price: close - $sl_datr * atr_d (sl_datr 1.0, atr_d = ATR 14 on D1)'
+    evidence:
+      why: 'v2 3Y +0.31 [+0.03] on 184, 5Y +0.29 [+0.08] on 280, 10Y +0.12 [-0.01] on 539: one fix from proven, its trigger
+        beats any moment (timing p 0.002 / 0.003, v1). Entry gates (year, vol units, ER, VIX) and the wider exit (v6) all
+        failed. The kind of change that worked on our other trend rule: supertrend v4 (stop 5 -> 3 ATR, the trend exit
+        unchanged) cut every failed flip by 40% and raised all three periods (knowledge/worked.md). Mechanism: a daily band
+        break that falls back a full daily ATR has failed (the trend funds did not follow, the breakout buyers are trapped);
+        waiting for the mid-line (1.5 ATR) pays a third more on each such loser, while the winners run far past it and
+        still exit at the mid-line. The index tracks lose by failed breaks (10Y GER40 -0.17, US500 -0.13): the change
+        should help most there. Proves: every interval above 0 on 3Y/5Y/10Y and a swing score above v2 (1.82 / 2.22 /
+        1.48) on 3Y and 5Y; kills: a lower 10Y score (the tight stop cuts winners on their first pullback).'
+market:
+  symbols:
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  - GER40
+  - US500
+  - XAGUSD
+  - ETHUSD
+  - USDJPY
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 60d
+params:
+  kc_len: 20
+  kc_mult: 1.5
+  sl_datr: 1.0
+indicators:
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+  kc_d:
+    fn: keltner
+    length: $kc_len
+    mult: $kc_mult
+    tf: D1
+filters: []
+open:
+  long:
+    trigger: close > kc_d.upper and close[1] <= kc_d.upper
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: close - $sl_datr * atr_d
+  exit_when: close < kc_d.mid
+evolution:
+  tune:
+    kc_len:
+      role: entry
+      choices:
+      - 20
+      - 50
+    kc_mult:
+      role: entry
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

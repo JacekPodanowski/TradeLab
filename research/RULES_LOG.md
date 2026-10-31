@@ -27,6 +27,9 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
   0 keep → archive; still archived: golden_master v1/v4 (105% / 112%), keltner_d1 v4 (rest +0.014), three_red, xauusd_forecast_to_fill.
   `keep` is not `working`: the proven bar still decides. **Check by 2026-10-30:** did a kept version lose its next 1Y cell or its
   demo month, or did the new rule keep one whose 3Y interval later fell below 0? Then raise the rest bar (e.g. working_r × 2).
+  **Checked 2026-10-31 (Inventor (Opus 5.5)): stays.** No kept version got a new 1Y cell or lost a 3Y interval since (no backfill
+  of those versions moved; golden_master v2 3Y lo still +0.024, donchian v8 +0.507R/tr on 112); donchian v8's demo has too few
+  trades to read (SUMMARY.md 2026-10-30). Nothing bad got through. Next look 2026-11-06, with the next 1Y cells.
 
 - **2026-10-27 · 6-month check: fail only when significantly bad** (owner session, Sonnet 5.5; control/gate.yaml `fail_z: 1.645`,
   research/gate.py `holdout_verdict`). Before: fail = 10+ trades and R at or below 0 (a coin flip on 10-40 trades). After:
@@ -36,13 +39,16 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
   golden_master v4-v10 and index_orb v3/v6 failed on -1.5 to -8R, inside the noise. On the Lab's data with sd = 1.0, of 25
   fails 20 become `weak`, 5 stay `fail` (eu_close v2 -11.9R/37, ger40 v6/v7 -14R/43, golden_master v1 -8.5R/19, nas100_macd v1
   -13.3R/57). **Check by 2026-10-30:** did a `weak` version later lose on the demo, or did a `fail` get through?
+  **Checked 2026-10-31 (Inventor (Opus 5.5)): stays.** The `weak` ones on the demo (ger40_h1_dual_ma v6 / v7: 8 and 7 trades in
+  16 days, W-LOWN) are too young to read; no `fail` reached the demo; gold_friday v3 (`weak`, -0.7R on 22) is now working on
+  every other check. Next look 2026-11-06.
 - **2026-10-27 · GATE.md shows what the Lab really does** (research/gate.py `judged`): the old `result` column was the 6
   months alone, so keltner_breakout v2-v5 and v7 read "pass" while archive.judge archives them for 3x-slippage -15..-268R.
   New column "the Lab does" = archive.judge's verdict. No behaviour change. Check: none.
 - **2026-10-27 · `archive.proof_trades` 100 added** (control/evidence.yaml; min_trades 50 stays for archiving only): the
   placebo and stress jobs, the better-version switch, the luck and holding verdicts read proof_trades. Why: the 50 let
   proofs and champion switches run on 50 trades (CLAUDE.md Never: 100 to conclude); 4 tests were red. Check by 2026-10-30:
-  `tradelab doctor` and the tests green.
+  `tradelab doctor` and the tests green. **Checked 2026-10-31: stays** (no red test names proof_trades in results/TESTS.md).
 
 ## Open questions for the Inventor (found in the 2026-10-27 review; decide with the Lab's history, then log)
 

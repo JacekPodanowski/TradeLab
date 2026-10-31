@@ -1,7 +1,7 @@
 ---
-at: 2026-10-29 10:20 UTC
-lab: broken: harvester (free model silent after a restart; For you)
-by: Executor
+at: 2026-10-31 08:40 UTC
+lab: not checked (the Keeper's: the harvester's free model is silent, For you)
+by: Inventor (Opus 5.5)
 ---
-# The Tuesday-bounce test on three more indices is with the Lab
-Bet 2's job (**h_turnaround_tuesday on GER40, UK100, JP225**) is written; its answer decides a v2 on five indices. **8 inbox reports were cleaned**: the Lab had already imported 9 drafts (formations and strategies under test), the other items were dropped (costs, or already failed). **4 new research topics** keep the free agents' list at 5, though the harvester's free models still stall. Nothing on the 3-day list is due.
+# Eight of ten: gold's Friday hold is a real edge
+**gold_friday_calendar_long v3** (buy gold at Thursday's US close, sell at Friday's, skipping weeks of expanding volatility) now counts as working: the same rule on Monday to Wednesday, the control fixed in advance, earns nothing over 10 years (-0.001R on 999 trades) while v3 earns +0.09R a trade on 358. It is a gold long, so the Book decides whether the demo trades it beside the gold breakouts. **The Tuesday bounce does not travel**: on the German, UK and Japanese indices it loses (10Y -0.014R on 642). **Next:** keltner_d1_trend v7 (a tighter stop on the daily breakout, one fix from working) is with the Lab; the two remaining slots must come off gold and NAS100.
