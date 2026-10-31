@@ -17,9 +17,9 @@ supertrend_ema200_trend@v13,trading,True,XAUUSD,H1,10Y,2016-04-01,220,2.7958,-18
 supertrend_ema200_trend@v13,trading,True,XAUUSD,H4,3Y,2023-04-01,74,2.3328,-10.2,,,,,,n<100
 supertrend_ema200_trend@v13,trading,True,XAUUSD,H4,5Y,2021-04-01,78,2.2741,-13.1,,,,,,n<100
 supertrend_ema200_trend@v13,trading,True,XAUUSD,H4,10Y,2016-04-01,115,2.3809,-15.7,,,,,,
-supertrend_ema200_trend@v13,trading,True,ALL,ALL,3Y,2023-04-01,436,3.7031,-14.1,,,,,,
-supertrend_ema200_trend@v13,trading,True,ALL,ALL,5Y,2021-04-01,512,3.7075,-16.6,,,,,,
-supertrend_ema200_trend@v13,trading,True,ALL,ALL,10Y,2016-04-01,815,3.9439,-24.0,,,,,,
+supertrend_ema200_trend@v13,trading,True,ALL,ALL,3Y,2023-04-01,428,,,,,,,,
+supertrend_ema200_trend@v13,trading,True,ALL,ALL,5Y,2021-04-01,504,,,,,,,,
+supertrend_ema200_trend@v13,trading,True,ALL,ALL,10Y,2016-04-01,804,,,,,,,,
 xauusd_h4_donchian@v8,drift,True,XAUUSD,H4,3Y,2023-04-01,112,4.2462,-10.0,1.667,-23.0,mom12v,1.72,2.579,
 xauusd_h4_donchian@v8,drift,True,XAUUSD,H4,5Y,2021-04-01,117,4.2565,-12.4,1.543,-28.5,mom12v,1.684,2.713,
 xauusd_h4_donchian@v8,drift,True,XAUUSD,H4,10Y,2016-04-01,189,3.7377,-30.0,1.239,-38.1,mom12v,1.459,2.499,
@@ -62,9 +62,9 @@ keltner_breakout@v13,drift,True,XTIUSD,H1,10Y,2016-04-01,110,-2.1488,-112.4,,,,,
 keltner_breakout@v13,drift,True,XTIUSD,H4,3Y,2023-04-01,2,-1.4133,-43.1,0.196,-25.0,mom12,0.419,-1.609,n<100
 keltner_breakout@v13,drift,True,XTIUSD,H4,5Y,2021-04-01,4,-1.8081,-71.2,0.301,-40.1,mom12v,0.444,-2.109,n<100
 keltner_breakout@v13,drift,True,XTIUSD,H4,10Y,2016-04-01,36,-2.675,-151.0,,,,,,n<100; history from 2017-07-16
-keltner_breakout@v13,drift,True,ALL,ALL,3Y,2023-04-01,837,3.2369,-11.7,,,,,,
-keltner_breakout@v13,drift,True,ALL,ALL,5Y,2021-04-01,937,3.2119,-15.1,,,,,,
-keltner_breakout@v13,drift,True,ALL,ALL,10Y,2016-04-01,1721,3.8671,-16.5,,,,,,
+keltner_breakout@v13,drift,True,ALL,ALL,3Y,2023-04-01,821,,,,,,,,
+keltner_breakout@v13,drift,True,ALL,ALL,5Y,2021-04-01,921,,,,,,,,
+keltner_breakout@v13,drift,True,ALL,ALL,10Y,2016-04-01,1694,,,,,,,,
 tokyo_fix_gotobi@v5,trading,True,EURJPY,M5,3Y,2023-04-01,164,3.7765,-14.8,,,,,,
 tokyo_fix_gotobi@v5,trading,True,EURJPY,M5,5Y,2021-04-01,271,4.7332,-16.2,,,,,,
 tokyo_fix_gotobi@v5,trading,True,EURJPY,M5,10Y,2016-04-01,543,3.775,-35.6,,,,,,
@@ -200,9 +200,9 @@ keltner_breakout@v10,trading,False,XTIUSD,H1,10Y,2016-04-01,450,-0.8946,-80.7,,,
 keltner_breakout@v10,trading,False,XTIUSD,H4,3Y,2023-04-01,39,0.8774,-13.1,,,,,,n<100
 keltner_breakout@v10,trading,False,XTIUSD,H4,5Y,2021-04-01,68,-0.2,-39.8,,,,,,n<100
 keltner_breakout@v10,trading,False,XTIUSD,H4,10Y,2016-04-01,139,0.0317,-60.4,,,,,,
-keltner_breakout@v10,trading,False,ALL,ALL,3Y,2023-04-01,1129,3.0051,-12.1,,,,,,
-keltner_breakout@v10,trading,False,ALL,ALL,5Y,2021-04-01,1728,2.0191,-41.9,,,,,,
-keltner_breakout@v10,trading,False,ALL,ALL,10Y,2016-04-01,3139,2.1988,-46.1,,,,,,
+keltner_breakout@v10,trading,False,ALL,ALL,3Y,2023-04-01,1109,,,,,,,,
+keltner_breakout@v10,trading,False,ALL,ALL,5Y,2021-04-01,1702,,,,,,,,
+keltner_breakout@v10,trading,False,ALL,ALL,10Y,2016-04-01,3093,,,,,,,,
 keltner_breakout@v12,drift,False,BTCUSD,H1,3Y,2023-04-01,96,1.539,-12.5,0.124,-36.0,mom12v,0.668,1.415,n<100
 keltner_breakout@v12,drift,False,BTCUSD,H1,5Y,2021-04-01,100,1.4264,-15.7,-0.648,-38.4,mom12v,0.414,2.074,
 keltner_breakout@v12,drift,False,BTCUSD,H1,10Y,2016-04-01,174,2.0161,-18.8,,,,,,history from 2017-06-19
@@ -233,9 +233,9 @@ keltner_breakout@v12,drift,False,XTIUSD,H1,10Y,2016-04-01,131,-0.9163,-89.7,,,,,
 keltner_breakout@v12,drift,False,XTIUSD,H4,3Y,2023-04-01,9,1.36,-2.9,0.196,-25.0,mom12,0.419,1.164,n<100
 keltner_breakout@v12,drift,False,XTIUSD,H4,5Y,2021-04-01,18,0.8428,-18.2,0.301,-40.1,mom12v,0.444,0.542,n<100
 keltner_breakout@v12,drift,False,XTIUSD,H4,10Y,2016-04-01,51,-0.194,-70.5,,,,,,n<100; history from 2017-07-16
-keltner_breakout@v12,drift,False,ALL,ALL,3Y,2023-04-01,711,3.644,-10.4,,,,,,
-keltner_breakout@v12,drift,False,ALL,ALL,5Y,2021-04-01,877,3.2696,-19.7,,,,,,
-keltner_breakout@v12,drift,False,ALL,ALL,10Y,2016-04-01,1620,3.3121,-27.2,,,,,,
+keltner_breakout@v12,drift,False,ALL,ALL,3Y,2023-04-01,692,,,,,,,,
+keltner_breakout@v12,drift,False,ALL,ALL,5Y,2021-04-01,858,,,,,,,,
+keltner_breakout@v12,drift,False,ALL,ALL,10Y,2016-04-01,1590,,,,,,,,
 keltner_breakout@v9,drift,False,BTCUSD,H1,3Y,2023-04-01,164,1.2903,-17.8,0.124,-36.0,mom12v,0.668,1.166,
 keltner_breakout@v9,drift,False,BTCUSD,H1,5Y,2021-04-01,172,1.1376,-22.4,-0.648,-38.4,mom12v,0.414,1.786,
 keltner_breakout@v9,drift,False,BTCUSD,H1,10Y,2016-04-01,287,1.7095,-22.3,,,,,,history from 2017-06-19
@@ -266,9 +266,9 @@ keltner_breakout@v9,drift,False,XTIUSD,H1,10Y,2016-04-01,187,-1.5701,-100.6,,,,,
 keltner_breakout@v9,drift,False,XTIUSD,H4,3Y,2023-04-01,11,1.2676,-4.5,0.196,-25.0,mom12,0.419,1.072,n<100
 keltner_breakout@v9,drift,False,XTIUSD,H4,5Y,2021-04-01,20,0.7566,-18.2,0.301,-40.1,mom12v,0.444,0.456,n<100
 keltner_breakout@v9,drift,False,XTIUSD,H4,10Y,2016-04-01,58,-0.0818,-65.6,,,,,,n<100; history from 2017-07-16
-keltner_breakout@v9,drift,False,ALL,ALL,3Y,2023-04-01,981,3.131,-12.8,,,,,,
-keltner_breakout@v9,drift,False,ALL,ALL,5Y,2021-04-01,1212,2.6809,-29.9,,,,,,
-keltner_breakout@v9,drift,False,ALL,ALL,10Y,2016-04-01,2205,2.9754,-33.0,,,,,,
+keltner_breakout@v9,drift,False,ALL,ALL,3Y,2023-04-01,963,,,,,,,,
+keltner_breakout@v9,drift,False,ALL,ALL,5Y,2021-04-01,1194,,,,,,,,
+keltner_breakout@v9,drift,False,ALL,ALL,10Y,2016-04-01,2174,,,,,,,,
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,3Y,2023-04-01,16,1.2386,-6.7,0.124,-36.0,mom12v,0.668,1.115,n<100
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,5Y,2021-04-01,24,1.5109,-8.3,-0.648,-38.4,mom12v,0.414,2.159,n<100
 keltner_d1_trend@v1,drift,False,BTCUSD,H4,10Y,2016-04-01,45,1.9875,-10.5,,,,,,n<100; history from 2017-06-19
@@ -431,6 +431,33 @@ keltner_d1_trend@v6,drift,False,XAUUSD,H4,10Y,2016-04-01,48,0.4821,-49.9,1.239,-
 keltner_d1_trend@v6,drift,False,ALL,ALL,3Y,2023-04-01,129,1.8876,-16.8,,,,,,
 keltner_d1_trend@v6,drift,False,ALL,ALL,5Y,2021-04-01,203,1.2667,-32.3,,,,,,
 keltner_d1_trend@v6,drift,False,ALL,ALL,10Y,2016-04-01,375,1.1508,-46.3,,,,,,
+keltner_d1_trend@v7,drift,False,BTCUSD,H4,3Y,2023-04-01,30,1.0692,-8.7,0.124,-36.0,mom12v,0.668,0.945,n<100
+keltner_d1_trend@v7,drift,False,BTCUSD,H4,5Y,2021-04-01,43,1.3974,-12.2,-0.648,-38.4,mom12v,0.414,2.045,n<100
+keltner_d1_trend@v7,drift,False,BTCUSD,H4,10Y,2016-04-01,70,2.009,-12.6,,,,,,n<100; history from 2017-06-19
+keltner_d1_trend@v7,drift,False,ETHUSD,H4,3Y,2023-04-01,29,0.9827,-13.9,-0.41,-32.8,sma200,0.061,1.393,n<100
+keltner_d1_trend@v7,drift,False,ETHUSD,H4,5Y,2021-04-01,44,1.5475,-15.1,-0.555,-47.1,sma200,0.139,2.103,n<100
+keltner_d1_trend@v7,drift,False,ETHUSD,H4,10Y,2016-04-01,73,1.3018,-35.6,,,,,,n<100; history from 2017-09-25
+keltner_d1_trend@v7,drift,False,GER40,H4,3Y,2023-04-01,22,0.6012,-11.4,0.703,-18.4,mom12,0.625,-0.102,n<100
+keltner_d1_trend@v7,drift,False,GER40,H4,5Y,2021-04-01,33,0.455,-21.0,0.328,-27.0,mom12v,0.304,0.127,n<100
+keltner_d1_trend@v7,drift,False,GER40,H4,10Y,2016-04-01,72,-0.5473,-75.2,0.255,-45.4,mom12v,0.195,-0.802,n<100
+keltner_d1_trend@v7,drift,False,NAS100,H4,3Y,2023-04-01,24,0.7389,-10.3,0.995,-22.2,sma200,1.058,-0.256,n<100
+keltner_d1_trend@v7,drift,False,NAS100,H4,5Y,2021-04-01,38,0.7076,-17.4,0.481,-31.7,sma200,1.103,0.227,n<100
+keltner_d1_trend@v7,drift,False,NAS100,H4,10Y,2016-04-01,82,-0.3919,-68.7,0.689,-39.9,sma200,1.095,-1.081,n<100
+keltner_d1_trend@v7,drift,False,US500,H4,3Y,2023-04-01,21,1.0212,-9.9,0.901,-23.8,sma200,0.953,0.12,n<100
+keltner_d1_trend@v7,drift,False,US500,H4,5Y,2021-04-01,35,0.5672,-25.3,0.364,-29.2,sma200,0.541,0.203,n<100
+keltner_d1_trend@v7,drift,False,US500,H4,10Y,2016-04-01,79,-0.7944,-86.9,0.365,-34.7,sma200,0.159,-1.159,n<100
+keltner_d1_trend@v7,drift,False,USDJPY,H4,3Y,2023-04-01,26,0.0342,-20.2,1.014,-23.5,sma200,0.511,-0.98,n<100
+keltner_d1_trend@v7,drift,False,USDJPY,H4,5Y,2021-04-01,43,1.0226,-8.6,1.526,-25.5,sma200,1.125,-0.503,n<100
+keltner_d1_trend@v7,drift,False,USDJPY,H4,10Y,2016-04-01,70,1.1528,-22.4,1.245,-30.1,mom12v,1.061,-0.092,n<100
+keltner_d1_trend@v7,drift,False,XAGUSD,H4,3Y,2023-04-01,25,1.0451,-7.6,0.771,-25.5,mom12,0.714,0.274,n<100
+keltner_d1_trend@v7,drift,False,XAGUSD,H4,5Y,2021-04-01,39,0.8258,-18.0,0.641,-32.6,mom12,0.576,0.185,n<100
+keltner_d1_trend@v7,drift,False,XAGUSD,H4,10Y,2016-04-01,78,0.6338,-40.8,0.543,-44.9,mom12,0.56,0.091,n<100
+keltner_d1_trend@v7,drift,False,XAUUSD,H4,3Y,2023-04-01,30,0.9884,-10.8,1.667,-23.0,mom12v,1.72,-0.679,n<100
+keltner_d1_trend@v7,drift,False,XAUUSD,H4,5Y,2021-04-01,44,1.0065,-13.0,1.543,-28.5,mom12v,1.684,-0.536,n<100
+keltner_d1_trend@v7,drift,False,XAUUSD,H4,10Y,2016-04-01,78,1.0934,-22.4,1.239,-38.1,mom12v,1.459,-0.146,n<100
+keltner_d1_trend@v7,drift,False,ALL,ALL,3Y,2023-04-01,207,2.2286,-9.4,,,,,,
+keltner_d1_trend@v7,drift,False,ALL,ALL,5Y,2021-04-01,319,2.533,-10.2,,,,,,
+keltner_d1_trend@v7,drift,False,ALL,ALL,10Y,2016-04-01,602,2.0564,-41.6,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,3Y,2023-04-01,123,1.4943,-9.6,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,5Y,2021-04-01,143,1.6497,-11.7,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,10Y,2016-04-01,249,1.5163,-34.9,,,,,,
@@ -443,9 +470,9 @@ supertrend_ema200_trend@v14,trading,False,XAUUSD,H1,10Y,2016-04-01,230,2.9731,-1
 supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,3Y,2023-04-01,75,2.253,-10.2,,,,,,n<100
 supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,5Y,2021-04-01,78,2.255,-14.8,,,,,,n<100
 supertrend_ema200_trend@v14,trading,False,XAUUSD,H4,10Y,2016-04-01,121,2.2523,-18.8,,,,,,
-supertrend_ema200_trend@v14,trading,False,ALL,ALL,3Y,2023-04-01,398,3.5239,-12.3,,,,,,
-supertrend_ema200_trend@v14,trading,False,ALL,ALL,5Y,2021-04-01,438,3.5107,-15.2,,,,,,
-supertrend_ema200_trend@v14,trading,False,ALL,ALL,10Y,2016-04-01,717,3.7041,-27.7,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,3Y,2023-04-01,390,,,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,5Y,2021-04-01,430,,,,,,,,
+supertrend_ema200_trend@v14,trading,False,ALL,ALL,10Y,2016-04-01,707,,,,,,,,
 supertrend_ema200_trend@v15,trading,False,BTCUSD,H1,3Y,2023-04-01,84,1.8052,-15.1,,,,,,n<100
 supertrend_ema200_trend@v15,trading,False,BTCUSD,H1,5Y,2021-04-01,125,2.0532,-16.8,,,,,,
 supertrend_ema200_trend@v15,trading,False,BTCUSD,H1,10Y,2016-04-01,178,2.2184,-26.0,,,,,,
@@ -458,9 +485,9 @@ supertrend_ema200_trend@v15,trading,False,XAUUSD,H1,10Y,2016-04-01,110,3.0212,-1
 supertrend_ema200_trend@v15,trading,False,XAUUSD,H4,3Y,2023-04-01,43,1.6512,-10.0,,,,,,n<100
 supertrend_ema200_trend@v15,trading,False,XAUUSD,H4,5Y,2021-04-01,44,1.6036,-14.6,,,,,,n<100
 supertrend_ema200_trend@v15,trading,False,XAUUSD,H4,10Y,2016-04-01,65,1.795,-20.2,,,,,,n<100
-supertrend_ema200_trend@v15,trading,False,ALL,ALL,3Y,2023-04-01,231,4.1428,-8.7,,,,,,
-supertrend_ema200_trend@v15,trading,False,ALL,ALL,5Y,2021-04-01,297,4.0874,-12.4,,,,,,
-supertrend_ema200_trend@v15,trading,False,ALL,ALL,10Y,2016-04-01,440,4.3197,-16.9,,,,,,
+supertrend_ema200_trend@v15,trading,False,ALL,ALL,3Y,2023-04-01,225,,,,,,,,
+supertrend_ema200_trend@v15,trading,False,ALL,ALL,5Y,2021-04-01,291,,,,,,,,
+supertrend_ema200_trend@v15,trading,False,ALL,ALL,10Y,2016-04-01,432,,,,,,,,
 tokyo_fix_gotobi@v2,trading,False,EURJPY,M5,3Y,2023-04-01,213,3.3095,-10.8,,,,,,
 tokyo_fix_gotobi@v2,trading,False,EURJPY,M5,5Y,2021-04-01,357,4.4688,-11.5,,,,,,
 tokyo_fix_gotobi@v2,trading,False,EURJPY,M5,10Y,2016-04-01,713,2.8256,-18.9,,,,,,
@@ -509,9 +536,9 @@ tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M1,10Y,2016-04-01,585,4.4376,-20.9
 tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M5,3Y,2023-04-01,177,3.3608,-10.6,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M5,5Y,2021-04-01,291,4.4483,-11.6,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M5,10Y,2016-04-01,585,4.4376,-20.9,,,,,,
-tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,3Y,2023-04-01,708,3.4104,-12.6,,,,,,
-tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,5Y,2021-04-01,1164,4.5057,-13.8,,,,,,
-tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,10Y,2016-04-01,2340,4.0367,-22.1,,,,,,
+tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,3Y,2023-04-01,354,,,,,,,,
+tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,5Y,2021-04-01,582,,,,,,,,
+tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,10Y,2016-04-01,1170,,,,,,,,
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,3Y,2023-04-01,179,1.2705,-15.6,1.014,-23.5,sma200,0.511,0.256,
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,5Y,2021-04-01,311,0.8731,-35.9,1.526,-25.5,sma200,1.125,-0.653,
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,10Y,2016-04-01,593,1.3646,-46.5,1.245,-30.1,mom12v,1.061,0.12,

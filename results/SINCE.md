@@ -5,7 +5,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-31 10:10, 558e9ce)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
+- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
@@ -16,7 +17,7 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-10-31 08:10, b192e67)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v7 (new): 3Y +0.59R/tr ±0.41 on 207 · 5Y +0.50R/tr ±0.31 on 319 · 10Y +0.26R/tr ±0.20 on 602
-- job answers: 4 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v7, auto-placebo-keltner_d1_trend-v7, auto-regime-keltner_d1_trend-v7 …
+- job answers: 17 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v7, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:

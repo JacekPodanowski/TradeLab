@@ -1,5 +1,5 @@
-# BACKFILL  2026-10-31 08:15 UTC
-cells 1384: done 1384
+# BACKFILL  2026-10-31 22:05 UTC
+cells 1380: done 1380
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -28,7 +28,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_calendar_long@v1 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.8R 151tr (+0.08R/tr ±0.10) score +1.42 | +15.4R 254tr (+0.06R/tr ±0.07) score +1.34 | +29.5R 507tr (+0.06R/tr ±0.05) score +1.88 |
 | gold_friday_calendar_long@v2 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.6R 130tr (+0.10R/tr ±0.11) score +1.45 | +11.9R 138tr (+0.09R/tr ±0.11) score +1.35 | +13.6R 234tr (+0.06R/tr ±0.07) score +1.29 |
 | gold_friday_calendar_long@v3 | +7.1R 36tr (+0.20R/tr ±0.18) score +1.74 n<100 | +17.3R 108tr (+0.16R/tr ±0.12) score +2.11 | +20.1R 184tr (+0.11R/tr ±0.09) score +1.92 | +31.0R 358tr (+0.09R/tr ±0.06) score +2.28 |
-| gold_friday_calendar_long@v4 | +8.0R 97tr (+0.08R/tr ±0.11) score +1.24 n<100 | +25.0R 301tr (+0.08R/tr ±0.07) score +2.07 | +19.5R 502tr (+0.04R/tr ±0.05) score +1.29 | -0.8R 999tr (-0.00R/tr ±0.04) score -0.04 |
 | gold_offcalendar_shock_absorption@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |

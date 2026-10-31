@@ -1,4 +1,4 @@
-# TWIN 2026-10-30T22:15:00Z
+# TWIN 2026-10-31T22:15:00Z
 
 Each demo trade beside its backtest twin, the last 30 days (analyzer/twin.py, docs/REPORTS.md). R gap = demo R - twin R (+ the demo did better); entry gap in R, + the demo paid more. Under 100 pairs nothing is concluded. Pairs, missed and extra trades: data/twin.csv.
 
@@ -42,7 +42,7 @@ Each demo trade beside its backtest twin, the last 30 days (analyzer/twin.py, do
 | xauusd_h4_donchian@v7 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 | xauusd_h4_donchian@v8 | 1 | 0 | 0 | 0 | - | - | - | n < 100: descriptive |
 
-## ger40_h1_dual_ma_long_trend@v6 (2026-10-13 .. 2026-10-30)
+## ger40_h1_dual_ma_long_trend@v6 (2026-10-13 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-27T16:00:00Z GER40 H1 long: demo -1.25R (SL), twin -1.05R (SL), gap -0.20R
 - 2026-10-29T16:00:00Z GER40 H1 long: demo -1.22R (SL), twin -1.05R (SL), gap -0.17R
@@ -50,7 +50,7 @@ Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-20T15:00:00Z GER40 H1 long: demo -1.13R (SL), twin -1.01R (SL), gap -0.12R
 - 2026-10-16T15:00:00Z GER40 H1 long: demo -1.12R (SL), twin -1.01R (SL), gap -0.11R
 
-## ger40_h1_dual_ma_long_trend@v7 (2026-10-16 .. 2026-10-30)
+## ger40_h1_dual_ma_long_trend@v7 (2026-10-16 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-27T16:00:00Z GER40 H1 long: demo -1.25R (SL), twin -1.05R (SL), gap -0.20R
 - 2026-10-29T16:00:00Z GER40 H1 long: demo -1.23R (SL), twin -1.05R (SL), gap -0.17R
@@ -58,7 +58,7 @@ Backtest 3Y interval half-width: 0.142R a trade.
 - 2026-10-16T15:00:00Z GER40 H1 long: demo -1.14R (SL), twin -1.01R (SL), gap -0.13R
 - 2026-10-20T15:00:00Z GER40 H1 long: demo -1.13R (SL), twin -1.01R (SL), gap -0.12R
 
-## index_orb@v1 (2026-09-30 .. 2026-10-09)
+## index_orb@v1 (2026-10-01 .. 2026-10-09)
 Backtest 3Y interval half-width: 0.156R a trade.
 - 2026-10-06T13:35:00Z NAS100 M5 short: demo -1.08R (SL), twin -1.01R (SL), gap -0.08R
 - 2026-10-07T13:35:00Z NAS100 M5 long: demo -1.01R (SL), twin -1.01R (SL), gap +0.00R
@@ -70,7 +70,7 @@ Backtest 3Y interval half-width: 0.158R a trade.
 - 2026-10-12T13:35:00Z NAS100 M5 short: demo +0.75R (FLATTEN), twin +0.69R (FLATTEN), gap +0.06R
 - 2026-10-16T13:35:00Z NAS100 M5 short: demo +10.20R (TP), twin +9.81R (TP), gap +0.39R
 
-## index_orb@v4 (2026-10-13 .. 2026-10-30)
+## index_orb@v4 (2026-10-13 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.152R a trade.
 - 2026-10-27T13:35:00Z NAS100 M5 long: demo -1.04R (SL), twin -1.01R (SL), gap -0.03R
 - 2026-10-13T13:35:00Z NAS100 M5 long: demo +2.25R (FLATTEN), twin +2.25R (FLATTEN), gap -0.00R
@@ -78,43 +78,43 @@ Backtest 3Y interval half-width: 0.152R a trade.
 - 2026-10-30T13:35:00Z NAS100 M5 short: demo -1.00R (SL), twin -1.00R (SL), gap +0.00R
 - 2026-10-29T13:35:00Z NAS100 M5 short: demo -0.98R (SL), twin -1.00R (SL), gap +0.02R
 
-## index_orb@v5 (2026-10-18 .. 2026-10-30)
+## index_orb@v5 (2026-10-18 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.171R a trade.
 - 2026-10-27T13:35:00Z NAS100 M5 long: demo -1.08R (SL), twin -1.01R (SL), gap -0.07R
 - 2026-10-30T13:35:00Z NAS100 M5 short: demo -1.04R (SL), twin -1.00R (SL), gap -0.04R
 - 2026-10-29T13:35:00Z NAS100 M5 short: demo -0.98R (SL), twin -1.00R (SL), gap +0.02R
 
-## index_orb@v6 (2026-10-26 .. 2026-10-30)
+## index_orb@v6 (2026-10-26 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.235R a trade.
 - 2026-10-30T13:35:00Z NAS100 M5 short: demo -1.04R (SL), twin -1.00R (SL), gap -0.04R
 - 2026-10-29T13:35:00Z NAS100 M5 short: demo -1.00R (SL), twin -1.00R (SL), gap +0.01R
 
-## index_orb@v7 (2026-10-27 .. 2026-10-30)
+## index_orb@v7 (2026-10-27 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.330R a trade.
 - 2026-10-27T13:35:00Z NAS100 M5 long: demo -1.04R (SL), twin -1.01R (SL), gap -0.04R
 - 2026-10-29T13:35:00Z NAS100 M5 short: demo -1.00R (SL), twin -1.00R (SL), gap -0.00R
 
-## keltner_breakout@v10 (2026-10-17 .. 2026-10-30)
-Backtest 3Y interval half-width: 0.097R a trade.
+## keltner_breakout@v10 (2026-10-17 .. 2026-10-31)
+Backtest 3Y interval half-width: 0.098R a trade.
 - 2026-10-26T10:00:00Z GER40 H1 long: demo -1.19R (SL), twin -1.03R (SL), gap -0.15R
 - 2026-10-27T16:00:00Z GER40 H1 long: demo -1.19R (SL), twin -1.03R (SL), gap -0.15R
 - 2026-10-29T13:00:00Z GER40 H4 long: demo -1.15R (SL), twin -1.02R (SL), gap -0.14R
 - 2026-10-21T13:00:00Z GER40 H1 long: demo -1.13R (SL), twin -1.01R (SL), gap -0.13R
 - 2026-10-21T15:00:00Z BTCUSD H1 long: demo -1.10R (SL), twin -1.06R (SL), gap -0.04R
 
-## keltner_breakout@v11 (2026-10-17 .. 2026-10-30)
+## keltner_breakout@v11 (2026-10-17 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.144R a trade.
 - 2026-10-23T16:00:00Z XTIUSD H1 long: demo +0.45R (FLATTEN), twin +0.45R (FLATTEN), gap +0.00R
 - 2026-10-30T02:00:00Z XTIUSD H1 long: demo -1.00R (SL), twin -1.02R (SL), gap +0.01R
 
-## keltner_breakout@v12 (2026-10-17 .. 2026-10-30)
-Backtest 3Y interval half-width: 0.121R a trade.
+## keltner_breakout@v12 (2026-10-17 .. 2026-10-31)
+Backtest 3Y interval half-width: 0.122R a trade.
 - 2026-10-29T13:00:00Z GER40 H4 long: demo -1.16R (SL), twin -1.02R (SL), gap -0.14R
 - 2026-10-23T16:00:00Z XTIUSD H1 long: demo +0.38R (FLATTEN), twin +0.45R (FLATTEN), gap -0.06R
 - 2026-10-29T10:00:00Z GER40 H1 long: demo -0.25R (SIGNAL), twin -0.20R (SIGNAL), gap -0.05R
 - 2026-10-30T02:00:00Z XTIUSD H1 long: demo -1.00R (SL), twin -1.02R (SL), gap +0.01R
 
-## keltner_breakout@v13 (2026-10-18 .. 2026-10-30)
+## keltner_breakout@v13 (2026-10-18 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.111R a trade.
 - 2026-10-23T16:00:00Z XTIUSD H1 long: demo +0.37R (FLATTEN), twin +0.45R (FLATTEN), gap -0.08R
 - 2026-10-27T16:00:00Z NAS100 H1 long: demo -0.29R (SIGNAL), twin -0.22R (SIGNAL), gap -0.07R
@@ -122,14 +122,14 @@ Backtest 3Y interval half-width: 0.111R a trade.
 - 2026-10-21T15:00:00Z BTCUSD H1 long: demo -1.07R (SL), twin -1.06R (SL), gap -0.01R
 - 2026-10-30T02:00:00Z XTIUSD H1 long: demo -1.01R (SL), twin -1.02R (SL), gap +0.00R
 
-## keltner_breakout@v14 (2026-10-26 .. 2026-10-30)
+## keltner_breakout@v14 (2026-10-26 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.112R a trade.
 - 2026-10-27T16:00:00Z NAS100 H1 long: demo -0.28R (SIGNAL), twin -0.22R (SIGNAL), gap -0.06R
 - 2026-10-29T16:00:00Z BTCUSD H1 long: demo -1.02R (SL), twin -1.01R (SL), gap -0.01R
 - 2026-10-30T02:00:00Z XTIUSD H1 long: demo -1.00R (SL), twin -1.02R (SL), gap +0.01R
 
-## keltner_breakout@v9 (2026-10-17 .. 2026-10-30)
-Backtest 3Y interval half-width: 0.105R a trade.
+## keltner_breakout@v9 (2026-10-17 .. 2026-10-31)
+Backtest 3Y interval half-width: 0.106R a trade.
 - 2026-10-26T10:00:00Z GER40 H1 long: demo -1.19R (SL), twin -1.03R (SL), gap -0.15R
 - 2026-10-27T16:00:00Z GER40 H1 long: demo -1.18R (SL), twin -1.03R (SL), gap -0.15R
 - 2026-10-29T13:00:00Z GER40 H4 long: demo -1.15R (SL), twin -1.02R (SL), gap -0.13R
@@ -144,7 +144,7 @@ Backtest 3Y interval half-width: 0.122R a trade.
 - 2026-10-18T15:00:00Z BTCUSD H1 short: demo -0.70R (SIGNAL), twin -0.76R (SIGNAL), gap +0.06R
 
 ## supertrend_ema200_trend@v11 (2026-10-15 .. 2026-10-26)
-Backtest 3Y interval half-width: 0.204R a trade.
+Backtest 3Y interval half-width: 0.205R a trade.
 - 2026-10-18T14:00:00Z BTCUSD H1 short: demo -0.25R (SIGNAL), twin -0.32R (SIGNAL), gap +0.07R
 - 2026-10-25T10:00:00Z BTCUSD H1 short: demo -0.18R (SIGNAL), twin -0.26R (SIGNAL), gap +0.08R
 
@@ -153,15 +153,15 @@ Backtest 3Y interval half-width: 0.124R a trade.
 - 2026-10-19T04:00:00Z BTCUSD H4 long: demo -0.18R (SIGNAL), twin -0.16R (SIGNAL), gap -0.02R
 - 2026-10-20T15:00:00Z BTCUSD H1 long: demo +0.11R (SIGNAL), twin +0.05R (SIGNAL), gap +0.06R
 
-## supertrend_ema200_trend@v13 (2026-10-17 .. 2026-10-30)
-Backtest 3Y interval half-width: 0.129R a trade.
+## supertrend_ema200_trend@v13 (2026-10-17 .. 2026-10-31)
+Backtest 3Y interval half-width: 0.130R a trade.
 - 2026-10-29T16:00:00Z BTCUSD H4 long: demo -1.04R (SL), twin -1.00R (SL), gap -0.04R
 - 2026-10-28T20:00:00Z BTCUSD H1 long: demo -1.06R (SL), twin -1.03R (SL), gap -0.03R
 - 2026-10-19T04:00:00Z BTCUSD H4 long: demo -0.18R (SIGNAL), twin -0.16R (SIGNAL), gap -0.02R
 - 2026-10-20T15:00:00Z BTCUSD H1 long: demo +0.07R (SIGNAL), twin +0.05R (SIGNAL), gap +0.02R
 
-## supertrend_ema200_trend@v14 (2026-10-18 .. 2026-10-30)
-Backtest 3Y interval half-width: 0.135R a trade.
+## supertrend_ema200_trend@v14 (2026-10-18 .. 2026-10-31)
+Backtest 3Y interval half-width: 0.136R a trade.
 - 2026-10-29T16:00:00Z BTCUSD H4 long: demo -1.04R (SL), twin -1.00R (SL), gap -0.04R
 
 ## supertrend_ema200_trend@v7 (2026-10-12 .. 2026-10-14)
@@ -183,7 +183,7 @@ Backtest 3Y interval half-width: 0.093R a trade.
 - 2026-10-14T13:00:00Z BTCUSD H1 short: demo +0.66R (SIGNAL), twin +0.59R (SIGNAL), gap +0.07R
 - 2026-10-18T14:00:00Z BTCUSD H1 short: demo -0.24R (SIGNAL), twin -0.32R (SIGNAL), gap +0.08R
 
-## tokyo_fix_gotobi@v2 (2026-10-15 .. 2026-10-30)
+## tokyo_fix_gotobi@v2 (2026-10-15 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.076R a trade.
 - 2026-10-30T00:55:00Z EURJPY M5 short: demo -0.87R (TIME), twin -0.76R (TIME), gap -0.11R
 - 2026-10-23T00:55:00Z EURJPY M5 short: demo +0.23R (TIME), twin +0.28R (TIME), gap -0.05R
@@ -191,7 +191,7 @@ Backtest 3Y interval half-width: 0.076R a trade.
 - 2026-10-30T00:55:00Z GBPJPY M5 short: demo +0.24R (TIME), twin +0.19R (TIME), gap +0.05R
 - 2026-10-23T00:55:00Z GBPJPY M5 short: demo +0.28R (TIME), twin +0.20R (TIME), gap +0.07R
 
-## tokyo_fix_gotobi@v3 (2026-10-15 .. 2026-10-30)
+## tokyo_fix_gotobi@v3 (2026-10-15 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.081R a trade.
 - 2026-10-30T00:55:00Z EURJPY M5 short: demo -0.87R (TIME), twin -0.76R (TIME), gap -0.11R
 - 2026-10-20T00:55:00Z EURJPY M5 short: demo -0.24R (TIME), twin -0.18R (TIME), gap -0.06R
@@ -199,7 +199,7 @@ Backtest 3Y interval half-width: 0.081R a trade.
 - 2026-10-20T00:55:00Z GBPJPY M5 short: demo -0.17R (TIME), twin -0.17R (TIME), gap -0.01R
 - 2026-10-20T00:55:00Z USDJPY M5 short: demo -0.03R (TIME), twin -0.03R (TIME), gap +0.00R
 
-## tokyo_fix_gotobi@v4 (2026-10-16 .. 2026-10-30)
+## tokyo_fix_gotobi@v4 (2026-10-16 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.096R a trade.
 - 2026-10-20T00:55:00Z EURJPY M5 short: demo -0.04R (TIME), twin +0.01R (TIME), gap -0.05R
 - 2026-10-30T00:55:00Z EURJPY M5 short: demo -1.07R (SL), twin -1.08R (SL), gap +0.01R
@@ -207,7 +207,7 @@ Backtest 3Y interval half-width: 0.096R a trade.
 - 2026-10-30T00:55:00Z GBPJPY M5 short: demo -0.31R (TIME), twin -0.36R (TIME), gap +0.05R
 - 2026-10-20T00:55:00Z GBPJPY M5 short: demo -0.03R (TIME), twin -0.10R (TIME), gap +0.07R
 
-## tokyo_fix_gotobi@v5 (2026-10-16 .. 2026-10-30)
+## tokyo_fix_gotobi@v5 (2026-10-16 .. 2026-10-31)
 Backtest 3Y interval half-width: 0.057R a trade.
 - 2026-10-30T00:55:00Z GBPJPY M5 short: demo +0.02R (TIME), twin +0.12R (TIME), gap -0.11R
 - 2026-10-30T00:55:00Z USDJPY M5 short: demo +0.53R (TIME), twin +0.62R (TIME), gap -0.09R

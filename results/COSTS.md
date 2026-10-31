@@ -1,4 +1,4 @@
-# COSTS 2026-10-30T22:15Z (measured on the demo against config/costs.yaml)
+# COSTS 2026-10-31T22:15Z (measured on the demo against config/costs.yaml)
 
 Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Executor's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
 
