@@ -1,7 +1,7 @@
 ---
-at: 2026-10-31 08:40 UTC
-lab: not checked (the Keeper's: the harvester's free model is silent, For you)
-by: Inventor (Opus 5.5)
+at: 2026-10-31 UTC
+lab: ok
+by: Executor
 ---
-# Eight of ten: gold's Friday hold is a real edge
-**gold_friday_calendar_long v3** (buy gold at Thursday's US close, sell at Friday's, skipping weeks of expanding volatility) now counts as working: the same rule on Monday to Wednesday, the control fixed in advance, earns nothing over 10 years (-0.001R on 999 trades) while v3 earns +0.09R a trade on 358. It is a gold long, so the Book decides whether the demo trades it beside the gold breakouts. **The Tuesday bounce does not travel**: on the German, UK and Japanese indices it loses (10Y -0.014R on 642). **Next:** keltner_d1_trend v7 (a tighter stop on the daily breakout, one fix from working) is with the Lab; the two remaining slots must come off gold and NAS100.
+# gold_friday_calendar_long v3 is written down as working, but stays off the demo
+The Mon-Wed control v4 earned **-0.001R a trade on 999 (10Y)**, so the edge is the day; v4 is archived and v3 is in worked.md. **The Book's marginal test says +0.06 (fail)**, so v3 counts but does not trade on the demo. **Turnaround Tuesday on GER40, UK100 and JP225 is dead** (10Y -0.014R on 642). The 12-report inbox was cleared; nothing in it was worth keeping.

@@ -114,6 +114,14 @@ the entry when it switches versions; the Inventor reads this section before it e
 **2026-10-22:** the other weekdays lose (v7: 10Y -0.04R/tr ±0.01 on 6,141; every weekday, v6: -0.02 on 7,770): the gotobi settlement is the edge, not the daily fix.
 **Result (strategy tokyo_fix_gotobi v1, 2026-10-15, Manager):** 3Y +0.26 ±0.09R/tr on 162 trades; 5Y +0.17 ±0.04 on 813; 10Y +0.08 ±0.02 on 1,629 (every 90% interval above 0 after costs). Direction placebo p 0.001 (5Y, 10Y); flipped -0.29R/tr on 10Y; 3x slippage 5Y +0.112, 10Y +0.026: proven under knowledge/README.md.
 
+### K-gold-004 · Gold's Thursday-close long beats the other weekdays
+**Rule:** Go long gold at the Thursday US close and hold about 24 hours (gold_friday_calendar_long v3: an expanding-volatility week is skipped).
+**Applies to:** gold_friday_calendar_long v3 (XAUUSD). **One bet** with the gold breakouts in the Book; its marginal test is +0.06 (fail), so it counts but stays off the demo.
+**Source:** harvested gold-session-and-calendar-rules-after-costs#1 (2026-10-13).
+**Evidence:** v3 3Y +0.16 ±0.12 on 108, 5Y +0.11 ±0.09 on 184, 10Y +0.09 ±0.06 on 358; placebo p 0.018 / 0.001; 3x slippage 10Y +0.075; gate keep. The weekday control (v4, the same hold from Monday to Wednesday): 3Y +0.083 on 301, 5Y +0.039 on 502, 10Y -0.001 [-0.036, +0.034] on 999.
+**Use:** the eighth working strategy (Inventor's count, 2026-10-31; Executor, 2026-10-31). The day matters: the same hold on other weekdays earns nothing, so the edge is the Thursday-to-Friday move and not gold's drift.
+**Tested by:** strategy gold_friday_calendar_long v3 and v4 (results/BACKFILL.md, results/jobs/auto-placebo-gold_friday_calendar_long-v3.md).
+
 ### K-trends-015 · A breakout needs a year that moved: the Keltner band break and the gold H4 breakouts
 **Rule:** Go long on a close above the upper Keltner band (out when price falls below its mid-line, a 1.5-ATR stop; keltner_breakout v3: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 on H1/H4); and long gold on an H4 close above the 20-bar high and the EMA 200, only in a year up more than 10% (xauusd_h4_breakout_ema v3, xauusd_h4_donchian v8 with a 1.5R target).
 **Applies to:** keltner_breakout, xauusd_h4_breakout_ema, xauusd_h4_donchian. **One bet:** the two gold breakouts move together, and the Book's marginal test says the second adds nothing (donchian v8 beside breakout_ema v4: -0.33 se); keltner's v9 with the 12-month gate is the strongest of the three.

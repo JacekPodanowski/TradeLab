@@ -352,3 +352,11 @@
 {"fingerprint": "repo-search-overfitting-2#1-5", "title": "Overfitting-control repos (DSR/PBO/FDR)", "reason": "we have DSR, ledger and FDR already; rewrite-only, nothing to take", "date": "2026-10-29"}
 {"fingerprint": "strong-year-gate-2#1-5", "title": "12-month trend gate, sigmoid, cap", "reason": "Sharpe unchanged; matches failed tsmom_12m", "date": "2026-10-29"}
 {"fingerprint": "tokyo-fix-usdjpy#2,#3,#4,#5", "title": "Ordinary-day Tokyo fix; pre-fix long", "reason": "failed tokyo_fix_runup_long, ordinary days below round trip", "date": "2026-10-29"}
+{"fingerprint": "explore-20261016-1617#3-5", "title": "Stochastic gold breakout; Nikkei volume drift; IB retest", "reason": "known failed family / volume not in vocabulary / IB retest rejected by the Lab", "date": "2026-10-31"}
+{"fingerprint": "explore-20261016-1817#2-4", "title": "Gold/silver and BTC/ETH cointegration pairs; weekly USDCAD macro", "reason": "needs two-leg execution; not-to-trade", "date": "2026-10-31"}
+{"fingerprint": "explore-20261017-1331#3-5", "title": "Poor high/low retest; gold POC retest; retail edges vs costs", "reason": "missing market-profile vocabulary; not-to-trade", "date": "2026-10-31"}
+{"fingerprint": "explore-20261017-1733#2-4", "title": "Gold 30m EMA162 reversion; VVG days; second break", "reason": "no exact rules / not-to-trade", "date": "2026-10-31"}
+{"fingerprint": "explore-20261017-2139#1", "title": "Zarattini noise-area momentum", "reason": "no draft, vague rules", "date": "2026-10-31"}
+{"fingerprint": "explore-20261018-0245#3-4", "title": "Residual reversion eaten by spread; Magic Hours lead", "reason": "not-to-trade; Magic Hours tested and archived", "date": "2026-10-31"}
+{"fingerprint": "explore-20261018-0548#3-5", "title": "Value-area pullback; ADX gate for gold reversion; London-Fix arbitrage", "reason": "no value-area indicator; rule, not exact; not-to-trade", "date": "2026-10-31"}
+{"fingerprint": "explore-20261018-0649#4", "title": "Chasing the opening-drive candle", "reason": "not-to-trade, open_drive_displacement archived", "date": "2026-10-31"}
