@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-10-31 · **gold_friday_calendar_long v4** (the weekday control of v3, answered) · Mon-Wed holds earn -0.001R/tr [-0.036, +0.034] on 999 over 10Y: the Thursday day is the edge, not gold's drift
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0
 - strategy: 2026-10-30 · **xauusd_ma_cross_rsi_h1** · 6-month check failed: -17.9R on 47 trades
 - strategy: 2026-10-30 · **vortex_trend** · 3Y -0.09R/tr ±0.04 on 3645: loses now, the interval is below 0
