@@ -1,5 +1,5 @@
-# BRIEF 2026-10-31T22:15Z | window 18:15→22:15 | DEMO
-STATUS  warn | eq 997,433 (0.00% 4h, -2,567 since start; base 1,000,000 demo) | open 6 pos, risk 0.05% (513) | kill-DD 0.4/20%
+# BRIEF 2026-10-31T23:45Z | window 19:45→23:45 | DEMO
+STATUS  warn | eq 997,434 (0.00% 4h, -2,566 since start; base 1,000,000 demo) | open 6 pos, risk 0.05% (513) | kill-DD 0.4/20%
 NEEDS_ACTION yes
 WHY 1 job refused auto-placebo-chandelier_exit_trend-v1: chandelier_exit_trend@v1: no file strategies/chandelier_exit_trend/v1.tsf.yaml → jobs/auto-placebo-chandelier_exit_trend-v1.md
 WHY 2 job refused auto-placebo-crypto_ma_momentum_d1-v1: crypto_ma_momentum_d1@v1: no file strategies/crypto_ma_momentum_d1/v1.tsf.yaml → jobs/auto-placebo-crypto_ma_momentum_d1-v1.md
@@ -25,4 +25,4 @@ JOBS    done - | refused auto-placebo-chandelier_exit_trend-v1, auto-placebo-cry
 FORMS   confirmed - | needs data 5 | rejected 0 | untested 0 → formations/INDEX.md
 EVIDENCE eta 4 (tuned) | finding α 0.1 | forward good 0 bad 0 | last move 10-09 eta 3→4.0 (tighten: yield 0% < 10%)
 HEALTH  gaps 4 | reconnects 0 | errors 0
-DATA    last Trader row 10-31 22:00 | trades 209 | open 6
+DATA    last Trader row 10-31 23:22 | trades 209 | open 6
