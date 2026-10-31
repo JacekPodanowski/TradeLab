@@ -1240,15 +1240,15 @@
    "from_cells": 0
   },
   "keltner_d1_trend": {
-   "key": "keltner_d1_trend@v5|costs_v3|climb4",
-   "at": "2026-10-28T01:36:31+00:00",
+   "key": "keltner_d1_trend@v7|costs_v3|climb4",
+   "at": "2026-10-31T08:22:20+00:00",
    "outcome": "nothing",
    "why": "no evolution: no step better on train, at full and half steps",
-   "search": "C-0328",
-   "duration_s": 603.8,
-   "backtest_s": 579.5,
-   "backtests": 153,
-   "from_cells": 8
+   "search": "C-0332",
+   "duration_s": 258.0,
+   "backtest_s": 197.2,
+   "backtests": 185,
+   "from_cells": 1
   },
   "usdjpy_spx_selloff_rebound": {
    "key": "usdjpy_spx_selloff_rebound@v1|costs_v3|climb4",
@@ -1570,7 +1570,7 @@
    "from_cells": 2
   }
  },
- "seq": 331,
+ "seq": 332,
  "lifecycle_day": "2026-10-31",
  "noise_done": [
   "C-0141"

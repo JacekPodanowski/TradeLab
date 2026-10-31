@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-30
+# EVOLVER · 2026-10-31
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -64,7 +64,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | index_trend_hold | index_trend_hold@v1 · costs_v3 · climb4 | 2026-10-15T07:01 | nothing | 0.01 | 121 | 0 | no evolution: no step better on train, at full and half steps |
 | intraday_momentum | intraday_momentum@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:05 | refused | 0.13 | 40 | 0 | no finding: best entry_time 15:30→15:00: p 0.0231 > level 0.000113 (LORD++ test 18, 0 earlier discoveries) (18 tried in the family) |
 | keltner_breakout | keltner_breakout@v6 · costs_v3 · climb4 | 2026-10-16T23:24 | nothing | 0.00 | 317 | 0 | no evolution: no step better on train, at full and half steps |
-| keltner_d1_trend | keltner_d1_trend@v5 · costs_v3 · climb4 | 2026-10-28T01:36 | nothing | 0.17 | 153 | 8 | no evolution: no step better on train, at full and half steps |
+| keltner_d1_trend | keltner_d1_trend@v7 · costs_v3 · climb4 | 2026-10-31T08:22 | nothing | 0.07 | 185 | 1 | no evolution: no step better on train, at full and half steps |
 | keltner_first_pullback | keltner_first_pullback@v1 · costs_v3 · climb4 | 2026-10-15T07:00 | nothing | 0.07 | 280 | 8 | no evolution: no step better on train, at full and half steps |
 | london_breakout | london_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:21 | refused | 0.25 | 84 | 0 | no finding: best +trend_h1_l: d +0.03R < 0.10 p=0.0758 (36 tried in the family) |
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
@@ -140,8 +140,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-20T17:10 SEARCH crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: climb (10Y +11.8R on 171): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-20T17:15 REFUSED crypto_multi_lookback_trend variant=crypto_multi_lookback_trend@v1 search=C-0317: too few trades to check (each evolution under 100 on check)
 - 2026-10-20T17:15 SEARCH crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-20T17:17 REFUSED crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: no evolution: no step better on train, at full and half steps
 - 2026-10-21T02:43 SEARCH band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -170,3 +168,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-28T14:04 REFUSED tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: no evolution: no step better on train, at full and half steps
 - 2026-10-30T03:12 SEARCH pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: climb (3Y +27.8R on 575, 5Y +7.7R on 915): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-30T03:13 REFUSED pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: no evolution: no step better on train, at full and half steps
+- 2026-10-31T08:17 SEARCH keltner_d1_trend variant=keltner_d1_trend@v7 search=C-0332: climb (10Y +156.0R on 602): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
+- 2026-10-31T08:22 REFUSED keltner_d1_trend variant=keltner_d1_trend@v7 search=C-0332: no evolution: no step better on train, at full and half steps
