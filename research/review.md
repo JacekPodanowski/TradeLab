@@ -1,6 +1,6 @@
 ---
 at: 2026-10-29 10:20 UTC
-lab: ok
+lab: broken: harvester (free model silent after a restart; For you)
 by: Executor
 ---
 # The Tuesday-bounce test on three more indices is with the Lab
