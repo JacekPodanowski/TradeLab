@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1501` since 2026-11-01T00:29:25Z
+**Agent:** running `explore-20261018-0956` since 2026-11-01T01:29:29Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-01 | `opex_week_mon_fri_long` | explore-20261018-1501#1 | archived: 6-month check failed: -13.4R on 18 trades |
 | 2026-11-01 | `xauusd_monday_gap_fill` |  | archived: rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750 |
 | 2026-11-01 | `btc_monday_hour_drift` | explore-20261016-1215#2 | archived: 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on  |
 | 2026-10-30 | `ib_retest_continuation` |  | archived: rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892 |
@@ -66,4 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `schaff_tc_cycle` | explore-20261017-1532#3 | archived: 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0 |
 | 2026-10-30 | `vortex_pure_cross` | explore-20261017-1532#2 | archived: 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0 |
 | 2026-10-30 | `aroon_crossover` | explore-20261017-1532#1 | archived: 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on |
-| 2026-10-30 | `zscore_h4_reversion` | explore-20261018-0144#3 | archived: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0 |

@@ -1,6 +1,15 @@
-# EVOLUTIONS · 2026-10-31
+# EVOLUTIONS · 2026-11-01
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## opex_week_mon_fri_long: C-0333 from opex_week_mon_fri_long@v1 · 2026-11-01 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +7.2R on 311; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 68 backtests (2 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -25.2R (-0.117R/tr, 215, score -0.83) | - | 16 (invented: body >= -0.127, range100 <= 0.756, trend >= -2.04; 29 cuts made) | 0 | losers at +1R first 31%, winners' MFE 2.64R, TP 0%, stops back +1R 37% | no |
+| 2 (½ step) | e1 | - | -25.2R (-0.117R/tr, 215, score -0.83) | - | 2 | 0 | losers at +1R first 31%, winners' MFE 2.64R, TP 0%, stops back +1R 37% | no |
 
 ## keltner_d1_trend: C-0332 from keltner_d1_trend@v7 · 2026-10-31 · **nothing**
 

@@ -279,3 +279,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **magic_hours_mean_reversion** · 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0
 - 2026-10-31 · **gold_friday_calendar_long v4** (the weekday control of v3, answered) · Mon-Wed holds earn -0.001R/tr [-0.036, +0.034] on 999 over 10Y: the Thursday day is the edge, not gold's drift
 - 2026-11-01 · **btc_monday_hour_drift** · 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on 922: none overall
+- 2026-11-01 · **opex_week_mon_fri_long** · 6-month check failed: -13.4R on 18 trades

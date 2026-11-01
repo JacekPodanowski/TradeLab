@@ -1568,9 +1568,20 @@
    "backtest_s": 125.6,
    "backtests": 68,
    "from_cells": 2
+  },
+  "opex_week_mon_fri_long": {
+   "key": "opex_week_mon_fri_long@v1|costs_v3|climb4",
+   "at": "2026-11-01T01:37:47+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0333",
+   "duration_s": 58.6,
+   "backtest_s": 96.8,
+   "backtests": 68,
+   "from_cells": 2
   }
  },
- "seq": 332,
+ "seq": 333,
  "lifecycle_day": "2026-11-01",
  "noise_done": [
   "C-0141"

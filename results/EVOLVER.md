@@ -1,4 +1,4 @@
-# EVOLVER · 2026-10-31
+# EVOLVER · 2026-11-01
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -78,6 +78,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
 | opening_range_breakout | opening_range_breakout@v1 · costs_v3 · climb4 | 2026-10-15T04:51 | nothing | 0.06 | 72 | 2 | no evolution: no step better on train, at full and half steps |
+| opex_week_mon_fri_long | opex_week_mon_fri_long@v1 · costs_v3 · climb4 | 2026-11-01T01:37 | nothing | 0.02 | 68 | 2 | no evolution: no step better on train, at full and half steps |
 | orb_dynamic_range | orb_dynamic_range@v1 · costs_v3 · climb4 | 2026-10-15T05:00 | nothing | 0.11 | 72 | 2 | no evolution: no step better on train, at full and half steps |
 | pdh_failed_breakout_short | pdh_failed_breakout_short@v1 · costs_v3 · climb4 | 2026-10-30T03:13 | nothing | 0.02 | 68 | 2 | no evolution: no step better on train, at full and half steps |
 | pdh_pdl_sweep | pdh_pdl_sweep@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T14:48 | refused | 0.32 | 117 | 0 | no finding: best -EURUSD@M5: d +0.03R < 0.10 p=0.0123 (61 tried in the family) |
@@ -140,8 +141,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-20T17:15 SEARCH crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: climb (10Y +11.0R on 244): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
-- 2026-10-20T17:17 REFUSED crypto_donchian_sma_trail_h4 variant=crypto_donchian_sma_trail_h4@v1 search=C-0318: no evolution: no step better on train, at full and half steps
 - 2026-10-21T02:43 SEARCH band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T02:46 REFUSED band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: no evolution: no step better on train, at full and half steps
 - 2026-10-21T03:09 SEARCH stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
@@ -170,3 +169,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-30T03:13 REFUSED pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: no evolution: no step better on train, at full and half steps
 - 2026-10-31T08:17 SEARCH keltner_d1_trend variant=keltner_d1_trend@v7 search=C-0332: climb (10Y +156.0R on 602): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-31T08:22 REFUSED keltner_d1_trend variant=keltner_d1_trend@v7 search=C-0332: no evolution: no step better on train, at full and half steps
+- 2026-11-01T01:36 SEARCH opex_week_mon_fri_long variant=opex_week_mon_fri_long@v1 search=C-0333: climb (10Y +7.2R on 311): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-01T01:37 REFUSED opex_week_mon_fri_long variant=opex_week_mon_fri_long@v1 search=C-0333: no evolution: no step better on train, at full and half steps
