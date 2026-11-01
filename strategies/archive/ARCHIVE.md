@@ -283,3 +283,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **kama_er_sma_trend** · 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0
 - 2026-11-01 · **jpn225_quiet_drift** · 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 233: none overall
 - 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
+- 2026-11-01 · **nas100_london_breakout_ny** · 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0
+- 2026-11-01 · **nas100_midnight_open_retrace** · 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0

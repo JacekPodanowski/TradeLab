@@ -72,6 +72,7 @@ fade_the_open@v1,11,3,2024,,0.681,,,,,,
 fib_retracement_pullback@v1,11,4,2023,,1.161,,,,,,
 formed_orb@v1,10,5,2021,,3.355,,,,,,
 fractal_bos_displacement@v1,11,0,2026,,0.984,,,,,,
+ftse_event_day_auction_short@v1,11,8,2018,0.451,1.037,,,3,0.08,few,2026-11-01
 ftse_rebalance_auction_short@v1,11,8,2022,0.596,1.246,,,,,,
 ftse_rebalance_auction_short_wide@v1,11,7,2020,,1.114,,,,,,
 fusion_sniper_momentum@v1,11,2,2025,,2.057,,,145,19.64,pass,2026-10-30
@@ -189,12 +190,14 @@ magic_hours_mean_reversion@v1,11,0,2026,,0.928,,,602,-64.81,fail,2026-10-30
 metals_january_long@v1,10,5,2025,0.817,,,,,,,
 narrow_body_candle_breakout@v1,11,0,2026,,1.296,,,1507,-164.29,fail,2026-10-30
 nas100_close_momentum@v1,11,3,2018,,0.537,,,,,,
+nas100_london_breakout_ny@v1,11,3,2025,,1.734,,,262,-54.9,fail,2026-11-01
 nas100_macd_session@v1,11,4,2024,,1.003,,,57,-13.31,fail,2026-10-27
 nas100_macd_session@v2,10,8,2024,0.752,0.993,,,37,-1.5,weak,2026-10-27
 nas100_macd_session@v3,10,7,2024,0.436,0.982,337,23.5,26,-4.46,weak,2026-10-27
 nas100_macd_session@v4,10,8,2024,0.391,0.988,,,37,-1.5,weak,2026-10-27
 nas100_macd_us_session@v1,11,4,2024,,0.93,,,,,,
 nas100_midday_long@v1,11,5,2023,,0.703,,,,,,
+nas100_midnight_open_retrace@v1,,,,,,,,262,-47.56,fail,2026-11-01
 nas100_monday_ny_long@v1,11,5,2026,,3.53,,,,,,
 nas100_orb30_break@v1,11,7,2021,,1.238,,,,,,
 nas100_orb_retrace@v1,11,4,2025,,2.003,,,,,,

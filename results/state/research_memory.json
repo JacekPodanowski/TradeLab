@@ -1,26 +1,26 @@
 {
 "peaks": {
 "backfill": [
-144,
-138,
-132,
-134,
-163,
-150,
-140,
-169,
-165,
-144,
-173,
-155,
-90,
-123,
-139,
 145,
 92,
 133,
 141,
-412
+412,
+91,
+92,
+93,
+90,
+114,
+132,
+131,
+132,
+137,
+142,
+143,
+143,
+143,
+154,
+148
 ],
 "backfill|*|H1|*": [
 135,
@@ -573,30 +573,28 @@
 168
 ],
 "backfill|*|M5|*": [
-146,
-146,
-165,
-153,
-90,
-92,
-126,
-130,
-140,
-139,
-147,
-149,
-91,
-132,
-145,
 148,
 100,
 138,
 143,
-149
+149,
+91,
+92,
+93,
+90,
+114,
+132,
+131,
+132,
+137,
+142,
+143,
+143,
+143,
+154,
+148
 ],
 "backfill|*|M5|10Y": [
-254,
-184,
 153,
 162,
 167,
@@ -614,14 +612,11 @@
 147,
 149,
 148,
-149
+149,
+143,
+154
 ],
 "backfill|*|M5|1Y": [
-184,
-184,
-91,
-111,
-120,
 133,
 126,
 92,
@@ -636,14 +631,14 @@
 90,
 92,
 91,
-100
+100,
+91,
+92,
+93,
+90,
+114
 ],
 "backfill|*|M5|3Y": [
-190,
-184,
-137,
-137,
-138,
 145,
 143,
 133,
@@ -658,12 +653,14 @@
 126,
 130,
 132,
-138
+138,
+132,
+131,
+132,
+137,
+142
 ],
 "backfill|*|M5|5Y": [
-184,
-202,
-147,
 146,
 149,
 157,
@@ -680,7 +677,10 @@
 140,
 139,
 145,
-143
+143,
+143,
+143,
+148
 ],
 "backfill|adx_trend_initiation|H1|10Y": [
 169,
@@ -2161,6 +2161,18 @@
 "backfill|fractal_bos_displacement|M15|5Y": [
 188,
 174
+],
+"backfill|ftse_event_day_auction_short|M5|10Y": [
+143
+],
+"backfill|ftse_event_day_auction_short|M5|1Y": [
+91
+],
+"backfill|ftse_event_day_auction_short|M5|3Y": [
+132
+],
+"backfill|ftse_event_day_auction_short|M5|5Y": [
+143
 ],
 "backfill|ftse_rebalance_auction_short_wide|M5|10Y": [
 216,
@@ -3849,6 +3861,21 @@
 190,
 148
 ],
+"backfill|nas100_london_breakout_ny|M5|10Y": [
+154
+],
+"backfill|nas100_london_breakout_ny|M5|1Y": [
+92,
+93
+],
+"backfill|nas100_london_breakout_ny|M5|3Y": [
+131,
+132
+],
+"backfill|nas100_london_breakout_ny|M5|5Y": [
+143,
+148
+],
 "backfill|nas100_macd_session|H1|10Y": [
 143,
 508,
@@ -3884,6 +3911,14 @@
 ],
 "backfill|nas100_macd_us_session|H1|5Y": [
 236
+],
+"backfill|nas100_midnight_open_retrace|M5|1Y": [
+90,
+114
+],
+"backfill|nas100_midnight_open_retrace|M5|3Y": [
+137,
+142
 ],
 "backfill|nas100_torb_t1|M1|10Y": [
 169,
