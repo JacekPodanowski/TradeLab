@@ -1,0 +1,90 @@
+# Harvested from explore-20261018-2030#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: silver_lead_gold_h1
+  version: 1
+  name: Silver-leads-gold early-session directional follow
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. On H1, when the previous hour''s silver bar closed up (down), gold tends to follow
+    in the same direction in the early session (00:00-04:00 UTC): cross-asset conditional regime analysis shows P(gold up
+    | silver up) ~0.59-0.65 at hours 1-4 vs ~0.34 base, lift ~1.7-2.1. Enter at next bar open, stop 1.0 ATR, target 2.0 ATR.
+    Source: afmae556/Precious-metals-intraday-econometrics (tables/cond_hour_XAUUSD_given_XAGUSD.csv).
+
+    '
+  tags:
+  - cross-asset
+  - lead-lag
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-2030#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 04:00
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  sl_atr: 1.0
+  tp_atr: 2.0
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  xag:
+    fn: sma
+    length: 1
+    symbol: XAGUSD
+filters: []
+open:
+  long:
+    trigger: xag > xag[1]
+    order:
+      type: market
+  short:
+    trigger: xag < xag[1]
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.75
+      max: 1.5
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
