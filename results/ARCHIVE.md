@@ -136,16 +136,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-17 · **xtiusd_tue_thu_range_dip** · 10Y -0.00R/tr ±0.12 on 58 (under 100, 15 months of XTIUSD bars missing): no edge; the abnormal-drop reversal family is closed for oil too (daily_abnormal_return_reversal -0.12R)
-- strategy: 2026-10-17 · **xtiusd_pre_eia_drift** · 3Y -0.12R/tr ±0.07 on 154: loses now, the interval is below 0
-- strategy: 2026-10-17 · **xtiusd_intraday_momentum** · 3Y -0.09R/tr ±0.07 on 773: loses now, the interval is below 0
-- strategy: 2026-10-17 · **xngusd_intraday_dual_tod** · 3Y -0.17R/tr ±0.02 on 688: loses now, the interval is below 0
-- strategy: 2026-10-17 · **tsmom_12m** · 3Y +0.063R/tr on 207 works now, but 10Y -7.9R (-0.01R/tr) on 677: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-17 · **macd_v_70_77** · 10Y -0.036R/tr on 135 (not above +0.02: no edge now), 10Y -4.9R (-0.04R/tr) on 135: none overall
-- strategy: 2026-10-17 · **gold_reversion_m1_costgate** · 3Y -0.14R/tr ±0.10 on 144: loses now, the interval is below 0
-- strategy: 2026-10-17 · **eia_ng_storage_short** · 3Y -0.26R/tr ±0.09 on 154: loses now, the interval is below 0
-- strategy: 2026-10-17 · **btc_asian_sweep_reclaim** · 3Y +0.047R/tr on 422 works now, but 10Y -107.6R (-0.11R/tr) on 997: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-17 · **bear_year_breakdown_reversal** · 10Y -0.097R/tr on 155 (not above +0.02: no edge now), 10Y -15.1R (-0.10R/tr) on 155: none overall
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
 - formation: 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
 - formation: 2026-10-30 · **shallow_session_extreme_fade** · rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772
@@ -198,13 +188,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-19 · **law_fear_recovery_confirmed** · superseded by law_fear_recovery_confirmed_wide (the same claim on more data: needs_more_data); 108 events; excess -0.22 R; as a trade -0.07R after costs on 174
 - formation: 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_more_data); 674 events; excess +0.07 R; as a trade +0.02R after costs on 635
 - formation: 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
-- formation: 2026-10-17 · **vol_control_relever** · superseded by vol_control_relever_wide (the same claim on more data: needs_more_data); 55 events; excess +0.06 R
-- formation: 2026-10-17 · **trend_consensus_flip** · rejected; 767 events; excess +0.01 R; as a trade -0.02R after costs on 863
-- formation: 2026-10-17 · **silver_r12_last_half_hour_momentum** · rejected; 2,450 events; excess +0.00 R; as a trade -0.47R after costs on 2,434
-- formation: 2026-10-17 · **macd_v_regime_extreme** · rejected; 7,627 events; excess +0.02 R; as a trade -0.17R after costs on 8,110
-- formation: 2026-10-17 · **ichimoku_kumo_break** · rejected; 9,805 events; excess +0.02 R; as a trade -0.11R after costs on 15,099
-- formation: 2026-10-17 · **gold_r5_last_half_hour_momentum** · rejected; 2,497 events; excess +0.02 R; as a trade -0.09R after costs on 2,496
-- formation: 2026-10-17 · **commodity_strong_year_band_fade** · rejected; 466 events; excess -0.04 R; as a trade -0.44R after costs on 674
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
