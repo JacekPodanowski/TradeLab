@@ -312,6 +312,7 @@ vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,
 vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,
+vwap_zscore_mr_us_indices@v1,,,,,,,,427,1.88,pass,2026-11-01
 w52wh_long@v1,10,6,2025,0.364,0.854,227,18.1,7,0.48,few,2026-10-27
 williams_r_trend_pullback@v1,11,5,2025,2.857,1.368,962,-5.5,,,,
 wvf_fear_regime@v1,11,0,2026,,0.698,,,,,,

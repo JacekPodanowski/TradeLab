@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **london_gold_asian_range_breakout**: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on 1762: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0

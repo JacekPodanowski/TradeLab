@@ -1,0 +1,120 @@
+# Harvested from explore-20261018-2333#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vwap_zscore_mr_us_indices
+  version: 1
+  name: VWAP residual z-score mean reversion (c36-style)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Intraday mean reversion on the session VWAP residual: enter when a z-score
+    excursion (-1.35 / +1.35) is reclaimed toward VWAP (-0.65 / +0.65) on a reversal candle, next-bar entry, 25-bar max hold,
+    stop ~2.15 sigma, target ~0.15 sigma. Time window 09:35-12:00 ET. Source: cutemarkets/cute-intraday-option-strats (c36_vwap_mr_option_native_quality_v1),
+    README exact entry/exit logic.
+
+    '
+  tags:
+  - mean-reversion
+  - vwap
+  - zscore
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-2333#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:35
+    - '12:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25m
+params:
+  z_entry: 1.35
+  z_reentry: 0.65
+  z_stop: 2.15
+  z_target: 0.15
+  sigma_len: 20
+  sigma_min: 0.0005
+  sigma_max: 0.016
+  vwap_slope_max: 0.002
+  sl_atr: 2.0
+  max_hold_bars: 25
+indicators:
+  vwap:
+    fn: vwap
+  sd:
+    fn: stdev
+    length: $sigma_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: sigma_in_band
+  when: sd / close >= $sigma_min and sd / close <= $sigma_max
+- name: vwap_not_trending
+  when: abs((vwap.value - vwap.value[3]) / vwap.value[3]) <= $vwap_slope_max
+open:
+  long:
+    trigger: ((close[1] - vwap.value[1]) / sd <= -$z_entry and (close - vwap.value) / sd >= -$z_reentry or low <= vwap.value
+      - $z_entry * sd and close >= vwap.value - $z_reentry * sd) and close > open
+    order:
+      type: market
+  short:
+    trigger: ((close[1] - vwap.value[1]) / sd >= $z_entry and (close - vwap.value) / sd <= $z_reentry or high >= vwap.value
+      + $z_entry * sd and close <= vwap.value + $z_reentry * sd) and close < open
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $max_hold_bars
+  exit_when: abs((close - vwap.value) / sd) <= $z_target
+evolution:
+  tune:
+    z_entry:
+      role: entry
+      min: 1.0
+      max: 1.8
+      step: 0.1
+    z_reentry:
+      role: entry
+      min: 0.4
+      max: 0.9
+      step: 0.05
+    z_stop:
+      role: stop
+      min: 1.8
+      max: 2.6
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    sigma_max:
+      role: filter
+      min: 0.01
+      max: 0.02
+      step: 0.002
+risk:
+  size: default

@@ -1,4 +1,4 @@
-# GATE  2026-11-01 04:34 UTC
+# GATE  2026-11-01 04:45 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -141,6 +141,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
+| vwap_zscore_mr_us_indices@v1 | - | - | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |
 | williams_r_trend_pullback@v1 | 2025 286% | 5 of 11 | -5.5R 962tr | not opened | - | - |
 | xauusd_d1_regime_pullback@v1 | 2025 152% | 4 of 10 | +2.0R 526tr | not opened | - | - |
