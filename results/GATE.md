@@ -1,4 +1,4 @@
-# GATE  2026-11-01 08:12 UTC
+# GATE  2026-11-01 08:22 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -94,7 +94,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v5 | 2021 34% | 7 of 10 | +52.6R 299tr | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
 | keltner_d1_trend@v6 | 2024 54% | 7 of 11 | +33.3R 375tr | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
 | keltner_d1_trend@v7 | 2024 38% | 7 of 11 | +135.9R 602tr | +13.2R 29tr | pass | keep: 3Y +0.586R/tr on 207, 10Y +156.0R (+0.26R/tr) on 602 |
-| keltner_ema_scalper@v1 | - | 0 of 11 | - | -27.7R 589tr | weak | archive: 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0 |
+| keltner_ema_scalper@v1 | - | 0 of 11 | - | -27.7R 589tr | weak | - |
 | london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | - |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
@@ -163,6 +163,6 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | - |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
-| xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | - |
-| xrp_d1_bb_breakout_wide@v2 | - | - | - | +4.0R 25tr | pass | - |
+| xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | keep: 3Y +0.292R/tr on 111, 10Y +57.7R (+0.25R/tr) on 235 |
+| xrp_d1_bb_breakout_wide@v2 | 2024 58% | 6 of 10 | - | +4.0R 25tr | pass | keep: 3Y +1.013R/tr on 115, 10Y +169.0R (+0.68R/tr) on 249 |
 | zscore_h4_reversion@v1 | - | - | - | -4.4R 51tr | weak | - |

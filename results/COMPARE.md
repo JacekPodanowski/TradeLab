@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-01 00:07 UTC)
+# Strategies against their yardsticks (2026-11-01 08:22 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -44,6 +44,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi_fade@v1 | trading |  | – | +0.168 vs -0.041, p 0.001 · +0.091 vs -0.056, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | no yardstick | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | no yardstick | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| xrp_d1_bb_breakout_wide@v1 | drift |  | under 50 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | not measured yet |
 
 ## Long-only versions against holding their symbol
 
@@ -264,6 +265,17 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | XAUUSD H4 | 129 · 134 · 212 | 3.97 · baseline from 2023-05-01: not this period | 4.00 · baseline from 2021-05-01: not this period | 3.37 · baseline from 2016-05-01: not this period | no yardstick |
 | whole version | 129 · 134 · 212 | 3.97 · dd -8 | 4.00 · dd -11 | 3.37 · dd -32 | no single yardstick |
+
+### xrp_d1_bb_breakout_wide@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 29 · 41 · 68 | 0.37 · n<100; baseline from 2023-05-01: not this period | 0.78 · n<100; baseline from 2021-05-01: not this period | 1.32 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 28 · 40 · 70 | 0.29 · n<100; baseline from 2023-05-01: not this period | 0.44 · n<100; baseline from 2021-05-01: not this period | 0.29 · n<100; history from 2017-09-25 | under 50 trades |
+| SOLUSD H4 | 22 · 27 · 27 | 1.49 · n<100; baseline from 2023-05-01: not this period | 1.07 · n<100; history from 2022-03-14 | 1.07 · n<100; history from 2022-03-14 | under 50 trades |
+| XMRUSD H4 | 10 · 10 · 10 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | under 50 trades |
+| XRPUSD H4 | 22 · 36 · 60 | 0.99 · n<100; baseline from 2023-05-01: not this period | 1.20 · n<100; baseline from 2021-05-01: not this period | 1.51 · n<100; history from 2016-05-16 | under 50 trades |
+| whole version | 111 · 154 · 235 | 1.39 · dd -8 | 1.62 · dd -13 | 1.97 · dd -28 | no single yardstick |
 
 
 ## Against luck
