@@ -91,12 +91,56 @@ class _Lock:
         self.p.unlink(missing_ok=True)
 
 
+PACE_S = 0.75                               # between two broker calls of a top-up (the broker rate-limits with 503)
+RETRIES = 4                                 # extra tries on a 503 per call, then the symbol fails and waits for the next run
+BACKOFF_S, BACKOFF_CAP_S = 2.0, 30.0
+
+
+class PacedSource:
+    """Wraps a bar source for the top-up: a pause before every call and, on a 503 (rate limited), an exponential
+    backoff with jitter, capped, a bounded number of times. Other errors pass through unchanged."""
+
+    def __init__(self, source, pace=PACE_S, retries=RETRIES, sleep=None, rand=None, clock=None):
+        import random
+        import time
+        self.source, self.name = source, source.name
+        self.pace, self.retries = pace, retries
+        self.sleep, self.rand, self.clock = sleep or time.sleep, rand or random.random, clock or time.monotonic
+        self._last: float | None = None
+
+    def fetch(self, symbol, tf, start, end):
+        from ..sync.client import TraderError
+        for attempt in range(self.retries + 1):
+            if self._last is not None:
+                wait = self.pace - (self.clock() - self._last)
+                if wait > 0:
+                    self.sleep(wait)
+            try:
+                return self.source.fetch(symbol, tf, start, end)
+            except TraderError as e:
+                if e.status != 503 or attempt >= self.retries:
+                    raise
+                delay = min(BACKOFF_CAP_S, BACKOFF_S * 2 ** attempt) * (0.5 + self.rand() / 2)
+                log.info("top-up %s: rate limited (503), retry %d in %.1f s", symbol, attempt + 1, delay)
+                self.sleep(delay)
+            finally:
+                self._last = self.clock()
+        raise AssertionError("unreachable")
+
+
 def run(root: Path, data: Path, cache, now: datetime | None = None, symbols: list[str] | None = None) -> dict:
     """Fetch every active symbol's missing M1 minutes from the end of its cache up to now. A symbol without any
     cache is left to scripts/history_download.py. Returns {symbol: {added, until, error}}; Busy when another
     top-up is running."""
     with _Lock(data):
-        return _run(root, data, cache, now, symbols)
+        orig = getattr(cache, "source", None)
+        if orig is not None and hasattr(orig, "fetch") and not isinstance(orig, PacedSource):
+            cache.source = PacedSource(orig)
+        try:
+            return _run(root, data, cache, now, symbols)
+        finally:
+            if orig is not None:
+                cache.source = orig
 
 
 def _run(root: Path, data: Path, cache, now: datetime | None, symbols: list[str] | None) -> dict:
