@@ -1,0 +1,70 @@
+# Harvested from explore-20261017-2038#1 by the free research agents (2026-11-01); imported untested (T-64).
+formation: '1'
+id: xauusd_monday_gap_fill
+name: XAUUSD Monday gap fill
+kind: reversal
+source:
+  type: practitioner
+  ref: Forge Strategy Lab, Gold Monday gap statistics; XAUUSD Global, Gold Monday gap
+  link: https://forgestrategylab.com/insights/gold-monday-gap
+  summary: 'Gold gaps versus the prior close at the Monday open tend to fill, with the fill rate falling as the gap grows:
+    89% for 10-50 pip gaps, 80% for 50-100, 45% for 100-250 and 33% for gaps of 250 pips or more (2016-2026, 507 Mondays).
+    66% of fills happen during the Asian session.
+
+    '
+  harvest: explore-20261017-2038#1
+description: 'At the Monday 00:00 UTC bar, the open is at least gap_atr x ATR(14) away from the previous day''s close. The
+  claim is a move back toward that close (gap fill) within the next horizon_bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M30
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - 00:30
+params:
+  gap_atr: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: weekday_in(mon) and time_is("00:00") and open < pd.close - $gap_atr * atr
+  short: weekday_in(mon) and time_is("00:00") and open > pd.close + $gap_atr * atr
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 0.25
+status: rejected
+results:
+  tested: '2026-11-01'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 750
+  excess_r: 0.007
+  ci: [-0.029, 0.044]
+  p: 0.74478
+  q: 0.9967
+  hit: 0.797
+  baseline_hit: 0.792
+  warnings: ['random bars reach the 0.25-ATR target first 79% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 750
+    e_r: -0.076
+    ci: [-0.113, -0.038]
+    pf: 0.66
+    total_r: -56.8
+    cost_atr: 0.11
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.08R after costs on 750'
+  report: results/formations/xauusd_monday_gap_fill.md

@@ -21,6 +21,7 @@ btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
 btc_cme_close_reversal@v1,10,0,2026,,0.948,,,,,,
 btc_ema_regime_long@v1,10,4,2023,,1.8,,,,,,
+btc_monday_hour_drift@v1,10,2,2024,,1.019,,,52,-10.56,weak,2026-11-01
 bullion_horizon_confluence@v1,11,2,2022,,0.94,,,,,,
 chande_kroll_trend@v1,11,5,2023,,0.341,,,,,,
 chandelier_exit_trend@v1,11,7,2023,0.551,1.187,,,,,,
