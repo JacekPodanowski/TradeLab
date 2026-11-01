@@ -94,6 +94,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 
 ## Executor
 
+- 2026-11-01 11:10 UTC · Built bet 1 (keltner_d1_trend v7 into worked.md as the ninth, its stop sweep sent) and read bet 2: xrp_d1_bb_breakout_wide v2 is dead by the plan's rule (5Y score 1.51 under v1's 1.62), failed.md written. Cleared the 15-file inbox (nothing kept), 0 on the 3-day list; waiting for the sweep.
 - 2026-10-31 UTC · Built bet 1: v4 archived, gold_friday v3 written into worked.md (K-gold-004), stays off the demo (Book marginal +0.06). Turnaround Tuesday on GER40/UK100/JP225 dead (10Y -0.014R on 642). Cleared the 12-file inbox, T-210 done.
 - 2026-10-29 10:20 UTC · Built the Tuesday-bounce job for GER40/UK100/JP225 (bet 2, 2 of 4), cleaned 8 inbox files (9 drafts already imported by the Lab, 8 dropped lines), wrote 4 new topics; no Sonnet task was open. Waits on the job's answer.
 - 2026-10-28 10:30 UTC · Read the plan's two answers: keltner_d1_trend v6 dead (10Y +0.10 ±0.13, scores fall; failed.md), gold_friday_calendar_long v3 passes every rule (3Y/5Y/10Y +0.16/+0.11/+0.09, placebo, stress, gate) and goes to the Inventor, left off the demo. Built T-216 (the harvester falls to the next free model when Big Pickle is silent; 36 tests pass); the VIX job has not answered yet.

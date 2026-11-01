@@ -76,10 +76,6 @@ Progress (Keeper 2026-11-01 06:40 UTC): check (2) no longer matches the file: co
 #### Show the demo account's balance in the daily report (T-205)
 Sonnet. Small. Owner order (2026-10-25): the report tells the current balance of the account, updated every day by the Keeper. The Trader already writes an equity row (balance, equity, currency) every 15 minutes (node/runtime.py) and `tradelab/ops.py` MONEY_RE hides money in ops answers, as CLAUDE.md Never asks (no money amounts or account numbers in anything that leaves the repo). Build: (1) an ops kind `balance` (or a line in the analyzer's nightly run) that reads the latest equity row and writes one line, the balance and equity of the demo account, with its time; (2) KEEPER.md Task 1: once a day the Keeper asks it and puts the line in its RAPORT.md entry; (3) CLAUDE.md Never: one exception for this one line (the demo account's balance and equity, never the login, a token or the live account), only if the owner confirms where it may appear: git (RAPORT.md) or only the panel and a file on the VPS. Passing: the line appears with today's time; tests for the new kind; no login or token in any output. **Files:** ops.py, scripts/lab_ops.py, KEEPER.md, CLAUDE.md. **Docs:** VPS.md.
 
-
-#### Start new versions at a quarter of the risk until 100 trades (T-212)
-Sonnet. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R; trade it at a quarter of the normal risk (the small-sample route allows it) until it reaches 100 trades. No owner's yes needed (owner, 2026-10-27: nobody waits for the owner): the Developer decides the sizing change itself (IDEAS.md `APPROVED (Developer, <date>)`).
-
 ### Opus 1
 
 `You are Opus 1: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -151,6 +147,7 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 
 ## History
 
+2026-11-01 · Start new versions at a quarter of the risk until 100 trades (T-212) (Executor, Sonnet 5.5) · SMALL · DONE · already in force: EXECUTOR.md demo 2b trades a 30-99 trade version at `size: 0.25` (control/evidence.yaml small_sample.size; execution/trading.py portfolio_sizes); nothing to build
 2026-11-01 · Check the new symbols' history and the data size (T-127) (Keeper, Haiku 5.5) · SMALL · DONE · results/DATA.md (pass of 2026-10-30) lists EURJPY, GBPJPY, NZDUSD, USDCHF 175-183 months, JP225 150, UK100 148, XNGUSD 112 (starts 2017-07), 0 broken bars; data/ is 6.56 GB of 70 GB (over the 5.5 GB guide of this task, not a risk); UK100's stray files not checked (no ops kind lists files)
 2026-10-31 · Check the new rules on the Lab's numbers (T-210) · SMALL · DONE · none of the 24 archivings since 2026-10-29 cites the best-year, positive-years or 3x-slippage rules (all "loses now, interval below 0"); no family looks wrong
 2026-10-31 · Check the luck bootstrap holds the sweeps (T-164) (Keeper, Haiku 5.5) · SMALL · DONE · luck.csv: all 75 rows end `luck v3`, the `sweeps` column is there (362 and 382 on 10Y); COMPARE.md → Against luck lists the trading versions; ERRORS.md has no luck or daily error
@@ -160,4 +157,3 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 2026-10-28 · Fix the harvester's silent free model (T-216) (Executor, Sonnet 5.5) · MEDIUM · DONE · research/harvester.py: `free_models` = Big Pickle then up to 2 free models from `opencode models` (never a guessed name), the next one first after 2 silent topics in a row (`silent_in_row`), `ping` tries them all and names each; 3 new tests (36 pass); the Keeper's check is T-217.
 2026-10-28 · Enable the families that passed the 6-month check (T-209) (Executor, Sonnet 5.5) · SMALL · DONE · research/gate.py `enable()` now enables a champion only when archive.judge says `keep` (else "not enabled"), 2 tests in test_gate.py; it is not run: the demo section's placebo and 10Y-interval checks stay the Executor's switch-on
 2026-10-28 · Run the event functions' real-bar test on the Lab (T-213) (Keeper, Haiku 5.5) · SMALL · DONE · `ops ask pytest` on tests/unit/test_event_functions.py: 11 passed, 0 skipped (the real XAUUSD holiday test ran)
-2026-10-28 · Check COSTS.md counts the Trader's delay (T-199) (Keeper, Haiku 5.5) · SMALL · DONE · results/COSTS.md has the `The Trader's delay` table (NAS100: 16 entries, median 0, interval [-0, -0]) and costs_measured.csv 36 drift rows; NAS100 market-entry median -0.1 on 29 fills, consistent with its old -0.05 on 22 plus a drift of 0

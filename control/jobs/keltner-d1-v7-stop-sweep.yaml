@@ -1,0 +1,8 @@
+# Executor, 2026-11-01 (PLAN.md Day plan bet 1): v7's 1.0 daily-ATR stop was chosen once (the ledger counts it).
+# If 0.75 and 1.25 also earn on 10Y it is a plateau, not a lucky spot; a neighbour with a higher score on all three
+# periods is v8 (one change).
+job: sweep
+question: "Does the daily breakout's 1-ATR stop hold at its neighbours?"
+strategies: [keltner_d1_trend@v7]
+periods: [3Y, 5Y, 10Y]
+params: {sl_datr: [0.75, 1.25, 1.5]}

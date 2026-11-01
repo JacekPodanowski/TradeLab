@@ -14,6 +14,14 @@ Every time a better version replaced the older one (CLAUDE.md task F: better on 
 worked**: the mechanism, so the next improvement builds on it (owner, 2026-10-07). Newest first. The Executor writes
 the entry when it switches versions; the Inventor reads this section before it evolves any strategy.
 
+#### keltner_d1_trend v7 over v2 · 2026-11-01
+- **What changed:** close.stop_loss: price: kc_d.mid (the daily mid-line) -> price: close - $sl_datr * atr_d (1.0 daily ATR)
+- **Before -> after (R a trade, after costs):** 3Y +0.31 -> +0.59 [+0.16] on 207; 5Y +0.29 -> +0.50 [+0.18] on 319; 10Y +0.12 [-0.01] on 539 -> +0.26 [+0.05] on 602. Placebo p 0.002 / 0.001, timing p 0.001 / 0.001; 3x slippage 10Y +0.226; 6 months +13.2R on 29 (pass); gate keep.
+- **The rule's numbers (swing score, T-120):** 3Y 1.82 -> 2.23, 5Y 2.22 -> 2.53, 10Y 1.48 -> 2.06
+- **Why it worked:** a daily band break that falls back a full daily ATR has failed; waiting for the mid-line (about 1.5 ATR away) cost a third more on each such loser, while the winners run far past the mid-line and still exit there. The stop only cuts the failed breaks, the trend exit is unchanged. Same kind of change as supertrend v4 (stop 5 -> 3 ATR, trend exit unchanged).
+- **Lesson:** (second time) a tighter stop with the trend exit unchanged works on a slow breakout. The 1.0 ATR was chosen once (ledger): its neighbours are tested by control/jobs/keltner-d1-v7-stop-sweep.yaml. Dropping the losing index tracks (10Y NAS100 -0.08, GER40 -0.11, US500 -0.16) would be selection: refused.
+- **Built by:** lab (Inventor, 2026-10-31); read by the Executor, 2026-11-01.
+
 #### ger40_four_ema_long v2 over v1 · 2026-10-26
 - **What changed:** close.stop_loss: price: $sl_points (a fixed price level) → pips: $sl_points (350 points)
 - **Before → after (R a trade, after costs):** 3Y +0.00 ±0.00 → +0.03 ±0.01; 5Y +0.00 ±0.00 → +0.02 ±0.01; 10Y +0.00 ±0.00 on 2,910 trades → +0.01 ±0.01 on 2,910 (10Y total +0.4R → +24.3R). Placebo p 0.001 (5Y) / 0.001 (10Y); at 3× slippage 5Y +18.4R, 10Y +7.6R.
@@ -122,6 +130,14 @@ the entry when it switches versions; the Inventor reads this section before it e
 **Use:** the eighth working strategy (Inventor's count, 2026-10-31; Executor, 2026-10-31). The day matters: the same hold on other weekdays earns nothing, so the edge is the Thursday-to-Friday move and not gold's drift.
 **Tested by:** strategy gold_friday_calendar_long v3 and v4 (results/BACKFILL.md, results/jobs/auto-placebo-gold_friday_calendar_long-v3.md).
 **Result (strategy gold_friday_calendar_long, 2026-10-29):** v1 1Y +0.096 ±0.161R/tr, 49 trades n<100; 3Y +0.085 ±0.098R/tr, 151 trades; 5Y +0.061 ±0.074R/tr, 254 trades; 10Y +0.058 ±0.051R/tr, 507 trades · v2 1Y +0.096 ±0.161R/tr, 49 trades n<100; 3Y +0.097 ±0.110R/tr, 130 trades; 5Y +0.086 ±0.105R/tr, 138 trades; 10Y +0.058 ±0.074R/tr, 234 trades · v3 1Y +0.198 ±0.183R/tr, 36 trades n<100; 3Y +0.160 ±0.123R/tr, 108 trades; 5Y +0.109 ±0.093R/tr, 184 trades; 10Y +0.087 ±0.062R/tr, 358 trades → results/BACKFILL.md
+
+### K-trends-016 - A slow daily Keltner breakout with a 1-daily-ATR stop is a working strategy
+**Rule:** Buy an H4 close above the daily Keltner band (20, 2 ATR), stop 1 daily ATR below, out at the daily mid-line (keltner_d1_trend v7).
+**Applies to:** keltner_d1_trend v7 on BTCUSD, ETHUSD, XAUUSD, XAGUSD, USDJPY carry it; the three indices lose over 10Y (kept: dropping them is selection). Its own cluster in the Book, marginal +0.41 se: off the demo, counted.
+**Source:** invented by the Inventor (direction 2, 2026-10-15); the trend funds' daily systems.
+**Evidence:** 3Y +0.59 [+0.16] on 207, 5Y +0.50 [+0.18] on 319, 10Y +0.26 [+0.05] on 602; placebo p 0.002 / 0.001, timing p 0.001 / 0.001; 3x slippage 10Y +0.226; 6 months +13.2R on 29; gate keep.
+**Use:** the ninth working strategy (Inventor's count, 2026-11-01). Build slow breakouts the same way: tighter stop, trend exit unchanged.
+**Tested by:** strategy keltner_d1_trend v7 (results/BACKFILL.md, results/jobs/auto-placebo-keltner_d1_trend-v7.md, auto-stress-keltner_d1_trend-v7.md); stop neighbours: job keltner-d1-v7-stop-sweep.
 
 ### K-trends-015 · A breakout needs a year that moved: the Keltner band break and the gold H4 breakouts
 **Rule:** Go long on a close above the upper Keltner band (out when price falls below its mid-line, a 1.5-ATR stop; keltner_breakout v3: BTCUSD, XAUUSD, NAS100, XTIUSD, GER40 on H1/H4); and long gold on an H4 close above the 20-bar high and the EMA 200, only in a year up more than 10% (xauusd_h4_breakout_ema v3, xauusd_h4_donchian v8 with a 1.5R target).

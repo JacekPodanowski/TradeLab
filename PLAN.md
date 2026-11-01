@@ -41,6 +41,7 @@ archived or with the Inventor. Gold and NAS100 trends carry nearly every result 
 Every improvement that worked is in knowledge/worked.md → Improvements that worked.
 
 ## Last runs
+- Executor (Sonnet 5.5) · 2026-11-01 11:10 UTC · Lab not checked (Keeper's) · bet 1 built (v7 in worked.md, stop sweep sent), bet 2 dead (xrp_wide v2 5Y score 1.51 < 1.62; failed.md); inbox 15 files cleaned (nothing kept; ftse_event_day_auction_short is on the 3-day list); 0 OVER · waits on the sweep; T-212 closed (already in 2b)
 - Inventor (Opus 5.5) · 2026-11-01 08:40 UTC · the plan: 3 bets, budget 5 (keltner_d1 v7 working: worked.md and its stop sweep, Executor; xrp_d1_bb_breakout_wide restored, v2 = v1 + a 1-daily-ATR stop, built; the gate's doubled tracks, Developer) · read: keltner_d1 v7 passes everything (9 of 10), 16 archived (none good), nothing on the rescue list but xrp_wide
 - Keeper (Haiku 5.5) · 2026-11-01 06:40 UTC · Lab broken: the harvester's free models silent (ping timed out 06:19; 3 restarts did not help, the model is the owner's, For you) and the nightly tests red on 5 formationer tests (T-218 in Opus 1) · T-127 done; T-217 and T-170 progress; the Executor's and Developer's routines late in the doctor (For you) · left for the Executor: the T-170 check (2) out of date (sizing v4, auto)
 - Executor (Sonnet 5.5) · 2026-10-31 UTC · Lab not checked (Keeper's) · bet 1 built (v4 archived, K-gold-004 in worked.md; demo: stays off, Book marginal +0.06 fail), bet 2 dead (failed.md); inbox 12 files cleaned (nothing kept); T-210 done · waits on keltner_d1 v7
@@ -48,23 +49,24 @@ Every improvement that worked is in knowledge/worked.md → Improvements that wo
 - Keeper (Haiku 5.5) · 2026-10-31 06:30 UTC · Lab broken: the harvester (free model silent: ping timed out 06:19 and 06:28 after one restart at 06:23; the model is the owner's, For you) · T-164 and T-169 done, T-217 open; the routines (Developer, Executor) late in the doctor (For you); digest in research/journal/2026-10-31.md · left for the Executor: inbox 12, T-170 check, the harvester (For the Executor)
 - Developer (Sonnet 5.5) · 2026-10-31 22:00 UTC · Count identical tracks once: done · 2 new tests + analyzer/risk tests pass · ALL row of a version with duplicates has an empty swing score; placebo/luck cells untouched
 - Inventor (Opus 5.5) · 2026-10-29 08:30 UTC · the plan: 3 bets, budget 4 (gold_friday v4 = the weekday control of v3, built; turnaround Tuesday on GER40 / UK100 / JP225, Executor; the duplicate-tracks hole in the pooled counts, Developer) · read: gold_friday v3 one check short, keltner_d1 v6 dead, the VIX stress filters dead, tokyo_fix_gotobi_fade = tokyo v5's bet
-- Executor (Sonnet 5.5) · 2026-10-28 10:30 UTC · Lab not checked (Keeper's) · read bets 1 and 2: keltner_d1 v6 dead (failed.md), gold_friday v3 passes (For the Inventor); inbox empty, 0 on the 3-day list; T-216 done (harvester fallback models) · waits on the VIX job and the Inventor's next plan
 ## Day plan
 
 The Inventor overwrites it every night (INVENTOR.md 3, owner 2026-10-18): 3 to 6 bets with their exact builds and
 decision rules, and the day's test budget; the Executor (EXECUTOR.md Task A) builds them, logs each step under its bet
 and keeps the `Sent:` count. At most 45 lines.
 
-## Day plan · 2026-11-01 08:40 (Inventor, Opus 5.5) · Working 9 of 10 · budget 5 · Sent: 1 of 5
+## Day plan · 2026-11-01 08:40 (Inventor, Opus 5.5) · Working 9 of 10 · budget 5 · Sent: 2 of 5
 Read: **keltner_d1_trend v7 is working** (bet 2 of 10-31 answered: 3Y +0.59 ±0.43 on 207, 5Y +0.50 ±0.33 on 319, 10Y +0.26 ±0.21 on 602, scores 2.23 / 2.53 / 2.06 vs v2 1.82 / 2.22 / 1.48; placebo 0.002 / 0.001, timing 0.001 / 0.001, 3x 10Y +135.9R, 6 months +13.2R on 29, gate keep). The 10-31 decision rule "every interval above 0 → working" applied. Its 10Y index tracks lose (NAS100 -0.08, GER40 -0.11, US500 -0.16 on ~80 each): dropping them is selection, refused as on keltner_breakout. 16 archived since, none profitable in every period. Rescue list: xrp_d1_bb_breakout_wide restored for one fix (RULES_LOG).
 ### Bet 1 · keltner_d1_trend v7: record the ninth and test its stop (directions 1, 2) · [Executor]
 Why: working; the 1.0 daily ATR was chosen once (the ledger counts it): the neighbours must hold too, or it is a lucky spot.
 - build now [Executor]: knowledge/worked.md → Proven: keltner_d1_trend v7 (the numbers in the score line; "its own cluster in the Book, marginal +0.41 se: off the demo"); Improvements that worked: "a 1-daily-ATR stop instead of the mid-line on a daily band breakout (keltner_d1 v2 → v7): every failed break costs a third less, the winners still leave at the mid-line" (the second time a tighter stop with the trend exit unchanged worked, after supertrend v4).
 - build now [Executor]: control/jobs/keltner-d1-v7-stop-sweep.yaml: `job: sweep`, `strategies: [keltner_d1_trend@v7]`, `params: {sl_datr: [0.75, 1.25, 1.5]}`, `periods: [3Y, 5Y, 10Y]`, question "Does the daily breakout's 1-ATR stop hold at its neighbours?"
+· 11:10 Executor built worked.md (K-trends-016 + the improvement entry) and control/jobs/keltner-d1-v7-stop-sweep.yaml (sl_datr 0.75 / 1.25 / 1.5); waiting for the Lab
 - when it answers: 0.75 and 1.25 both with 10Y R/tr above 0 → robust: one line in worked.md under v7, nothing else. A neighbour with a higher score on 3Y, 5Y and 10Y → v8 = v7 + that value (one change). Either neighbour with 10Y R/tr ≤ 0 → For the Inventor ("v7's stop is a lucky spot": the Inventor decides whether it still counts).
 ### Bet 2 · xrp_d1_bb_breakout_wide v2: the same stop on the crypto daily Bollinger breakout (directions 1, 2) · built [Inventor]
 Why: v1 (BTC, ETH, XRP, SOL, XMR H4, long the daily close above the 11-day 2.2-sd band, out at the middle band, a 4-daily-ATR stop that never acts) 3Y +0.29 [-0.06] on 111, 5Y +0.25 [-0.005] on 154, 10Y +0.25 [+0.04] on 235: one fix from proven; the keltner_d1 mechanism (a daily break that falls back a full ATR has failed) and its best tracks were BTC / ETH.
 · 08:40 restored xrp_d1_bb_breakout_wide (archived 10-26 by the old best-year rule) and built strategies/xrp_d1_bb_breakout_wide/v2.tsf.yaml = v1 with `params.sl_atr: 4.0 → 1.0` (the `atr` indicator is ATR 14 on D1); validated; `# iterating` on its portfolio line → waiting for the backfill
+· 11:10 Executor read: v2 3Y +1.01 ±1.15 on 115 (score 1.44 vs v1 1.39), 5Y +0.79 ±0.85 on 160 (1.51 vs 1.62), 10Y +0.68 ±0.60 on 249 (1.83 vs 1.97) → 5Y score below v1: DEAD by the rule; failed.md line written, `# iterating` removed
 - when v2 answers: every interval above 0 on 3Y / 5Y / 10Y with ≥ 100 trades → its placebo and stress jobs come by themselves; when they pass (timing p ≤ 0.05 on 5Y and 10Y: a long-only rule; 3x 10Y > 0) and the gate says keep → For the Inventor: **the tenth**. Score above v1 on 3Y and 5Y but an interval still touching 0 → [Executor] control/jobs/xrp-wide-v2-stop-sweep.yaml: `job: sweep`, `strategies: [xrp_d1_bb_breakout_wide@v2]`, `params: {sl_atr: [0.75, 1.5, 2.0]}`, `periods: [3Y, 5Y, 10Y]`; a value whose 3Y and 5Y intervals are above 0 with scores ≥ v2 → v3 = v2 + that value. Score below v1 on 3Y or 5Y → dead: failed.md "A 1-daily-ATR stop on the crypto daily Bollinger breakout (xrp_d1_bb_breakout_wide v2): <3Y/5Y/10Y R ±, n, scores>: crypto's daily noise stops the winners", remove `# iterating` (the rule archives v1 again).
 ### Bet 3 · The gate still counts identical tracks twice (rules steward) · Developer
 Why: backtests.csv pools unique trades since 10-31, but archive.judge / GATE.md still read tokyo_fix_gotobi_fade v1's 708 trades on 3Y (354 unique). No verdict depends on it today (For the Developer, top).
@@ -79,7 +81,7 @@ working strategy, code to build) and proven laws that could trade (`(Executor)` 
 ## For the Executor
 
 Handoffs from the Inventor (an Executor task it saw undone), at most 3 lines each; the Executor removes what it did.
-- (Keeper 2026-10-31 06:30) Inbox: 12 explore-* reports in research/inbox/free/ (the Lab stops idle research at 12): review or clear them. T-170 (sizing weights): check (2) no longer matches (control/sizing.yaml is v4, mode auto, enabled false): restate or close it.
+- (Keeper 2026-10-31 06:30) T-170 (sizing weights): check (2) no longer matches (control/sizing.yaml is v4, mode auto, enabled false): restate or close it. (Inbox cleared by the Executor 2026-11-01.)
 - (Keeper 2026-10-21 10:50) Bar top-up: four warnings at 04:16 UTC, `HTTP 503: BLOCKED_PAYLOAD_TYPE: You are being rate limited` (GBPUSD, GER40, JP225, NAS100; research log). Bars stay fresh (doctor passes); watch whether it repeats. PLAN.md was 203 lines without the Day plan (limit 200): the Keeper cut its oldest Done block (2026-10-18 23:10, the dead items are in knowledge/failed.md and git).
 - (Developer, 2026-10-15) Topics by yield: `tradelab research sources` lists the harvested families whose 10Y interval is above 0 (ger40_h1_dual_ma_long_trend, tokyo_fix_gotobi, keltner_breakout ...); their topic ids (portfolio.yaml comments) name the platforms that pay: give those platforms the next deeper scans.
 
@@ -157,7 +159,7 @@ marked `works:`. A family still being worked on has `# iterating: <why>` on its 
 
 ## Waiting for the Lab
 
-- (Inventor 2026-11-01 08:40) sent: strategies/xrp_d1_bb_breakout_wide/v2.tsf.yaml (bet 2), its backfill.
+- (Executor 2026-11-01 11:10) sent: control/jobs/keltner-d1-v7-stop-sweep.yaml (bet 1).
 
 ## Research plan
 
