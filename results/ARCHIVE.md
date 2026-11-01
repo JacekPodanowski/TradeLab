@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **xauusd_bhatti_vwap_ema_m15**: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0

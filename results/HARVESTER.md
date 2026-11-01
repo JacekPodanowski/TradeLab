@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261019-0034` since 2026-11-01T05:01:46Z
+**Agent:** running `explore-20261019-0136` since 2026-11-01T05:20:45Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-01 | `strategies/keltner_ema_scalper/v1.tsf.yaml` | explore-20261019-0034#1 | testing |
 | 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
 | 2026-11-01 | `xauusd_bhatti_vwap_ema_m15` | explore-20261018-1258#1 | archived: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |
 | 2026-11-01 | `vwap_zscore_mr_us_indices` | explore-20261018-2333#1 | archived: 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0 |
@@ -66,4 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-01 | `opex_week_mon_fri_long` | explore-20261018-1501#1 | archived: 6-month check failed: -13.4R on 18 trades |
 | 2026-11-01 | `xauusd_monday_gap_fill` |  | archived: rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750 |
 | 2026-11-01 | `btc_monday_hour_drift` | explore-20261016-1215#2 | archived: 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on  |
-| 2026-10-30 | `ib_retest_continuation` |  | archived: rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892 |

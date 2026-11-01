@@ -1,0 +1,126 @@
+# Harvested from explore-20261019-0034#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: keltner_ema_scalper
+  version: 1
+  name: Keltner Channel EMA Scalper (M5, H1 trend filter)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD, BTCUSD, NAS100. M5 entry with H1 trend filter. Buy when an M5 bar closes
+    above the lower Keltner band (EMA20 - 2*ATR20) while H1 close is above the H1 EMA20; sell mirror. Stop 1 ATR, target 3
+    ATR with a 1.5 ATR trailing stop activated at 1.5R. Source: n30dyn4m1c/keltner-ema-scalper (GitHub), README rules (no
+    published performance; rules extracted from code).
+
+    '
+  tags:
+  - scalping
+  - keltner
+  - trend-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261019-0034#1
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  - BTCUSD
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '22:00'
+  flatten:
+    before_weekend: true
+  max_hold: 8h
+params:
+  kc_ema: 20
+  kc_atr: 20
+  kc_mult: 2.0
+  h1_ema: 20
+  sl_atr: 1.0
+  tp_atr: 3.0
+  trail_atr: 1.5
+indicators:
+  ema_k:
+    fn: ema
+    length: $kc_ema
+  atr:
+    fn: atr
+    length: $kc_atr
+  ema_h1:
+    fn: ema
+    length: $h1_ema
+    tf: H1
+filters:
+  long:
+  - name: h1_uptrend
+    when: close > ema_h1
+  short:
+  - name: h1_downtrend
+    when: close < ema_h1
+open:
+  long:
+    trigger: cross_above(close, ema_k - $kc_mult * atr)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, ema_k + $kc_mult * atr)
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 1.5
+evolution:
+  tune:
+    kc_mult:
+      role: filter
+      min: 1.5
+      max: 2.5
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 1.5
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.5
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 1.0
+      max: 2.0
+      step: 0.5
+    h1_ema:
+      role: filter
+      choices:
+      - 10
+      - 20
+      - 50
+  constraints: []
+risk:
+  size: default
