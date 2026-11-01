@@ -2,23 +2,20 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `turnaround-tuesday-index-evidence` since 2026-11-01T15:23:04Z
+**Agent:** running `usdjpy-h1-breakout-trend-evidence` since 2026-11-01T16:08:15Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `turnaround-tuesday-index-evidence` | running |
-| ↳ 2026-11-01T14:37 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `turnaround-tuesday-index-evidence` | failed (2 tries): runs again 2026-11-02 15:23 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-11-01T14:52 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
 | ↳ 2026-11-01T15:07 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
-| `usdjpy-h1-breakout-trend-evidence` | failed (2 tries): runs again 2026-11-01 15:25 UTC (a day after it failed), or `tradelab research harvester rerun` now |
-| ↳ 2026-10-31T14:55 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
-| ↳ 2026-10-31T15:10 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| ↳ 2026-10-31T15:25 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
-| ↳ 2026-10-31T15:40 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
-| ↳ 2026-10-31T15:55 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-11-01T15:23 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-11-01T15:38 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
+| ↳ 2026-11-01T15:53 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
+| `usdjpy-h1-breakout-trend-evidence` | running |
 | `gold-day-of-week-drift-evidence` | failed (2 tries): runs again 2026-11-01 16:55 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-10-31T16:25 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-31T16:40 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
