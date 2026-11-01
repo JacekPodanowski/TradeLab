@@ -47,7 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-01 | `strategies/keltner_ema_scalper/v1.tsf.yaml` | explore-20261019-0034#1 | testing |
+| 2026-11-01 | `keltner_ema_scalper` | explore-20261019-0034#1 | archived: 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0 |
 | 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
 | 2026-11-01 | `xauusd_bhatti_vwap_ema_m15` | explore-20261018-1258#1 | archived: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |
 | 2026-11-01 | `vwap_zscore_mr_us_indices` | explore-20261018-2333#1 | archived: 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0 |
