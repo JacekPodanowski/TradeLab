@@ -24,7 +24,7 @@ Research queue: empty: the cores are free.
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (75 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Executor last wrote 2026-10-31 00:00 UTC (33.3 h old, limit 25 h)
+- routine stopped (tradelab doctor): Executor last wrote 2026-10-31 00:00 UTC (33.6 h old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
