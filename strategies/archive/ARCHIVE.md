@@ -292,3 +292,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **vwap_zscore_mr_us_indices** · 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0
 - 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 - 2026-11-01 · **keltner_ema_scalper** · 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0
+- 2026-11-01 · **xrp_d1_bb_breakout_wide** · restored

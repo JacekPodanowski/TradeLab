@@ -1,0 +1,112 @@
+# Inventor, 2026-11-01. One change from its parent; the why is in meta.lineage.evidence.
+tsf: '1.2'
+meta:
+  id: xrp_d1_bb_breakout_wide
+  version: 2
+  name: Crypto daily Bollinger-band breakout (11, 2.2), a 1-daily-ATR stop
+  author: inventor
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XRPUSD, SOLUSD, XMRUSD H4 with D1 context. Long only. v1 (long when
+    the daily close breaks above the 11-day 2.2-sd Bollinger band, out when it falls back to the middle band) and one
+    change: the stop 1.0 daily ATR under the entry close instead of 4.0; the middle-band exit stays.'
+  tags:
+  - breakout
+  - volatility
+  - crypto
+  - slow
+  lineage:
+    parent: xrp_d1_bb_breakout_wide@v1
+    origin: lab
+    changes:
+    - path: params.sl_atr
+      from: 4.0
+      to: 1.0
+    evidence:
+      why: 'v1 3Y +0.29 [-0.06] on 111, 5Y +0.25 [-0.005] on 154, 10Y +0.25 [+0.04] on 235: every period profitable,
+        the 3Y / 5Y intervals just touch 0 (RULES_LOG rescue list 2026-10-27: not restored for that reason). The same
+        change made keltner_d1_trend work on 2026-11-01 (v7 = v2 + a 1-daily-ATR stop: 3Y +0.31 -> +0.59 [+0.16], 5Y
+        +0.29 -> +0.50 [+0.18], 10Y +0.12 -> +0.26 [+0.05], timing p 0.001), a daily band breakout held to the middle line,
+        whose BTC and ETH tracks were its best. Mechanism: a daily close above the band that falls back a full daily ATR
+        has failed (the trend buyers did not follow, the breakout buyers are trapped and sell); the 4-ATR stop never acts,
+        so each failed break costs the full way down to the middle band, while the winners run far above it and still
+        leave at the middle band. Costs: crypto round trips are well under 0.1 daily ATR. Proves: every interval above 0
+        on 3Y / 5Y / 10Y with >= 100 trades and a swing score above v1 on 3Y and 5Y; kills: a lower score on 3Y or 5Y (the
+        tight stop cuts the winners on their first pullback in a market twice as noisy as the indices).'
+  source: crypto-eth-sol-xrp-h4-d1-published-rules#1
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XRPUSD
+  - SOLUSD
+  - XMRUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 30d
+params:
+  bb_len: 11
+  bb_mult: 2.2
+  sl_atr: 1.0
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_mult
+    tf: D1
+  dclose:
+    fn: sma
+    length: 1
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: cross_above(dclose, bb.upper)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: dclose < bb.mid
+evolution:
+  tune:
+    bb_len:
+      role: entry
+      min: 8
+      max: 20
+      step: 1
+    bb_mult:
+      role: entry
+      choices:
+      - 1.8
+      - 2.0
+      - 2.2
+      - 2.5
+      - 3.0
+    sl_atr:
+      role: stop
+risk:
+  size: default

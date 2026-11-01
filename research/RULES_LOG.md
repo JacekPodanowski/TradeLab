@@ -13,6 +13,7 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
 | keltner_d1_trend@v1-v3 | best-year share (2026-10-26: 47 / 43 / 45%) | v2 3Y +0.31 [+0.03] on 184, 5Y +0.28 [+0.07], 10Y +0.12 [-0.01] on 539; the other years earn +0.06..+0.08R/tr | **restored** (Inventor 2026-10-27); v5 in the day plan |
 | xauusd_h4_donchian@v8, xauusd_h4_breakout_ema@v4 (+ v2-v7) | best-year share (gate verdict, not yet moved; off the demo 2026-10-27) | proven, every interval above 0, timing p 0.001; 2025 is 40-41% of the total, the other years +0.17 / +0.20R/tr | kept by the 2026-10-27 rule fix; donchian v8 back to the demo (Executor) |
 | pgo_breakout_f, pgo_exact_f, index_sma200_timing, xrp_d1_*_wide, xrp_d1_bb_breakout | best-year share (2026-10-26) | the new rule would keep them (others earn ≥ 0.03R/tr) | not restored: 3Y interval below 0 (pgo -0.10 / -0.07, xrp_wide -0.06 / -0.16) or 3Y under 100 trades (index_sma200 29, xrp_bb 22): no road to proven |
+| xrp_d1_bb_breakout_wide@v1 | best-year share (2026-10-26: 48%) | every period profitable (10Y +0.25 [+0.04] on 235), 3Y / 5Y intervals touch 0 | **restored** (Inventor 2026-11-01) for one fix: v2 = v1 + a 1-daily-ATR stop, the change that made keltner_d1_trend v7 work |
 | ger40_h1_dual_ma_long_trend (proven) | not archived: v1-v7 `weak` | one bad half-year (-8 to -14R on 43 trades), 10Y +25..+86R at 3x slippage | stays; counted working |
 
 ## Log
@@ -67,4 +68,5 @@ why, the evidence (versions it keeps or loses, by name), **check by <date + 3 da
    On one timeframe's tracks it still passes (USDJPY M5 10Y +0.108 ±0.039 on 585, EURJPY +0.075 ±0.037), so no verdict changes today; the fix (pool unique
    trades, or validate refuses the pair) is For the Developer's top item. Until then such a version is judged on one timeframe's
    track rows in backtests.csv, never the ALL row. Check by 2026-11-01: built, or how many kept versions carry duplicate tracks.
+   **Checked 2026-11-01 (Inventor (Opus 5.5)): half done.** backtests.csv pools unique trades (tokyo_fix_gotobi_fade v1 3Y 354, not 708), but GATE.md's "the Lab does" (archive.judge) still reads 708 on 3Y and 2,340 on 10Y: the archive and gate read the doubled count. No verdict changes (its unique intervals stay above 0: 3Y +0.177 [+0.094] on 354, 10Y +0.091 [+0.055] on 1,170), and tokyo_fix_gotobi_fade is not counted (tokyo v5's bet). The rest goes to For the Developer (top). Next look 2026-11-04.
    **Built 2026-10-31 (Developer):** `metrics.backtest_versions` pools unique (symbol, open, side) trades; a version with duplicates has an empty swing score on its ALL row until a track is dropped. Placebo/luck read their own cells, not covered.
