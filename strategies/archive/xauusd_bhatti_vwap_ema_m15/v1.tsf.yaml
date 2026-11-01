@@ -1,0 +1,108 @@
+# Harvested from explore-20261018-1258#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_bhatti_vwap_ema_m15
+  version: 1
+  name: Bhatti VWAP regime-filtered gold intraday (XAUUSD M15)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. 15-min gold intraday: 200-EMA regime filter + NY-session VWAP filter, entry on
+    a 50-EMA pullback with a rejection candle (pin bar or engulfing) plus an above-average-range candle. Initial stop 1 ATR
+    (paper: 0.5 ATR below signal low), target 3R, trailing exit on a close through the 50-EMA (paper tightens trail to the
+    20-EMA after 2.5R). Daily loss cap and VWAP impulsive/compressed management from the paper are not expressible and are
+    omitted. Source: Bhatti, A Regime-Filtered Intraday Trading Framework for Gold (SSRN 6650958); third-party Python implementation
+    mrZtrader68/gc-strategies.
+
+    '
+  tags:
+  - intraday
+  - gold
+  - vwap
+  - ema
+  - pullback
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1258#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '15:45'
+  flatten:
+    before_weekend: true
+  max_hold: 6h
+params:
+  sl_atr: 1.0
+  tp_atr: 3.0
+indicators:
+  ema50:
+    fn: ema
+    length: 50
+  ema200:
+    fn: ema
+    length: 200
+  ema20:
+    fn: ema
+    length: 20
+  atr:
+    fn: atr
+    length: 14
+  vwap:
+    fn: vwap
+filters: []
+open:
+  long:
+    trigger: "close > ema200 and close > vwap.value and min(low, low[1]) <= ema50 and ema50 <= close and (\n  ((min(open,\
+      \ close) - low) >= 2*abs(close - open) and (high - max(open, close)) <= 0.5*(min(open, close) - low))\n  or (close >\
+      \ open[1] and open < close[1])\n) and (high - low) >= 0.8*atr\n"
+    order:
+      type: market
+  short:
+    trigger: "close < ema200 and close < vwap.value and max(high, high[1]) >= ema50 and ema50 >= close and (\n  ((high - max(open,\
+      \ close)) >= 2*abs(close - open) and (min(open, close) - low) <= 0.5*(high - max(open, close)))\n  or (close < open[1]\
+      \ and open > close[1])\n) and (high - low) >= 0.8*atr\n"
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: close < ema50
+    short: close > ema50
+  time_exit: 390m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

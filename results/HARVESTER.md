@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1258` since 2026-11-01T04:42:55Z
+**Agent:** running `explore-20261019-0034` since 2026-11-01T05:01:46Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,7 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-01 | `strategies/vwap_zscore_mr_us_indices/v1.tsf.yaml` | explore-20261018-2333#1 | testing |
+| 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
+| 2026-11-01 | `xauusd_bhatti_vwap_ema_m15` | explore-20261018-1258#1 | archived: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |
+| 2026-11-01 | `vwap_zscore_mr_us_indices` | explore-20261018-2333#1 | archived: 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0 |
 | 2026-11-01 | `london_gold_asian_range_breakout` | explore-20261018-2232#1 | archived: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on  |
 | 2026-11-01 | `overnight_intraday_reversal` | explore-20261018-2131#1 | archived: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit r |
 | 2026-11-01 | `silver_lead_gold_h1` | explore-20261018-2030#1 | archived: 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0 |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-01 | `xauusd_monday_gap_fill` |  | archived: rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750 |
 | 2026-11-01 | `btc_monday_hour_drift` | explore-20261016-1215#2 | archived: 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on  |
 | 2026-10-30 | `ib_retest_continuation` |  | archived: rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892 |
-| 2026-10-30 | `london_outer_level_take` |  | archived: rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244 |
-| 2026-10-30 | `magic_hours_mean_reversion` | explore-20261018-0752#1 | archived: 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0 |

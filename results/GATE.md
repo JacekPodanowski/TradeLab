@@ -1,4 +1,4 @@
-# GATE  2026-11-01 04:45 UTC
+# GATE  2026-11-01 05:05 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -94,7 +94,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v5 | 2021 34% | 7 of 10 | +52.6R 299tr | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
 | keltner_d1_trend@v6 | 2024 54% | 7 of 11 | +33.3R 375tr | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
 | keltner_d1_trend@v7 | 2024 38% | 7 of 11 | +135.9R 602tr | +13.2R 29tr | pass | keep: 3Y +0.586R/tr on 207, 10Y +156.0R (+0.26R/tr) on 602 |
-| london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | archive: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.0 |
+| london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | - |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
@@ -141,9 +141,10 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
-| vwap_zscore_mr_us_indices@v1 | - | - | - | +1.9R 427tr | pass | - |
+| vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |
 | williams_r_trend_pullback@v1 | 2025 286% | 5 of 11 | -5.5R 962tr | not opened | - | - |
+| xauusd_bhatti_vwap_ema_m15@v1 | - | 3 of 11 | - | +6.0R 103tr | pass | archive: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |
 | xauusd_d1_regime_pullback@v1 | 2025 152% | 4 of 10 | +2.0R 526tr | not opened | - | - |
 | xauusd_forecast_to_fill@v1 | 2025 85% | 7 of 11 | +17.8R 835tr | not opened | - | - |
 | xauusd_h4_breakout_ema@v1 | 2025 70% | 7 of 11 | +25.7R 325tr | -0.3R 9tr | few | wait: its periods are not finished |

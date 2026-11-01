@@ -3,9 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **xauusd_bhatti_vwap_ema_m15**: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
+- strategy: 2026-11-01 · **vwap_zscore_mr_us_indices** · 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
 - strategy: 2026-11-01 · **silver_lead_gold_h1** · 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0
 - strategy: 2026-11-01 · **overnight_intraday_reversal** · 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit rests on one year)

@@ -312,7 +312,7 @@ vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,
 vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,
-vwap_zscore_mr_us_indices@v1,,,,,,,,427,1.88,pass,2026-11-01
+vwap_zscore_mr_us_indices@v1,11,0,2026,,0.791,,,427,1.88,pass,2026-11-01
 w52wh_long@v1,10,6,2025,0.364,0.854,227,18.1,7,0.48,few,2026-10-27
 williams_r_trend_pullback@v1,11,5,2025,2.857,1.368,962,-5.5,,,,
 wvf_fear_regime@v1,11,0,2026,,0.698,,,,,,
@@ -322,6 +322,7 @@ xagusd_h1_ema_cross_wide@v1,11,2,2022,,1.211,,,,,,
 xagusd_london_momentum_atr@v1,11,1,2026,,0.949,,,,,,
 xagusd_three_high_fade@v1,11,0,2026,,0.599,,,,,,
 xauusd_asia_drift@v1,11,4,2026,,1.121,,,,,,
+xauusd_bhatti_vwap_ema_m15@v1,11,3,2026,,0.918,,,103,5.97,pass,2026-11-01
 xauusd_cme_reopen_drift@v1,11,4,2025,,0.336,,,,,,
 xauusd_d1_regime_pullback@v1,10,4,2025,1.517,0.24,526,2.0,,,,
 xauusd_ema_scalping@v1,11,2,2026,,2.871,,,,,,
