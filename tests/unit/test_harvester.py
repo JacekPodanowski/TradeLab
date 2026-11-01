@@ -21,6 +21,13 @@ def _no_daily_news(monkeypatch):
     monkeypatch.setattr(hv, "_news", lambda *a, **k: None)
 
 
+@pytest.fixture(autouse=True)
+def _no_backoff(monkeypatch):
+    """The backoff before a failed topic's next attempt is tested on its own; elsewhere it is 0 (the topic is ready again)."""
+    monkeypatch.setattr(hv, "BACKOFF_S", (0,))
+    monkeypatch.setattr(hv, "MAX_TRIES", 2)              # the older tests count two attempts; the self-healing tests set 3
+
+
 def _setup(tmp_path):
     root, work = tmp_path / "TradeLab", tmp_path / "WebHarvester"
     (root / "research").mkdir(parents=True)
@@ -89,13 +96,13 @@ def test_two_failing_topics_in_a_row_mean_the_limit(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
     _fake_opencode(monkeypatch, answer_on=())
-    assert hv.step(work, models=["m1"], now=NOW) == "reset"              # the first failed hour: reset, same topic
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"              # the first failed hour: reset, same topic
     assert hv.step(work, models=["m1"], now=NOW) == "failed"             # its second: out to failed/
     assert len(list((work / "failed").glob("*.md"))) == 1
     assert hv.read_state(work)["limited_until"] == "2026-10-03T12:10:00Z"   # two failures in a row: the free limit?
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
     later = datetime(2026, 10, 3, 12, 11, tzinfo=timezone.utc)
-    assert hv.step(work, models=["m1"], now=later) == "reset"            # then the next topic
+    assert hv.step(work, models=["m1"], now=later) == "retry"            # then the next topic
 
 
 KEY_EXPIRED = ("\x1b[0mThis API key has expired. Create a new API key in OpenCode Console and replace it in your client "
@@ -142,7 +149,7 @@ def test_the_queue_runs_in_the_managers_order_and_a_reset_topic_runs_again_first
     assert hv.sync(root, work, root / "data")["queued"] == ["urgent"]  # the newest file, but first in the list
     assert (work / "queue" / "oil-eia.md").read_text().startswith("<!-- order: 2 -->")     # moved up
     calls = _fake_opencode(monkeypatch, answer_on=())
-    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
     assert hv.step(work, models=["m1"], now=NOW) == "failed"
     assert [c[4].split("queue/")[1].split(".md")[0] for c in calls if c[1] == "run"] == ["urgent", "urgent"]
     st = hv.read_state(work)
@@ -153,12 +160,124 @@ def test_the_queue_runs_in_the_managers_order_and_a_reset_topic_runs_again_first
     assert hv.read_state(work)["topics"]["oil-eia"]["status"] == "done"            # then the list's next
 
 
-def test_after_a_reset_the_runner_exits_so_docker_restarts_it(tmp_path, monkeypatch):
-    import pytest
-    monkeypatch.setattr(hv, "step", lambda work, opencode="opencode": "reset")
+# ---------------- self-healing and failure records ----------------
+
+def _failing(monkeypatch, text="", exit_code=1):
+    calls = []
+
+    def agent(cmd, work, timeout_s, info=None):
+        calls.append(cmd[3])
+        info["exit"] = exit_code
+        return text
+    monkeypatch.setattr(hv, "_agent", agent)
+    return calls
+
+
+def test_a_failed_topic_does_not_exit_the_runner(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "step", lambda work, opencode="opencode": "retry")
+    monkeypatch.setattr(hv.time, "sleep", lambda s: (_ for _ in ()).throw(KeyboardInterrupt))
+    results = iter(["retry", "failed", "waiting"])
+    monkeypatch.setattr(hv, "step", lambda work, opencode="opencode": next(results))
+    with pytest.raises(KeyboardInterrupt):               # it went on past retry and failed, and slept on `waiting`
+        hv.run_forever(tmp_path / "w")
+
+
+def test_only_fatal_exits_the_runner(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "step", lambda work, opencode="opencode": "fatal")
     with pytest.raises(SystemExit) as e:
         hv.run_forever(tmp_path / "w")
-    assert e.value.code == 3
+    assert e.value.code == 4
+
+
+def test_retry_with_backoff_then_success_and_the_next_topic_runs_meanwhile(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "MAX_TRIES", 3)
+    monkeypatch.setattr(hv, "BACKOFF_S", (600, 1800))
+    monkeypatch.setattr(hv, "LIMIT_AFTER", 99)
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")                                   # gold-asia, oil-eia
+    _fake_opencode(monkeypatch, answer_on=())
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"              # gold-asia fails; waits 10 min
+    assert hv.read_state(work)["topics"]["gold-asia"]["not_before"] == "2026-10-03T12:10:00Z"
+    calls = _fake_opencode(monkeypatch, answer_on=("m1",))
+    assert hv.step(work, models=["m1"], now=NOW) == "done"               # oil-eia runs while gold-asia waits
+    assert "queue/oil-eia" in calls[0][4]
+    assert hv.step(work, models=["m1"], now=NOW + timedelta(minutes=5)) == "waiting"   # only gold-asia is left, still waiting
+    assert hv.step(work, models=["m1"], now=NOW + timedelta(minutes=11)) == "done"     # backoff over: it succeeds
+    st = hv.read_state(work)
+    assert st["topics"]["gold-asia"]["status"] == "done" and "not_before" not in st["topics"]["gold-asia"]
+    assert st["total_fails"] == 0
+
+
+def test_a_topic_is_skipped_after_its_attempts_and_the_loop_goes_on(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "MAX_TRIES", 3)
+    monkeypatch.setattr(hv, "LIMIT_AFTER", 99)
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch, answer_on=())
+    # gold-asia, then oil-eia, then gold-asia again... each fails; no exception, no SystemExit
+    seen = [hv.step(work, models=["m1"], now=NOW) for _ in range(6)]
+    assert seen.count("failed") == 2 and seen.count("retry") == 4
+    assert sorted(p.stem for p in (work / "failed").glob("*.md")) == ["gold-asia", "oil-eia"]
+    assert hv.step(work, models=["m1"], now=NOW) == "idle"
+
+
+def test_failure_records_say_why(tmp_path, monkeypatch):
+    monkeypatch.setattr(hv, "MAX_TRIES", 3)
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _failing(monkeypatch, "")
+    hv.step(work, models=["m1"], now=NOW)
+    _failing(monkeypatch, "Error: 401 Unauthorized: invalid api key")
+    hv.step(work, models=["m1"], now=NOW)
+    rows = [json.loads(l) for l in (work / "failures.jsonl").read_text().splitlines()]
+    assert [r["reason"] for r in rows] == ["empty", "auth"]
+    assert set(rows[0]) >= {"at", "topic", "attempt", "model", "reason", "error", "secs", "searches", "exit"}
+    assert rows[0]["topic"] == "gold-asia" and rows[0]["attempt"] == 1 and rows[0]["model"] == "m1" and rows[0]["exit"] == 1
+    assert rows[1]["topic"] == "gold-asia" and rows[1]["attempt"] == 2 and "401" in rows[1]["error"]
+    st = hv.read_state(work)
+    assert st["failure_counts"] == {"empty": 1, "auth": 1} and len(st["last_failures"]) == 2
+    out = hv.failures(work)
+    assert "empty 1" in out and "auth 1" in out and "gold-asia" in out
+
+
+@pytest.mark.parametrize("text,reason", [("> build m", "empty"), ("Error: 503 Service Unavailable", "provider_error"),
+                                         ("403 Forbidden", "auth"), ("I think the answer is gold", "no_answer")])
+def test_classify(text, reason):
+    assert hv.classify("no_answer", text) == reason
+    assert hv.classify("stalled", text) == "stalled"
+
+
+def test_a_stalled_and_a_crashing_run_are_recorded(tmp_path, monkeypatch):
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+
+    def stalled(cmd, work, timeout_s, info=None):
+        info["text"] = "> build · m1"
+        raise hv.Stalled()
+    monkeypatch.setattr(hv, "_agent", stalled)
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+
+    def boom(*a, **k):
+        raise RuntimeError("bug")
+    monkeypatch.setattr(hv, "run_topic", boom)
+    assert hv.step(work, models=["m1"], now=NOW) in ("retry", "failed")     # no exception out of step
+    reasons = [json.loads(l)["reason"] for l in (work / "failures.jsonl").read_text().splitlines()]
+    assert reasons == ["stalled", "exception"]
+
+
+def test_hard_exit_only_when_everything_fails_for_a_long_window(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(hv, "MAX_TRIES", 99)
+    monkeypatch.setattr(hv, "LIMIT_AFTER", 99)
+    monkeypatch.setattr(hv, "HARD_EXIT_FAILS", 3)
+    root, work = _setup(tmp_path)
+    hv.sync(root, work, root / "data")
+    _fake_opencode(monkeypatch, answer_on=())
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
+    assert hv.step(work, models=["m1"], now=NOW + timedelta(hours=1)) == "retry"
+    assert hv.step(work, models=["m1"], now=NOW + timedelta(hours=2)) == "retry"   # 3 failures but only 2 h: no exit
+    with caplog.at_level("ERROR"):
+        assert hv.step(work, models=["m1"], now=NOW + timedelta(hours=13)) == "fatal"
+    assert "UNRECOVERABLE" in caplog.text and "no_answer" in caplog.text
 
 
 def test_asleep_no_agent_runs_and_a_running_one_stops_without_counting(tmp_path, monkeypatch):
@@ -316,7 +435,7 @@ def test_a_topic_gets_at_most_its_attempts_minutes_over_all_the_models(tmp_path,
         clock[0] += timeout_s
         return ""
     monkeypatch.setattr(hv, "_agent", slow)
-    assert hv.step(work, models=["m1", "m2"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1", "m2"], now=NOW) == "retry"
     assert [t for _, t in asked] == [60 * 60]             # the first attempt is 60 minutes; m2 is never tried
     assert hv.free_models() == ["opencode/big-pickle"]   # Big Pickle only (owner, 2026-10-07)
     assert hv.read_state(work)["topics"]["gold-asia"]["status"] == "retry"   # it runs again after the reset
@@ -459,7 +578,7 @@ def test_rerun_puts_failed_topics_back_and_ends_the_wait(tmp_path, monkeypatch):
     root, work = _setup(tmp_path)
     hv.sync(root, work, root / "data")
     _fake_opencode(monkeypatch, answer_on=())
-    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
     assert hv.step(work, models=["m1"], now=NOW) == "failed"
     assert hv.step(work, models=["m1"], now=NOW) == "limited"
     assert hv.ask_rerun(work).startswith("asked to run again")
@@ -512,7 +631,7 @@ def test_a_timeout_is_kept_with_its_reason_and_shown_in_harvester_md(tmp_path, m
     def timed_out(cmd, work, timeout_s, info=None):
         raise hv.subprocess.TimeoutExpired(cmd, timeout_s)
     monkeypatch.setattr(hv, "_agent", timed_out)
-    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
     st = hv.read_state(work)
     a = st["topics"]["gold-asia"]["attempts"]
     assert len(a) == 1 and a[0]["reason"] == "timeout" and a[0]["model"] == "m1" and a[0]["searches"] == 0
@@ -544,7 +663,7 @@ def test_an_agent_with_no_searches_is_stopped_as_stalled(tmp_path, monkeypatch):
     monkeypatch.setattr(hv, "POLL_S", 0.2)
     info = {}
     with pytest.raises(hv.Stalled):
-        hv._agent([sys.executable, "-c", "import time; print('thinking'); time.sleep(30)"], tmp_path, 30, info)
+        hv._agent([sys.executable, "-c", "import time; print('thinking', flush=True); time.sleep(30)"], tmp_path, 30, info)
     assert "thinking" in info["text"]
 
 
@@ -555,6 +674,6 @@ def test_a_stalled_attempt_is_kept_with_its_reason(tmp_path, monkeypatch):
     def stalled(cmd, work, timeout_s, info=None):
         raise hv.Stalled()
     monkeypatch.setattr(hv, "_agent", stalled)
-    assert hv.step(work, models=["m1"], now=NOW) == "reset"
+    assert hv.step(work, models=["m1"], now=NOW) == "retry"
     a = hv.read_state(work)["topics"]["gold-asia"]["attempts"]
     assert len(a) == 1 and a[0]["reason"] == "stalled" and "0 searches" in a[0]["tail"]

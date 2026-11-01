@@ -921,6 +921,9 @@ def _research_harvester(args) -> int:
         except OSError:
             print("no docker here; from anywhere: tradelab ops ask harvester_rerun --wait")
             return 2
+    if args.what == "failures":                      # why attempts failed: counts per reason, the latest ones
+        print(hv.failures(work))
+        return 0
     if args.what == "sync":
         print(json.dumps(hv.sync(root, work, data_dir()), indent=1))
         return 0
@@ -948,6 +951,10 @@ def _research_harvester(args) -> int:
     print(f"queue: {', '.join(sorted(q.stem for q in (work / 'queue').glob('*.md'))) or '-'}")
     for tid, s in sorted((st.get("topics") or {}).items()):
         print(f"  {tid}: {s.get('status')} ({s.get('model') or s.get('tries', 0)}) {s.get('last', '')}")
+    if st.get("failure_counts"):
+        print("failed attempts by reason: " + ", ".join(f"{k} {v}" for k, v in sorted(st["failure_counts"].items())))
+        for r in (st.get("last_failures") or [])[-3:]:
+            print(f"  last: {r['at']} {r['topic']} #{r['attempt']} {r['model']}: {r['reason']}")
     return 0
 
 
@@ -1670,8 +1677,8 @@ def build_parser() -> argparse.ArgumentParser:
                                       "hold up over 10Y, and how many are on the demo")
     p.set_defaults(fn=_research_sources)
     p = rs.add_parser("harvester", help="the free research agents (WebHarvester): status | sync | run | check <inbox file> "
-                                        "| convert (once: the waiting reports into draft files) | ping (does the free model answer?) | rerun [id ...] (the failed topics, or the named ones, run again)")
-    p.add_argument("what", choices=("status", "sync", "run", "check", "convert", "ping", "rerun"), nargs="?", default="status")
+                                        "| failures (why attempts failed, per reason) | convert (once: the waiting reports into draft files) | ping (does the free model answer?) | rerun [id ...] (the failed topics, or the named ones, run again)")
+    p.add_argument("what", choices=("status", "sync", "run", "check", "convert", "ping", "rerun", "failures"), nargs="?", default="status")
     p.add_argument("file", nargs="*", help="check: an inbox file (research/inbox/free/<id>.md); rerun: topic ids (none = every failed one)")
     p.add_argument("--again", metavar="ID", help="convert: run one job again (a report id, or <id>__<k> for a catalogue part)")
     p.add_argument("--on-host", action="store_true", help="run: allow it outside the harvester container")

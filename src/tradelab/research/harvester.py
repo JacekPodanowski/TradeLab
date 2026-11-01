@@ -9,8 +9,10 @@ Two halves:
                         data/. One agent at a time: the first topic in queue/ (the Executor's order in
                         topics.yaml, a retried one behind the rest) -> `opencode run` with a free
                         model (Big Pickle only, owner 2026-10-07), told to read researcher.md and write
-                        results/<id>.md, for at most attempt_limit() (60 min, then 90 min). No result: the runner exits, so Docker
-                        restarts the container fresh, and the same topic runs again; a second failure -> failed. Two
+                        results/<id>.md, for at most attempt_limit() (60 min, then 90 min). No result: the topic is tried again
+                        in the same process after a backoff (BACKOFF_S) while the next topic runs; the third failure -> failed
+                        (skipped, back after 24 h); no single failure ends the process. Every failed attempt is a line in
+                        failures.jsonl with its reason. Two
                         topics failing in a row = the free limit: it waits COOLDOWN, then goes on. While the
                         file `paused` exists (research asleep, owner 2026-10-06) it starts no agent and stops a
                         running one; that topic stays first in the queue, nothing counted. Stdlib only.
@@ -48,7 +50,7 @@ RUN_TIMEOUT_S = 90 * 60          # the longest one agent run may go (one model, 
 STALL_S = 15 * 60                # an agent with 0 searches or page reads this long is stuck (owner, 2026-10-24): killed, "stalled"
 ATTEMPT_LIMITS_S = (60 * 60, 90 * 60)  # one attempt at a topic, by attempt number: the first 60 min, the second 90 min
                                  # (owner, 2026-10-22), then failed (owner, 2026-10-07: a topic stuck for 12 h cycling through
-                                 # the free models was a bug); no result -> the container restarts and the topic runs again
+                                 # the free models was a bug); no result -> retried in process after a backoff
 
 
 def attempt_limit(tries: int) -> int:
@@ -56,7 +58,12 @@ def attempt_limit(tries: int) -> int:
     return ATTEMPT_LIMITS_S[min(tries, len(ATTEMPT_LIMITS_S) - 1)]
 COOLDOWN = timedelta(minutes=10) # the wait after the free limit (named by OpenCode, or two failures in a row): owner,
                                  # 2026-10-20: 10 min flat, retry as often as the limit lets us (was 1 h)
-MAX_TRIES = 2                    # failed hours before a topic counts as failed (the first resets the container)
+MAX_TRIES = 3                    # failed attempts before a topic counts as failed (out to failed/, back after RETRY_FAILED_AFTER)
+BACKOFF_S = (10 * 60, 30 * 60)   # the wait before a failed topic's next attempt, by failures so far (other topics run meanwhile)
+HARD_EXIT_AFTER = timedelta(hours=12)   # every topic failing this long, with HARD_EXIT_FAILS failed topic attempts: the one hard exit
+HARD_EXIT_FAILS = 6
+FAILURES = "failures.jsonl"      # WebHarvester/failures.jsonl: one line per failed attempt (why, which model, how long)
+FAILURES_SHOWN = 10              # the last failures kept in state.json for the status
 LIMIT_AFTER = 2                  # topics failing in a row = the limit (the fallback for a failure with no known text)
 RETRY_FAILED_AFTER = timedelta(hours=24)  # a failed topic runs again this long after it failed, each time it fails (owner, 2026-10-27)
 QUOTA_RE = re.compile(r"rate.?limit|\b429\b|quota|usage limit|too many requests|(free|daily|monthly) (usage|tier|limit)"
@@ -246,10 +253,85 @@ def quota_hit(text: str) -> tuple[str, timedelta] | None:
 
 
 def _attempt(m: str, t0: str, secs: float, reason: str, used: int, text: str, exit_code: int | None) -> dict:
-    """One attempt's record (T-198): why it failed (timeout | stalled | free_limit | no_answer | error), for the status file."""
+    """One attempt's record (T-198): why it failed (see classify), for the status file and failures.jsonl."""
     lines = [re.sub(r"\x1b\[[0-9;]*m", "", l) for l in text.strip().splitlines()[-20:]]
-    return {"model": m, "start": t0, "secs": round(secs), "exit": exit_code, "reason": reason, "searches": used,
-            "tail": " | ".join(lines)[-ATTEMPT_TAIL:]}
+    return {"model": m, "start": t0, "secs": round(secs), "exit": exit_code, "reason": classify(reason, text),
+            "searches": used, "tail": " | ".join(lines)[-ATTEMPT_TAIL:]}
+
+
+AUTH_RE = re.compile(r"\b401\b|\b403\b|unauthori[sz]ed|forbidden|invalid.{0,12}(api )?key|not logged in|authenticat", re.I)
+PROVIDER_RE = re.compile(r"\b5\d\d\b|overloaded|unavailable|bad gateway|timed? ?out|connection|ECONN|ENOTFOUND|"
+                         r"model .{0,30}not found|provider|^\s*error\b", re.I | re.M)
+REASON_WORDS = {"stalled": f"stalled, no web search in {STALL_S // 60} min", "timeout": "timed out",
+                "free_limit": "free limit hit", "auth": "login or key refused",
+                "provider_error": "the model service returned an error", "empty": "the model gave no output",
+                "no_answer": "it talked but wrote no result", "exception": "the harvester itself raised an error"}
+
+
+def classify(reason: str, text: str) -> str:
+    """The reason code of a failed attempt: timeout | stalled | free_limit | auth | provider_error | empty | no_answer |
+    exception. A run that ended on its own with no result is looked at: no output (empty), a login error (auth), a
+    provider or network error (provider_error), else it talked but wrote no result (no_answer)."""
+    if reason != "no_answer":
+        return reason
+    clean = ANSI.sub("", text).strip()
+    body = [l for l in clean.splitlines() if l.strip() and not l.strip().startswith(">")]
+    if not body:
+        return "empty"
+    if AUTH_RE.search(clean):
+        return "auth"
+    if PROVIDER_RE.search(clean):
+        return "provider_error"
+    return "no_answer"
+
+
+def record_failures(work: Path, tid: str, attempt_no: int, tried: list, st: dict) -> None:
+    """Every failed attempt of a topic run: a line each in failures.jsonl, the counts per reason and the last
+    FAILURES_SHOWN in state.json (`failure_counts`, `last_failures`), and a plain-words log line with the reason."""
+    if not tried:
+        return
+    rows = []
+    for a in tried:
+        rows.append({"at": a.get("start") or now_iso(), "topic": tid, "attempt": attempt_no, "model": a["model"],
+                     "reason": a["reason"], "error": (a.get("tail") or "")[-300:], "secs": a["secs"],
+                     "searches": a["searches"], "exit": a.get("exit")})
+        log.warning("harvester: %s attempt %d on %s failed: %s (%s; %d s, %d searches)", tid, attempt_no, a["model"],
+                    REASON_WORDS.get(a["reason"], a["reason"]), (a.get("tail") or "")[-120:], a["secs"], a["searches"])
+    counts = st.setdefault("failure_counts", {})
+    for r in rows:
+        counts[r["reason"]] = counts.get(r["reason"], 0) + 1
+    st["last_failures"] = (st.get("last_failures", []) + rows)[-FAILURES_SHOWN:]
+    try:
+        f = Path(work) / FAILURES
+        with f.open("a", encoding="utf-8") as fh:
+            fh.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+        if f.stat().st_size > 1_000_000:                  # keep the file small: the last 1000 lines
+            f.write_text("".join(f.read_text(encoding="utf-8").splitlines(True)[-1000:]), encoding="utf-8")
+    except OSError as e:
+        log.warning("harvester: cannot write %s: %s", FAILURES, e)
+
+
+def failures(work: Path, n: int = 20) -> str:
+    """Recent failed attempts and the count per reason (`tradelab research harvester failures`)."""
+    rows = []
+    try:
+        for ln in (Path(work) / FAILURES).read_text(encoding="utf-8").splitlines():
+            try:
+                rows.append(json.loads(ln))
+            except ValueError:
+                pass
+    except OSError:
+        pass
+    if not rows:
+        return "no failed attempts recorded"
+    by: dict = {}
+    for r in rows:
+        by[r["reason"]] = by.get(r["reason"], 0) + 1
+    out = ["failed attempts by reason: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items(), key=lambda x: -x[1]))]
+    for r in rows[-n:]:
+        out.append(f"  {r['at']} {r['topic']} #{r['attempt']} {r['model']}: {r['reason']} "
+                   f"({r['secs']} s, {r['searches']} searches) {r['error'][-100:]}")
+    return "\n".join(out)
 
 
 def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode",
@@ -291,7 +373,7 @@ def run_topic(work: Path, tid: str, models: list[str], opencode: str = "opencode
         except Stalled:
             text, tail, reason = info.get("text", ""), f"stalled: 0 searches in {STALL_S // 60} min", "stalled"
         except OSError as e:
-            tail, reason = str(e), "error"
+            tail, reason = str(e), "exception"
         if out.exists() and out.stat().st_size >= min_bytes:
             return m, used
         if attempts is not None:
@@ -430,9 +512,11 @@ def _convert_job(work: Path) -> Path | None:
 
 
 def step(work: Path, opencode: str = "opencode", models: list[str] | None = None, now: datetime | None = None) -> str:
-    """One topic, or nothing. Returns what happened: idle | paused | limited | done | failed | reset. A convert job
+    """One topic, or nothing. Returns what happened: idle | waiting | paused | limited | done | failed | retry | fatal.
+    A failed attempt never stops the loop: the topic waits BACKOFF_S (others run meanwhile), after MAX_TRIES it goes to
+    failed/; `fatal` only when every topic has failed for HARD_EXIT_AFTER. A convert job
     waiting in convert/ (an older report into draft files, research/convert.py) runs first, before any topic
-    (owner, 2026-10-09), with the same tries, reset and limit rules."""
+    (owner, 2026-10-09), with the same tries, backoff and limit rules."""
     now = now or datetime.now(UTC)
     if paused(work):
         return "paused"
@@ -444,7 +528,13 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     until = st.get("limited_until")
     if until and datetime.fromisoformat(until.replace("Z", "+00:00")) > now:
         return "limited"
+    def waiting(key: str, rec_: dict) -> bool:             # a failed topic's backoff has not ended
+        nb = (rec_.get(key) or {}).get("not_before")
+        return bool(nb) and datetime.fromisoformat(nb.replace("Z", "+00:00")) > now
+
     job = _convert_job(work)
+    if job is not None and waiting(job.stem, st.get("converts", {})):
+        job = None
     if job is not None:                                  # a convert job first: no web search, its own prompt
         from . import convert
         q, tid, rec, key = job, CONVERT + job.stem, st.setdefault("converts", {}), job.stem
@@ -452,11 +542,13 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
                                                 work / "convert" / "failed")
     else:
         queue = sorted((work / "queue").glob("*.md"), key=lambda p: (_order(p), p.stat().st_mtime, p.name))   # the
-        #                                                 list's order; a topic reset after a failed hour runs again first
-        if not queue:
+        #                                                 list's order
+        ready = [p for p in queue if not waiting(p.stem, topics)]       # a topic in its backoff is skipped, the next runs
+        if not ready:
             st.update(running=None, limited_until=None)
             _write_state(work, st)
-            return "idle"
+            return "waiting" if queue else "idle"
+        queue = ready
         q = queue[0]
         tid = key = q.stem
         rec, prompt, min_bytes, failed_dir = topics, None, MIN_RESULT_BYTES, work / "failed"
@@ -464,9 +556,10 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     st.update(running=tid, started=now_iso(), limited_until=None, limited_message=None)
     _write_state(work, st)
     budget = re.search(r"about (\d+) web searches", q.read_text(encoding="utf-8"))
+    t_run = time.monotonic()
+    hit: dict = {}
+    tried: list = []
     try:
-        hit: dict = {}
-        tried: list = []
         model, used = run_topic(work, tid, models or free_models(opencode, st.get("silent_in_row", 0)), opencode, limit_s=limit, prompt=prompt,
                                 min_bytes=min_bytes, signal=hit, attempts=tried)
     except Paused:                                       # research asleep: the topic waits, nothing counted
@@ -474,13 +567,23 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
         _write_state(work, st)
         log.info("harvester: %s stopped, research is asleep", tid)
         return "paused"
+    except Exception as e:                               # noqa: BLE001  a bug in one run is one failed attempt, never the end of the loop
+        log.exception("harvester: %s raised %s", tid, e)
+        tried.append(_attempt("-", now_iso(), time.monotonic() - t_run, "exception", 0, f"{type(e).__name__}: {e}", None))
+        model, used = None, 0
+    now = now + timedelta(seconds=int(time.monotonic() - t_run))      # the clock after the run (a run takes up to 90 min)
+
     def keep(rec_t: dict) -> None:                       # the last attempts, with why each failed
         rec_t["attempts"] = (rec_t.get("attempts", []) + tried)[-ATTEMPTS_KEPT:]
 
+    def stamp(dt: datetime) -> str:
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     if hit and not model:                                # the limit named by OpenCode: wait at once, the topic is not counted
-        keep(rec.setdefault(key, {}))
-        st.update(running=None, limited_until=(now + hit["wait"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                  limited_message=hit["message"])
+        t0 = rec.setdefault(key, {})
+        keep(t0)
+        record_failures(work, tid, t0.get("tries", 0) + 1, tried, st)
+        st.update(running=None, limited_until=stamp(now + hit["wait"]), limited_message=hit["message"])
         _write_state(work, st)
         log.warning("harvester: free limit hit (%s): waiting until %s", hit["message"], st["limited_until"])
         return "limited"
@@ -494,26 +597,42 @@ def step(work: Path, opencode: str = "opencode", models: list[str] | None = None
     st["silent_in_row"] = 0 if used else st.get("silent_in_row", 0) + 1     # 0 searches = the model said nothing
     if model:
         t.update(status="done", model=model)
-        st["fails_in_row"] = 0
+        t.pop("not_before", None)
+        st.update(fails_in_row=0, total_fail_since=None, total_fails=0)
         q.unlink(missing_ok=True)
         what = "done"
     else:
         t["tries"] = t.get("tries", 0) + 1
+        record_failures(work, tid, t["tries"], tried, st)
         st["fails_in_row"] = st.get("fails_in_row", 0) + 1
-        if t["tries"] >= MAX_TRIES:
+        st["total_fails"] = st.get("total_fails", 0) + 1
+        st["total_fail_since"] = st.get("total_fail_since") or stamp(now)
+        if t["tries"] >= MAX_TRIES:                      # skipped: out of the queue, back after RETRY_FAILED_AFTER
             t["status"] = "failed"
-            t["retry_at"] = (now + RETRY_FAILED_AFTER).strftime("%Y-%m-%dT%H:%M:%SZ")
+            t.pop("not_before", None)
+            t["retry_at"] = stamp(now + RETRY_FAILED_AFTER)
             failed_dir.mkdir(exist_ok=True)
             os.replace(q, failed_dir / q.name)
             what = "failed"
-        else:                                            # the first failed hour: reset (owner, 2026-10-07): the
-            t["status"] = "retry"                        # runner exits, Docker restarts the container with a
-            what = "reset"                               # fresh OpenCode, and the same topic runs again
+            log.warning("harvester: %s skipped after %d failed attempts; it runs again at %s", tid, t["tries"], t["retry_at"])
+        else:                                            # tried again in this process after a backoff; other topics run meanwhile
+            wait = BACKOFF_S[min(t["tries"] - 1, len(BACKOFF_S) - 1)]
+            t["status"] = "retry"
+            t["not_before"] = stamp(now + timedelta(seconds=wait))
+            what = "retry"
+            log.warning("harvester: %s failed attempt %d of %d: next try after %s", tid, t["tries"], MAX_TRIES, t["not_before"])
         if st["fails_in_row"] >= LIMIT_AFTER:
-            st["limited_until"] = (now + COOLDOWN).strftime("%Y-%m-%dT%H:%M:%SZ")
+            st["limited_until"] = stamp(now + COOLDOWN)
             st["fails_in_row"] = 0
-            log.warning("harvester: %d topics in a row failed: the free limit? waiting until %s",
+            log.warning("harvester: %d topic attempts in a row failed: the free limit? waiting until %s",
                         LIMIT_AFTER, st["limited_until"])
+        since = datetime.fromisoformat(st["total_fail_since"].replace("Z", "+00:00"))
+        if st["total_fails"] >= HARD_EXIT_FAILS and now - since >= HARD_EXIT_AFTER:
+            log.error("harvester: UNRECOVERABLE: %d topic attempts failed in a row since %s and none succeeded "
+                      "(reasons: %s); exiting so Docker restarts the container", st["total_fails"], st["total_fail_since"],
+                      ", ".join(f"{k} {v}" for k, v in sorted((st.get("failure_counts") or {}).items())))
+            st.update(total_fails=0, total_fail_since=stamp(now))
+            what = "fatal"
     _write_state(work, st)
     _git_commit(work, f"{tid}: {what}")
     return what
@@ -530,10 +649,9 @@ def run_forever(work: Path, opencode: str = "opencode") -> None:
         except Exception as e:                           # noqa: BLE001  keep going; the next step tries again
             log.exception("harvester step: %s", e)
             what = "error"
-        if what == "reset":
-            log.warning("harvester: a topic failed its first attempt: the container restarts and tries it again")
-            raise SystemExit(3)                          # restart: unless-stopped brings it back fresh
-        if what in ("idle", "paused", "limited", "error"):
+        if what == "fatal":                              # the one hard exit: everything failed for HARD_EXIT_AFTER
+            raise SystemExit(4)
+        if what in ("idle", "waiting", "paused", "limited", "error"):
             time.sleep(IDLE_S)
 
 
@@ -1010,6 +1128,7 @@ def sync(root: Path, work: Path | None = None, data: Path | None = None, paused:
             "live": read_live(work) if st.get("running") else None,
             "limited_until": st.get("limited_until"), "limited_message": st.get("limited_message"), "paused": paused or None,
             "waiting": sorted(p.stem for p in (work / "queue").glob("*.md")),
+            "failure_counts": st.get("failure_counts") or {}, "last_failures": st.get("last_failures") or [],
             "topics": {k: {x: v[x] for x in ("status", "tries", "searches", "budget", "last", "model", "attempts", "retry_at") if x in v}
                        for k, v in (st.get("topics") or {}).items()}}
     _write_if_changed(ledger_p.with_name("harvester_status.json"), json.dumps(snap, indent=1))
