@@ -1,0 +1,65 @@
+# Harvested from explore-20261018-1726#2 by the free research agents (2026-11-01); imported untested (T-64).
+formation: '1'
+id: failed_breakout_prev_day_high_reversal
+name: Failed breakout above previous-day high reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: 'anglerchampion/previous-day-reversal-strategy (GitHub): NIFTY 100 15m failed breakout above previous-day high'
+  link: https://github.com/anglerchampion/previous-day-reversal-strategy
+  summary: 'After price breaks above the previous day''s high, if the next bar opens below the breakout high and is bearish,
+    a short-term reversal follows (short at that bar''s open). Tested on NIFTY 100 15m, Jan 2015-May 2026: 1,415 signals,
+    up to 74.3% win rate at a 15-minute hold, positive in every calendar year (gross, no costs).
+
+    '
+  harvest: explore-20261018-1726#2
+description: 'A breakout above the previous day''s high that fails to hold: the following bar opens below the breakout high
+  and closes bearish, signalling trapped breakout buyers.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - UK100
+  - JP225
+  timeframes:
+  - M15
+  - H1
+params: {}
+indicators:
+  prev_day:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: high[1] > prev_day.high and open < high[1] and close < open
+claim:
+  horizon_bars: 8
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-01'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 38876
+  excess_r: -0.003
+  ci: [-0.014, 0.009]
+  p: 0.70671
+  q: 0.9773
+  hit: 0.432
+  baseline_hit: 0.439
+  backtest:
+    trades: 79927
+    e_r: -0.292
+    ci: [-0.303, -0.281]
+    pf: 0.53
+    total_r: -23305.4
+    cost_atr: 0.294
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.29R after costs on 79927'
+  report: results/formations/failed_breakout_prev_day_high_reversal.md

@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1726` since 2026-11-01T02:07:11Z
+**Agent:** running `explore-20261018-1827` since 2026-11-01T02:25:54Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-01 | `formations/failed_breakout_prev_day_high_reversal.yaml` | explore-20261018-1726#2 | testing |
+| 2026-11-01 | `strategies/sma200_pullback_xauusd_m15/v1.tsf.yaml` | explore-20261018-1726#1 | testing |
 | 2026-11-01 | `ger40_ibs_rsi2_oversold_h1` | explore-20261018-1625#2 | invalid: dry run: never fires: true on 0 of 2268 GER40 H1 bars in the last year (a condit |
 | 2026-11-01 | `jpn225_quiet_drift` | explore-20261018-1625#1 | archived: 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 23 |
 | 2026-11-01 | `kama_er_sma_trend` | explore-20261018-0956#2 | archived: 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0 |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `adx_trend_initiation` | explore-20261018-0447#2 | archived: 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on |
 | 2026-10-30 | `strategies/elder_ray_bull_bear_power/v1.tsf.yaml` | explore-20261018-0447#1 | testing |
 | 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |
-| 2026-10-30 | `strategies/pdh_failed_breakout_short/v1.tsf.yaml` | explore-20261018-0245#1 | testing |
-| 2026-10-30 | `h_td_sequential_setup` | explore-20261017-1532#4 | archived: 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0 |

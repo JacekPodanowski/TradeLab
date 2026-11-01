@@ -11,4 +11,4 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
 | [pgo_breakout](pgo_breakout.md) | needs_more_data | 598 | +0.136 R | [+0.066, +0.205] | 0.0288 | +0.003R | edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0 |
 | [pgo_exact](pgo_exact.md) | needs_more_data | 751 | +0.108 R | [+0.045, +0.170] | 0.0674 | +0.001R | edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0 |
-| [xauusd_monday_gap_fill](xauusd_monday_gap_fill.md) | rejected | 750 | +0.007 R | [-0.029, +0.044] | 0.9967 | -0.076R | no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.08R after costs on 750 |
+| [failed_breakout_prev_day_high_reversal](failed_breakout_prev_day_high_reversal.md) | rejected | 38876 | -0.003 R | [-0.014, +0.009] | 0.9773 | -0.292R | no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.29R after costs on 79927 |

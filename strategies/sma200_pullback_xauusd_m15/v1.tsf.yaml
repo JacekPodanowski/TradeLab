@@ -1,0 +1,99 @@
+# Harvested from explore-20261018-1726#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: sma200_pullback_xauusd_m15
+  version: 1
+  name: SMA200 trend pullback to SMA10 (gold M15)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Trend-following pullback: long when price is above the 200-bar SMA (uptrend) but
+    has pulled back below the 10-bar SMA; exit when price closes back above the 10-bar SMA. Stop 2 ATR(14). Source: sagarmeravi/XAUUSD-Pullback-Strategy-Development-Analysis-,
+    emastrategy.pine (Simple Pullback Strategy), backtested Oct 2024-Oct 2025 on XAUUSD (17,868 trades, 72.66% win rate, PF
+    1.09, expectancy +$0.16, max DD 0.94%). Original used a 10% percent stop and 100% equity sizing; stop translated to 2
+    ATR for our engine. Single timeframe M15.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - sma
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1726#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  ma_slow: 200
+  ma_fast: 10
+  sl_atr: 2.0
+  atr_len: 14
+indicators:
+  sma_slow:
+    fn: sma
+    length: $ma_slow
+  sma_fast:
+    fn: sma
+    length: $ma_fast
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: uptrend
+  when: close > sma_slow
+open:
+  long:
+    trigger: close > sma_slow and close < sma_fast
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close > sma_fast
+evolution:
+  tune:
+    ma_slow:
+      role: entry
+      choices:
+      - 100
+      - 200
+      - 300
+    ma_fast:
+      role: entry
+      choices:
+      - 5
+      - 10
+      - 20
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
