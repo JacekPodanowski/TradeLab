@@ -2,11 +2,10 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
-## Executor: since its last run (2026-11-01 10:09, d028d9c)
-- job answers: 1 new → results/jobs/<name>.md: keltner-d1-v7-stop-sweep
-- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+## Executor: since its last run (2026-11-01 16:10, 8c4ea7d)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (75 in all) → results/BACKFILL.md, results/jobs/
