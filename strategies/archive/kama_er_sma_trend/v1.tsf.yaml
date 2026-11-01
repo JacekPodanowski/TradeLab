@@ -1,0 +1,113 @@
+# Harvested from explore-20261018-0956#2 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: kama_er_sma_trend
+  version: 1
+  name: KAMA Efficiency-Ratio gated SMA(50) trend (long only)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: ETHUSD, BTCUSD, XAUUSD, NAS100. Kaufman Efficiency Ratio (ER) trend filter: enter long
+    when close crosses above SMA(50) while the 20-bar efficiency ratio exceeds 0.30 (trending, efficient price path); exit
+    when close crosses back below SMA(50). Long only, no fixed target, 2 ATR stop. Source: CoinQuant "Efficiency Ratio Strategy
+    Backtest on Ethereum" (Kaufman''s trend filter), ER period 20, SMA 50, ER threshold 0.30. Revisits the known kama.er gate
+    null (kama.er > 0.3 did not lift existing trend entries) but as a standalone SMA-crossover rather than a gate on an existing
+    entry; treat as a falsification test.
+
+    '
+  tags:
+  - trend
+  - kama
+  - efficiency-ratio
+  - sma
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0956#2
+market:
+  symbols:
+  - ETHUSD
+  - BTCUSD
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  er_period: 20
+  sma_len: 50
+  er_min: 0.3
+  sl_atr: 2.0
+indicators:
+  sma:
+    fn: sma
+    length: $sma_len
+  kama:
+    fn: kama
+    length: $er_period
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: trending_efficient
+  when: kama.er > $er_min
+open:
+  long:
+    trigger: cross_above(close, sma) and kama.er > $er_min
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: cross_below(close, sma)
+evolution:
+  tune:
+    er_period:
+      role: entry
+      choices:
+      - 10
+      - 14
+      - 20
+      - 30
+    sma_len:
+      role: entry
+      choices:
+      - 20
+      - 50
+      - 100
+      - 200
+    er_min:
+      role: filter
+      min: 0.2
+      max: 0.5
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints:
+  - sl_atr >= 1.5
+risk:
+  size: default

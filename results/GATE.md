@@ -1,4 +1,4 @@
-# GATE  2026-11-01 01:39 UTC
+# GATE  2026-11-01 02:00 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -69,6 +69,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass | keep: 3Y +0.155R/tr on 428, 10Y +247.6R (+0.22R/tr) on 1116 |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | weak | keep: 3Y +0.349R/tr on 257, 10Y +229.2R (+0.32R/tr) on 706 |
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
+| kama_er_sma_trend@v1 | - | 4 of 11 | - | -1.8R 30tr | weak | archive: 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0 |
 | keltner_breakout@v1 | 2020 49% | 8 of 11 | - | +44.3R 244tr | pass | archive: 10Y: 2020 is 49% of the total and the other years earn +0.014R/tr (the |
 | keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | +18.8R 171tr | pass | keep: 3Y +0.181R/tr on 1129, 10Y +232.9R (+0.07R/tr) on 3139 |
 | keltner_breakout@v11 | 2024 27% | 8 of 10 | +191.9R 1145tr | +3.8R 72tr | pass | keep: 5Y +0.276R/tr on 617, 10Y +248.0R (+0.22R/tr) on 1145 |
@@ -98,7 +99,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_macd_session@v3 | 2024 44% | 7 of 10 | +23.5R 337tr | -4.5R 26tr | weak | - |
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
-| opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | archive: 6-month check failed: -13.4R on 18 trades |
+| opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
