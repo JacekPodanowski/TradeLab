@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-01 05:24 UTC
-cells 1400: done 1400
+# BACKFILL  2026-11-01 08:17 UTC
+cells 1424: done 1424
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -69,7 +69,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v5 | +23.3R 39tr (+0.60R/tr ±0.91) score +1.08 n<100 | +44.0R 141tr (+0.31R/tr ±0.32) score +1.54 | +58.7R 170tr (+0.35R/tr ±0.29) score +1.90 | +56.7R 299tr (+0.19R/tr ±0.19) score +1.62 ! |
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
-| keltner_ema_scalper@v1 | -233.6R 1277tr (-0.18R/tr ±0.07) score -4.29 | -1040.1R 3588tr (-0.29R/tr ±0.04) score -11.30 | -1909.8R 5895tr (-0.32R/tr ±0.03) score -15.82 | -4715.2R 11022tr (-0.43R/tr ±0.02) score -28.69 ! |
 | pdh_failed_breakout_short@v1 | +30.7R 190tr (+0.16R/tr ±0.23) score +0.98 | +27.8R 575tr (+0.05R/tr ±0.14) score +0.49 | +7.7R 915tr (+0.01R/tr ±0.10) score +0.11 | -191.5R 1891tr (-0.10R/tr ±0.07) score -2.02 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
@@ -107,6 +106,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_h4_donchian@v6 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +52.3R 103tr (+0.51R/tr ±0.24) score +3.34 | +52.2R 131tr (+0.40R/tr ±0.21) score +3.07 | +41.8R 215tr (+0.19R/tr ±0.16) score +2.00 |
 | xauusd_h4_donchian@v7 | +27.1R 39tr (+0.70R/tr ±0.38) score +2.77 n<100 | +54.8R 95tr (+0.58R/tr ±0.25) score +3.61 n<100 | +52.6R 100tr (+0.53R/tr ±0.24) score +3.40 | +49.9R 160tr (+0.31R/tr ±0.19) score +2.69 |
 | xauusd_h4_donchian@v8 | +29.2R 46tr (+0.63R/tr ±0.28) score +3.38 n<100 | +56.8R 112tr (+0.51R/tr ±0.19) score +4.25 | +59.1R 117tr (+0.51R/tr ±0.18) score +4.26 | +64.7R 189tr (+0.34R/tr ±0.15) score +3.74 |
+| xrp_d1_bb_breakout_wide@v1 | +3.3R 36tr (+0.09R/tr ±0.17) score +0.88 n<100 | +32.4R 111tr (+0.29R/tr ±0.34) score +1.39 ! | +39.2R 154tr (+0.25R/tr ±0.26) score +1.62 ! | +57.7R 235tr (+0.25R/tr ±0.20) score +1.97 ! |
+| xrp_d1_bb_breakout_wide@v2 | +10.4R 38tr (+0.27R/tr ±0.53) score +0.82 n<100 | +116.5R 115tr (+1.01R/tr ±1.15) score +1.44 ! | +126.3R 160tr (+0.79R/tr ±0.85) score +1.51 ! | +169.0R 249tr (+0.68R/tr ±0.60) score +1.83 ! |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -208,7 +209,6 @@ Data warnings (months without bars or thin ones):
 - keltner_d1_trend@v6|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - keltner_d1_trend@v7|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_d1_trend@v7|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- keltner_ema_scalper@v1|BTCUSD|M5|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
@@ -239,3 +239,19 @@ Data warnings (months without bars or thin ones):
 - supertrend_ema200_trend@v8|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v9|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v9|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- xrp_d1_bb_breakout_wide@v1|XMRUSD|H4|3Y: 20 of 36 months without bars (2023-04 .. 2024-11)
+- xrp_d1_bb_breakout_wide@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
+- xrp_d1_bb_breakout_wide@v1|XMRUSD|H4|5Y: 44 of 60 months without bars (2021-04 .. 2024-11)
+- xrp_d1_bb_breakout_wide@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
+- xrp_d1_bb_breakout_wide@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- xrp_d1_bb_breakout_wide@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
+- xrp_d1_bb_breakout_wide@v1|SOLUSD|H4|10Y: 71 of 120 months without bars (2016-04 .. 2022-02); 1 thin months (2022-03)
+- xrp_d1_bb_breakout_wide@v1|XMRUSD|H4|10Y: 104 of 120 months without bars (2016-04 .. 2024-11)
+- xrp_d1_bb_breakout_wide@v2|XMRUSD|H4|3Y: 19 of 36 months without bars (2023-05 .. 2024-11)
+- xrp_d1_bb_breakout_wide@v2|SOLUSD|H4|5Y: 10 of 60 months without bars (2021-05 .. 2022-02); 1 thin months (2022-03)
+- xrp_d1_bb_breakout_wide@v2|XMRUSD|H4|5Y: 43 of 60 months without bars (2021-05 .. 2024-11)
+- xrp_d1_bb_breakout_wide@v2|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
+- xrp_d1_bb_breakout_wide@v2|ETHUSD|H4|10Y: 16 of 120 months without bars (2016-05 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- xrp_d1_bb_breakout_wide@v2|XRPUSD|H4|10Y: 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
+- xrp_d1_bb_breakout_wide@v2|SOLUSD|H4|10Y: 70 of 120 months without bars (2016-05 .. 2022-02); 1 thin months (2022-03)
+- xrp_d1_bb_breakout_wide@v2|XMRUSD|H4|10Y: 103 of 120 months without bars (2016-05 .. 2024-11)
