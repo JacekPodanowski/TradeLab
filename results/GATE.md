@@ -1,4 +1,4 @@
-# GATE  2026-11-01 03:53 UTC
+# GATE  2026-11-01 04:14 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -105,10 +105,11 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_midnight_open_retrace@v1 | - | - | - | -47.6R 262tr | fail | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
+| overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | archive: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (th |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
-| silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | archive: 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0 |
+| silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
 | sma200_pullback_xauusd_m15@v1 | - | 1 of 11 | - | -29.4R 379tr | fail | - |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |

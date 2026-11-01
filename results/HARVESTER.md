@@ -47,7 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-01 | `strategies/overnight_intraday_reversal/v1.tsf.yaml` | explore-20261018-2131#1 | testing |
+| 2026-11-01 | `overnight_intraday_reversal` | explore-20261018-2131#1 | archived: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit r |
 | 2026-11-01 | `silver_lead_gold_h1` | explore-20261018-2030#1 | archived: 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0 |
 | 2026-11-01 | `intraday_overextension` | explore-20261018-1929#1 | archived: 5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0 |
 | 2026-11-01 | `nas100_midnight_open_retrace` | explore-20261018-1827#4 | archived: 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0 |

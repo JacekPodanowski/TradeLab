@@ -287,3 +287,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **nas100_midnight_open_retrace** · 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0
 - 2026-11-01 · **intraday_overextension** · 5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0
 - 2026-11-01 · **silver_lead_gold_h1** · 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0
+- 2026-11-01 · **overnight_intraday_reversal** · 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit rests on one year)
