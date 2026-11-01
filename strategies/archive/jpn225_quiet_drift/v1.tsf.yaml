@@ -1,0 +1,129 @@
+# Harvested from explore-20261018-1625#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: jpn225_quiet_drift
+  version: 1
+  name: JPN225 quiet-volume long drift (MQL5 code 78027)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: JP225. Long only, M15. Buys when price is leaning up (close more than 0.5 std above its
+    34-bar mean), momentum is not stretched (MACD histogram below 0.2 x ATR), and tick volume is quiet (below 60% of the time-of-day
+    average of the last 20 days). Entry at the next bar''s open, stop 4 ATR, target 3.5 ATR, flat by 17:00 server time. Signals
+    only 11:15-15:00 server time. Source: https://www.mql5.com/en/code/78027 (Tomasz Wojciech Forszpaniak, "JPN225 Quiet Drift"),
+    backtest 2022-2026: PF 1.68, +18.5%/yr, 309 trades, 61.8% win, passed 15 stress tests.
+
+    '
+  tags:
+  - trend
+  - volume
+  - quiet
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1625#1
+market:
+  symbols:
+  - JP225
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: Europe/Athens
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '11:15'
+    - '15:00'
+  flatten:
+    before_weekend: true
+  max_hold: 6h
+params:
+  ma_len: 34
+  std_mult: 0.5
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  atr_len: 14
+  vol_quiet_pct: 0.6
+  sl_atr: 4.0
+  tp_atr: 3.5
+indicators:
+  sma:
+    fn: sma
+    length: $ma_len
+  stdev:
+    fn: stdev
+    length: $ma_len
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_signal
+  atr:
+    fn: atr
+    length: $atr_len
+  todvol:
+    fn: tod_mean
+    days: 20
+filters:
+- name: leaning_up
+  when: close > sma + $std_mult * stdev
+- name: not_stretched
+  when: macd.hist < 0.2 * atr
+- name: quiet_volume
+  when: volume < $vol_quiet_pct * todvol
+open:
+  long:
+    trigger: close > sma + $std_mult * stdev and macd.hist < 0.2 * atr and volume < $vol_quiet_pct * todvol
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: hour_of_day() >= 17
+evolution:
+  tune:
+    ma_len:
+      role: entry
+      choices:
+      - 20
+      - 34
+      - 50
+    std_mult:
+      role: entry
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 5.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.5
+      max: 4.5
+      step: 0.5
+    vol_quiet_pct:
+      role: filter
+      min: 0.5
+      max: 0.7
+      step: 0.1
+  constraints:
+  - tp_atr < sl_atr
+risk:
+  size: default

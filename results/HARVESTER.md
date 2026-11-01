@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1625` since 2026-11-01T01:48:49Z
+**Agent:** running `explore-20261018-1726` since 2026-11-01T02:07:11Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,7 +47,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-01 | `strategies/kama_er_sma_trend/v1.tsf.yaml` | explore-20261018-0956#2 | testing |
+| 2026-11-01 | `ger40_ibs_rsi2_oversold_h1` | explore-20261018-1625#2 | invalid: dry run: never fires: true on 0 of 2268 GER40 H1 bars in the last year (a condit |
+| 2026-11-01 | `jpn225_quiet_drift` | explore-20261018-1625#1 | archived: 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 23 |
+| 2026-11-01 | `kama_er_sma_trend` | explore-20261018-0956#2 | archived: 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0 |
 | 2026-11-01 | `opex_week_mon_fri_long` | explore-20261018-1501#1 | archived: 6-month check failed: -13.4R on 18 trades |
 | 2026-11-01 | `xauusd_monday_gap_fill` |  | archived: rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750 |
 | 2026-11-01 | `btc_monday_hour_drift` | explore-20261016-1215#2 | archived: 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on  |
@@ -65,5 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |
 | 2026-10-30 | `strategies/pdh_failed_breakout_short/v1.tsf.yaml` | explore-20261018-0245#1 | testing |
 | 2026-10-30 | `h_td_sequential_setup` | explore-20261017-1532#4 | archived: 3Y -0.06R/tr ±0.02 on 4016: loses now, the interval is below 0 |
-| 2026-10-30 | `schaff_tc_cycle` | explore-20261017-1532#3 | archived: 3Y -0.11R/tr ±0.01 on 25713: loses now, the interval is below 0 |
-| 2026-10-30 | `vortex_pure_cross` | explore-20261017-1532#2 | archived: 3Y -0.06R/tr ±0.01 on 28553: loses now, the interval is below 0 |
