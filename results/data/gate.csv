@@ -149,7 +149,7 @@ index_sma200_timing@v1,10,6,2024,0.602,0.741,,,,,,
 index_tiny_gap_fade@v1,11,5,2026,,3.202,,,,,,
 index_tom_quarter_end@v1,11,7,2019,0.526,1.107,,,,,,
 index_trend_hold@v1,11,2,2025,,0.506,,,,,,
-intraday_overextension@v1,,,,,,,,7,1.19,few,2026-11-01
+intraday_overextension@v1,10,3,2016,,1.559,,,7,1.19,few,2026-11-01
 intraday_zscore_reversion@v1,11,0,2026,,0.405,,,,,,
 jp225_orb@v1,11,5,2018,,1.773,,,,,,
 jpn225_quiet_drift@v1,11,2,2023,,0.527,,,4,-1.27,few,2026-11-01

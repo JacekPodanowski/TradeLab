@@ -12,6 +12,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-01 · **nas100_london_breakout_ny** · 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0
 - strategy: 2026-11-01 · **kama_er_sma_trend** · 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0
 - strategy: 2026-11-01 · **jpn225_quiet_drift** · 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 233: none overall
+- strategy: 2026-11-01 · **intraday_overextension** · 5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0
 - strategy: 2026-11-01 · **btc_monday_hour_drift** · 3Y -0.052R/tr on 312 (not above +0.02: no edge now), 10Y -268.9R (-0.29R/tr) on 922: none overall
 - strategy: 2026-10-31 · **gold_friday_calendar_long v4** (the weekday control of v3, answered) · Mon-Wed holds earn -0.001R/tr [-0.036, +0.034] on 999 over 10Y: the Thursday day is the edge, not gold's drift
 - strategy: 2026-10-30 · **zscore_h4_reversion** · 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0

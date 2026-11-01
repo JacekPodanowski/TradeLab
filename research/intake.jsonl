@@ -689,3 +689,4 @@
 {"name": "nas100_london_breakout_ny", "kind": "strategy", "source": "explore-20261018-1827#2", "date": "2026-11-01", "state": "archived", "why": "3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0"}
 {"name": "nas100_midnight_open_retrace", "kind": "strategy", "source": "explore-20261018-1827#4", "date": "2026-11-01", "state": "archived", "why": "3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0"}
 {"name": "intraday_overextension", "kind": "strategy", "source": "explore-20261018-1929#1", "title": "Intraday Overextension Fade (IOE)", "date": "2026-11-01", "state": "imported", "why": "", "file": "strategies/intraday_overextension/v1.tsf.yaml", "fingerprint": "b3c87833560e615e"}
+{"name": "intraday_overextension", "kind": "strategy", "source": "explore-20261018-1929#1", "date": "2026-11-01", "state": "archived", "why": "5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0"}
