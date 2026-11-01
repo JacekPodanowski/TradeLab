@@ -1,5 +1,5 @@
 at: 2026-10-31 22:00 UTC
-lab: not checked
+lab: broken: harvester free models silent; nightly tests red on 5 formationer tests (T-218)
 by: Developer
 ---
 # Identical tracks are counted once

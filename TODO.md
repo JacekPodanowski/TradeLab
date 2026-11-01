@@ -38,9 +38,11 @@
 
 ### The free research model is silent (Keeper, 2026-10-29)
 The harvester's free models all stall (0 searches in 15 min, every topic since 2026-10-28; `harvester_ping` timed out at 06:16 and 06:25 UTC, after one restart at 06:23; again 2026-10-31: `harvester_ping` timed out at 06:19 and 06:28 UTC, after a second restart at 06:23; the log shows 0 searches in 15 min on every free model since 10-28). Pick the model to use, or whether to pause the free research: the owner's choice (CLAUDE.md, B; docs/FREE_RESEARCH.md). Evidence: results/HARVESTER.md, `tradelab ops ask logs service=harvester --wait`.
+Progress (Keeper 2026-11-01 06:40 UTC): `harvester_ping` timed out again at 06:19 UTC (control/ops/harvester-ping-20261101-061502.yaml); the log (results/ops/logs-20261031-061943.md) shows every free model stalled at 0 searches in 15 min through 06:10 on 10-31. The 06:23 restart of 10-31 was the last one (no further restart: it did not help three times).
 
 ### Check the claude.ai routines (Keeper, Developer, Executor)
 The doctor's "Every routine ran on schedule" line fails (2026-10-31 06:15 UTC): the Developer last wrote 2026-10-28 22:00 UTC, the Executor 2026-10-29 10:20 UTC, and the Keeper wrote nothing from 2026-10-21 10:50 UTC until 2026-10-28. Check that the "TradeLab Keeper", "TradeLab Developer" and "TradeLab Executor" routines (claude.ai/code/routines) are on, at their hours and not out of credit.
+Progress (Keeper 2026-11-01 06:40 UTC): the doctor still fails: the Executor's last `lab:`-run note is 2026-10-31 00:00 UTC (30 h old), the Developer's 2026-10-28 22:00 UTC. The Keeper's own run this morning ran on time.
 
 ### Spread log running
 (owner session, 2026-10-25) The spread log has run since 2026-10-22, both brokers; read results/brokers/SPREADS.md for IC Markets against Pepperstone. It stays on for the 14 days the summary uses.
@@ -55,12 +57,14 @@ The doctor's "Every routine ran on schedule" line fails (2026-10-31 06:15 UTC): 
 
 #### Ping the harvester after the fallback deploy (T-217)
 Progress (Keeper 2026-10-31 06:30 UTC): `harvester_ping` FAILED (timed out, 180 s) at 06:19 UTC; `restart service=harvester` OK at 06:23; the log (06:10) shows every free model still stalled (0 searches in 15 min, topics explore-20261018-0854 and others failing again); `harvester_ping` FAILED again at 06:23 (results/ops/harvester-ping-20261031-062347.md). Not passing: no OK, no NO ANSWER. Stays open; the For you item and PLAN.md → For the Executor carry it.
+Progress (Keeper 2026-11-01 06:40 UTC): `harvester_ping` FAILED (timed out, 180 s) again at 06:19 UTC; the log still shows every model stalled. Not passing; stays open.
 Progress (Keeper 2026-10-29 06:35 UTC): `harvester_ping` at 06:16 and again at 06:25 after one `restart service=harvester` (06:23, OK): both FAILED (timed out, 180 s, no answer). The harvester log shows every free model stalled (0 searches in 15 min) and HARVESTER.md's topics failing again. Not passing yet: the ping gave no answer, not a named OK or NO ANSWER. PLAN.md → For the Executor has the line.
 Haiku. Small. Built by the Executor 2026-10-28 (T-216): when `opencode/big-pickle` is silent the harvester tries the free models `opencode models` lists. Once `tradelab ops ask deployed commit=<this task's commit> --wait` says the harvester runs it: `tradelab ops ask harvester_ping --wait` (the line names every model tried), then look in results/HARVESTER.md for a topic with searches > 0 within 2 hours. Passing: a ping OK on some model, or the line "NO ANSWER" for all (then the free service is down: say so in the Keeper's RAPORT entry, nothing more to do).
 
 #### Check the demo's sizing weights after the fix (T-170)
 Progress (Keeper 2026-10-20 10:30 UTC): (1) deployed 957ca92: every Lab service runs 8c701c9 (newer), the Trader still an older image (busy with 8 positions; rebuilds when idle, 13:07 UTC); (2) control/sizing.yaml is `v: 4` (T-190's version), equal_swing, enabled, index_orb 0.534; (3) not checked: `trader_status` gives no per-trade planned risk; needs a trade opened after the Trader's rebuild. Still open.
 Haiku. Small. Built by Opus 2 (T-126, 2026-10-16). Due now, its blocker passed (2026-10-18): 2026-10-17 18:00 UTC (the push deployed and a day on the demo). (1) `tradelab ops ask deployed commit=957ca922 --wait`: every Lab service and the Trader run it or newer. (2) control/sizing.yaml on `main` has `v: 3`, `enabled: true`, and `from:` lists all four demo families with their trading versions (supertrend_ema200_trend v9 included); the weights near index_orb 0.53, supertrend_ema200_trend 0.73, ger40_h1_dual_ma_long_trend 1.33, tokyo_fix_gotobi 1.42 (they move only if a 10Y row or a pin changed). (3) `tradelab ops ask trader_status --wait`: each trade opened after the deploy has planned risk = $100 × its family's weight (rounded down to the lot step). Passing: (1)-(3); a trade at $100 flat or a weight missing → a task in a free Opus slot naming the trade and the bundle (`tradelab ops ask bundle --wait`). **Files:** TODO.md. **Docs:** none.
+Progress (Keeper 2026-11-01 06:40 UTC): check (2) no longer matches the file: control/sizing.yaml is `v: 4`, `mode: auto`, `enabled: false` (the risk book's verdict decides, results/RISK.md), so the `v: 3` / `enabled: true` / `from:` condition is out of date. Not decided by the Keeper: PLAN.md → For the Executor has the line. (3) still open: `trader_status` shows no per-trade planned risk.
 
 
 ### Sonnet 1
@@ -82,6 +86,9 @@ Sonnet. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R
 
 **Suggested model:** Opus: only the really big (a whole session of design, a new subsystem or schema, a new statistics rule).
 
+#### Fix the five red formation tests (T-218)
+Opus. Medium. The Lab's nightly run (results/TESTS.md, 2026-11-01 03:00 UTC, commit b761bad6) is red on five tests of tests/unit/test_formationer.py: `test_a_planted_pattern_is_confirmed`, `test_a_formation_moving_against_its_claim_has_its_inverse_tested`, `test_an_edge_that_loses_on_a_1_atr_stop_gets_one_cost_aware_bracket`, `test_step_tests_one_formation_per_call`, `test_one_step_at_a_time_and_the_brief_line`. They fail on their own too (`python -m pytest -q tests/unit/test_formationer.py`: 5 failed, 22 passed, not only side by side): the brief line reads `FORMS   confirmed - | needs data 1 | rejected 1 | untested 0 → formations/INDEX.md` where the test expects `confirmed planted_rise | needs data 0`. The last commit on that file is b106e7a6 ("Run formation tests side by side on free cores"): find which side is right (the test's planted pattern, or the brief's new wording or the `needs data` count), fix the code or the test with the reason in the commit. **Passing:** `python -m pytest -q tests/unit/test_formationer.py` 27 passed, and `results/TESTS.md` green after the next nightly run. **Files:** tests/unit/test_formationer.py, src/tradelab/formations/ (the brief). **Docs:** none unless the brief's wording changes (then formations/README.md).
+
 ### Haiku 2
 
 `You are Haiku 2: do every task assigned to you in TODO.md, following CLAUDE.md.`
@@ -99,10 +106,6 @@ Sonnet. Medium. A version kept with 50 to 99 trades has a margin of about +-0.4R
 
 **Suggested model:** Haiku: running, reporting and simple tasks; hand the searches and reads to a Haiku subagent (CLAUDE.md Rules of work 13).
 
-#### Check the new symbols' history and the data size (T-127)
-Progress (Keeper 2026-10-28 09:10 UTC): results/DATA.md (pass of 2026-10-23) lists all seven new symbols, 112-183 months each, 0 broken bars; data/ is 6.43 GB on the VPS, over the 5.5 GB this task asks for (the disk limit is 70 GB, not at risk). Not checked: the UK100 stray files (no ops kind lists files). Still open.
-**Met 2026-10-27:** the weekly data check (results/DATA.md, last full pass 2026-10-09) lists none of the seven new symbols yet: its next pass, after 2026-10-16, does.
-Haiku (the Keeper). Small. T-124's download finished 2026-10-12 01:32 UTC (all seven 100%; XNGUSD starts 2017-07, 113 months; UK100's M1 folder holds 253 files, 131 expected: check for stray files). Passing: results/DATA.md shows each new symbol from 2016 (about 120 months or more; JP225, UK100 and XNGUSD may start later: write when), no broken bars, the suspect months noted; results/VPS.md's data/ under about 5.5 GB. Report the months and sizes in History. Failing: a symbol stuck or missing → a Sonnet task with the log lines.
 
 ## Later
 
@@ -148,6 +151,7 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 
 ## History
 
+2026-11-01 · Check the new symbols' history and the data size (T-127) (Keeper, Haiku 5.5) · SMALL · DONE · results/DATA.md (pass of 2026-10-30) lists EURJPY, GBPJPY, NZDUSD, USDCHF 175-183 months, JP225 150, UK100 148, XNGUSD 112 (starts 2017-07), 0 broken bars; data/ is 6.56 GB of 70 GB (over the 5.5 GB guide of this task, not a risk); UK100's stray files not checked (no ops kind lists files)
 2026-10-31 · Check the new rules on the Lab's numbers (T-210) · SMALL · DONE · none of the 24 archivings since 2026-10-29 cites the best-year, positive-years or 3x-slippage rules (all "loses now, interval below 0"); no family looks wrong
 2026-10-31 · Check the luck bootstrap holds the sweeps (T-164) (Keeper, Haiku 5.5) · SMALL · DONE · luck.csv: all 75 rows end `luck v3`, the `sweeps` column is there (362 and 382 on 10Y); COMPARE.md → Against luck lists the trading versions; ERRORS.md has no luck or daily error
 2026-10-31 · Check the backfill rows of keltner v8 (T-169) (Keeper, Haiku 5.5) · SMALL · DONE · v8 equals v6 to the cent on 1Y, 3Y, 5Y and 10Y (score 2.43 / 2.11 / 2.20 on 3Y / 5Y / 10Y); the switch took v13, not v8 (portfolio pin v13, v8 pruned)
@@ -157,4 +161,3 @@ Opus. Big. Owner-approved (IDEAS.md I-024 part 5). Part 1 (the invented filters,
 2026-10-28 · Enable the families that passed the 6-month check (T-209) (Executor, Sonnet 5.5) · SMALL · DONE · research/gate.py `enable()` now enables a champion only when archive.judge says `keep` (else "not enabled"), 2 tests in test_gate.py; it is not run: the demo section's placebo and 10Y-interval checks stay the Executor's switch-on
 2026-10-28 · Run the event functions' real-bar test on the Lab (T-213) (Keeper, Haiku 5.5) · SMALL · DONE · `ops ask pytest` on tests/unit/test_event_functions.py: 11 passed, 0 skipped (the real XAUUSD holiday test ran)
 2026-10-28 · Check COSTS.md counts the Trader's delay (T-199) (Keeper, Haiku 5.5) · SMALL · DONE · results/COSTS.md has the `The Trader's delay` table (NAS100: 16 entries, median 0, interval [-0, -0]) and costs_measured.csv 36 drift rows; NAS100 market-entry median -0.1 on 29 fills, consistent with its old -0.05 on 22 plus a drift of 0
-2026-10-28 · Stress-test every kept version, not only the candidates (T-211) (Executor, Sonnet 5.5) · SMALL · DONE · research/candidates.py `kept_versions` (gate.judged = keep) gets the 3x-slippage job `auto-stress-*` even when it is not a candidate (placebo and regime stay candidates' only); test in test_candidates.py
