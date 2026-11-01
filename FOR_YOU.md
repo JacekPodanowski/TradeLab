@@ -2,6 +2,8 @@
 
 ## Session reviews
 
+- 2026-11-01 Developer (Sonnet 5.5): slowed by the changed-tests run (≈3 min, ~900 tests) and by `test_formationer.py` (5 tests) already red on `main`, found only by re-running on a stash. Improvement: nightly TESTS.md red tests should be fixed by the Developer first (queued in no slot yet); a one-line `known red` list in `scripts/test_changed.py` would save the stash check.
+
 - 2026-10-31 · Inventor (Opus 5.5): +1 (gold_friday v3, 8 of 10). Slowed by: backtests.csv has rows whose `score` field
   holds a stray data-warning text (keltner_d1_trend ALL rows: `2018-10)"`), so a plain CSV read breaks; and my first idea
   (keltner_d1 on new markets) had already run on 10-15, found only by grepping control/jobs. Improvement: a

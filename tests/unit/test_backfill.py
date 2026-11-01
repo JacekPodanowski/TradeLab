@@ -532,3 +532,31 @@ def test_cells_wait_while_their_symbols_history_downloads(tmp_path):
     os.utime(tmp_path / "data/bars/icmarkets/US500/M1/coverage.json", (old, old))
     bf._dl = (-1e18, frozenset())
     assert bf.status(next(c for c in cells if c.symbol == "US500" and c.period == "1Y"), NOW) == "empty"
+
+
+def test_the_same_trade_on_two_timeframes_counts_once_in_the_grid(tmp_path):
+    from tradelab.research.backfill import unique_summaries
+    m1 = {"trades": 3, "r": 1.0, "sd_r": 1.0}                                  # R: 1, 1, -1
+    m5 = {"trades": 3, "r": 1.0, "sd_r": 1.0}                                  # the same three, plus none new
+    log = [("a", 1, 1.0), ("b", 1, 1.0), ("c", 1, -1.0)]
+    out = unique_summaries({"x|S|M1|10Y": m1, "x|S|M5|10Y": m5}, {"x|S|M1|10Y": log, "x|S|M5|10Y": list(log)})
+    assert set(out) == {"x|S|M5|10Y"}                                          # the later timeframe loses all three
+    assert out["x|S|M5|10Y"]["trades"] == 0 and out["x|S|M5|10Y"]["r"] == 0.0
+    part = unique_summaries({"k|S|H1|3Y": m1, "k|S|H4|3Y": {"trades": 2, "r": 3.0, "sd_r": 0.5}},
+                            {"k|S|H1|3Y": log, "k|S|H4|3Y": [("c", 1, -1.0), ("d", 1, 4.0)]})["k|S|H4|3Y"]
+    assert part["trades"] == 1 and part["r"] == 4.0 and part["sd_r"] is None   # one trade left, no SD
+    assert unique_summaries({"k|S|H1|3Y": m1, "k|S|H4|3Y": m1}, {"k|S|H1|3Y": log}) == {}   # no log: counted as it is
+
+
+def test_grid_pools_the_unique_trades_of_two_timeframes(tmp_path):
+    root = mini_repo(tmp_path)
+    (root / "strategies/alpha/v1.tsf.yaml").write_text(
+        "meta: {id: alpha, version: 1}\nmarket: {symbols: [EURUSD], timeframes: [M1, M5]}\n")
+    bf = Backfill(root, tmp_path / "data", None, Engine(), results_dir=tmp_path / "results")
+    log = [["a", "x", "long", 1.0], ["b", "x", "long", 1.0], ["c", "x", "long", -1.0]]
+    for c in (c for c in discover(root) if c.period == "10Y"):
+        bf._path(c).parent.mkdir(parents=True, exist_ok=True)
+        bf._path(c).write_text(__import__("json").dumps({"trade_fields": ["open", "exit", "side", "r"], "trade_log": log}))
+        bf.state["cells"][c.key] = {"state": "done", "summary": {"r": 1.0, "trades": 3, "sd_r": 1.1547, "costs_v": 2}}
+    p = bf.grid()["rows"][0]["periods"]["10Y"]
+    assert p["trades"] == 3 and p["r"] == 1.0                                  # not 6 and 2.0

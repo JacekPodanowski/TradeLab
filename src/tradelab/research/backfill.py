@@ -278,6 +278,30 @@ def pooled(cells: list[dict]) -> tuple[int, float, float] | None:
     return n, mean, math.sqrt(ss / (n - 1))
 
 
+def unique_summaries(cells: dict[str, dict], logs: dict[str, list]) -> dict[str, dict]:
+    """The same trade on two timeframes of one symbol (a fixed-time rule on M1 and M5, RULES_LOG 6) counts once.
+    `cells` = {key: summary} of the done cells of one version, period and symbol, `logs` = {key: [(open, side, r)]};
+    the cells go in key order and a trade seen in an earlier one is taken out of the later one's summary:
+    {key: {trades, r, sd_r}} for the cells that lost trades (the others are left out)."""
+    seen: set = set()
+    out: dict[str, dict] = {}
+    for key in sorted(cells):
+        s, log = cells[key], logs.get(key)
+        if not log or len(log) != int(s.get("trades") or 0) or s.get("sd_r") is None:
+            continue                                    # no trade log to compare: counted as it is
+        dup = [t for t in log if (t[0], t[1]) in seen]
+        seen.update((t[0], t[1]) for t in log)
+        if not dup:
+            continue
+        n, r = int(s["trades"]), float(s["r"])
+        ss = (n - 1) * float(s["sd_r"]) ** 2 + r * r / n                # sum of R squared
+        n2, r2 = n - len(dup), r - sum(t[2] for t in dup)
+        ss2 = ss - sum(t[2] ** 2 for t in dup)
+        sd2 = math.sqrt(max(ss2 - r2 * r2 / n2, 0.0) / (n2 - 1)) if n2 > 1 else None
+        out[key] = {**s, "trades": n2, "r": r2, "sd_r": sd2}
+    return out
+
+
 def data_warning(m1_bars: dict[str, int], thin: float = 0.5) -> str | None:
     """Months with no M1 bars or under `thin` x the median month: history shorter than the period, or holes.
     A '5Y' result on two years of bars must not read as five years (tools audit A-14)."""
@@ -336,6 +360,7 @@ class Backfill:
         self.code = code_commit(self.root)              # a cell that failed twice gets one more try on new code
         self._dl: tuple[float, frozenset] = (-1e18, frozenset())
         self._scores: dict[tuple[str, str], tuple[tuple, float | None]] = {}   # BACKFILL.md's version scores
+        self._uniq: dict[tuple, tuple[tuple, dict]] = {}   # (row, period, symbol) -> (file stamps, unique_summaries)
         for e in self.state["cells"].values():          # a batch cut off (a restart, new code): queued again
             if e.pop("batch", None) and e.get("state") == "running":
                 e.update(state="empty", period_start=None, period_end=None, checkpoint=0, engine_state=None)
@@ -738,6 +763,37 @@ class Backfill:
                           "summary": e.get("summary"), "data_warning": e.get("data_warning")}
         return {"row": row, "opened_before": earlier, "cells": out}
 
+    def _unique(self, cs: list[tuple[Cell, dict]]) -> dict[str, dict]:
+        """`unique_summaries` for the done cells of one version and period, read from the result files; each symbol's
+        group is worked out again only when one of its files changed."""
+        by_sym: dict[str, list[tuple[Cell, dict]]] = {}
+        for c, summ in cs:
+            by_sym.setdefault(c.symbol, []).append((c, summ))
+        out: dict[str, dict] = {}
+        for sym, grp in by_sym.items():
+            if len(grp) < 2:
+                continue                                 # one timeframe: nothing to repeat
+            k = (grp[0][0].row, grp[0][0].period, sym)
+            try:
+                stamp = tuple(self._path(c).stat().st_mtime_ns for c, _ in grp)
+            except OSError:
+                continue
+            hit = self._uniq.get(k)
+            if not hit or hit[0] != stamp:
+                logs = {}
+                for c, _ in grp:
+                    try:
+                        d = json.loads(self._path(c).read_text(encoding="utf-8"))
+                    except (OSError, ValueError):
+                        continue
+                    f = d.get("trade_fields") or ["open", "exit", "side", "r"]
+                    if all(x in f for x in ("open", "side", "r")):
+                        io, isd, ir = f.index("open"), f.index("side"), f.index("r")
+                        logs[c.key] = [(t[io], t[isd], float(t[ir])) for t in d.get("trade_log") or []]
+                hit = self._uniq[k] = (stamp, unique_summaries({c.key: summ for c, summ in grp}, logs))
+            out.update(hit[1])
+        return out
+
     # ---------------- views ----------------
     def grid(self, now: datetime | None = None) -> dict:
         now = now or datetime.now(UTC)
@@ -758,11 +814,13 @@ class Backfill:
                 p["warnings"].append((c.key, e["data_warning"]))
             summ = (e.get("summary") or {}) if s == "done" else {}     # an old cost model's numbers never mix in
             if summ:
-                p["summaries"].append(summ)
-            p["r"] += summ.get("r", 0.0)
-            p["trades"] += summ.get("trades", 0)
+                p["summaries"].append((c, summ))
         for r in rows.values():
             for p in r["periods"].values():
+                uniq = self._unique(p["summaries"])               # the same trade on two timeframes counts once
+                p["summaries"] = [uniq.get(c.key, summ) for c, summ in p["summaries"]]
+                p["r"] = sum(x.get("r", 0.0) for x in p["summaries"])
+                p["trades"] = sum(x.get("trades", 0) for x in p["summaries"])
                 st = p["states"]
                 p["state"] = next((x for x in ("running", "paused", "failed", "stale", "empty", "blocked", "held")
                                    if st.get(x)), "done")
