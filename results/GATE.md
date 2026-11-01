@@ -1,4 +1,4 @@
-# GATE  2026-11-01 08:22 UTC
+# GATE  2026-11-01 09:14 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -164,5 +164,5 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | keep: 3Y +0.292R/tr on 111, 10Y +57.7R (+0.25R/tr) on 235 |
-| xrp_d1_bb_breakout_wide@v2 | 2024 58% | 6 of 10 | - | +4.0R 25tr | pass | keep: 3Y +1.013R/tr on 115, 10Y +169.0R (+0.68R/tr) on 249 |
+| xrp_d1_bb_breakout_wide@v2 | 2024 58% | 6 of 10 | +126.6R 249tr | +4.0R 25tr | pass | keep: 3Y +1.013R/tr on 115, 10Y +169.0R (+0.68R/tr) on 249 |
 | zscore_h4_reversion@v1 | - | - | - | -4.4R 51tr | weak | - |

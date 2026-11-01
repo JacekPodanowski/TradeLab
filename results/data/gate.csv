@@ -360,7 +360,7 @@ xrp_d1_adx_directional@v1,10,5,2024,0.574,2.837,59,27.0,,,,
 xrp_d1_adx_directional_wide@v1,10,6,2024,0.571,1.619,,,,,,
 xrp_d1_bb_breakout@v1,10,6,2024,0.512,3.353,60,34.5,,,,
 xrp_d1_bb_breakout_wide@v1,10,7,2024,0.481,1.867,235,49.3,24,2.95,pass,2026-11-01
-xrp_d1_bb_breakout_wide@v2,10,6,2024,0.576,5.721,,,25,4.03,pass,2026-11-01
+xrp_d1_bb_breakout_wide@v2,10,6,2024,0.576,5.721,249,126.6,25,4.03,pass,2026-11-01
 xtiusd_below_ma20_reversion@v1,8,4,2023,,0.776,,,,,,
 xtiusd_ma_cross_long@v1,8,2,2026,,,,,,,,
 xtiusd_pit_orb@v1,10,3,2018,,2.049,,,,,,
