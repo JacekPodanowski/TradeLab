@@ -24,6 +24,14 @@ from .remote import LabClient, RemoteSource
 from .render import make_templates
 from .settings import Settings
 
+# Request handlers import these lazily (see api.py, lab_pages.py). A first import inside two request threads at once
+# deadlocks (_frozen_importlib._DeadlockError, analyzer.stats, 2026-11-01), so they are all imported here, before any thread.
+from ..analyzer import flags as _flags, load as _load, stats as _stats  # noqa: F401
+from ..broker import profiles as _profiles  # noqa: F401
+from ..formations import run as _f_run, spec as _f_spec, widen as _f_widen  # noqa: F401
+from ..research import book as _book, gate as _gate, harvester as _harvester  # noqa: F401
+from .. import gitsync as _gitsync  # noqa: F401
+
 PAGES = [("overview", "Overview"), ("strategies", "Strategies"), ("formations", "Formations"), ("trades", "Trades"), ("trader", "Trader"),
          ("research", "Research"), ("harvester", "WebHarvester"), ("agent", "Agent"), ("health", "Health"), ("review", "Review")]
 PAGE_IDS = {p for p, _ in PAGES}
