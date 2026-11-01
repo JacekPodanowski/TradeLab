@@ -3,9 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **sma200_pullback_xauusd_m15**: 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
+- formation **failed_breakout_prev_day_high_reversal**: rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
 - strategy: 2026-11-01 · **opex_week_mon_fri_long** · 6-month check failed: -13.4R on 18 trades
 - strategy: 2026-11-01 · **kama_er_sma_trend** · 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0
 - strategy: 2026-11-01 · **jpn225_quiet_drift** · 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 233: none overall
@@ -141,6 +143,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-01 · **xauusd_monday_gap_fill** · rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750
+- formation: 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
 - formation: 2026-10-30 · **usdcad_oil_break_catchup** · superseded by usdcad_oil_break_catchup_wide (the same claim on more data: rejected); 156 events; excess +0.07 R; as a trade -0.07R after costs on 337
 - formation: 2026-10-30 · **shallow_session_extreme_fade** · rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772

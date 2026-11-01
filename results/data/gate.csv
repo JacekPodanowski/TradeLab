@@ -234,7 +234,7 @@ schaff_tc_cycle@v1,11,1,2017,,0.874,,,4345,-466.02,fail,2026-10-30
 second_candle_trend_us@v1,11,2,2022,,2.329,,,,,,
 session_reopen@v1,11,6,2016,,0.461,,,,,,
 silver_rsi4_recovery@v1,11,3,2016,,0.122,,,,,,
-sma200_pullback_xauusd_m15@v1,,,,,,,,379,-29.39,weak,2026-11-01
+sma200_pullback_xauusd_m15@v1,11,1,2025,,0.613,,,379,-29.39,fail,2026-11-01
 smash_day_reversal@v1,11,0,2026,,1.526,,,,,,
 spike_fade@v1,11,5,2019,,0.446,,,,,,
 square_it_off@v1,11,1,2018,,1.135,,,,,,

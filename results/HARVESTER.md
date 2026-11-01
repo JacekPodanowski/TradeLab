@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1827` since 2026-11-01T02:25:54Z
+**Agent:** running `explore-20261018-1929` since 2026-11-01T02:47:32Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,8 +47,12 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-01 | `formations/failed_breakout_prev_day_high_reversal.yaml` | explore-20261018-1726#2 | testing |
-| 2026-11-01 | `strategies/sma200_pullback_xauusd_m15/v1.tsf.yaml` | explore-20261018-1726#1 | testing |
+| 2026-11-01 | `strategies/nas100_midnight_open_retrace/v1.tsf.yaml` | explore-20261018-1827#4 | testing |
+| 2026-11-01 | `nas100_ib_breakout_narrow` | explore-20261018-1827#3 | invalid: dry run: never enters: the trigger is true on 182 of 4883 NAS100 M5 bars in the  |
+| 2026-11-01 | `strategies/nas100_london_breakout_ny/v1.tsf.yaml` | explore-20261018-1827#2 | testing |
+| 2026-11-01 | `strategies/ftse_event_day_auction_short/v1.tsf.yaml` | explore-20261018-1827#1 | testing |
+| 2026-11-01 | `failed_breakout_prev_day_high_reversal` |  | archived: rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927 |
+| 2026-11-01 | `sma200_pullback_xauusd_m15` | explore-20261018-1726#1 | archived: 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0 |
 | 2026-11-01 | `ger40_ibs_rsi2_oversold_h1` | explore-20261018-1625#2 | invalid: dry run: never fires: true on 0 of 2268 GER40 H1 bars in the last year (a condit |
 | 2026-11-01 | `jpn225_quiet_drift` | explore-20261018-1625#1 | archived: 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 23 |
 | 2026-11-01 | `kama_er_sma_trend` | explore-20261018-0956#2 | archived: 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0 |
@@ -63,7 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `range_midpoint_reversion` | explore-20261018-0649#1 | archived: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |
 | 2026-10-30 | `h_shallow_session_extreme_fade` |  | archived: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223 |
 | 2026-10-30 | `crabel_nr4_orb_xauusd` | explore-20261018-0548#2 | invalid: dry run: never enters: the trigger is true on 2 of 1806 XAUUSD M15 bars in the l |
-| 2026-10-30 | `bhatti_vwap_regime_xauusd_m15` | explore-20261018-0548#1 | archived: 3Y -0.09R/tr ±0.03 on 2885: loses now, the interval is below 0 |
-| 2026-10-30 | `adx_trend_initiation` | explore-20261018-0447#2 | archived: 3Y -0.029R/tr on 1890 (not above +0.02: no edge now), 10Y -444.1R (-0.07R/tr) on |
-| 2026-10-30 | `strategies/elder_ray_bull_bear_power/v1.tsf.yaml` | explore-20261018-0447#1 | testing |
-| 2026-10-30 | `shallow_session_extreme_fade` |  | archived: rejected; 2,453 events; excess +0.01 R; as a trade -0.17R after costs on 2,772 |

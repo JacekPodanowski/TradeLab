@@ -1,0 +1,77 @@
+# Harvested from explore-20261018-1827#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ftse_event_day_auction_short
+  version: 1
+  name: FTSE/STOXX/MSCI event-day closing-auction short
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: UK100. Short UK100 in the last cash hour on index-rebalancing event days (FTSE 100/STOXX
+    third Friday of Mar/Jun/Sep/Dec; MSCI last business day of Feb/May/Aug/Nov), cover after the closing auction print. Source:
+    KruegerAlgorithms index-rebalancing closing auction.
+
+    '
+  tags:
+  - event
+  - auction
+  - short
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1827#1
+market:
+  symbols:
+  - UK100
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:30'
+    - '16:00'
+  flatten:
+    before_weekend: false
+  max_hold: 90m
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters:
+  short:
+  - name: event_day
+    when: ((month_of_year() == 3 or month_of_year() == 6 or month_of_year() == 9 or month_of_year() == 12) and day_of_week()
+      == 4 and day_of_month() >= 15 and day_of_month() <= 21) or ((month_of_year() == 2 or month_of_year() == 5 or month_of_year()
+      == 8 or month_of_year() == 11) and trading_days_to_month_end() == 0)
+open:
+  short:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  time_exit: 60m
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
