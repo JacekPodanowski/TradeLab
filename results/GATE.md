@@ -1,4 +1,4 @@
-# GATE  2026-11-01 04:14 UTC
+# GATE  2026-11-01 04:34 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -94,6 +94,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v5 | 2021 34% | 7 of 10 | +52.6R 299tr | +4.3R 14tr | pass | keep: 3Y +0.312R/tr on 141, 10Y +56.7R (+0.19R/tr) on 299 |
 | keltner_d1_trend@v6 | 2024 54% | 7 of 11 | +33.3R 375tr | +5.0R 18tr | pass | keep: 3Y +0.253R/tr on 129, 10Y +36.9R (+0.10R/tr) on 375 |
 | keltner_d1_trend@v7 | 2024 38% | 7 of 11 | +135.9R 602tr | +13.2R 29tr | pass | keep: 3Y +0.586R/tr on 207, 10Y +156.0R (+0.26R/tr) on 602 |
+| london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | archive: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.0 |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
@@ -105,7 +106,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_midnight_open_retrace@v1 | - | - | - | -47.6R 262tr | fail | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
-| overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | archive: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (th |
+| overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |

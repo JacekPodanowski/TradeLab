@@ -1,10 +1,6 @@
 {
 "peaks": {
 "backfill": [
-92,
-92,
-130,
-129,
 137,
 139,
 147,
@@ -20,6 +16,10 @@
 136,
 137,
 147,
+144,
+89,
+125,
+136,
 144
 ],
 "backfill|*|H1|*": [
@@ -243,10 +243,6 @@
 152
 ],
 "backfill|*|M15|*": [
-93,
-458,
-464,
-147,
 90,
 123,
 139,
@@ -262,10 +258,13 @@
 136,
 137,
 147,
+144,
+89,
+125,
+136,
 144
 ],
 "backfill|*|M15|10Y": [
-150,
 154,
 148,
 183,
@@ -284,10 +283,10 @@
 145,
 412,
 147,
+144,
 144
 ],
 "backfill|*|M15|1Y": [
-135,
 148,
 130,
 156,
@@ -306,10 +305,10 @@
 90,
 92,
 87,
-90
+90,
+89
 ],
 "backfill|*|M15|3Y": [
-171,
 195,
 156,
 169,
@@ -328,10 +327,10 @@
 123,
 133,
 123,
-122
+122,
+125
 ],
 "backfill|*|M15|5Y": [
-141,
 144,
 140,
 172,
@@ -350,7 +349,8 @@
 139,
 141,
 136,
-137
+137,
+136
 ],
 "backfill|*|M1|*": [
 160,
@@ -3536,6 +3536,18 @@
 ],
 "backfill|liquidity_sweep_mtf_xauusd|M1|5Y": [
 438
+],
+"backfill|london_gold_asian_range_breakout|M15|10Y": [
+144
+],
+"backfill|london_gold_asian_range_breakout|M15|1Y": [
+89
+],
+"backfill|london_gold_asian_range_breakout|M15|3Y": [
+125
+],
+"backfill|london_gold_asian_range_breakout|M15|5Y": [
+136
 ],
 "backfill|london_open_orb|M5|10Y": [
 219

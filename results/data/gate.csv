@@ -178,6 +178,7 @@ keltner_d1_trend@v7,11,7,2024,0.383,2.919,602,135.9,29,13.24,pass,2026-10-31
 keltner_first_pullback@v1,11,2,2024,,1.463,,,,,,
 liquidity_sweep_mtf_xauusd@v1,6,0,2023,,0.442,,,,,,
 london_breakout_au@v1,11,1,2025,,1.19,,,,,,
+london_gold_asian_range_breakout@v1,11,3,2017,,1.142,,,100,27.77,pass,2026-11-01
 london_open_orb@v1,11,3,2018,,1.906,,,,,,
 london_orb_xauusd@v1,9,4,2023,,0.66,,,,,,
 lw_vol_breakout_f@v1,11,5,2020,,1.65,,,,,,

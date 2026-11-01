@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **overnight_intraday_reversal**: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit rests on one year)
+- strategy **london_gold_asian_range_breakout**: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on 1762: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
@@ -12,6 +12,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-01 · **opex_week_mon_fri_long** · 6-month check failed: -13.4R on 18 trades
 - strategy: 2026-11-01 · **nas100_midnight_open_retrace** · 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0
 - strategy: 2026-11-01 · **nas100_london_breakout_ny** · 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0
+- strategy: 2026-11-01 · **london_gold_asian_range_breakout** · 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on 1762: none overall
 - strategy: 2026-11-01 · **kama_er_sma_trend** · 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0
 - strategy: 2026-11-01 · **jpn225_quiet_drift** · 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 233: none overall
 - strategy: 2026-11-01 · **intraday_overextension** · 5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0
