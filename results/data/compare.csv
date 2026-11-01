@@ -569,3 +569,21 @@ xrp_d1_bb_breakout_wide@v1,drift,False,XRPUSD,H4,10Y,2016-04-01,60,1.5056,-14.5,
 xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,3Y,2023-04-01,111,1.3937,-7.8,,,,,,
 xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,5Y,2021-04-01,154,1.6211,-13.1,,,,,,
 xrp_d1_bb_breakout_wide@v1,drift,False,ALL,ALL,10Y,2016-04-01,235,1.9729,-28.3,,,,,,
+xrp_d1_bb_breakout_wide@v2,drift,False,BTCUSD,H4,3Y,2023-05-01,29,1.1742,-9.5,0.239,-35.8,mom12v,0.661,0.935,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,BTCUSD,H4,5Y,2021-05-01,41,1.4526,-14.8,-0.512,-38.8,mom12v,0.469,1.965,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,BTCUSD,H4,10Y,2016-05-01,70,1.6659,-25.3,,,,,,n<100; history from 2017-06-19
+xrp_d1_bb_breakout_wide@v2,drift,False,ETHUSD,H4,3Y,2023-05-01,28,0.7538,-11.0,-0.389,-32.9,sma200,0.046,1.143,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,ETHUSD,H4,5Y,2021-05-01,40,0.7863,-15.7,-0.754,-47.5,sma200,-0.124,1.54,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,ETHUSD,H4,10Y,2016-05-01,72,0.8658,-25.2,,,,,,n<100; history from 2017-09-25
+xrp_d1_bb_breakout_wide@v2,drift,False,SOLUSD,H4,3Y,2023-05-01,22,1.1104,-12.8,-0.113,-35.0,mom12v,0.818,1.223,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,SOLUSD,H4,5Y,2021-05-01,28,0.7168,-14.6,,,,,,n<100; history from 2022-03-14
+xrp_d1_bb_breakout_wide@v2,drift,False,SOLUSD,H4,10Y,2016-05-01,28,0.7168,-14.6,,,,,,n<100; history from 2022-03-14
+xrp_d1_bb_breakout_wide@v2,drift,False,XMRUSD,H4,3Y,2023-05-01,11,0.1779,-11.5,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v2,drift,False,XMRUSD,H4,5Y,2021-05-01,11,0.1779,-11.5,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v2,drift,False,XMRUSD,H4,10Y,2016-05-01,11,0.1779,-11.5,,,,,,n<100; history from 2024-12-09
+xrp_d1_bb_breakout_wide@v2,drift,False,XRPUSD,H4,3Y,2023-05-01,25,0.9005,-3.4,-0.217,-34.8,mom12v,0.663,1.117,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,XRPUSD,H4,5Y,2021-05-01,40,0.8972,-8.4,-0.963,-43.8,mom12v,0.296,1.86,n<100
+xrp_d1_bb_breakout_wide@v2,drift,False,XRPUSD,H4,10Y,2016-05-01,68,1.1116,-14.3,,,,,,n<100; history from 2016-05-16
+xrp_d1_bb_breakout_wide@v2,drift,False,ALL,ALL,3Y,2023-05-01,115,1.4381,-5.4,,,,,,
+xrp_d1_bb_breakout_wide@v2,drift,False,ALL,ALL,5Y,2021-05-01,160,1.5082,-13.7,,,,,,
+xrp_d1_bb_breakout_wide@v2,drift,False,ALL,ALL,10Y,2016-05-01,249,1.8254,-23.0,,,,,,

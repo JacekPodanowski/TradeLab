@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-01 08:22 UTC)
+# Strategies against their yardsticks (2026-11-01 22:21 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -45,6 +45,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | usdjpy_spx_selloff_rebound@v1 | drift |  | no yardstick | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | no yardstick | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v1 | drift |  | under 50 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | not measured yet |
+| xrp_d1_bb_breakout_wide@v2 | drift |  | under 50 trades | +0.789 vs -0.074, p 0.001 · +0.679 vs -0.089, p 0.001 | beats random entries | not measured yet |
 
 ## Long-only versions against holding their symbol
 
@@ -276,6 +277,17 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XMRUSD H4 | 10 · 10 · 10 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | under 50 trades |
 | XRPUSD H4 | 22 · 36 · 60 | 0.99 · n<100; baseline from 2023-05-01: not this period | 1.20 · n<100; baseline from 2021-05-01: not this period | 1.51 · n<100; history from 2016-05-16 | under 50 trades |
 | whole version | 111 · 154 · 235 | 1.39 · dd -8 | 1.62 · dd -13 | 1.97 · dd -28 | no single yardstick |
+
+### xrp_d1_bb_breakout_wide@v2
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 29 · 41 · 70 | 1.17 / 0.24 · dd -10 / -36 · trend 0.66 | 1.45 / -0.51 · dd -15 / -39 · trend 0.47 | 1.67 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 28 · 40 · 72 | 0.75 / -0.39 · dd -11 / -33 · trend 0.05 | 0.79 / -0.75 · dd -16 / -48 · trend -0.12 | 0.87 · n<100; history from 2017-09-25 | under 50 trades |
+| SOLUSD H4 | 22 · 28 · 28 | 1.11 / -0.11 · dd -13 / -35 · trend 0.82 | 0.72 · n<100; history from 2022-03-14 | 0.72 · n<100; history from 2022-03-14 | under 50 trades |
+| XMRUSD H4 | 11 · 11 · 11 | 0.18 · n<100; history from 2024-12-09 | 0.18 · n<100; history from 2024-12-09 | 0.18 · n<100; history from 2024-12-09 | under 50 trades |
+| XRPUSD H4 | 25 · 40 · 68 | 0.90 / -0.22 · dd -3 / -35 · trend 0.66 | 0.90 / -0.96 · dd -8 / -44 · trend 0.30 | 1.11 · n<100; history from 2016-05-16 | under 50 trades |
+| whole version | 115 · 160 · 249 | 1.44 · dd -5 | 1.51 · dd -14 | 1.83 · dd -23 | no single yardstick |
 
 
 ## Against luck
