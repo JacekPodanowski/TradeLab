@@ -93,6 +93,7 @@ The date of the owner's last audit: when the owner reads the brief and clears th
 - 2026-10-16 06:00 UTC · The market is a contained tech flush after the rate shock, index 32 (fear) and held. Added K-mass-006 (a one-day mood collapse rebounds) with formation fear_index_sharp_drop_rebound; the mild-fear control K-mass-005 answered against random closes (-0.43R excess, 66 events) so extreme fear stays the signal. Left: the greed-side tests and K-mass-006 await the Lab.
 
 ## Executor
+- 2026-11-01 16:10 UTC · The keltner_d1 v7 stop sweep was refused (1.5 outside the tune range 0.6-1.4); re-sent with 0.8 / 1.2 / 1.4. Nothing else new, inbox empty, 0 OVER; waits on the sweep.
 
 - 2026-11-01 11:10 UTC · Built bet 1 (keltner_d1_trend v7 into worked.md as the ninth, its stop sweep sent) and read bet 2: xrp_d1_bb_breakout_wide v2 is dead by the plan's rule (5Y score 1.51 under v1's 1.62), failed.md written. Cleared the 15-file inbox (nothing kept), 0 on the 3-day list; waiting for the sweep.
 - 2026-10-31 UTC · Built bet 1: v4 archived, gold_friday v3 written into worked.md (K-gold-004), stays off the demo (Book marginal +0.06). Turnaround Tuesday on GER40/UK100/JP225 dead (10Y -0.014R on 642). Cleared the 12-file inbox, T-210 done.
