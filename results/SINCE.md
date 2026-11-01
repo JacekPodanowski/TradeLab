@@ -5,28 +5,35 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-10-31 10:10, 558e9ce)
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - btc_monday_hour_drift@v1 (new): 3Y -0.05R/tr ±0.11 on 312 · 5Y -0.10R/tr ±0.08 on 520 · 10Y -0.29R/tr ±0.06 on 922
 - job answers: 13 new → results/jobs/<name>.md: auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1, auto-placebo-crypto_multi_lookback_trend-v1 …
-- nothing new: backfill, formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 1 imported
+- nothing new: formation verdicts, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (73 in all) → results/BACKFILL.md, results/jobs/
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
+- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-10-31 08:10, b192e67)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v7 (new): 3Y +0.59R/tr ±0.41 on 207 · 5Y +0.50R/tr ±0.31 on 319 · 10Y +0.26R/tr ±0.20 on 602
+  - btc_monday_hour_drift@v1 (new): 3Y -0.05R/tr ±0.11 on 312 · 5Y -0.10R/tr ±0.08 on 520 · 10Y -0.29R/tr ±0.06 on 922
 - job answers: 17 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v7, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
+- drafts from the free agents → research/intake.jsonl: 1 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-10-31 · **gold_friday_calendar_long v4** (the weekday control of v3, answered) · Mon-Wed holds earn -0.001R/tr [-0.036, +0.
 - version switches and improvements → control/portfolio.yaml, knowledge/worked.md: 1
   - gold_friday_calendar_long: pin -, prune ['v4'] (was -, -)
-- nothing new: formation verdicts, imports, strategies from formations
+- nothing new: formation verdicts, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
-## Inbox: nothing waiting
+## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+- explore-20261016-1215: testable 2 (1 strategy, 1 rule), files imported 1

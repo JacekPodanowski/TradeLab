@@ -1,0 +1,71 @@
+# Harvested from explore-20261016-1215#2 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_monday_hour_drift
+  version: 1
+  name: BTC Monday 06:00 and 18:00 UTC hourly drift
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. Long-only time-window drift from the Aalipour/Mehdian/Rezvanian (2026) hourly
+    study: Bitcoin''s significant Monday returns were concentrated at 06:00 and 18:00 UTC. On M5, enter at the first bar inside
+    each window and exit at the end of the hour (55m max hold); stop 2 ATR(14), no target. The paper reports +0.1103% mean
+    at 06:00 UTC, but searches 2,016 day-hour cells and the independent TerminalGremlin OOS finds no hour surviving fees.
+    Source: https://doi.org/10.1016/j.frl.2026.110634 ; hours: https://www.securities.io/crypto-day-of-the-week-effects-intraday-patterns/
+
+    '
+  tags:
+  - crypto
+  - seasonality
+  - timing
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-1215#2
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  entry_windows:
+  - - 06:00
+    - 06:59
+  - - '18:00'
+    - '18:59'
+  flatten:
+    before_weekend: false
+  max_hold: 55m
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

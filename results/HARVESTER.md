@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261016-1215` since 2026-10-31T23:42:27Z
+**Agent:** running `explore-20261017-2038` since 2026-11-01T00:20:43Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-01 | `strategies/btc_monday_hour_drift/v1.tsf.yaml` | explore-20261016-1215#2 | testing |
 | 2026-10-30 | `ib_retest_continuation` |  | archived: rejected; 9,141 events; excess -0.00 R; as a trade -0.21R after costs on 12,892 |
 | 2026-10-30 | `london_outer_level_take` |  | archived: rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244 |
 | 2026-10-30 | `magic_hours_mean_reversion` | explore-20261018-0752#1 | archived: 3Y -0.13R/tr ±0.03 on 3706: loses now, the interval is below 0 |
@@ -66,4 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `aroon_crossover` | explore-20261017-1532#1 | archived: 3Y -0.016R/tr on 3483 (not above +0.02: no edge now), 10Y -351.6R (-0.03R/tr) on |
 | 2026-10-30 | `zscore_h4_reversion` | explore-20261018-0144#3 | archived: 3Y -0.13R/tr ±0.09 on 319: loses now, the interval is below 0 |
 | 2026-10-30 | `open_drive_displacement` | explore-20261018-0144#2 | archived: 3Y -0.039R/tr on 2309 (not above +0.02: no edge now), 10Y -340.5R (-0.05R/tr) on |
-| 2026-10-30 | `fusion_sniper_momentum` | explore-20261018-0144#1 | archived: 3Y +0.005R/tr on 964 (not above +0.02: no edge now), 10Y -248.9R (-0.08R/tr) on  |
