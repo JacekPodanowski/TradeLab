@@ -72,7 +72,7 @@ fade_the_open@v1,11,3,2024,,0.681,,,,,,
 fib_retracement_pullback@v1,11,4,2023,,1.161,,,,,,
 formed_orb@v1,10,5,2021,,3.355,,,,,,
 fractal_bos_displacement@v1,11,0,2026,,0.984,,,,,,
-ftse_event_day_auction_short@v1,11,8,2018,0.451,1.037,,,3,0.08,few,2026-11-01
+ftse_event_day_auction_short@v1,11,8,2018,0.451,1.037,78,13.4,3,0.08,few,2026-11-01
 ftse_rebalance_auction_short@v1,11,8,2022,0.596,1.246,,,,,,
 ftse_rebalance_auction_short_wide@v1,11,7,2020,,1.114,,,,,,
 fusion_sniper_momentum@v1,11,2,2025,,2.057,,,145,19.64,pass,2026-10-30
@@ -149,6 +149,7 @@ index_sma200_timing@v1,10,6,2024,0.602,0.741,,,,,,
 index_tiny_gap_fade@v1,11,5,2026,,3.202,,,,,,
 index_tom_quarter_end@v1,11,7,2019,0.526,1.107,,,,,,
 index_trend_hold@v1,11,2,2025,,0.506,,,,,,
+intraday_overextension@v1,,,,,,,,7,1.19,few,2026-11-01
 intraday_zscore_reversion@v1,11,0,2026,,0.405,,,,,,
 jp225_orb@v1,11,5,2018,,1.773,,,,,,
 jpn225_quiet_drift@v1,11,2,2023,,0.527,,,4,-1.27,few,2026-11-01

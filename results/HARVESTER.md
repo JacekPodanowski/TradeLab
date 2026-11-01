@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1929` since 2026-11-01T02:47:32Z
+**Agent:** running `explore-20261018-1158` since 2026-11-01T03:06:02Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -47,6 +47,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-01 | `strategies/intraday_overextension/v1.tsf.yaml` | explore-20261018-1929#1 | testing |
 | 2026-11-01 | `nas100_midnight_open_retrace` | explore-20261018-1827#4 | archived: 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0 |
 | 2026-11-01 | `nas100_ib_breakout_narrow` | explore-20261018-1827#3 | invalid: dry run: never enters: the trigger is true on 182 of 4883 NAS100 M5 bars in the  |
 | 2026-11-01 | `nas100_london_breakout_ny` | explore-20261018-1827#2 | archived: 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0 |
@@ -66,4 +67,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-10-30 | `compression_expansion` | explore-20261018-0649#2 | archived: 3Y -0.09R/tr ±0.02 on 11389: loses now, the interval is below 0 |
 | 2026-10-30 | `range_midpoint_reversion` | explore-20261018-0649#1 | archived: 3Y -0.14R/tr ±0.02 on 10911: loses now, the interval is below 0 |
 | 2026-10-30 | `h_shallow_session_extreme_fade` |  | archived: rejected; 213 events; excess -0.01 R; as a trade -0.23R after costs on 223 |
-| 2026-10-30 | `crabel_nr4_orb_xauusd` | explore-20261018-0548#2 | invalid: dry run: never enters: the trigger is true on 2 of 1806 XAUUSD M15 bars in the l |

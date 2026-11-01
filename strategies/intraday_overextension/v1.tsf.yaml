@@ -1,0 +1,90 @@
+# Harvested from explore-20261018-1929#1 by the free research agents (2026-11-01); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: intraday_overextension
+  version: 1
+  name: Intraday Overextension Fade (IOE)
+  author: webharvester
+  created: '2026-11-01'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500 (US cash session). On M5, if price has moved more than $threshold (fraction
+    of the session open) away from the session open within the first ~30 minutes, fade that move: short after an up-move,
+    long after a down-move, entered at the next bar''s open, with a 2-ATR stop and a hard flat at 15:50 ET. One trade per
+    day. Source: solste7en/strategy-research intraday_overextension.py (IOE), rules as coded.
+
+    '
+  tags:
+  - intraday
+  - mean-reversion
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1929#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '10:10'
+  flatten:
+    before_weekend: true
+  max_hold: 350m
+params:
+  threshold: 0.01
+  sl_atr: 2.0
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+filters: {}
+open:
+  long:
+    trigger: (close - sr.open) / sr.open < -$threshold
+    order:
+      type: market
+  short:
+    trigger: (close - sr.open) / sr.open > $threshold
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: time_is('15:50')
+evolution:
+  tune:
+    threshold:
+      role: entry
+      min: 0.005
+      max: 0.02
+      step: 0.005
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
