@@ -7,6 +7,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
+- strategy: 2026-11-01 · **silver_lead_gold_h1** · 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0
 - strategy: 2026-11-01 · **opex_week_mon_fri_long** · 6-month check failed: -13.4R on 18 trades
 - strategy: 2026-11-01 · **nas100_midnight_open_retrace** · 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0
 - strategy: 2026-11-01 · **nas100_london_breakout_ny** · 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0
