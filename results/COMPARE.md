@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-02 08:26 UTC)
+# Strategies against their yardsticks (2026-11-02 22:22 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -36,6 +36,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | keltner_d1_trend@v5 | drift |  | under 50 trades | +0.399 vs +0.064, p 0.004 · +0.265 vs +0.045, p 0.003 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v6 | drift |  | under 50 trades | +0.142 vs +0.010, p 0.007 · +0.087 vs +0.000, p 0.017 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | keltner_d1_trend@v7 | drift |  | under 50 trades | +0.519 vs +0.001, p 0.001 · +0.347 vs -0.016, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| keltner_d1_trend@v8 | drift |  | under 50 trades | +0.656 vs -0.004, p 0.001 · +0.447 vs -0.021, p 0.001 | beats random entries | not measured yet |
 | supertrend_ema200_trend@v14 | trading |  | – | +0.275 vs -0.012, p 0.001 · +0.267 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | supertrend_ema200_trend@v15 | trading |  | – | +0.425 vs -0.009, p 0.001 · +0.453 vs -0.038, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v2 | trading |  | – | +0.140 vs +0.140, p 1.000 · +0.137 vs +0.137, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
@@ -252,6 +253,20 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XAGUSD H4 | 25 · 39 · 78 | 1.05 · n<100; baseline from 2023-05-01: not this period | 0.83 · n<100; baseline from 2021-05-01: not this period | 0.63 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
 | XAUUSD H4 | 30 · 44 · 78 | 0.99 · n<100; baseline from 2023-05-01: not this period | 1.01 · n<100; baseline from 2021-05-01: not this period | 1.09 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
 | whole version | 207 · 319 · 602 | 2.23 · dd -9 | 2.53 · dd -10 | 2.06 · dd -42 | no single yardstick |
+
+### keltner_d1_trend@v8
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| BTCUSD H4 | 30 · 45 · 74 | 1.29 / 0.24 · dd -7 / -36 · trend 0.66 | 1.61 / -0.51 · dd -11 / -39 · trend 0.47 | 2.18 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 31 · 48 · 82 | 1.00 / -0.39 · dd -13 / -33 · trend 0.05 | 1.21 / -0.75 · dd -14 / -48 · trend -0.12 | 1.21 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 25 · 37 · 80 | 0.46 / 0.86 · dd -12 / -18 · trend 0.78 | 0.37 / 0.52 · dd -19 / -27 · trend 0.40 | -0.59 / 0.37 · dd -78 / -45 · trend 0.22 | under 50 trades |
+| NAS100 H4 | 25 · 40 · 90 | 1.25 / 1.52 · dd -10 / -22 · trend 1.48 | 1.10 / 0.86 · dd -14 / -31 · trend 1.42 | -0.20 / 1.10 · dd -75 / -40 · trend 1.46 | under 50 trades |
+| US500 H4 | 21 · 35 · 82 | 1.50 / 1.31 · dd -8 / -24 · trend 1.27 | 1.00 / 0.64 · dd -20 / -29 · trend 0.75 | -0.22 / 0.68 · dd -75 / -34 · trend 0.44 | under 50 trades |
+| USDJPY H4 | 28 · 45 · 77 | 0.12 / 0.76 · dd -24 / -23 · trend 0.39 | 1.11 / 1.49 · dd -10 / -25 · trend 1.08 | 1.09 / 1.33 · dd -28 / -30 · trend 0.96 | under 50 trades |
+| XAGUSD H4 | 27 · 44 · 85 | 1.06 / 0.72 · dd -9 / -25 · trend 0.69 | 0.77 / 0.59 · dd -21 / -32 · trend 0.53 | 0.60 / 0.46 · dd -39 / -44 · trend 0.51 | under 50 trades |
+| XAUUSD H4 | 30 · 44 · 81 | 1.13 / 1.58 · dd -11 / -22 · trend 1.63 | 1.27 / 1.45 · dd -13 / -28 · trend 1.60 | 1.33 / 1.14 · dd -21 / -37 · trend 1.39 | under 50 trades |
+| whole version | 217 · 338 · 651 | 2.59 · dd -8 | 2.75 · dd -9 | 2.29 · dd -39 | no single yardstick |
 
 ### usdjpy_spx_selloff_rebound@v1
 

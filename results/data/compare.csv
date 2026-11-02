@@ -458,6 +458,33 @@ keltner_d1_trend@v7,drift,False,XAUUSD,H4,10Y,2016-04-01,78,1.0934,-22.4,,,,,,n<
 keltner_d1_trend@v7,drift,False,ALL,ALL,3Y,2023-04-01,207,2.2286,-9.4,,,,,,
 keltner_d1_trend@v7,drift,False,ALL,ALL,5Y,2021-04-01,319,2.533,-10.2,,,,,,
 keltner_d1_trend@v7,drift,False,ALL,ALL,10Y,2016-04-01,602,2.0564,-41.6,,,,,,
+keltner_d1_trend@v8,drift,False,BTCUSD,H4,3Y,2023-05-01,30,1.2883,-7.1,0.239,-35.8,mom12v,0.661,1.049,n<100
+keltner_d1_trend@v8,drift,False,BTCUSD,H4,5Y,2021-05-01,45,1.6084,-11.3,-0.512,-38.8,mom12v,0.469,2.12,n<100
+keltner_d1_trend@v8,drift,False,BTCUSD,H4,10Y,2016-05-01,74,2.1764,-11.5,,,,,,n<100; history from 2017-06-19
+keltner_d1_trend@v8,drift,False,ETHUSD,H4,3Y,2023-05-01,31,1.0016,-13.0,-0.389,-32.9,sma200,0.046,1.391,n<100
+keltner_d1_trend@v8,drift,False,ETHUSD,H4,5Y,2021-05-01,48,1.2115,-14.5,-0.754,-47.5,sma200,-0.124,1.966,n<100
+keltner_d1_trend@v8,drift,False,ETHUSD,H4,10Y,2016-05-01,82,1.2117,-34.1,,,,,,n<100; history from 2017-09-25
+keltner_d1_trend@v8,drift,False,GER40,H4,3Y,2023-05-01,25,0.4638,-12.3,0.857,-18.1,mom12,0.784,-0.393,n<100
+keltner_d1_trend@v8,drift,False,GER40,H4,5Y,2021-05-01,37,0.3691,-19.2,0.52,-26.7,mom12,0.395,-0.151,n<100
+keltner_d1_trend@v8,drift,False,GER40,H4,10Y,2016-05-01,80,-0.593,-78.3,0.371,-45.1,mom12v,0.221,-0.964,n<100
+keltner_d1_trend@v8,drift,False,NAS100,H4,3Y,2023-05-01,25,1.2514,-9.8,1.516,-21.9,sma200,1.484,-0.265,n<100
+keltner_d1_trend@v8,drift,False,NAS100,H4,5Y,2021-05-01,40,1.1014,-14.1,0.86,-31.4,sma200,1.42,0.241,n<100
+keltner_d1_trend@v8,drift,False,NAS100,H4,10Y,2016-05-01,90,-0.2009,-74.6,1.101,-39.5,sma200,1.459,-1.302,n<100
+keltner_d1_trend@v8,drift,False,US500,H4,3Y,2023-05-01,21,1.4989,-8.4,1.313,-23.5,sma200,1.271,0.186,n<100
+keltner_d1_trend@v8,drift,False,US500,H4,5Y,2021-05-01,35,1.0033,-20.1,0.643,-28.9,sma200,0.747,0.36,n<100
+keltner_d1_trend@v8,drift,False,US500,H4,10Y,2016-05-01,82,-0.2215,-75.2,0.677,-34.5,sma200,0.443,-0.899,n<100
+keltner_d1_trend@v8,drift,False,USDJPY,H4,3Y,2023-05-01,28,0.1162,-23.9,0.761,-23.4,sma200,0.391,-0.645,n<100
+keltner_d1_trend@v8,drift,False,USDJPY,H4,5Y,2021-05-01,45,1.1083,-9.9,1.489,-25.3,mom12,1.084,-0.381,n<100
+keltner_d1_trend@v8,drift,False,USDJPY,H4,10Y,2016-05-01,77,1.0877,-27.5,1.335,-30.2,mom12v,0.961,-0.247,n<100
+keltner_d1_trend@v8,drift,False,XAGUSD,H4,3Y,2023-05-01,27,1.0584,-8.7,0.722,-25.3,mom12,0.689,0.336,n<100
+keltner_d1_trend@v8,drift,False,XAGUSD,H4,5Y,2021-05-01,44,0.7688,-20.6,0.593,-32.3,mom12,0.528,0.176,n<100
+keltner_d1_trend@v8,drift,False,XAGUSD,H4,10Y,2016-05-01,85,0.6,-39.1,0.464,-44.5,mom12,0.51,0.136,n<100
+keltner_d1_trend@v8,drift,False,XAUUSD,H4,3Y,2023-05-01,30,1.1333,-10.7,1.585,-22.4,mom12v,1.634,-0.452,n<100
+keltner_d1_trend@v8,drift,False,XAUUSD,H4,5Y,2021-05-01,44,1.2705,-13.0,1.448,-27.9,mom12v,1.6,-0.177,n<100
+keltner_d1_trend@v8,drift,False,XAUUSD,H4,10Y,2016-05-01,81,1.3296,-21.0,1.136,-37.4,mom12v,1.385,0.194,n<100
+keltner_d1_trend@v8,drift,False,ALL,ALL,3Y,2023-05-01,217,2.5869,-8.1,,,,,,
+keltner_d1_trend@v8,drift,False,ALL,ALL,5Y,2021-05-01,338,2.753,-8.9,,,,,,
+keltner_d1_trend@v8,drift,False,ALL,ALL,10Y,2016-05-01,651,2.2934,-38.6,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,3Y,2023-04-01,123,1.4943,-9.6,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,5Y,2021-04-01,143,1.6497,-11.7,,,,,,
 supertrend_ema200_trend@v14,trading,False,BTCUSD,H1,10Y,2016-04-01,249,1.5163,-34.9,,,,,,
