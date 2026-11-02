@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `index-200dma-regime-gate-h4-evidence` since 2026-11-01T23:34:38Z
+**Agent:** running `explore-20261016-0541` since 2026-11-02T00:29:47Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -27,12 +27,12 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-11-01T21:09 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
 | ↳ 2026-11-01T21:24 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
 | ↳ 2026-11-01T21:39 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `index-200dma-regime-gate-h4-evidence` | running |
-| ↳ 2026-11-01T20:29 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
-| ↳ 2026-11-01T20:44 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
-| ↳ 2026-11-01T21:54 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
+| `index-200dma-regime-gate-h4-evidence` | failed (3 tries): runs again 2026-11-03 00:19 UTC (a day after it failed), or `tradelab research harvester rerun` now |
 | ↳ 2026-11-01T22:09 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
 | ↳ 2026-11-01T22:24 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-11-01T23:34 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
+| ↳ 2026-11-01T23:49 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches: : / total 8 / drwxr-xr-x  2 root root 4096 Nov  1 05:21 . / drwxr-xr-x 11 root root 4096 Nov  1 23:49 .. / -rw-r--r--  1 root root    0 Oct 10 19:17 .gitkeep /  |
+| ↳ 2026-11-02T00:04 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
 | `explore-20261028-0728` | queued |
 | `explore-20261028-0808` | queued |
 | `explore-20261028-0849` | queued |
