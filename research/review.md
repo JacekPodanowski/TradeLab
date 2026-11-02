@@ -1,6 +1,6 @@
 ---
 at: 2026-11-01 16:10 UTC
-lab: ok
+lab: broken: harvester's free models silent (ping FAILED 2026-11-02 06:20 UTC); nightly tests red (6)
 by: Executor
 ---
 # The keltner_d1 v7 stop sweep was refused and is re-sent
