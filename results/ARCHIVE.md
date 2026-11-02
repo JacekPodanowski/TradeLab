@@ -147,9 +147,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-19 · **concretum_donchian_trend** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - strategy: 2026-10-19 · **apex_180d_breakout_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - strategy: 2026-10-19 · **apex_180d_breakout** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
-- strategy: 2026-10-18 · **xagusd_h1_ema_cross_wide** · 3Y -0.26R/tr ±0.14 on 152: loses now, the interval is below 0
-- strategy: 2026-10-18 · **rsi_trend_pullback** · 3Y +0.042R/tr on 1517 works now, but 10Y -159.2R (-0.03R/tr) on 4713: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-18 · **gold_pullback_window** · 3Y +0.070R/tr on 1379 works now, but 10Y -596.4R (-0.13R/tr) on 4725: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-01 · **xauusd_monday_gap_fill** · rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750
 - formation: 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
@@ -202,8 +199,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323
 - formation: 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
 - formation: 2026-10-19 · **law_fear_recovery_confirmed** · superseded by law_fear_recovery_confirmed_wide (the same claim on more data: needs_more_data); 108 events; excess -0.22 R; as a trade -0.07R after costs on 174
-- formation: 2026-10-18 · **cta_month_turn_strong_year** · superseded by cta_month_turn_strong_year_wide (the same claim on more data: needs_more_data); 674 events; excess +0.07 R; as a trade +0.02R after costs on 635
-- formation: 2026-10-18 · **cta_mid_month_strong_year_control** · rejected; 720 events; excess -0.06 R; as a trade -0.10R after costs on 665
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
