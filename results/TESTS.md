@@ -1,14 +1,15 @@
 # TESTS · the nightly full test run
 
-Written 2026-11-01 03:00 UTC · commit `b761bad6` · ran 12 min · `pytest -q -n 2` on the Lab's checkout of main
+Written 2026-11-02 03:00 UTC · commit `989594a4` · ran 13 min · `pytest -q -n 2` on the Lab's checkout of main
 
-**Status:** red (5 red)
-**Counts:** 2357 passed, 5 failed, 0 errors, 28 skipped
+**Status:** red (6 red)
+**Counts:** 2387 passed, 6 failed, 0 errors, 29 skipped
 
 ## Red tests
 
 | test | message | last commit on its file |
 |---|---|---|
+| `tests/unit/test_convert.py::test_the_harvester_runs_convert_jobs_before_any_topic` |  | 85912dca Claude executor: day plan read, bets 2-3 dead, harvester attempt log (2026-10-22 12:07) |
 | `tests/unit/test_formationer.py::test_a_planted_pattern_is_confirmed` | ... | b106e7a6 Jacek Podanowski Run formation tests side by side on free cores |
 | `tests/unit/test_formationer.py::test_a_formation_moving_against_its_claim_has_its_inverse_tested` |  | b106e7a6 Jacek Podanowski Run formation tests side by side on free cores |
 | `tests/unit/test_formationer.py::test_an_edge_that_loses_on_a_1_atr_stop_gets_one_cost_aware_bracket` |  | b106e7a6 Jacek Podanowski Run formation tests side by side on free cores |
