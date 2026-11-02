@@ -671,3 +671,4 @@
 {"at":"2026-11-01T01:36:47+00:00","event":"SEARCH","family":"opex_week_mon_fri_long","variant":"opex_week_mon_fri_long@v1","search":"C-0333","why":"climb (10Y +7.2R on 311): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
 {"at":"2026-11-01T01:37:47+00:00","event":"REFUSED","family":"opex_week_mon_fri_long","search":"C-0333","why":"no evolution: no step better on train, at full and half steps","variant":"opex_week_mon_fri_long@v1"}
 {"at":"2026-11-02T08:29:40+00:00","event":"SEARCH","family":"keltner_d1_trend","variant":"keltner_d1_trend@v8","search":"C-0334","why":"climb (3Y +176.0R on 217, 5Y +216.6R on 338): train 2016-05-01..2023-05-01, check ..2026-05-01, 8 tracks"}
+{"at":"2026-11-02T09:02:54+00:00","event":"REFUSED","family":"keltner_d1_trend","search":"C-0334","why":"no evolution: no step better on train, at full and half steps","variant":"keltner_d1_trend@v8"}
