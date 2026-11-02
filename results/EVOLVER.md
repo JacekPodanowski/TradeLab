@@ -1,9 +1,9 @@
-# EVOLVER · 2026-11-01
+# EVOLVER · 2026-11-02
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0334 keltner_d1_trend@v8, stage variants, e0, round 1, since 2026-11-02T08:29, 80 backtests (5 from backfill cells), 81 queued
 
 ## Last search per family
 
@@ -141,7 +141,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-21T02:43 SEARCH band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: climb (10Y +10.8R on 289): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T02:46 REFUSED band_ibs_daily_reversion variant=band_ibs_daily_reversion@v1 search=C-0319: no evolution: no step better on train, at full and half steps
 - 2026-10-21T03:09 SEARCH stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps
@@ -171,3 +170,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-10-31T08:22 REFUSED keltner_d1_trend variant=keltner_d1_trend@v7 search=C-0332: no evolution: no step better on train, at full and half steps
 - 2026-11-01T01:36 SEARCH opex_week_mon_fri_long variant=opex_week_mon_fri_long@v1 search=C-0333: climb (10Y +7.2R on 311): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-01T01:37 REFUSED opex_week_mon_fri_long variant=opex_week_mon_fri_long@v1 search=C-0333: no evolution: no step better on train, at full and half steps
+- 2026-11-02T08:29 SEARCH keltner_d1_trend variant=keltner_d1_trend@v8 search=C-0334: climb (3Y +176.0R on 217, 5Y +216.6R on 338): train 2016-05-01..2023-05-01, check ..2026-05-01, 8 tracks

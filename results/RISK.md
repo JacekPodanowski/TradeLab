@@ -1,4 +1,4 @@
-# RISK · 2026-11-01 08:22 UTC · risk v3
+# RISK · 2026-11-02 08:36 UTC · risk v3
 
 Which strategies are one bet, and does sizing them as one cut the risk? research/risk.py (owner, 2026-10-15). Weekly R of each version's 10Y backfill; the sizing schemes are fitted on the first half of the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's weekly sd). No strategy is removed for its risk (owner, 2026-10-15); the demo book's verdict sets the demo's sizing by itself (control/sizing.yaml `mode: auto`): equal swing, with the cluster factors when `cluster` wins, with hierarchical risk parity when `hrp` wins (each cluster capped at one strategy's swing), or off.
 
@@ -63,25 +63,25 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 
 **Who loses together** (weekly corr ≥ 0.30 or quarterly ≥ 0.40):
 
-- one bet: ger40_h1_dual_ma_long_trend@v6, keltner_breakout@v13, xrp_d1_bb_breakout_wide@v2
+- one bet: keltner_breakout@v13, keltner_d1_trend@v8, xrp_d1_bb_breakout_wide@v2
 - one bet: tokyo_fix_gotobi@v5, tokyo_fix_gotobi_fade@v1
 - one bet: xauusd_h4_breakout_ema@v4, xauusd_h4_donchian@v8
 
 | scheme | Sharpe | total | worst drawdown | worst 52 weeks | weeks |
 |---|---|---|---|---|---|
-| equal_r | +3.12 | +113.84 | +2.67 | +5.66 | 263 |
-| equal_swing | +3.51 | +128.09 | +3.36 | +6.84 | 263 |
-| cluster | +3.09 | +112.64 | +3.79 | +5.21 | 263 |
-| erc | +3.33 | +121.44 | +3.05 | +5.76 | 263 |
-| hrp | +2.61 | +95.12 | +5.63 | +2.17 | 263 |
+| equal_r | +3.17 | +115.57 | +2.81 | +5.53 | 263 |
+| equal_swing | +3.54 | +129.07 | +3.29 | +6.70 | 263 |
+| cluster | +3.31 | +120.76 | +3.80 | +5.70 | 263 |
+| erc | +3.36 | +122.47 | +3.17 | +5.50 | 263 |
+| hrp | +2.61 | +95.05 | +5.65 | +2.06 | 263 |
 
 **Stress windows** (book R in weekly-swing units, full-sample weights):
 
 | window | equal_r | equal_swing | cluster | erc | hrp |
 |---|---|---|---|---|---|
-| gold fall 2020-08..2022-09 | +30.35 | +20.44 | +23.12 | +23.73 | +12.26 |
-| bear 2022 | +7.59 | +12.49 | +13.65 | +13.37 | +11.94 |
-| covid crash 2020-02..04 | +6.47 | +8.34 | +6.61 | +7.88 | +4.55 |
+| gold fall 2020-08..2022-09 | +30.72 | +20.39 | +20.70 | +23.68 | +11.98 |
+| bear 2022 | +7.55 | +12.59 | +13.29 | +13.50 | +11.90 |
+| covid crash 2020-02..04 | +6.18 | +8.37 | +8.01 | +7.93 | +4.78 |
 
 **The most related pairs:**
 
@@ -92,12 +92,12 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 | keltner_breakout@v13 | xrp_d1_bb_breakout_wide@v2 | +0.19 | +0.49 | 516 |
 | tokyo_fix_gotobi_fade@v1 | xrp_d1_bb_breakout_wide@v2 | +0.05 | +0.45 | 516 |
 | keltner_breakout@v13 | gold_friday_calendar_long@v3 | +0.15 | +0.45 | 523 |
+| keltner_breakout@v13 | keltner_d1_trend@v8 | -0.02 | +0.43 | 519 |
 | ger40_h1_dual_ma_long_trend@v6 | xrp_d1_bb_breakout_wide@v2 | +0.15 | +0.42 | 516 |
 | tokyo_fix_gotobi@v5 | xrp_d1_bb_breakout_wide@v2 | +0.07 | +0.42 | 516 |
 | supertrend_ema200_trend@v13 | xauusd_h4_breakout_ema@v4 | +0.15 | +0.41 | 523 |
 | keltner_breakout@v13 | supertrend_ema200_trend@v13 | +0.14 | +0.41 | 523 |
+| keltner_d1_trend@v8 | xrp_d1_bb_breakout_wide@v2 | +0.07 | +0.41 | 520 |
 | keltner_breakout@v13 | xauusd_h4_breakout_ema@v4 | +0.24 | +0.40 | 523 |
-| keltner_breakout@v13 | tokyo_fix_gotobi@v5 | +0.04 | +0.40 | 523 |
-| ger40_h1_dual_ma_long_trend@v6 | keltner_breakout@v13 | +0.28 | +0.39 | 523 |
 
-**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): eu_close_selloff_continuation_f@v6 1.39, ger40_h1_dual_ma_long_trend@v6 0.68, gold_friday_calendar_long@v3 1.39, golden_master@v10 1.39, index_orb@v5 1.39, keltner_breakout@v13 0.68, keltner_d1_trend@v7 1.39, supertrend_ema200_trend@v13 1.39, tokyo_fix_gotobi@v5 0.72, tokyo_fix_gotobi_fade@v1 0.72, usdjpy_spx_selloff_rebound@v1 1.39, xauusd_h4_breakout_ema@v4 0.72, xauusd_h4_donchian@v8 0.72, xrp_d1_bb_breakout_wide@v2 0.68
+**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): eu_close_selloff_continuation_f@v6 1.36, ger40_h1_dual_ma_long_trend@v6 1.36, gold_friday_calendar_long@v3 1.36, golden_master@v10 1.36, index_orb@v5 1.36, keltner_breakout@v13 0.73, keltner_d1_trend@v8 0.73, supertrend_ema200_trend@v13 1.36, tokyo_fix_gotobi@v5 0.70, tokyo_fix_gotobi_fade@v1 0.70, usdjpy_spx_selloff_rebound@v1 1.36, xauusd_h4_breakout_ema@v4 0.70, xauusd_h4_donchian@v8 0.70, xrp_d1_bb_breakout_wide@v2 0.73

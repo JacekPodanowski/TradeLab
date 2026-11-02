@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-02 00:03 UTC)
+# Strategies against their yardsticks (2026-11-02 08:26 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -20,7 +20,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | gold_friday_calendar_long@v2 | drift |  | no yardstick | +0.086 vs +0.086, p 1.000 · +0.058 vs +0.058, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | gold_friday_calendar_long@v3 | drift |  | no yardstick | +0.109 vs +0.109, p 1.000 · +0.087 vs +0.087, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v1 | drift |  | no yardstick | +0.208 vs -0.135, p 0.002 · +0.061 vs -0.193, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| golden_master@v10 | drift |  | no yardstick | +0.362 vs -0.144, p 0.001 · +0.178 vs -0.180, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| golden_master@v10 | drift |  | no yardstick | +0.335 vs +0.057, p 0.046 · +0.211 vs +0.028, p 0.085 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v4 | drift |  | no yardstick | +0.220 vs -0.152, p 0.001 · +0.061 vs -0.206, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | golden_master@v7 | drift |  | no yardstick | +0.318 vs -0.161, p 0.001 · +0.102 vs -0.212, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | index_orb@v4 | trading |  | – | +0.150 vs -0.016, p 0.001 · +0.153 vs -0.082, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
