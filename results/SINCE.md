@@ -4,13 +4,8 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 
 Research queue: empty: the cores are free.
 
-## Executor: since its last run (2026-11-01 16:10, 8c4ea7d)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
-- job answers: 24 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-news-overnight_intraday_reversal-v1, auto-placebo-chandelier_exit_trend-v1 …
-- evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
-  - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
+## Executor: since its last run (2026-11-02 10:10, bfcf0da)
+- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (76 in all) → results/BACKFILL.md, results/jobs/
