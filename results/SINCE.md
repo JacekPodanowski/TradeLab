@@ -7,7 +7,7 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 ## Executor: since its last run (2026-11-01 16:10, 8c4ea7d)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
-- job answers: 19 new → results/jobs/<name>.md: auto-news-overnight_intraday_reversal-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
+- job answers: 20 new → results/jobs/<name>.md: auto-news-overnight_intraday_reversal-v1, auto-placebo-chandelier_exit_trend-v1, auto-placebo-crypto_ma_momentum_d1-v1 …
 - nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -19,7 +19,7 @@ Decisions left for the Executor:
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
-- job answers: 1 new → results/jobs/<name>.md: auto-placebo-golden_master-v10
+- job answers: 2 new → results/jobs/<name>.md: auto-placebo-golden_master-v10, xrp-wide-v1-stop-sweep
 - nothing new: formation verdicts, evolver searches, imports, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
