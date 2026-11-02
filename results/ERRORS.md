@@ -1,4 +1,9 @@
 # VPS errors, last 24h
-Written 2026-11-02 06:14 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
+Written 2026-11-02 06:28 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
 
-none in 24h
+1 group(s), 1 error(s) in total.
+
+## 1. tradelab-harvester · 1× · first 2026-11-02 06:16:07 UTC · last 2026-11-02 06:16:07 UTC
+```text
+2026-11-02 06:16:06,966 ERROR harvester: UNRECOVERABLE: 16 topic attempts failed in a row since 2026-11-01T17:38:39Z and none succeeded (reasons: stalled 48); exiting so Docker restarts the container
+```
