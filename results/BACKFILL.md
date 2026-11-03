@@ -1,11 +1,10 @@
-# BACKFILL  2026-11-03 04:47 UTC
-cells 1476: done 1476
+# BACKFILL  2026-11-03 05:03 UTC
+cells 1520: done 1493, empty 25, running 2
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
-| aroon_trend_h1@v1 | -5.7R 124tr (-0.05R/tr ±0.14) score -0.46 | -10.7R 370tr (-0.03R/tr ±0.08) score -0.50 | -5.8R 606tr (-0.01R/tr ±0.06) score -0.21 | -89.4R 1161tr (-0.08R/tr ±0.05) score -2.45 |
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
 | bb_squeeze_breakout_6m_low_f@v1 | +3.7R 33tr (+0.11R/tr ±0.31) score +0.48 n<100 | +9.0R 80tr (+0.11R/tr ±0.20) score +0.84 n<100 | +7.7R 141tr (+0.05R/tr ±0.14) score +0.61 ! | -2.4R 195tr (-0.01R/tr ±0.12) score -0.16 ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
@@ -71,6 +70,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
 | keltner_d1_trend@v8 | +78.5R 70tr (+1.12R/tr ±1.07) score +1.66 n<100 | +176.0R 217tr (+0.81R/tr ±0.48) score +2.59 | +216.6R 338tr (+0.64R/tr ±0.36) score +2.75 | +214.2R 651tr (+0.33R/tr ±0.22) score +2.29 ! |
+| macd_4h_rhythm@v1 | +2.9R 74tr (+0.04R/tr ±0.25) score +0.24 n<100 | -2.8R 240tr (-0.01R/tr ±0.13) score -0.13 | 1/2 empty | 0/2 empty |
 | pdh_failed_breakout_short@v1 | +30.7R 190tr (+0.16R/tr ±0.23) score +0.98 | +27.8R 575tr (+0.05R/tr ±0.14) score +0.49 | +7.7R 915tr (+0.01R/tr ±0.10) score +0.11 | -191.5R 1891tr (-0.10R/tr ±0.07) score -2.02 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
@@ -87,6 +87,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | supertrend_ema200_trend@v7 | +56.3R 169tr (+0.33R/tr ±0.24) score +2.34 | +99.6R 471tr (+0.21R/tr ±0.14) score +2.57 | +105.9R 755tr (+0.14R/tr ±0.11) score +2.13 | +224.7R 1312tr (+0.17R/tr ±0.09) score +2.87 ! |
 | supertrend_ema200_trend@v8 | +54.7R 169tr (+0.32R/tr ±0.26) score +2.09 | +113.8R 471tr (+0.24R/tr ±0.16) score +2.56 | +120.0R 755tr (+0.16R/tr ±0.13) score +2.09 | +238.8R 1312tr (+0.18R/tr ±0.11) score +2.65 ! |
 | supertrend_ema200_trend@v9 | +73.7R 276tr (+0.27R/tr ±0.14) score +2.97 | +133.1R 765tr (+0.17R/tr ±0.09) score +3.07 | +148.0R 1202tr (+0.12R/tr ±0.07) score +3.00 | +234.9R 2135tr (+0.11R/tr ±0.05) score +3.15 ! |
+| td_sequential_reversal@v1 | -50.9R 517tr (-0.10R/tr ±0.07) score -2.44 | -93.8R 1566tr (-0.06R/tr ±0.04) score -2.42 | 4/14 running | 0/14 empty |
 | tokyo_fix_gotobi@v1 | +42.0R 162tr (+0.26R/tr ±0.09) score +2.69 | +87.9R 492tr (+0.18R/tr ±0.05) score +3.33 | +134.9R 813tr (+0.17R/tr ±0.04) score +4.41 | +126.4R 1629tr (+0.08R/tr ±0.02) score +3.35 |
 | tokyo_fix_gotobi@v2 | +20.9R 213tr (+0.10R/tr ±0.08) score +1.22 | +84.5R 639tr (+0.13R/tr ±0.05) score +2.83 | +150.3R 1071tr (+0.14R/tr ±0.03) score +4.19 | +293.9R 2139tr (+0.14R/tr ±0.10) score +1.79 |
 | tokyo_fix_gotobi@v3 | +45.6R 174tr (+0.26R/tr ±0.08) score +2.90 | +93.8R 531tr (+0.18R/tr ±0.05) score +3.49 | +138.6R 873tr (+0.16R/tr ±0.04) score +4.37 | +135.3R 1755tr (+0.08R/tr ±0.02) score +3.46 |
@@ -95,7 +96,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi_fade@v1 | +52.1R 232tr (+0.22R/tr ±0.07) score +2.64 | +125.5R 708tr (+0.18R/tr ±0.04) score +3.41 | +195.8R 1164tr (+0.17R/tr ±0.03) score +4.51 | +213.8R 2340tr (+0.09R/tr ±0.02) score +4.04 |
 | trend_filter_200dma_h4@v1 | +0.0R 3tr (+0.01R/tr ±0.12) score +0.15 n<100 | +0.5R 10tr (+0.05R/tr ±0.13) score +0.63 n<100 | -0.2R 28tr (-0.01R/tr ±0.05) score -0.25 n<100 | +0.1R 48tr (+0.00R/tr ±0.04) score +0.07 n<100 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
-| vortex_trend_h1@v1 | -35.8R 399tr (-0.09R/tr ±0.08) score -1.51 | -65.3R 1217tr (-0.05R/tr ±0.05) score -1.70 | -115.3R 2000tr (-0.06R/tr ±0.04) score -2.37 | -357.5R 3881tr (-0.09R/tr ±0.02) score -5.48 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
 | xauusd_h4_breakout_ema@v2 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +46.6R 142tr (+0.33R/tr ±0.19) score +2.73 | +40.9R 241tr (+0.17R/tr ±0.15) score +1.91 |

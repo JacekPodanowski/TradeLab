@@ -5,8 +5,8 @@ apex_180d_breakout_wide@v1,11,6,2025,0.519,3.886,,,,,,
 armani_formula_xauusd@v1,11,2,2025,,0.966,,,,,,
 aroon_cross@v1,11,2,2026,,1.753,,,,,,
 aroon_crossover@v1,11,2,2021,,0.623,,,569,-17.69,weak,2026-10-30
-aroon_levels_mr@v1,11,1,2026,,0.967,,,913,-4.11,weak,2026-11-03
-aroon_trend_h1@v1,,,,,,,,43,-11.53,fail,2026-11-03
+aroon_levels_mr@v1,11,0,2026,,0.959,,,913,-4.11,weak,2026-11-03
+aroon_trend_h1@v1,11,3,2022,,0.941,,,43,-11.53,fail,2026-11-03
 asian_session_fakeout@v1,11,0,2026,,1.183,,,,,,
 atcandle_breakout_trail@v1,11,4,2021,,1.952,,,,,,
 atr_breakout_scalper@v1,11,0,2016,,1.65,,,110,-33.73,fail,2026-10-28
@@ -320,7 +320,7 @@ vol_squeeze_breakout@v1,11,1,2026,,1.098,,,,,,
 volatility_regime_momentum@v1,10,6,2025,2.258,0.467,689,1.8,,,,
 vortex_pure_cross@v1,11,1,2025,,0.718,,,4714,-245.1,fail,2026-10-30
 vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
-vortex_trend_h1@v1,11,2,2026,,0.956,,,165,-28.31,fail,2026-11-03
+vortex_trend_h1@v1,11,1,2022,,0.944,,,165,-28.31,fail,2026-11-03
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,
 vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,

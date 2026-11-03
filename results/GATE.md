@@ -1,12 +1,12 @@
-# GATE  2026-11-03 04:44 UTC
+# GATE  2026-11-03 04:54 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
 |---|---|---|---|---|---|---|
 | adx_trend_initiation@v1 | - | 1 of 11 | - | -21.4R 357tr | weak | - |
 | aroon_crossover@v1 | - | 2 of 11 | - | -17.7R 569tr | weak | - |
-| aroon_levels_mr@v1 | - | 1 of 11 | - | -4.1R 913tr | weak | archive: 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0 |
-| aroon_trend_h1@v1 | - | - | - | -11.5R 43tr | fail | wait: its periods are not finished |
+| aroon_levels_mr@v1 | - | 0 of 11 | - | -4.1R 913tr | weak | - |
+| aroon_trend_h1@v1 | - | 3 of 11 | - | -11.5R 43tr | fail | archive: 6-month check failed: -11.5R on 43 trades |
 | atr_breakout_scalper@v1 | - | 0 of 11 | - | -33.7R 110tr | fail | - |
 | band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | +9.4R 289tr | +1.0R 7tr | few | keep: 3Y +0.063R/tr on 82, 10Y +10.8R (+0.04R/tr) on 289 |
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
@@ -151,7 +151,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
-| vortex_trend_h1@v1 | - | 2 of 11 | - | -28.3R 165tr | fail | wait: its periods are not finished |
+| vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | archive: 6-month check failed: -28.3R on 165 trades |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
 | vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |

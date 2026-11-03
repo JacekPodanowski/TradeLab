@@ -1,0 +1,72 @@
+# Harvested from explore-20261024-1150#4 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: td_sequential_exhaustion_reversal
+name: TD Sequential 9-13 exhaustion reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: DeMark, The New Science of Technical Analysis (1994); oxfordstrat.com TD Sequential
+  link: https://oxfordstrat.com/trading-strategies/td-sequential-1/
+  summary: 'DeMark TD Sequential: a completed 9-bar setup into a 13-bar countdown signals trend exhaustion; price tends to
+    reverse within a few bars.
+
+    '
+  harvest: explore-20261024-1150#4
+description: 'A completed TD Sequential buy countdown (bearish trend exhausted) or sell countdown (bullish trend exhausted):
+  entry side is the reversal direction.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  td:
+    fn: td
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: td.buy_countdown == 13
+  short: td.sell_countdown == 13
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4726
+  excess_r: -0.021
+  ci: [-0.045, 0.003]
+  p: 0.15095
+  q: 0.5227
+  hit: 0.46
+  baseline_hit: 0.469
+  backtest:
+    trades: 4863
+    e_r: -0.141
+    ci: [-0.164, -0.117]
+    pf: 0.74
+    total_r: -685.0
+    cost_atr: 0.119
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.00 < 0.1; as a trade -0.14R after costs on 4863'
+  report: results/formations/td_sequential_exhaustion_reversal.md
