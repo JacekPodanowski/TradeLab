@@ -509,3 +509,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
 - 2026-11-03 · **asia_expansion_fade** · rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442
 - 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
+- 2026-11-03 · **h_zscore_extreme_reversion** · rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170
