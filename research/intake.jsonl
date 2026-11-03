@@ -710,3 +710,4 @@
 {"name": "bearish_comeback_eth_m15", "kind": "strategy", "source": "explore-20261018-0854#2", "date": "2026-11-03", "state": "archived", "why": "3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0"}
 {"name": "williams_vix_fix_panic_buy", "kind": "strategy", "source": "explore-20261018-0854#1", "date": "2026-11-03", "state": "archived", "why": "3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall"}
 {"name": "asia_expansion_fade", "kind": "formation", "source": "explore-20261019-0136#4", "title": "Asia-session expansion-bar reversal (fade)", "date": "2026-11-03", "state": "imported", "why": "", "file": "formations/asia_expansion_fade.yaml", "fingerprint": "cbd8eab818ac21bb"}
+{"name": "asia_expansion_fade", "kind": "formation", "source": "", "date": "2026-11-03", "state": "archived", "why": "rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442"}

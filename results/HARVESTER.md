@@ -41,7 +41,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `formations/asia_expansion_fade.yaml` | explore-20261019-0136#4 | testing |
+| 2026-11-03 | `asia_expansion_fade` |  | archived: rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442 |
 | 2026-11-03 | `bearish_comeback_eth_m15` | explore-20261018-0854#2 | archived: 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0 |
 | 2026-11-03 | `williams_vix_fix_panic_buy` | explore-20261018-0854#1 | archived: 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 6 |
 | 2026-11-03 | `gold_monday_short` | gold-day-of-week-drift-evidence#3 | archived: 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 5 |

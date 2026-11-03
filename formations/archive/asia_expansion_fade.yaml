@@ -42,4 +42,26 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 11207
+  excess_r: 0.008
+  ci: [-0.007, 0.023]
+  p: 0.36791
+  q: 0.7587
+  hit: 0.46
+  baseline_hit: 0.44
+  backtest:
+    trades: 12442
+    e_r: -0.537
+    ci: [-0.548, -0.526]
+    pf: 0.19
+    total_r: -6677.1
+    cost_atr: 0.564
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.54R after costs on 12442'
+  report: results/formations/asia_expansion_fade.md
