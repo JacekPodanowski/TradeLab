@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261019-0136` since 2026-11-03T02:24:11Z
+**Agent:** running `explore-20261024-0825` since 2026-11-03T02:41:20Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -41,8 +41,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `strategies/bearish_comeback_eth_m15/v1.tsf.yaml` | explore-20261018-0854#2 | testing |
-| 2026-11-03 | `strategies/williams_vix_fix_panic_buy/v1.tsf.yaml` | explore-20261018-0854#1 | testing |
+| 2026-11-03 | `formations/asia_expansion_fade.yaml` | explore-20261019-0136#4 | testing |
+| 2026-11-03 | `bearish_comeback_eth_m15` | explore-20261018-0854#2 | archived: 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0 |
+| 2026-11-03 | `williams_vix_fix_panic_buy` | explore-20261018-0854#1 | archived: 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 6 |
 | 2026-11-03 | `gold_monday_short` | gold-day-of-week-drift-evidence#3 | archived: 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 5 |
 | 2026-11-01 | `keltner_ema_scalper` | explore-20261019-0034#1 | archived: 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0 |
 | 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
@@ -60,4 +61,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-01 | `sma200_pullback_xauusd_m15` | explore-20261018-1726#1 | archived: 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0 |
 | 2026-11-01 | `ger40_ibs_rsi2_oversold_h1` | explore-20261018-1625#2 | invalid: dry run: never fires: true on 0 of 2268 GER40 H1 bars in the last year (a condit |
 | 2026-11-01 | `jpn225_quiet_drift` | explore-20261018-1625#1 | archived: 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 23 |
-| 2026-11-01 | `kama_er_sma_trend` | explore-20261018-0956#2 | archived: 3Y -0.15R/tr ±0.13 on 240: loses now, the interval is below 0 |

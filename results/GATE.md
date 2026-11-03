@@ -1,4 +1,4 @@
-# GATE  2026-11-03 00:25 UTC
+# GATE  2026-11-03 02:39 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -10,6 +10,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - | - |
 | bb_squeeze_breakout_6m_low_f@v1 | - | 5 of 10 | - | -0.5R 23tr | weak | inventor: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new |
+| bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
@@ -46,7 +47,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_friday_calendar_long@v3 | 2017 32% | 9 of 11 | +26.8R 358tr | -0.7R 22tr | weak | keep: 3Y +0.160R/tr on 108, 10Y +31.0R (+0.09R/tr) on 358 |
 | gold_friday_calendar_long@v4 | - | 6 of 11 | - | -5.8R 58tr | weak | - |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - | - |
-| gold_monday_short@v1 | - | 5 of 11 | - | +7.7R 26tr | pass | archive: 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03 |
+| gold_monday_short@v1 | - | 5 of 11 | - | +7.7R 26tr | pass | - |
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | +19.1R 150tr | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
@@ -147,6 +148,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |
 | williams_r_trend_pullback@v1 | 2025 286% | 5 of 11 | -5.5R 962tr | not opened | - | - |
+| williams_vix_fix_panic_buy@v1 | - | 6 of 11 | - | -1.2R 33tr | weak | - |
 | xauusd_bhatti_vwap_ema_m15@v1 | - | 3 of 11 | - | +6.0R 103tr | pass | - |
 | xauusd_d1_regime_pullback@v1 | 2025 152% | 4 of 10 | +2.0R 526tr | not opened | - | - |
 | xauusd_forecast_to_fill@v1 | 2025 85% | 7 of 11 | +17.8R 835tr | not opened | - | - |

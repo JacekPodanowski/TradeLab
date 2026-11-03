@@ -294,3 +294,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **keltner_ema_scalper** · 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0
 - 2026-11-01 · **xrp_d1_bb_breakout_wide** · restored
 - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
+- 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
+- 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall

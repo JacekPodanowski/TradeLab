@@ -15,6 +15,7 @@ bb_rsi_mean_reversion_h4@v2,11,6,2023,1.036,0.87,1319,6.9,,,,
 bb_squeeze_breakout_6m_low_f@v1,10,5,2024,,0.998,,,23,-0.52,weak,2026-10-28
 beanbag_xauusd_m5_trend@v1,11,1,2026,,0.947,,,,,,
 bear_year_breakdown_reversal@v1,10,3,2023,,0.794,,,,,,
+bearish_comeback_eth_m15@v1,10,0,2021,,1.225,,,637,-143.39,fail,2026-11-03
 bhatti_vwap_regime_xauusd_m15@v1,11,0,2026,,0.831,,,443,10.39,pass,2026-10-30
 bollinger_state_breakout_4h@v1,10,5,2026,,0.799,,,100,0.15,pass,2026-10-28
 btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
@@ -318,6 +319,7 @@ vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,
 vwap_zscore_mr_us_indices@v1,11,0,2026,,0.791,,,427,1.88,pass,2026-11-01
 w52wh_long@v1,10,6,2025,0.364,0.854,227,18.1,7,0.48,few,2026-10-27
 williams_r_trend_pullback@v1,11,5,2025,2.857,1.368,962,-5.5,,,,
+williams_vix_fix_panic_buy@v1,11,6,2024,,0.659,,,33,-1.23,weak,2026-11-03
 wvf_fear_regime@v1,11,0,2026,,0.698,,,,,,
 xagusd_h1_ema_cross@v1,3,3,2026,0.888,,,,,,,
 xagusd_h1_ema_cross@v2,8,5,2026,0.502,,,,,,,

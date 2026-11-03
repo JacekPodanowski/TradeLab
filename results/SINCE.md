@@ -5,12 +5,12 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
-  - gold_monday_short@v1 (new): 3Y -0.11R/tr ±0.13 on 153 · 5Y -0.07R/tr ±0.10 on 255 · 10Y -0.03R/tr ±0.07 on 512
-- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 3 imported
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
-- nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
+  - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
+  - … 1 more
+- nothing new: backfill, formation verdicts, job answers, evolver searches, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (76 in all) → results/BACKFILL.md, results/jobs/
@@ -20,15 +20,16 @@ Decisions left for the Executor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
-- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
-  - gold_monday_short@v1 (new): 3Y -0.11R/tr ±0.13 on 153 · 5Y -0.07R/tr ±0.10 on 255 · 10Y -0.03R/tr ±0.07 on 512
 - job answers: 6 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v8 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
-- archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 3 archived, 3 imported
+- archived: 3 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
+  - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
+  - … 1 more
 - nothing new: formation verdicts, version switches, strategies from formations
 
 Decisions left for the Inventor:
