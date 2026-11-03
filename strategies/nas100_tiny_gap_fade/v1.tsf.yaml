@@ -1,0 +1,92 @@
+# Harvested from explore-20261024-0947#2 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_tiny_gap_fade
+  version: 1
+  name: Fade tiny overnight gaps on Nasdaq (inside range)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Fade overnight gaps smaller than 0.3x daily ATR that open inside the previous
+    day''s range, with first-bar confirmation. Target the previous close (100% fill); stop ~1 daily ATR; time stop 60 min.
+    Revisits the failed weekend-gap-fill line with new evidence: 77.8-93.1% fill rates for tiny gaps on NQ 2015-2025, median
+    fill 7 min, median MAE 27.8 pts. Source: tradingstats.net/gap-fill-strategy.
+
+    '
+  tags:
+  - mean-reversion
+  - gap
+  - nasdaq
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-0947#2
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:35
+  flatten:
+    before_weekend: true
+  max_hold: 60m
+params:
+  gap_atr_max: 0.3
+  sl_atr: 1.0
+  time_stop_min: 60
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: open < pd.close and (pd.close - open) < $gap_atr_max * atr and open >= pd.low and open <= pd.high and close >
+      open
+    order:
+      type: market
+  short:
+    trigger: open > pd.close and (open - pd.close) < $gap_atr_max * atr and open >= pd.low and open <= pd.high and close <
+      open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    price: pd.close
+  time_exit: 60m
+evolution:
+  tune:
+    gap_atr_max:
+      role: filter
+      choices:
+      - 0.2
+      - 0.3
+      - 0.5
+    sl_atr:
+      role: stop
+      min: 0.75
+      max: 1.5
+      step: 0.25
+  constraints: []
+risk:
+  size: default
