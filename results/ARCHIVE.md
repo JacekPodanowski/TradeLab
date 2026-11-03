@@ -138,15 +138,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
 - strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - strategy: 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
-- strategy: 2026-10-19 · **lw_vol_breakout_f** · 3Y +0.025R/tr on 732 works now, but 10Y -5.2R (-0.00R/tr) on 2350: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-19 · **index_trend_hold** · 3Y +0.043R/tr on 362 works now, but 10Y -32.6R (-0.03R/tr) on 1215: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-19 · **gold_day_session_trend** · 3Y +0.177R/tr on 182 works now, but 10Y -28.0R (-0.03R/tr) on 870: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-19 · **ger40_ma_stack_rsi_engulf_long** · 3Y +0.099R/tr on 182 works now, but 10Y -1.9R (-0.00R/tr) on 537: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-19 · **cta_month_turn_strong_year_f** · month turn +0.02R after costs on 635 (its wide formation -0.02R on 1000), control rejected: the rebalance is the drift, not an edge
-- strategy: 2026-10-19 · **concretum_donchian_trend_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
-- strategy: 2026-10-19 · **concretum_donchian_trend** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
-- strategy: 2026-10-19 · **apex_180d_breakout_wide** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
-- strategy: 2026-10-19 · **apex_180d_breakout** · strength gate on 12 markets: 10Y interval still spans 0 (apex_wide +strong05 +0.37 ±0.40 on 279, pct10 +0.42 ±0.40 on 286; concretum_wide pct10 +0.78 ±0.75 on 212, 3Y 97 trades); 2026-10-19
 - formation: 2026-11-01 · **xauusd_monday_gap_fill** · rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750
 - formation: 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
 - formation: 2026-10-30 · **usdcad_oil_break_catchup_wide** · rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816
@@ -197,8 +188,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-20 · **quarter_hour_boundary_reversal** · worker died 3 times at ~5 GB on 10Y of M1 crypto (96 time_is terms); a one-minute reversal is below the crypto round-trip cost and the paper (arXiv 2607.09426) has no net-of-cost test; not tested, archived by the Executor 2026-10-20
 - formation: 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572
 - formation: 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323
-- formation: 2026-10-19 · **strong_year_pdl_reclaim** · rejected; 3,979 events; excess -0.01 R; as a trade -0.04R after costs on 3,978
-- formation: 2026-10-19 · **law_fear_recovery_confirmed** · superseded by law_fear_recovery_confirmed_wide (the same claim on more data: needs_more_data); 108 events; excess -0.22 R; as a trade -0.07R after costs on 174
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
