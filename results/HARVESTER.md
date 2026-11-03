@@ -45,7 +45,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `strategies/gold_monday_short/v1.tsf.yaml` | gold-day-of-week-drift-evidence#3 | testing |
+| 2026-11-03 | `gold_monday_short` | gold-day-of-week-drift-evidence#3 | archived: 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 5 |
 | 2026-11-01 | `keltner_ema_scalper` | explore-20261019-0034#1 | archived: 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0 |
 | 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
 | 2026-11-01 | `xauusd_bhatti_vwap_ema_m15` | explore-20261018-1258#1 | archived: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |

@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
 - strategy: 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 - strategy: 2026-11-01 · **vwap_zscore_mr_us_indices** · 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0

@@ -105,6 +105,7 @@ gold_friday_calendar_long@v3,11,9,2017,0.325,0.716,358,26.8,22,-0.67,weak,2026-1
 gold_friday_calendar_long@v4,11,6,2025,,0.673,,,58,-5.79,weak,2026-10-29
 gold_friday_reversal@v1,11,7,2023,0.418,1.119,,,,,,
 gold_h4_donchian_2r@v1,11,8,2025,0.7,0.986,405,21.9,,,,
+gold_monday_short@v1,11,5,2016,,0.92,,,26,7.7,pass,2026-11-03
 gold_offcalendar_shock_absorption@v1,,,,,,,,0,0.0,few,2026-10-28
 gold_overnight_to_ny_momentum@v1,11,1,2024,,4.723,,,26,-32.26,weak,2026-10-28
 gold_pullback_window@v1,11,3,2025,,2.009,,,,,,
