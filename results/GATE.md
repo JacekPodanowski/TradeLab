@@ -1,4 +1,4 @@
-# GATE  2026-11-03 04:54 UTC
+# GATE  2026-11-03 05:15 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -6,7 +6,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | adx_trend_initiation@v1 | - | 1 of 11 | - | -21.4R 357tr | weak | - |
 | aroon_crossover@v1 | - | 2 of 11 | - | -17.7R 569tr | weak | - |
 | aroon_levels_mr@v1 | - | 0 of 11 | - | -4.1R 913tr | weak | - |
-| aroon_trend_h1@v1 | - | 3 of 11 | - | -11.5R 43tr | fail | archive: 6-month check failed: -11.5R on 43 trades |
+| aroon_trend_h1@v1 | - | 3 of 11 | - | -11.5R 43tr | fail | - |
 | atr_breakout_scalper@v1 | - | 0 of 11 | - | -33.7R 110tr | fail | - |
 | band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | +9.4R 289tr | +1.0R 7tr | few | keep: 3Y +0.063R/tr on 82, 10Y +10.8R (+0.04R/tr) on 289 |
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
@@ -26,6 +26,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
+| eth_ema_pullback_reclaim@v1 | - | - | - | -72.7R 362tr | fail | - |
 | eu_close_selloff_continuation_f@v1 | 2018 42% | 7 of 11 | +52.3R 313tr | +0.2R 11tr | pass | keep: 3Y +0.169R/tr on 85, 10Y +64.5R (+0.21R/tr) on 313 |
 | eu_close_selloff_continuation_f@v2 | 2018 47% | 7 of 11 | +12.1R 881tr | -11.9R 37tr | weak | archive: 10Y at 3x slippage +12.1R (+0.014R/tr) on 881: under the +0.03R a trad |
 | eu_close_selloff_continuation_f@v3 | 2018 40% | 7 of 11 | +51.8R 334tr | +2.2R 12tr | pass | keep: 3Y +0.190R/tr on 87, 10Y +64.5R (+0.19R/tr) on 334 |
@@ -54,6 +55,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_monday_short@v1 | - | 5 of 11 | - | +7.7R 26tr | pass | - |
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
+| gold_propfirm_session_mr@v1 | - | - | - | +2.3R 33tr | pass | - |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | +19.1R 150tr | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | weak | archive: 10Y: 2024 is 105% of the total and the other years earn -0.003R/tr (th |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | -5.0R 12tr | weak | keep: 3Y +0.429R/tr on 141, 10Y +55.4R (+0.18R/tr) on 311 |
@@ -103,6 +105,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v8 | 2024 36% | 8 of 11 | +187.0R 651tr | -1.3R 31tr | weak | keep: 3Y +0.811R/tr on 217, 10Y +214.2R (+0.33R/tr) on 651 |
 | keltner_ema_scalper@v1 | - | 0 of 11 | - | -27.7R 589tr | weak | - |
 | london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | - |
+| macd_4h_rhythm@v1 | 2025 60% | 7 of 11 | - | -9.2R 38tr | weak | archive: 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
 | mtf_confluence_trend@v1 | 2026 321% | 5 of 11 | - | -0.6R 16tr | weak | - |
@@ -138,6 +141,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | supertrend_ema200_trend@v7 | 2017 18% | 10 of 11 | +178.6R 1312tr | +26.1R 89tr | pass | keep: 3Y +0.211R/tr on 471, 10Y +224.7R (+0.17R/tr) on 1312 |
 | supertrend_ema200_trend@v8 | 2023 22% | 10 of 11 | +181.3R 1312tr | +32.6R 89tr | pass | keep: 3Y +0.242R/tr on 471, 10Y +238.8R (+0.18R/tr) on 1312 |
 | supertrend_ema200_trend@v9 | 2023 22% | 11 of 11 | +170.5R 2135tr | +31.7R 135tr | pass | keep: 3Y +0.174R/tr on 765, 10Y +234.9R (+0.11R/tr) on 2135 |
+| td_sequential_reversal@v1 | - | 6 of 11 | - | -17.4R 263tr | weak | - |
 | tokyo_fix_gotobi@v1 | 2025 43% | 7 of 11 | +42.5R 1629tr | +9.6R 81tr | pass | keep: 3Y +0.179R/tr on 492, 10Y +126.4R (+0.08R/tr) on 1629 |
 | tokyo_fix_gotobi@v2 | 2016 53% | 7 of 11 | +164.9R 2139tr | +7.5R 108tr | pass | keep: 3Y +0.132R/tr on 639, 10Y +293.9R (+0.14R/tr) on 2139 |
 | tokyo_fix_gotobi@v3 | 2025 45% | 7 of 11 | +45.0R 1755tr | +8.8R 84tr | pass | keep: 3Y +0.177R/tr on 531, 10Y +135.3R (+0.08R/tr) on 1755 |
@@ -151,7 +155,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
-| vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | archive: 6-month check failed: -28.3R on 165 trades |
+| vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
 | vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |

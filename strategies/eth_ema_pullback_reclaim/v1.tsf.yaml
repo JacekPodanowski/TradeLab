@@ -1,0 +1,108 @@
+# Harvested from explore-20261024-1231#2 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eth_ema_pullback_reclaim
+  version: 1
+  name: ETH EMA20 pullback reclaim in EMA50 trend
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: ETHUSD. CacheCarti/Crypto-Strategies passed strategy "EMA Pullback Reclaim": in an uptrend
+    (EMA20 above EMA50 by >0.2%, price above EMA50) buy when the previous bar closed below EMA20 and the current bar closes
+    above it, with RSI(14) 46-62; short mirror. Stop/target fixed in source (320/640 bps); coded here with ATR multiples.
+    Source: https://github.com/CacheCarti/Crypto-Strategies/blob/main/passed/ema_pullback_eth_v7.py
+
+    '
+  tags:
+  - trend
+  - pullback
+  - ema
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1231#2
+market:
+  symbols:
+  - ETHUSD
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  fast_period: 20
+  trend_period: 50
+  rsi_period: 14
+  trend_spread: 0.002
+  sl_atr: 1.5
+  tp_atr: 3.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $fast_period
+  ema_trend:
+    fn: ema
+    length: $trend_period
+  rsi:
+    fn: rsi
+    length: $rsi_period
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: (ema_fast - ema_trend) / ema_trend > $trend_spread and close > ema_trend and close[1] < ema_fast[1] and close
+      > ema_fast and rsi >= 46 and rsi <= 62
+    order:
+      type: market
+  short:
+    trigger: (ema_trend - ema_fast) / ema_trend > $trend_spread and close < ema_trend and close[1] > ema_fast[1] and close
+      < ema_fast and rsi >= 38 and rsi <= 54
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    trend_spread:
+      role: filter
+      min: 0.001
+      max: 0.004
+      step: 0.001
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default

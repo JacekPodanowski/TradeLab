@@ -2,6 +2,20 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## macd_4h_rhythm: C-0336 from macd_4h_rhythm@v1 · 2026-11-03 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +15.1R on 826; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 142 backtests (4 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_body_max [invented: body <= 0.68]; +inv_range20_short_min [invented: range20 >= 0.377 (short)] | +17.9R (+0.031R/tr, 586, score 0.53) | +74.2R (+0.326R/tr, 228, score 3.28) | 20 (invented: range20 >= 0.377 (short), body <= 0.68, trend_d1 >= 1.31; 170 cuts made) | 2 | losers at +1R first 22%, winners' MFE 2.00R, TP 28%, stops back +1R 29% | yes |
+| 2 | e2 | - | +74.2R (+0.326R/tr, 228, score 3.28) | - | 19 | 0 | losers at +1R first 25%, winners' MFE 2.00R, TP 37%, stops back +1R 29% | no |
+| 3 (½ step) | e2 | - | +74.2R (+0.326R/tr, 228, score 3.28) | - | 2 | 0 | losers at +1R first 25%, winners' MFE 2.00R, TP 37%, stops back +1R 29% | no |
+
+Check (base: -2.8R (-0.012R/tr, 240, score -0.13)):
+
+- e1 (+inv_body_max [invented: body <= 0.68]; +inv_range20_short_min [invented: range20 >= 0.377 (short)]): train +74.2R (+0.326R/tr, 228, score 3.28), check -9.8R (-0.118R/tr, 83): 83 trades < 100
+
 ## keltner_d1_trend: C-0334 from keltner_d1_trend@v8 · 2026-11-02 · **nothing**
 
 no evolution: no step better on train, at full and half steps. Qualified by 3Y +176.0R on 217, 5Y +216.6R on 338; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 185 backtests (5 from backfill cells), 0.55 h.

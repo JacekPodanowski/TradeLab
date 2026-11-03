@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1231` since 2026-11-03T04:56:35Z
+**Agent:** running `explore-20261024-1312` since 2026-11-03T05:14:29Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -41,10 +41,12 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `formations/td_sequential_exhaustion_reversal.yaml` | explore-20261024-1150#4 | testing |
-| 2026-11-03 | `strategies/macd_4h_rhythm/v1.tsf.yaml` | explore-20261024-1150#3 | testing |
+| 2026-11-03 | `strategies/eth_ema_pullback_reclaim/v1.tsf.yaml` | explore-20261024-1231#2 | testing |
+| 2026-11-03 | `strategies/gold_propfirm_session_mr/v1.tsf.yaml` | explore-20261024-1231#1 | testing |
+| 2026-11-03 | `td_sequential_exhaustion_reversal` |  | archived: rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863 |
+| 2026-11-03 | `macd_4h_rhythm` | explore-20261024-1150#3 | archived: 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit re |
 | 2026-11-03 | `rsi14_ema_pullback_reversion` | explore-20261024-1150#2 | invalid: dry run: never fires: true on 0 of 1554 EURUSD H4 bars in the last year (a condi |
-| 2026-11-03 | `strategies/td_sequential_reversal/v1.tsf.yaml` | explore-20261024-1150#1 | testing |
+| 2026-11-03 | `td_sequential_reversal` | explore-20261024-1150#1 | archived: 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0 |
 | 2026-11-03 | `aroon_levels_mr` | explore-20261024-1109#5 | archived: 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0 |
 | 2026-11-03 | `vortex_trend_h1` | explore-20261024-1109#4 | archived: 6-month check failed: -28.3R on 165 trades |
 | 2026-11-03 | `aroon_trend_h1` | explore-20261024-1109#3 | archived: 6-month check failed: -11.5R on 43 trades |
@@ -59,5 +61,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `h_zscore_extreme_reversion` |  | archived: rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170 |
 | 2026-11-03 | `trend_safety_switch` | explore-20261016-0541#1 | archived: 10Y -0.089R/tr on 55 (not above +0.02: no edge now), 10Y -4.9R (-0.09R/tr) on 55 |
 | 2026-11-03 | `prev_bar_high_break_extension` |  | archived: rejected (its inverse too); 264,743 events; excess -0.01 R |
-| 2026-11-03 | `asia_expansion_fade` |  | archived: rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442 |
-| 2026-11-03 | `bearish_comeback_eth_m15` | explore-20261018-0854#2 | archived: 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0 |

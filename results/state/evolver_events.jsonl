@@ -673,3 +673,5 @@
 {"at":"2026-11-02T08:29:40+00:00","event":"SEARCH","family":"keltner_d1_trend","variant":"keltner_d1_trend@v8","search":"C-0334","why":"climb (3Y +176.0R on 217, 5Y +216.6R on 338): train 2016-05-01..2023-05-01, check ..2026-05-01, 8 tracks"}
 {"at":"2026-11-02T09:02:54+00:00","event":"REFUSED","family":"keltner_d1_trend","search":"C-0334","why":"no evolution: no step better on train, at full and half steps","variant":"keltner_d1_trend@v8"}
 {"at":"2026-11-03T04:07:23+00:00","event":"SEARCH","family":"eight_am_hour_reversion","variant":"eight_am_hour_reversion@v1","search":"C-0335","why":"climb (10Y +31.8R on 940): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
+{"at":"2026-11-03T05:09:29+00:00","event":"SEARCH","family":"macd_4h_rhythm","variant":"macd_4h_rhythm@v1","search":"C-0336","why":"climb (10Y +15.1R on 826): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
+{"at":"2026-11-03T05:12:08+00:00","event":"REFUSED","family":"macd_4h_rhythm","search":"C-0336","why":"too few trades to check (each evolution under 100 on check)","variant":"macd_4h_rhythm@v1"}

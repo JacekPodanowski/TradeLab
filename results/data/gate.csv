@@ -59,6 +59,7 @@ ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
 engulfing_zone_retest@v1,11,0,2026,,0.914,,,,,,
 envelope_reversion_index@v1,10,6,2021,0.63,0.599,342,8.8,,,,
+eth_ema_pullback_reclaim@v1,,,,,,,,362,-72.73,fail,2026-11-03
 eu_close_selloff_continuation_f@v1,11,7,2018,0.416,1.225,313,52.3,11,0.16,pass,2026-10-27
 eu_close_selloff_continuation_f@v2,11,7,2018,0.472,1.201,881,12.1,37,-11.95,weak,2026-10-27
 eu_close_selloff_continuation_f@v3,11,7,2018,0.4,1.214,334,51.8,12,2.19,pass,2026-10-27
@@ -113,6 +114,7 @@ gold_h4_donchian_2r@v1,11,8,2025,0.7,0.986,405,21.9,,,,
 gold_monday_short@v1,11,5,2016,,0.92,,,26,7.7,pass,2026-11-03
 gold_offcalendar_shock_absorption@v1,,,,,,,,0,0.0,few,2026-10-28
 gold_overnight_to_ny_momentum@v1,11,1,2024,,4.723,,,26,-32.26,weak,2026-10-28
+gold_propfirm_session_mr@v1,,,,,,,,33,2.26,pass,2026-11-03
 gold_pullback_window@v1,11,3,2025,,2.009,,,,,,
 gold_treasury_regime_momentum@v1,7,3,2020,4.793,,,,,,,
 gold_turn_of_month@v1,11,8,2025,0.37,1.052,150,19.1,9,-0.74,few,2026-10-27
@@ -192,6 +194,7 @@ london_orb_xauusd@v1,9,4,2023,,0.66,,,,,,
 lw_vol_breakout_f@v1,11,5,2020,,1.65,,,,,,
 m15_exhaustion_reversal@v1,9,5,2016,0.594,,,,,,,
 m15_exhaustion_reversal_wide@v1,11,0,2024,,0.968,,,,,,
+macd_4h_rhythm@v1,11,7,2025,0.603,1.306,,,38,-9.24,weak,2026-11-03
 macd_rsi_stoch_daily_breakout@v1,11,5,2020,,0.879,,,,,,
 macd_sma200_cross@v1,10,3,2018,,1.097,,,,,,
 macd_v_70_77@v1,11,6,2024,,1.337,,,,,,
@@ -280,6 +283,7 @@ supertrend_ema200_trend@v9,11,11,2023,0.224,1.532,2135,170.5,135,31.71,pass,2026
 supertrend_h1_siblings@v1,11,4,2020,,1.126,,,,,,
 supertrend_h4_diversified@v1,11,4,2022,,0.829,,,,,,
 swing_bos_continuation@v1,11,6,2023,,0.634,,,,,,
+td_sequential_reversal@v1,11,6,2024,,0.938,,,263,-17.43,weak,2026-11-03
 td_setup_reversal@v1,11,0,2022,,0.861,,,,,,
 thestrat_ftfc@v1,11,1,2025,,0.972,,,,,,
 three_amigos@v1,11,4,2025,,0.934,,,,,,

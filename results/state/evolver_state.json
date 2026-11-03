@@ -1590,9 +1590,20 @@
    "backtest_s": 806.9,
    "backtests": 285,
    "from_cells": 2
+  },
+  "macd_4h_rhythm": {
+   "key": "macd_4h_rhythm@v1|costs_v3|climb4",
+   "at": "2026-11-03T05:12:08+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0336",
+   "duration_s": 158.8,
+   "backtest_s": 293.0,
+   "backtests": 142,
+   "from_cells": 4
   }
  },
- "seq": 335,
+ "seq": 336,
  "lifecycle_day": "2026-11-03",
  "noise_done": [
   "C-0141"

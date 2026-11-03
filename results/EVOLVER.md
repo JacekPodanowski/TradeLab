@@ -71,6 +71,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>EURUSD | london_breakout@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:58 | refused | 0.11 | 28 | 0 | no finding: best +trend_h1_l: d +0.04R < 0.10 p=0.17 (54 tried in the family) |
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
+| macd_4h_rhythm | macd_4h_rhythm@v1 · costs_v3 · climb4 | 2026-11-03T05:12 | too_few | 0.04 | 142 | 4 | too few trades to check (each evolution under 100 on check) |
 | nas100_macd_session | nas100_macd_session@v4 · costs_v3 · climb4 | 2026-10-18T08:57 | noise | 2.30 | 654 | 2 | the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02 |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb4 | 2026-10-15T06:39 | too_few | 0.03 | 191 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
@@ -142,8 +143,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps
-- 2026-10-21T05:15 SEARCH btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: climb (3Y +8.7R on 199, 5Y +7.2R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)
 - 2026-10-21T05:57 SEARCH three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
@@ -172,3 +171,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-02T08:29 SEARCH keltner_d1_trend variant=keltner_d1_trend@v8 search=C-0334: climb (3Y +176.0R on 217, 5Y +216.6R on 338): train 2016-05-01..2023-05-01, check ..2026-05-01, 8 tracks
 - 2026-11-02T09:02 REFUSED keltner_d1_trend variant=keltner_d1_trend@v8 search=C-0334: no evolution: no step better on train, at full and half steps
 - 2026-11-03T04:07 SEARCH eight_am_hour_reversion variant=eight_am_hour_reversion@v1 search=C-0335: climb (10Y +31.8R on 940): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-03T05:09 SEARCH macd_4h_rhythm variant=macd_4h_rhythm@v1 search=C-0336: climb (10Y +15.1R on 826): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-03T05:12 REFUSED macd_4h_rhythm variant=macd_4h_rhythm@v1 search=C-0336: too few trades to check (each evolution under 100 on check)

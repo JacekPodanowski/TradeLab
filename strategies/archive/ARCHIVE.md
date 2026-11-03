@@ -305,3 +305,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **aroon_levels_mr** · 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0
 - 2026-11-03 · **aroon_trend_h1** · 6-month check failed: -11.5R on 43 trades
 - 2026-11-03 · **vortex_trend_h1** · 6-month check failed: -28.3R on 165 trades
+- 2026-11-03 · **td_sequential_reversal** · 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0
+- 2026-11-03 · **macd_4h_rhythm** · 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
