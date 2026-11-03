@@ -1,8 +1,8 @@
 variant,family,version,status,scope,n,wr,e,sd,se,days,ci_lo,ci_hi,ci90_hi,pf,dd,e30,cost_r,verdict,retire,shadow_n,e_bracket,e_no_manage,sd_bracket,sd_no_manage
 donchian_trend@v1,donchian_trend,1,retired,general,10,10.0,-0.7139,0.6145,0.2801,5,-1.3111,-0.1167,-0.1167,0.11,-7.14,,0.0154,n<100,,0,,,,
 ema_pullback@v1,ema_pullback,1,retired,general,15,40.0,-0.009,1.2408,0.2488,4,-0.5946,0.5766,0.5766,0.98,-5.16,,0.0487,n<100,,15,0.0355,-0.0535,1.3757,1.2481
-ger40_h1_dual_ma_long_trend@v6,ger40_h1_dual_ma_long_trend,6,champion,general,9,22.2,0.0106,2.3206,0.6925,8,-1.3015,1.3227,1.3227,1.01,-5.75,,0.0104,n<100,,9,0.0427,0.0427,2.0873,2.0873
-ger40_h1_dual_ma_long_trend@v7,ger40_h1_dual_ma_long_trend,7,challenger,general,8,12.5,-0.5029,1.8716,0.6617,8,-1.7565,0.7508,0.7508,0.51,-5.8,,0.0047,n<100,,8,-0.4111,-0.4111,1.6909,1.6909
+ger40_h1_dual_ma_long_trend@v6,ger40_h1_dual_ma_long_trend,6,champion,general,10,20.0,-0.106,2.2187,0.6357,9,-1.2882,1.0761,1.0761,0.89,-5.75,,0.0079,n<100,,10,-0.0624,-0.0624,1.9958,1.9958
+ger40_h1_dual_ma_long_trend@v7,ger40_h1_dual_ma_long_trend,7,challenger,general,9,11.1,-0.5718,1.7629,0.5876,9,-1.6645,0.521,0.521,0.45,-5.8,,0.0058,n<100,,9,-0.4776,-0.4776,1.5942,1.5942
 index_orb@v1,index_orb,1,retired,general,3,0.0,-0.9387,0.1936,0.1118,3,-1.2651,-0.6124,-0.6124,0.0,-2.82,,0.0016,n<100,,3,-1.0096,-0.8417,0.0057,0.2939
 index_orb@v2,index_orb,2,retired,general,4,75.0,2.9933,4.977,2.4885,4,-2.8631,8.8497,8.8497,12.24,-1.07,,-0.0076,n<100,,4,4.6477,3.0275,6.5369,4.9651
 index_orb@v4,index_orb,4,challenger,general,6,33.3,1.3808,4.4489,1.8162,6,-2.2791,5.0406,5.0406,3.06,-4.03,,0.0128,n<100,,6,0.8365,1.3993,4.5127,4.4465
