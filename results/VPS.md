@@ -1,44 +1,44 @@
-# VPS · 2026-11-03 14:04 UTC
+# VPS · 2026-11-03 14:15 UTC
 One look at the VPS, written by `scripts/lab_ops.py` every ~10 minutes and published with results/ (src/tradelab/vpsinfo.py). `tradelab doctor` reads the JSON block at the end. A closer look: `tradelab ops ask <kind> --wait` (CLAUDE.md → Managing the VPS).
 
 ## Containers
 - **analyzer** running · up 1d 21h · restarts 2 · CPU 0.0% · mem 206 MiB of 3008 MiB (7%)
 - **autoheal** running (healthy) · up 15d 21h · restarts 0 · CPU 0.0% · mem 7 MiB of 64 MiB (11%)
-- **dashboard** running (healthy) · up 1d 21h · restarts 53 · CPU 0.2% · mem 73 MiB of 256 MiB (28%)
+- **dashboard** running (healthy) · up 1d 21h · restarts 53 · CPU 0.5% · mem 73 MiB of 256 MiB (28%)
 - **db** running (healthy) · up 15d 21h · restarts 0 · CPU 0.0% · mem 35 MiB of 128 MiB (28%)
-- **harvester** running · up 19h 20m · restarts 22 · CPU 3.7% · mem 447 MiB of 1152 MiB (39%)
-- **lab-api** running (healthy) · up 1d 21h · restarts 2 · CPU 0.3% · mem 18 MiB of 192 MiB (9%)
-- **lab-sync** running · up 1d 21h · restarts 2 · CPU 0.0% · mem 217 MiB of 512 MiB (42%)
-- **research** running · up 1d 21h · restarts 2 · CPU 0.0% · mem 980 MiB of 4096 MiB (24%)
-- **trader** running (healthy) · up 1d 21h · restarts 0 · CPU 4.5% · mem 192 MiB of 512 MiB (38%)
+- **harvester** running · up 19h 31m · restarts 22 · CPU 18.2% · mem 402 MiB of 1152 MiB (35%)
+- **lab-api** running (healthy) · up 1d 21h · restarts 2 · CPU 0.4% · mem 18 MiB of 192 MiB (9%)
+- **lab-sync** running · up 1d 21h · restarts 2 · CPU 0.0% · mem 221 MiB of 512 MiB (43%)
+- **research** running · up 1d 21h · restarts 2 · CPU 0.0% · mem 979 MiB of 4096 MiB (24%)
+- **trader** running (healthy) · up 1d 21h · restarts 0 · CPU 5.8% · mem 192 MiB of 512 MiB (38%)
 
 ## Disk
 - data/: 6.6 GB of LAB_DISK_GB 70 (measured hourly by research)
-- disk: 46.3 of 95.8 GB used
+- disk: 46.4 of 95.8 GB used
 
 ## Checkout
-- main @ a553d1c (code 5dc714a) · behind main 0 (as of the last fetch) · 4 changed tracked file(s)
-- last fetch 11-03 14:03 UTC (0m ago) · HEAD last moved 11-03 13:51 UTC (12m ago)
+- main @ 22fbd2a (code 5dc714a) · behind main 0 (as of the last fetch) · 2 changed tracked file(s)
+- last fetch 11-03 14:14 UTC (0m ago) · HEAD last moved 11-03 14:07 UTC (7m ago)
 - lock files: none
 
 ## Code each service runs
 - analyzer 5dc714a · dashboard 5dc714a · lab-api 5dc714a · lab-sync 5dc714a · research 5dc714a · trader efc9857 · main's code 5dc714a
 
 ## Cron
-- lab_ops: last 11-03 14:03 UTC (1m ago), exit 0, 0.1 s
-- lab_watchdog: last 11-03 14:00 UTC (4m ago), exit 0, 1.7 s
-- trader_autodeploy: last 11-03 13:07 UTC (57m ago), exit 0, 0.0 s
+- lab_ops: last 11-03 14:14 UTC (1m ago), exit 0, 0.0 s
+- lab_watchdog: last 11-03 14:15 UTC (0m ago), exit 0, 2.9 s
+- trader_autodeploy: last 11-03 14:07 UTC (8m ago), exit 0, 0.0 s
 
 ## Trader
-- primary: <hidden> · online (lab-sync saw it 11-03 14:03 UTC (0m ago)) · broker connected · 6 position(s), 0 order(s)
+- primary: <hidden> · online (lab-sync saw it 11-03 14:14 UTC (0m ago)) · broker connected · 6 position(s), 0 order(s)
 - bundle: Trader 2d8957d01014 · Lab 2d8957d01014 · the same
 
 ## Research
-- ON (default: default on) · queue 0 task(s) · status 11-03 14:03 UTC (0m ago)
+- ON (default: default on) · queue 0 task(s) · status 11-03 14:14 UTC (0m ago)
 
 ## Newest error per service (results/ERRORS.md)
 - tradelab-harvester: 2026-11-02 18:43:32 UTC (1×): `2026-11-02 18:43:32,863 ERROR harvester: UNRECOVERABLE: 15 topic attempts failed in a row since 2026-11-02T06:16:05Z and none succeeded (reasons: stalled 93); exiting so Docker restarts the container`
 
 ```json vps-facts
-{"at":"2026-11-03T14:04:05+00:00","checkout":{"behind":0,"branch":"main","changed":4,"code_commit":"5dc714a","commit":"a553d1c","head_moved":"2026-11-03T13:51:24+00:00","last_fetch":"2026-11-03T14:03:13+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"5dc714a","dashboard":"5dc714a","lab-api":"5dc714a","lab-sync":"5dc714a","research":"5dc714a","trader":"efc9857"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":3008,"mem_mib":206.2,"restarts":2,"service":"analyzer","state":"running","uptime_s":163378},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":7.1,"restarts":0,"service":"autoheal","state":"running","uptime_s":1373922},{"commit":null,"cpu_pct":0.2,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":72.7,"restarts":53,"service":"dashboard","state":"running","uptime_s":163397},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":128,"mem_mib":35.4,"restarts":0,"service":"db","state":"running","uptime_s":1373922},{"commit":null,"cpu_pct":3.69,"exit_code":0,"health":null,"limit_mib":1152,"mem_mib":446.6,"restarts":22,"service":"harvester","state":"running","uptime_s":69632},{"commit":null,"cpu_pct":0.27,"exit_code":0,"health":"healthy","limit_mib":192,"mem_mib":17.9,"restarts":2,"service":"lab-api","state":"running","uptime_s":163431},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":512,"mem_mib":216.8,"restarts":2,"service":"lab-sync","state":"running","uptime_s":163395},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":4096,"mem_mib":979.9,"restarts":2,"service":"research","state":"running","uptime_s":163367},{"commit":"efc9857b8379","cpu_pct":4.49,"exit_code":0,"health":"healthy","limit_mib":512,"mem_mib":192.2,"restarts":0,"service":"trader","state":"running","uptime_s":164588}],"cron":{"lab_ops":{"at":"2026-11-03T14:03:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-11-03T14:00:03+00:00","exit":0,"seconds":1.7},"trader_autodeploy":{"at":"2026-11-03T13:07:02+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":6.6,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":46.3},"errors":{"tradelab-harvester":{"count":1,"last":"2026-11-02 18:43:32","line":"2026-11-02 18:43:32,863 ERROR harvester: UNRECOVERABLE: 15 topic attempts failed in a row since 2026-11-02T06:16:05Z and none succeeded (reasons: stalled 93); exiting so Docker restarts the container"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-11-03T14:03:39+00:00"},"trader":{"broker_connected":true,"bundle_applied":"2d8957d01014","bundle_pending":null,"lab_bundle":"2d8957d01014","last_ok":"2026-11-03T14:03:10+00:00","mode":"<hidden>","online":true,"orders":0,"positions":6,"role":"primary"}}
+{"at":"2026-11-03T14:15:08+00:00","checkout":{"behind":0,"branch":"main","changed":2,"code_commit":"5dc714a","commit":"22fbd2a","head_moved":"2026-11-03T14:07:27+00:00","last_fetch":"2026-11-03T14:14:52+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"5dc714a","dashboard":"5dc714a","lab-api":"5dc714a","lab-sync":"5dc714a","research":"5dc714a","trader":"efc9857"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":3008,"mem_mib":206.2,"restarts":2,"service":"analyzer","state":"running","uptime_s":164041},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":7.2,"restarts":0,"service":"autoheal","state":"running","uptime_s":1374584},{"commit":null,"cpu_pct":0.49,"exit_code":0,"health":"healthy","limit_mib":256,"mem_mib":72.7,"restarts":53,"service":"dashboard","state":"running","uptime_s":164060},{"commit":null,"cpu_pct":0.01,"exit_code":0,"health":"healthy","limit_mib":128,"mem_mib":35.4,"restarts":0,"service":"db","state":"running","uptime_s":1374584},{"commit":null,"cpu_pct":18.17,"exit_code":0,"health":null,"limit_mib":1152,"mem_mib":402.4,"restarts":22,"service":"harvester","state":"running","uptime_s":70295},{"commit":null,"cpu_pct":0.39,"exit_code":0,"health":"healthy","limit_mib":192,"mem_mib":17.9,"restarts":2,"service":"lab-api","state":"running","uptime_s":164093},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":512,"mem_mib":220.6,"restarts":2,"service":"lab-sync","state":"running","uptime_s":164057},{"commit":null,"cpu_pct":0.01,"exit_code":0,"health":null,"limit_mib":4096,"mem_mib":978.9,"restarts":2,"service":"research","state":"running","uptime_s":164029},{"commit":"efc9857b8379","cpu_pct":5.75,"exit_code":0,"health":"healthy","limit_mib":512,"mem_mib":192.2,"restarts":0,"service":"trader","state":"running","uptime_s":165250}],"cron":{"lab_ops":{"at":"2026-11-03T14:14:01+00:00","exit":0,"seconds":0.0},"lab_watchdog":{"at":"2026-11-03T14:15:05+00:00","exit":0,"seconds":2.9},"trader_autodeploy":{"at":"2026-11-03T14:07:02+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":6.6,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":46.4},"errors":{"tradelab-harvester":{"count":1,"last":"2026-11-02 18:43:32","line":"2026-11-02 18:43:32,863 ERROR harvester: UNRECOVERABLE: 15 topic attempts failed in a row since 2026-11-02T06:16:05Z and none succeeded (reasons: stalled 93); exiting so Docker restarts the container"}},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-11-03T14:14:44+00:00"},"trader":{"broker_connected":true,"bundle_applied":"2d8957d01014","bundle_pending":null,"lab_bundle":"2d8957d01014","last_ok":"2026-11-03T14:14:49+00:00","mode":"<hidden>","online":true,"orders":0,"positions":6,"role":"primary"}}
 ```
