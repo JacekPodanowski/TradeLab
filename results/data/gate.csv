@@ -48,6 +48,7 @@ disc_usdjpy_h1_252699_up06_f@v1,11,3,2022,,1.204,,,,,,
 donchian_trend@v1,11,3,2024,,1.735,,,,,,
 double_bottom_measured@v1,11,1,2025,,0.856,,,,,,
 dual_thrust@v1,11,4,2025,,1.248,,,,,,
+eight_am_hour_reversion@v1,9,5,2022,0.831,1.587,,,116,-17.79,weak,2026-11-03
 elder_impulse@v1,11,3,2020,,1.621,,,,,,
 elder_ray_bull_bear@v1,11,0,2026,,0.319,,,,,,
 elder_ray_bull_bear_power@v1,11,4,2024,,1.289,,,57,-5.18,weak,2026-10-30
@@ -209,6 +210,7 @@ nas100_orb30_break@v1,11,7,2021,,1.238,,,,,,
 nas100_orb_retrace@v1,11,4,2025,,2.003,,,,,,
 nas100_overnight_drift@v1,11,4,2024,,0.372,,,,,,
 nas100_quiet_drift@v1,10,1,2024,,0.653,,,,,,
+nas100_tiny_gap_fade@v1,11,3,2024,,0.189,,,30,-0.67,weak,2026-11-03
 nas100_torb_t1@v1,11,2,2026,,3.301,,,,,,
 nasdaq100_peak_hours@v1,11,4,2021,,1.039,,,,,,
 nq_intraday_breakout_fill_audit@v1,11,0,2026,,1.307,,,,,,

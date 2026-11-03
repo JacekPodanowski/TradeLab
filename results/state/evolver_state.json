@@ -1579,9 +1579,20 @@
    "backtest_s": 96.8,
    "backtests": 68,
    "from_cells": 2
+  },
+  "eight_am_hour_reversion": {
+   "key": "eight_am_hour_reversion@v1|costs_v3|climb4",
+   "at": "2026-11-03T04:13:24+00:00",
+   "outcome": "gone",
+   "why": "strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0335",
+   "duration_s": 458.3,
+   "backtest_s": 806.9,
+   "backtests": 285,
+   "from_cells": 2
   }
  },
- "seq": 334,
+ "seq": 335,
  "lifecycle_day": "2026-11-03",
  "noise_done": [
   "C-0141"

@@ -41,8 +41,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `strategies/nas100_tiny_gap_fade/v1.tsf.yaml` | explore-20261024-0947#2 | testing |
-| 2026-11-03 | `strategies/eight_am_hour_reversion/v1.tsf.yaml` | explore-20261024-0947#1 | testing |
+| 2026-11-03 | `nas100_tiny_gap_fade` | explore-20261024-0947#2 | archived: 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 81 |
+| 2026-11-03 | `eight_am_hour_reversion` | explore-20261024-0947#1 | archived: 10Y: only 5 of 9 years positive (under 60%) |
 | 2026-11-03 | `h_zscore_extreme_reversion` |  | archived: rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170 |
 | 2026-11-03 | `trend_safety_switch` | explore-20261016-0541#1 | archived: 10Y -0.089R/tr on 55 (not above +0.02: no edge now), 10Y -4.9R (-0.09R/tr) on 55 |
 | 2026-11-03 | `prev_bar_high_break_extension` |  | archived: rejected (its inverse too); 264,743 events; excess -0.01 R |

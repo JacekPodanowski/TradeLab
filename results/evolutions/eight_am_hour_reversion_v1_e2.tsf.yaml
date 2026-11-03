@@ -1,0 +1,105 @@
+# Evolution e2 of eight_am_hour_reversion@v1 (C-0335): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/eight_am_hour_reversion/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: eight_am_hour_reversion
+  version: 1e2
+  name: Fade the first breakout of the 8-9 AM ET hour (Nasdaq)
+  author: webharvester
+  created: 2026-11-03
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100. Mean reversion: fade the first breakout of the 8:00-9:00 AM ET hour
+    range on Nasdaq. The 8am hour was the only hour profitable across 30 stop/target combos (2y, NQ 1m). Skip Thursday;
+    accept range 50-150 pts excluding the 100-125 dead zone. Stop 125% of range beyond the boundary, target 150%
+    reversion; 4h time stop. Source: TradingView script gUtA9tV4 (treyness), "8am Reversion Strategy".
+
+    '
+  tags: [mean-reversion, session, nasdaq]
+  lineage:
+    parent: eight_am_hour_reversion@v1
+    origin: evolver
+    created: 2026-11-03T04:13Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_h4_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_h4, op: <=, cut: -3.155, side: short}
+    - path: evolution.optional_filters.inv_trend_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: -3.621, side: null}
+    - path: market.symbols
+      from: [NAS100]
+      to: [NAS100, GER40, UK100]
+      group: euidx
+    evidence:
+      chain: C-0335
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_h4_short_max [invented: trend_h4 <= -3.155 (short)]', '+inv_trend_min [invented: trend
+          >= -3.621]; +group euidx: GER40,UK100 (symbol)']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 465, total_r: 4.95, r_per_trade: 0.011, score: 0.134}
+        new: {n: 797, total_r: 106.94, r_per_trade: 0.134, score: 2.46}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_h4_short_max [invented: trend_h4 <= -3.155 (short)]', '+inv_trend_min [invented: trend
+          >= -3.621]']
+  source: explore-20261024-0947#1
+market:
+  symbols: [NAS100, GER40, UK100]
+  timeframes: [M5, M15]
+  context_timeframes: [H4]
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, fri]
+  entry_windows:
+  - ['09:00', '13:00']
+  flatten: {before_weekend: true}
+  max_hold: 240m
+params: {stop_pct: 1.25, target_pct: 1.5, min_range: 50, max_range: 150, dead_lo: 100, dead_hi: 125}
+indicators:
+  sr: {fn: session_range, start: '08:00', end: '09:00'}
+  inv_ema50_h4: {fn: ema, source: close, length: 50, tf: H4}
+  inv_atr14: {fn: atr, length: 14}
+  inv_sma50: {fn: sma, source: close, length: 50}
+filters:
+  both:
+  - {name: range_ok, when: sr.size >= $min_range and sr.size <= $max_range and (sr.size < $dead_lo or sr.size >
+      $dead_hi)}
+  - {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= -3.621}
+  short:
+  - {name: inv_trend_h4_short_max, when: ((close - inv_ema50_h4) / inv_atr14) <= -3.155}
+open:
+  long:
+    trigger: cross_below(close, sr.low)
+    order: {type: market}
+  short:
+    trigger: cross_above(close, sr.high)
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: {long: sr.low - $stop_pct * sr.size, short: sr.high + $stop_pct * sr.size}
+  take_profit:
+    price: {long: sr.low + $target_pct * sr.size, short: sr.high - $target_pct * sr.size}
+  time_exit: 240m
+evolution:
+  tune:
+    stop_pct: {role: stop, min: 1.0, max: 1.5, step: 0.25}
+    target_pct: {role: exit, min: 1.25, max: 2.0, step: 0.25}
+    min_range:
+      role: filter
+      choices: [40, 50, 60]
+    max_range:
+      role: filter
+      choices: [120, 150, 180]
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_h4_short_max, when: ((close - inv_ema50_h4) / inv_atr14) <= -3.155, side: short}
+  - {name: inv_trend_min, when: ((close - inv_sma50) / inv_atr14) >= -3.621}
+risk: {size: default}

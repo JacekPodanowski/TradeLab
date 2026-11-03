@@ -1,4 +1,4 @@
-# EVOLVER · 2026-11-02
+# EVOLVER · 2026-11-03
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -27,6 +27,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | donchian_trend>BTCUSD | donchian_trend@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:46 | refused | 0.12 | 32 | 0 | no finding: best adx_min 18→16: d +0.02R < 0.10 p=0.0975 (72 tried in the family) |
 | donchian_trend>XAUUSD | donchian_trend@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:54 | refused | 0.12 | 32 | 0 | no finding: best +h4_trend_s: d +0.06R < 0.10 p=0.00262 (82 tried in the family) |
 | donchian_trend>XTIUSD | donchian_trend@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:39 | refused | 0.11 | 32 | 0 | no finding: best channel 20→10: d +0.06R < 0.10 p=0.00418 (62 tried in the family) |
+| eight_am_hour_reversion | eight_am_hour_reversion@v1 · costs_v3 · climb4 | 2026-11-03T04:13 | gone | 0.13 | 285 | 2 | strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed) |
 | ema200_adx_gold_cross | ema200_adx_gold_cross@v1 · costs_v3 · climb4 | 2026-10-15T06:19 | nothing | 0.03 | 106 | 0 | no evolution: no step better on train, at full and half steps |
 | ema_pullback | ema_pullback@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:52 | refused | 0.85 | 348 | 0 | no finding: best -XTIUSD (symbol): d +0.02R < 0.10 p=0.0011 (113 tried in the family) |
 | ema_pullback>BTCUSD | ema_pullback@v1>BTCUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:05 | refused | 0.17 | 57 | 0 | no finding: best swing_bars 5→8: d +0.03R < 0.10 p=0.00361 (126 tried in the family) |
@@ -141,7 +142,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-21T03:09 SEARCH stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: climb (10Y +25.4R on 209): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T03:10 REFUSED stoch_oversold_gold_h4 variant=stoch_oversold_gold_h4@v1 search=C-0320: no evolution: no step better on train, at full and half steps
 - 2026-10-21T05:15 SEARCH btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: climb (3Y +8.7R on 199, 5Y +7.2R on 285): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)
@@ -171,3 +171,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-01T01:37 REFUSED opex_week_mon_fri_long variant=opex_week_mon_fri_long@v1 search=C-0333: no evolution: no step better on train, at full and half steps
 - 2026-11-02T08:29 SEARCH keltner_d1_trend variant=keltner_d1_trend@v8 search=C-0334: climb (3Y +176.0R on 217, 5Y +216.6R on 338): train 2016-05-01..2023-05-01, check ..2026-05-01, 8 tracks
 - 2026-11-02T09:02 REFUSED keltner_d1_trend variant=keltner_d1_trend@v8 search=C-0334: no evolution: no step better on train, at full and half steps
+- 2026-11-03T04:07 SEARCH eight_am_hour_reversion variant=eight_am_hour_reversion@v1 search=C-0335: climb (10Y +31.8R on 940): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks

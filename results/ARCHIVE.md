@@ -3,12 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **eight_am_hour_reversion**: 10Y: only 5 of 9 years positive (under 60%)
+- strategy **nas100_tiny_gap_fade**: 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 818: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
 - strategy: 2026-11-03 · **trend_safety_switch** · 10Y -0.089R/tr on 55 (not above +0.02: no edge now), 10Y -4.9R (-0.09R/tr) on 55: none overall
+- strategy: 2026-11-03 · **nas100_tiny_gap_fade** · 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 818: none overall
 - strategy: 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
+- strategy: 2026-11-03 · **eight_am_hour_reversion** · 10Y: only 5 of 9 years positive (under 60%)
 - strategy: 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
 - strategy: 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 - strategy: 2026-11-01 · **vwap_zscore_mr_us_indices** · 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0
