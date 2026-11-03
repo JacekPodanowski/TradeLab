@@ -5,24 +5,31 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
-- nothing new: backfill, formation verdicts, job answers, evolver searches, imports, archived, version switches, strategies from formations
+- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+  - gold_monday_short@v1 (new): 3Y -0.11R/tr ±0.13 on 153 · 5Y -0.07R/tr ±0.10 on 255 · 10Y -0.03R/tr ±0.07 on 512
+- drafts from the free agents → research/intake.jsonl: 1 imported
+- nothing new: formation verdicts, job answers, evolver searches, archived, version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (76 in all) → results/BACKFILL.md, results/jobs/
 - routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (2.1 days old, limit 49 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
+- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
-- backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
+  - gold_monday_short@v1 (new): 3Y -0.11R/tr ±0.13 on 153 · 5Y -0.07R/tr ±0.10 on 255 · 10Y -0.03R/tr ±0.07 on 512
 - job answers: 6 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v8 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- nothing new: formation verdicts, imports, archived, version switches, strategies from formations
+- drafts from the free agents → research/intake.jsonl: 1 imported
+- nothing new: formation verdicts, archived, version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
-## Inbox: nothing waiting
+## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+- gold-day-of-week-drift-evidence: testable 2 (1 strategy, 1 rule), files imported 1
