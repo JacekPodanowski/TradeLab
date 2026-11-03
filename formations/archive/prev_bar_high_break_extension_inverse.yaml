@@ -1,0 +1,42 @@
+# Written by the Formationer: the inverse of prev_bar_high_break_extension (its event study moved against its claim).
+# Rewritten whenever prev_bar_high_break_extension is tested; change prev_bar_high_break_extension, not this file.
+formation: '1'
+id: prev_bar_high_break_extension_inverse
+name: Previous-bar high/low break extension (inverse)
+kind: continuation
+source: {type: inverted, ref: prev_bar_high_break_extension, summary: 'The opposite of prev_bar_high_break_extension:
+    its event study moved against its claim (2026-11-03). Written and tested by the Formationer together with it,
+    never on its own.'}
+description: 'When a bar closes beyond the previous bar''s high or low, price tends to extend further in that direction
+  over the next few bars rather than immediately reversing.
+
+  '
+market:
+  symbols: [NAS100, US500, XAUUSD, BTCUSD]
+  timeframes: [M15, H1, H4]
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'cross_above(close, high[1])', short: 'cross_below(close, low[1])'}
+claim: {horizon_bars: 4, direction: against, move_atr: 0.5}
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  inverted_from: prev_bar_high_break_extension
+  period: 2016-05 .. 2026-05
+  events: 264743
+  excess_r: 0.01
+  ci: [0.007, 0.012]
+  p: 0.0
+  q: 0.0001
+  backtest:
+    trades: 325778
+    e_r: -0.243
+    ci: [-0.247, -0.239]
+    pf: 0.43
+    total_r: -79104.2
+    cost_atr: 0.271
+    bracket: not needed
+  why: 'edge +0.01 R (q 0.000) doesn''t pay: -0.24R after costs'
+  report: results/formations/prev_bar_high_break_extension_inverse.md

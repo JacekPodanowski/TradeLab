@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-0825` since 2026-11-03T02:41:20Z
+**Agent:** running `explore-20261016-0541` since 2026-11-03T02:59:48Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -41,6 +41,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-03 | `prev_bar_high_break_extension` |  | archived: rejected (its inverse too); 264,743 events; excess -0.01 R |
 | 2026-11-03 | `asia_expansion_fade` |  | archived: rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442 |
 | 2026-11-03 | `bearish_comeback_eth_m15` | explore-20261018-0854#2 | archived: 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0 |
 | 2026-11-03 | `williams_vix_fix_panic_buy` | explore-20261018-0854#1 | archived: 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 6 |
@@ -60,4 +61,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-01 | `failed_breakout_prev_day_high_reversal` |  | archived: rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927 |
 | 2026-11-01 | `sma200_pullback_xauusd_m15` | explore-20261018-1726#1 | archived: 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0 |
 | 2026-11-01 | `ger40_ibs_rsi2_oversold_h1` | explore-20261018-1625#2 | invalid: dry run: never fires: true on 0 of 2268 GER40 H1 bars in the last year (a condit |
-| 2026-11-01 | `jpn225_quiet_drift` | explore-20261018-1625#1 | archived: 3Y -0.026R/tr on 54 (not above +0.02: no edge now), 10Y -23.3R (-0.10R/tr) on 23 |

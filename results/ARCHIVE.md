@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **asia_expansion_fade**: rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442
+- formation **prev_bar_high_break_extension**: rejected (its inverse too); 264,743 events; excess -0.01 R
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
@@ -141,6 +141,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
 - strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - strategy: 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
+- formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
 - formation: 2026-11-03 · **asia_expansion_fade** · rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442
 - formation: 2026-11-01 · **xauusd_monday_gap_fill** · rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750
 - formation: 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927

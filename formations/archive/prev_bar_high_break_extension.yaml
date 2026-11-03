@@ -1,0 +1,55 @@
+# Harvested from explore-20261024-0825#3 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: prev_bar_high_break_extension
+name: Previous-bar high/low break extension
+kind: continuation
+source:
+  type: practitioner
+  ref: TradingStats, How Far Does Price Run After a Breakout? (NQ/ES, 2014-2026)
+  link: https://tradingstats.net/price-extension-after-breakout
+  summary: 'On 12 years of NQ/ES 1H-Weekly bars, a break of the prior bar''s high/low is common (~80% of bars); median follow-through
+    beyond the broken level is about 0.5 of the prior bar''s range, p75 about 1.1.
+
+    '
+  harvest: explore-20261024-0825#3
+description: 'When a bar closes beyond the previous bar''s high or low, price tends to extend further in that direction over
+  the next few bars rather than immediately reversing.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+  - H4
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(close, high[1])
+  short: cross_below(close, low[1])
+claim:
+  horizon_bars: 4
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 264743
+  excess_r: -0.007
+  ci: [-0.009, -0.005]
+  p: 0.0
+  q: 0.0001
+  hit: 0.59
+  baseline_hit: 0.597
+  why: 'moves the other way: excess -0.01 R (q 0.000); the inverse prev_bar_high_break_extension_inverse: rejected'
+  report: results/formations/prev_bar_high_break_extension.md
+  inverse: {id: prev_bar_high_break_extension_inverse, status: rejected, file: formations/prev_bar_high_break_extension_inverse.yaml}
