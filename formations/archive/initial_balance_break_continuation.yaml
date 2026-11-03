@@ -1,0 +1,65 @@
+# Harvested from explore-20261024-1109#2 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: initial_balance_break_continuation
+name: Initial-balance (first hour) break continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: TradingStats, Initial Balance Breakout Statistics (ES & NQ, 2015-2025)
+  link: https://tradingstats.net/initial-balance-breakout-statistics
+  summary: 'The first-hour (09:30-10:30 ET) range breaks ~96-98% of days and the break direction matches the RTH close 73-79%
+    of the time on ES/NQ.
+
+    '
+  harvest: explore-20261024-1109#2
+description: 'After the first hour''s high/low is set, the first 1-minute close beyond it (up or down) defines the break;
+  price is expected to continue in that direction into the close.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  ib:
+    fn: session_range
+    start: 09:30
+    end: '10:30'
+detect:
+  long: ib.complete and time_in("10:30", "16:00") and cross_above(close, ib.high)
+  short: ib.complete and time_in("10:30", "16:00") and cross_below(close, ib.low)
+claim:
+  horizon_bars: 26
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 5433
+  excess_r: 0.003
+  ci: [-0.023, 0.03]
+  p: 0.83278
+  q: 1.0
+  hit: 0.501
+  baseline_hit: 0.499
+  backtest:
+    trades: 8353
+    e_r: -0.167
+    ci: [-0.188, -0.146]
+    pf: 0.7
+    total_r: -1394.8
+    cost_atr: 0.183
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.17R after costs on 8353'
+  report: results/formations/initial_balance_break_continuation.md

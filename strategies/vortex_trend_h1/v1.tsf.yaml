@@ -1,0 +1,114 @@
+# Harvested from explore-20261024-1109#4 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vortex_trend_h1
+  version: 1
+  name: Vortex indicator crossover trend (ADX filter)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, XAUUSD. Long when Vortex + crosses above Vortex - with ADX(14) > 20 and
+    price above EMA200; short is the mirror. Stop 2 ATR, target 3 ATR (1.5:1 R:R), time stop 48h. Source: Oxford Strat Vortex
+    Indicator strategy (extreme-point entry, ATR stop), VortexSurge backtest (volume-confirmed crossover, 1.5 ATR target).
+
+    '
+  tags:
+  - trend
+  - vortex
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1109#4
+market:
+  symbols:
+  - US500
+  - NAS100
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  vortex_len: 14
+  ema_len: 200
+  adx_len: 14
+  adx_min: 20
+  sl_atr: 2.0
+  tp_mult: 1.5
+indicators:
+  vortex:
+    fn: vortex
+    length: $vortex_len
+  ema:
+    fn: ema
+    length: $ema_len
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: trending
+  when: adx.adx > $adx_min
+open:
+  long:
+    trigger: cross_above(vortex.plus, vortex.minus) and close > ema
+    order:
+      type: market
+  short:
+    trigger: cross_above(vortex.minus, vortex.plus) and close < ema
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_mult
+  time_exit: 48h
+evolution:
+  tune:
+    vortex_len:
+      role: entry
+      choices:
+      - 14
+      - 20
+      - 30
+    adx_min:
+      role: filter
+      min: 15
+      max: 30
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_mult:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

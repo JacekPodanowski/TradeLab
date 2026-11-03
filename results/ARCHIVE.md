@@ -3,10 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **daily_gap_fade_us500**: 10Y: only 5 of 10 years positive (under 60%)
-- strategy **mtf_confluence_trend**: 10Y: only 5 of 11 years positive (under 60%)
-- strategy **williams_r_zone_scalper**: 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 435: none overall
-- formation **asia_range_sweep_reclaim**: rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442
+- strategy **aroon_levels_mr**: 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0
+- formation **initial_balance_break_continuation**: rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353
+- formation **magic_hours_premarket_reversion**: rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
@@ -18,6 +17,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-03 · **eight_am_hour_reversion** · 10Y: only 5 of 9 years positive (under 60%)
 - strategy: 2026-11-03 · **daily_gap_fade_us500** · 10Y: only 5 of 10 years positive (under 60%)
 - strategy: 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
+- strategy: 2026-11-03 · **aroon_levels_mr** · 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0
 - strategy: 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 - strategy: 2026-11-01 · **vwap_zscore_mr_us_indices** · 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0
 - strategy: 2026-11-01 · **sma200_pullback_xauusd_m15** · 3Y -0.05R/tr ±0.02 on 2671: loses now, the interval is below 0
@@ -151,6 +151,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - strategy: 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
 - formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
+- formation: 2026-11-03 · **magic_hours_premarket_reversion** · rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262
+- formation: 2026-11-03 · **initial_balance_break_continuation** · rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353
 - formation: 2026-11-03 · **h_zscore_extreme_reversion** · rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170
 - formation: 2026-11-03 · **asia_range_sweep_reclaim** · rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442
 - formation: 2026-11-03 · **asia_expansion_fade** · rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442

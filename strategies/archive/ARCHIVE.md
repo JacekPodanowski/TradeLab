@@ -302,3 +302,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **daily_gap_fade_us500** · 10Y: only 5 of 10 years positive (under 60%)
 - 2026-11-03 · **mtf_confluence_trend** · 10Y: only 5 of 11 years positive (under 60%)
 - 2026-11-03 · **williams_r_zone_scalper** · 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 435: none overall
+- 2026-11-03 · **aroon_levels_mr** · 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0

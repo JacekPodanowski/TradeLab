@@ -1,0 +1,65 @@
+# Harvested from explore-20261024-1109#1 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: magic_hours_premarket_reversion
+name: Magic Hours premarket hourly-range reversion (NQ/NAS100)
+kind: reversal
+source:
+  type: practitioner
+  ref: 'TradingStats, Magic Hours Strategy: NQ Hourly Range Reversion Backtested'
+  link: https://tradingstats.net/magic-hours-trading-strategy-nq/
+  summary: 'On NQ, the 07:00 ET hourly range (07:00-08:00) produces 76-83% reversion to its midpoint when price breaks beyond
+    it within the next 1-3 hours; early breakouts (first 20 min) revert ~85%; Z1-Z4 entries (breakout <= 100% of range) revert
+    97-100%.
+
+    '
+  harvest: explore-20261024-1109#1
+description: 'The 07:00 ET hour forms a reference range. A breakout beyond that range in the following 3 hours is faded: price
+  is expected to revert to the range midpoint (against the breakout).
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 07:00
+    - '11:00'
+params: {}
+indicators:
+  sr:
+    fn: session_range
+    start: 07:00
+    end: 08:00
+detect:
+  long: sr.complete and time_in("08:00", "11:00") and cross_below(close, sr.low) and (sr.low - close) <= sr.size
+  short: sr.complete and time_in("08:00", "11:00") and cross_above(close, sr.high) and (close - sr.high) <= sr.size
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 3213
+  excess_r: 0.003
+  ci: [-0.025, 0.032]
+  p: 0.84419
+  q: 1.0
+  hit: 0.499
+  baseline_hit: 0.497
+  backtest:
+    trades: 4262
+    e_r: -0.199
+    ci: [-0.224, -0.175]
+    pf: 0.65
+    total_r: -849.8
+    cost_atr: 0.197
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.20R after costs on 4262'
+  report: results/formations/magic_hours_premarket_reversion.md

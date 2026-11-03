@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1109` since 2026-11-03T04:17:44Z
+**Agent:** running `explore-20261024-1150` since 2026-11-03T04:36:17Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -41,6 +41,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-03 | `aroon_levels_mr` | explore-20261024-1109#5 | archived: 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0 |
+| 2026-11-03 | `strategies/vortex_trend_h1/v1.tsf.yaml` | explore-20261024-1109#4 | testing |
+| 2026-11-03 | `strategies/aroon_trend_h1/v1.tsf.yaml` | explore-20261024-1109#3 | testing |
+| 2026-11-03 | `initial_balance_break_continuation` |  | archived: rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353 |
+| 2026-11-03 | `magic_hours_premarket_reversion` |  | archived: rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262 |
 | 2026-11-03 | `williams_r_zone_scalper` | explore-20261024-1028#4 | archived: 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 4 |
 | 2026-11-03 | `daily_gap_fade_us500` | explore-20261024-1028#3 | archived: 10Y: only 5 of 10 years positive (under 60%) |
 | 2026-11-03 | `asia_range_sweep_reclaim` |  | archived: rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442 |
@@ -56,8 +61,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `gold_monday_short` | gold-day-of-week-drift-evidence#3 | archived: 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 5 |
 | 2026-11-01 | `keltner_ema_scalper` | explore-20261019-0034#1 | archived: 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0 |
 | 2026-11-01 | `camarilla_h3_l3_fade` | explore-20261018-1258#2 | duplicate: knowledge/failed.md names it: - **K-liquidity-005 · Camarilla pivot levels: H3 / |
-| 2026-11-01 | `xauusd_bhatti_vwap_ema_m15` | explore-20261018-1258#1 | archived: 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0 |
-| 2026-11-01 | `vwap_zscore_mr_us_indices` | explore-20261018-2333#1 | archived: 3Y -0.05R/tr ±0.03 on 2741: loses now, the interval is below 0 |
-| 2026-11-01 | `london_gold_asian_range_breakout` | explore-20261018-2232#1 | archived: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on  |
-| 2026-11-01 | `overnight_intraday_reversal` | explore-20261018-2131#1 | archived: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit r |
-| 2026-11-01 | `silver_lead_gold_h1` | explore-20261018-2030#1 | archived: 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0 |
