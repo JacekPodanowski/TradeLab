@@ -1,0 +1,93 @@
+# Harvested from explore-20261018-0854#1 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: williams_vix_fix_panic_buy
+  version: 1
+  name: Williams VIX Fix panic-buy (synthetic fear spike)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. Long-only mean reversion after a synthetic fear spike. Williams VIX Fix (WVF) measures
+    how far the current low sits below the highest close of the last 22 bars. Enter long when WVF is at/above 85% of its own
+    22-bar high (capitulation). Exit when price reclaims the 22-bar high, or on a 2% stop / 6% target. Source: https://www.quantifiedstrategies.com/williamsvixfix/
+    (QuantifiedStrategies) and https://deepwick.com/scripts/williams-vix-fix-strategy (Deepwick Pine v5).
+
+    '
+  tags:
+  - mean-reversion
+  - volatility
+  - vix-fix
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0854#1
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 120h
+params:
+  wvf_len: 22
+  percentile: 0.85
+  sl_pips: 90
+  tp_pips: 270
+indicators: {}
+filters: []
+open:
+  long:
+    trigger: 100 * (highest(close, $wvf_len) - low) / highest(close, $wvf_len) >= $percentile * highest(100 * (highest(close,
+      $wvf_len) - low) / highest(close, $wvf_len), $wvf_len)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  exit_when: close > highest(high, $wvf_len)
+evolution:
+  tune:
+    wvf_len:
+      role: entry
+      choices:
+      - 10
+      - 22
+      - 50
+    percentile:
+      role: entry
+      min: 0.7
+      max: 0.95
+      step: 0.05
+    sl_pips:
+      role: stop
+      min: 60
+      max: 120
+      step: 15
+    tp_pips:
+      role: exit
+      min: 180
+      max: 360
+      step: 45
+  constraints: []
+risk:
+  size: default

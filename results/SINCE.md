@@ -7,7 +7,7 @@ Research queue: empty: the cores are free.
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
 - backfill: 1 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - gold_monday_short@v1 (new): 3Y -0.11R/tr ±0.13 on 153 · 5Y -0.07R/tr ±0.10 on 255 · 10Y -0.03R/tr ±0.07 on 512
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported
+- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
 - nothing new: formation verdicts, job answers, evolver searches, version switches, strategies from formations
@@ -26,7 +26,7 @@ Decisions left for the Executor:
 - job answers: 6 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-placebo-golden_master-v10, auto-placebo-keltner_d1_trend-v8 …
 - evolver: 1 search(es) → results/EVOLVER.md: 1 kept, 0 refused, 0 error(s)
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 1 archived, 1 imported
+- drafts from the free agents → research/intake.jsonl: 1 archived, 3 imported
 - archived: 1 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
 - nothing new: formation verdicts, version switches, strategies from formations
@@ -34,6 +34,7 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
-## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 3 file(s) waiting → research/inbox/free/<name>.md
+- explore-20261018-0854: testable 2 (2 strategy), files imported 2
 - gold-day-of-week-drift-evidence: testable 2 (1 strategy, 1 rule), files imported 1
 - index-200dma-regime-gate-h4-evidence: testable 3 (1 strategy, 2 rule), files imported 0
