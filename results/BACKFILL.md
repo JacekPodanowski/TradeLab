@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-03 05:19 UTC
-cells 1468: done 1463, empty 2, running 3
+# BACKFILL  2026-11-03 05:33 UTC
+cells 1460: done 1460
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -12,7 +12,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
 | crypto_donchian_trend@v4 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +30.6R 57tr (+0.54R/tr ±0.57) score +1.53 n<100 | +36.0R 100tr (+0.36R/tr ±0.38) score +1.52 | +55.0R 163tr (+0.34R/tr ±0.32) score +1.70 ! |
 | elder_ray_bull_bear_power@v1 | +6.1R 147tr (+0.04R/tr ±0.18) score +0.38 | +24.5R 390tr (+0.06R/tr ±0.11) score +0.92 | -6.0R 625tr (-0.01R/tr ±0.09) score -0.18 | -120.1R 1212tr (-0.10R/tr ±0.06) score -2.63 ! |
-| eth_ema_pullback_reclaim@v1 | -164.3R 1099tr (-0.15R/tr ±0.07) score -3.83 | -411.3R 2797tr (-0.15R/tr ±0.04) score -5.92 | -890.1R 4863tr (-0.18R/tr ±0.03) score -9.61 | 0/1 running |
 | eu_close_selloff_continuation_f@v1 | +12.8R 31tr (+0.41R/tr ±0.34) score +1.46 n<100 | +14.4R 85tr (+0.17R/tr ±0.21) score +1.11 n<100 | +23.4R 183tr (+0.13R/tr ±0.15) score +1.21 | +64.5R 313tr (+0.21R/tr ±0.11) score +2.49 |
 | eu_close_selloff_continuation_f@v2 | +7.4R 96tr (+0.08R/tr ±0.18) score +0.53 n<100 | +21.6R 275tr (+0.08R/tr ±0.11) score +0.88 | +22.5R 516tr (+0.04R/tr ±0.08) score +0.68 | +53.4R 881tr (+0.06R/tr ±0.07) score +1.19 |
 | eu_close_selloff_continuation_f@v3 | +12.7R 31tr (+0.41R/tr ±0.34) score +1.45 n<100 | +16.5R 87tr (+0.19R/tr ±0.21) score +1.23 n<100 | +30.9R 192tr (+0.16R/tr ±0.14) score +1.50 | +64.5R 334tr (+0.19R/tr ±0.11) score +2.38 |
@@ -31,8 +30,8 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_calendar_long@v2 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.6R 130tr (+0.10R/tr ±0.11) score +1.45 | +11.9R 138tr (+0.09R/tr ±0.11) score +1.35 | +13.6R 234tr (+0.06R/tr ±0.07) score +1.29 |
 | gold_friday_calendar_long@v3 | +7.1R 36tr (+0.20R/tr ±0.18) score +1.74 n<100 | +17.3R 108tr (+0.16R/tr ±0.12) score +2.11 | +20.1R 184tr (+0.11R/tr ±0.09) score +1.92 | +31.0R 358tr (+0.09R/tr ±0.06) score +2.28 |
 | gold_offcalendar_shock_absorption@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
-| gold_propfirm_session_mr@v1 | -5.6R 65tr (-0.09R/tr ±0.24) score -0.41 n<100 | -10.5R 210tr (-0.05R/tr ±0.13) score -0.55 | 0/2 running | 0/2 running |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
+| gold_zone_rejection@v1 | +6.2R 649tr (+0.01R/tr ±0.12) score +0.13 | -79.9R 1997tr (-0.04R/tr ±0.07) score -0.95 | -198.3R 3402tr (-0.06R/tr ±0.05) score -1.78 | -842.7R 6840tr (-0.12R/tr ±0.04) score -5.42 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
 | golden_master@v10 | +5.6R 44tr (+0.13R/tr ±0.43) score +0.47 n<100 | +60.5R 141tr (+0.43R/tr ±0.27) score +2.54 | +66.2R 183tr (+0.36R/tr ±0.23) score +2.50 | +55.4R 311tr (+0.18R/tr ±0.17) score +1.68 |
 | golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +36.4R 133tr (+0.27R/tr ±0.24) score +1.82 | +49.4R 195tr (+0.25R/tr ±0.20) score +2.04 | +38.1R 369tr (+0.10R/tr ±0.14) score +1.19 |

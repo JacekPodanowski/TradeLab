@@ -307,3 +307,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **vortex_trend_h1** · 6-month check failed: -28.3R on 165 trades
 - 2026-11-03 · **td_sequential_reversal** · 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0
 - 2026-11-03 · **macd_4h_rhythm** · 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
+- 2026-11-03 · **eth_ema_pullback_reclaim** · 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
+- 2026-11-03 · **gold_propfirm_session_mr** · 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall

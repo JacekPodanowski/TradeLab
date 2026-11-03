@@ -1,15 +1,6 @@
 {
 "peaks": {
 "backfill": [
-147,
-149,
-163,
-308,
-152,
-152,
-162,
-308,
-154,
 151,
 168,
 308,
@@ -20,7 +11,16 @@
 141,
 130,
 136,
-151
+151,
+161,
+143,
+140,
+151,
+158,
+163,
+163,
+200,
+209
 ],
 "backfill|*|H1|*": [
 158,
@@ -243,12 +243,6 @@
 308
 ],
 "backfill|*|M15|*": [
-132,
-130,
-138,
-140,
-147,
-153,
 95,
 132,
 139,
@@ -262,11 +256,15 @@
 147,
 136,
 85,
-136
+136,
+143,
+140,
+163,
+163,
+200,
+209
 ],
 "backfill|*|M15|10Y": [
-162,
-179,
 209,
 170,
 194,
@@ -284,10 +282,11 @@
 153,
 153,
 148,
-147
+147,
+143,
+209
 ],
 "backfill|*|M15|1Y": [
-89,
 120,
 91,
 120,
@@ -306,10 +305,10 @@
 95,
 96,
 86,
-85
+85,
+163
 ],
 "backfill|*|M15|3Y": [
-130,
 160,
 134,
 157,
@@ -328,11 +327,10 @@
 132,
 133,
 128,
-136
+136,
+163
 ],
 "backfill|*|M15|5Y": [
-151,
-144,
 192,
 146,
 190,
@@ -350,7 +348,9 @@
 140,
 139,
 151,
-136
+136,
+140,
+200
 ],
 "backfill|*|M1|*": [
 160,
@@ -573,9 +573,6 @@
 168
 ],
 "backfill|*|M5|*": [
-151,
-183,
-171,
 102,
 91,
 127,
@@ -592,11 +589,12 @@
 103,
 141,
 130,
-151
+151,
+161,
+151,
+158
 ],
 "backfill|*|M5|10Y": [
-160,
-165,
 153,
 147,
 149,
@@ -614,7 +612,9 @@
 171,
 146,
 161,
-172
+172,
+161,
+158
 ],
 "backfill|*|M5|1Y": [
 91,
@@ -661,7 +661,6 @@
 130
 ],
 "backfill|*|M5|5Y": [
-146,
 140,
 139,
 145,
@@ -680,6 +679,7 @@
 137,
 154,
 157,
+151,
 151
 ],
 "backfill|adx_trend_initiation|H1|10Y": [
@@ -1946,6 +1946,9 @@
 428,
 408
 ],
+"backfill|eth_ema_pullback_reclaim|M5|10Y": [
+161
+],
 "backfill|eth_ema_pullback_reclaim|M5|1Y": [
 103
 ],
@@ -2606,17 +2609,29 @@
 "backfill|gold_overnight_to_ny_momentum|H1|5Y": [
 135
 ],
+"backfill|gold_propfirm_session_mr|M15|10Y": [
+143
+],
 "backfill|gold_propfirm_session_mr|M15|1Y": [
 85
 ],
 "backfill|gold_propfirm_session_mr|M15|3Y": [
 136
 ],
+"backfill|gold_propfirm_session_mr|M15|5Y": [
+140
+],
+"backfill|gold_propfirm_session_mr|M5|10Y": [
+158
+],
 "backfill|gold_propfirm_session_mr|M5|1Y": [
 89
 ],
 "backfill|gold_propfirm_session_mr|M5|3Y": [
 130
+],
+"backfill|gold_propfirm_session_mr|M5|5Y": [
+151
 ],
 "backfill|gold_pullback_window|M5|10Y": [
 148
@@ -2659,6 +2674,18 @@
 ],
 "backfill|gold_turn_of_month|H1|5Y": [
 134
+],
+"backfill|gold_zone_rejection|M15|10Y": [
+209
+],
+"backfill|gold_zone_rejection|M15|1Y": [
+163
+],
+"backfill|gold_zone_rejection|M15|3Y": [
+163
+],
+"backfill|gold_zone_rejection|M15|5Y": [
+200
 ],
 "backfill|gold_zscore_reversion|M1|10Y": [
 182
@@ -10418,7 +10445,6 @@
 221
 ],
 "formations": [
-2858,
 2306,
 641,
 765,
@@ -10437,7 +10463,8 @@
 727,
 624,
 728,
-710
+710,
+714
 ],
 "jobs": [
 229,

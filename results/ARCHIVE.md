@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **macd_4h_rhythm**: 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
+- strategy **eth_ema_pullback_reclaim**: 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
+- strategy **gold_propfirm_session_mr**: 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
@@ -14,7 +15,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-03 · **nas100_tiny_gap_fade** · 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 818: none overall
 - strategy: 2026-11-03 · **mtf_confluence_trend** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-03 · **macd_4h_rhythm** · 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
+- strategy: 2026-11-03 · **gold_propfirm_session_mr** · 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
 - strategy: 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
+- strategy: 2026-11-03 · **eth_ema_pullback_reclaim** · 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
 - strategy: 2026-11-03 · **eight_am_hour_reversion** · 10Y: only 5 of 9 years positive (under 60%)
 - strategy: 2026-11-03 · **daily_gap_fade_us500** · 10Y: only 5 of 10 years positive (under 60%)
 - strategy: 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0

@@ -1,0 +1,91 @@
+# Harvested from explore-20261024-1312#1 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_zone_rejection
+  version: 1
+  name: Gold zone rejection (support/resistance bounce)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. XAUUSD M15. Daily trend filter; price rejects a 2+ touch support/resistance zone
+    with a confirming close; entry next bar. Source: anirudhatalmale6-alt/xauusd-strategy-backtest 001B.
+
+    '
+  tags:
+  - reversal
+  - zones
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1312#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 8h
+params:
+  sl_atr: 1.5
+  min_touches: 2
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: sr_levels
+  sma_d:
+    fn: sma
+    length: 50
+    tf: D1
+filters:
+  long:
+  - name: trend_up
+    when: close > sma_d
+  - name: zone_touches
+    when: sr.support_touches >= $min_touches
+  short:
+  - name: trend_down
+    when: close < sma_d
+  - name: zone_touches
+    when: sr.resistance_touches >= $min_touches
+open:
+  long:
+    trigger: low <= sr.support and close > sr.support and (close - low) / (high - low + 0.0001) >= 0.666
+    order:
+      type: market
+  short:
+    trigger: high >= sr.resistance and close < sr.resistance and (high - close) / (high - low + 0.0001) >= 0.666
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default
