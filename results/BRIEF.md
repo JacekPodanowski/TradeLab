@@ -1,5 +1,5 @@
-# BRIEF 2026-11-03T11:45Z | window 07:45→11:45 | DEMO
-STATUS  warn | eq 996,163 (-0.04% 4h, -3,837 since start; base 1,000,000 demo) | open 6 pos, risk 0.05% (513) | kill-DD 0.5/20%
+# BRIEF 2026-11-03T15:45Z | window 11:45→15:45 | DEMO
+STATUS  warn | eq 995,852 (-0.03% 4h, -4,148 since start; base 1,000,000 demo) | open 7 pos, risk 0.06% (608) | kill-DD 0.5/20%
 NEEDS_ACTION no
 Δ4h     trades 0 | R 0.00 | P/L +0 | W/L 0/0 | cost -
 BEST    -
@@ -12,4 +12,4 @@ JOBS    done - | waiting 0 | running - | backfill cells done 0 | sweep variants 
 FORMS   confirmed - | needs data 5 | rejected 0 | untested 0 → formations/INDEX.md
 EVIDENCE eta 4 (tuned) | finding α 0.1 | forward good 0 bad 0 | last move 10-09 eta 3→4.0 (tighten: yield 0% < 10%)
 HEALTH  gaps 4 | reconnects 0 | errors 0
-DATA    last Trader row 11-03 11:30 | trades 211 | open 6
+DATA    last Trader row 11-03 15:19 | trades 211 | open 7
