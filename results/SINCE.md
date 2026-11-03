@@ -34,5 +34,6 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
-## Inbox: 1 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 2 file(s) waiting → research/inbox/free/<name>.md
 - gold-day-of-week-drift-evidence: testable 2 (1 strategy, 1 rule), files imported 1
+- index-200dma-regime-gate-h4-evidence: testable 3 (1 strategy, 2 rule), files imported 0
