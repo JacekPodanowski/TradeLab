@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1028` since 2026-11-03T03:59:47Z
+**Agent:** running `explore-20261024-1109` since 2026-11-03T04:17:44Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -41,6 +41,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-03 | `williams_r_zone_scalper` | explore-20261024-1028#4 | archived: 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 4 |
+| 2026-11-03 | `daily_gap_fade_us500` | explore-20261024-1028#3 | archived: 10Y: only 5 of 10 years positive (under 60%) |
+| 2026-11-03 | `asia_range_sweep_reclaim` |  | archived: rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442 |
+| 2026-11-03 | `mtf_confluence_trend` | explore-20261024-1028#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-03 | `nas100_tiny_gap_fade` | explore-20261024-0947#2 | archived: 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 81 |
 | 2026-11-03 | `eight_am_hour_reversion` | explore-20261024-0947#1 | archived: 10Y: only 5 of 9 years positive (under 60%) |
 | 2026-11-03 | `h_zscore_extreme_reversion` |  | archived: rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170 |
@@ -57,7 +61,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-01 | `london_gold_asian_range_breakout` | explore-20261018-2232#1 | archived: 3Y -0.033R/tr on 543 (not above +0.02: no edge now), 10Y -105.6R (-0.06R/tr) on  |
 | 2026-11-01 | `overnight_intraday_reversal` | explore-20261018-2131#1 | archived: 10Y: 2024 is 128% of the total and the other years earn -0.011R/tr (the profit r |
 | 2026-11-01 | `silver_lead_gold_h1` | explore-20261018-2030#1 | archived: 3Y -0.07R/tr ±0.03 on 1800: loses now, the interval is below 0 |
-| 2026-11-01 | `intraday_overextension` | explore-20261018-1929#1 | archived: 5Y -0.22R/tr ±0.21 on 143: loses now, the interval is below 0 |
-| 2026-11-01 | `nas100_midnight_open_retrace` | explore-20261018-1827#4 | archived: 3Y -0.13R/tr ±0.09 on 1545: loses now, the interval is below 0 |
-| 2026-11-01 | `nas100_ib_breakout_narrow` | explore-20261018-1827#3 | invalid: dry run: never enters: the trigger is true on 182 of 4883 NAS100 M5 bars in the  |
-| 2026-11-01 | `nas100_london_breakout_ny` | explore-20261018-1827#2 | archived: 3Y -0.10R/tr ±0.07 on 1549: loses now, the interval is below 0 |
