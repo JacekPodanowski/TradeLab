@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-03 02:31 UTC
-cells 1456: done 1456
+# BACKFILL  2026-11-03 03:25 UTC
+cells 1460: done 1460
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -93,6 +93,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | tokyo_fix_gotobi_fade@v1 | +52.1R 232tr (+0.22R/tr ±0.07) score +2.64 | +125.5R 708tr (+0.18R/tr ±0.04) score +3.41 | +195.8R 1164tr (+0.17R/tr ±0.03) score +4.51 | +213.8R 2340tr (+0.09R/tr ±0.02) score +4.04 |
 | trend_filter_200dma_h4@v1 | +0.0R 3tr (+0.01R/tr ±0.12) score +0.15 n<100 | +0.5R 10tr (+0.05R/tr ±0.13) score +0.63 n<100 | -0.2R 28tr (-0.01R/tr ±0.05) score -0.25 n<100 | +0.1R 48tr (+0.00R/tr ±0.04) score +0.07 n<100 |
+| trend_safety_switch@v1 | -0.6R 8tr (-0.07R/tr ±0.25) score -0.48 n<100 | -3.2R 22tr (-0.14R/tr ±0.15) score -1.52 n<100 | -2.2R 29tr (-0.07R/tr ±0.15) score -0.82 n<100 | -4.9R 55tr (-0.09R/tr ±0.13) score -1.10 n<100 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
