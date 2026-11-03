@@ -1,4 +1,4 @@
-# SPREADS · IC Markets and Pepperstone EU, measured · 2026-11-03 16:31 UTC
+# SPREADS · IC Markets and Pepperstone EU, measured · 2026-11-03 17:34 UTC
 read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.py), one sample a minute from each broker's live prices, a quote older than 5 min (a closed market) left out. Spreads in price units, like config/costs.yaml; `good` = the median outside 17:00-18:59 New York (the rollover, what costs.yaml's `spread` means), `p90` its 90th percentile, `all` = every hour, `days` = UTC days with samples, `×costs` = good ÷ costs.yaml. Commission is not in a quote: compare it on the deals. Every hour: results/brokers/spreads.csv.
 
 ## Brokers
@@ -11,7 +11,7 @@ read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.
 | AUDUSD | 2e-05 | 1e-05 | 1e-05 | 1e-05 | 12 | 0.50 | 1e-05 | 2e-05 | 1e-05 | 11 | 0.50 |
 | BTCUSD | 20 | 5 | 5 | 5 | 13 | 0.25 | 15 | 15 | 15 | 13 | 0.75 |
 | ETHUSD | 1.5 | 2.96 | 2.96 | 2.96 | 13 | 1.97 | 2 | 2 | 2 | 13 | 1.33 |
-| EURJPY | 0.006 | 0.011 | 0.012 | 0.011 | 12 | 1.83 | 0.007 | 0.01 | 0.008 | 11 | 1.17 |
+| EURJPY | 0.006 | 0.011 | 0.012 | 0.011 | 12 | 1.83 | 0.008 | 0.01 | 0.008 | 11 | 1.33 |
 | EURUSD | 2e-05 | 1e-05 | 1e-05 | 1e-05 | 12 | 0.50 | 0 | 1e-05 | 0 | 11 | 0.00 |
 | GBPJPY | 0.012 | 0.006 | 0.009 | 0.007 | 12 | 0.50 | 0.009 | 0.012 | 0.01 | 11 | 0.75 |
 | GBPUSD | 4e-05 | 2e-05 | 3e-05 | 2e-05 | 12 | 0.50 | 2e-05 | 4e-05 | 2e-05 | 11 | 0.50 |
