@@ -118,6 +118,7 @@ gold_propfirm_session_mr@v1,11,2,2024,,1.109,,,33,2.26,pass,2026-11-03
 gold_pullback_window@v1,11,3,2025,,2.009,,,,,,
 gold_treasury_regime_momentum@v1,7,3,2020,4.793,,,,,,,
 gold_turn_of_month@v1,11,8,2025,0.37,1.052,150,19.1,9,-0.74,few,2026-10-27
+gold_zone_rejection@v1,11,2,2025,,1.842,,,352,13.57,pass,2026-11-03
 gold_zscore_reversion@v1,11,0,2026,,0.032,,,,,,
 golden_cross_h1_gold@v1,11,6,2024,0.822,0.888,,,,,,
 golden_master@v1,11,6,2024,1.054,1.615,429,7.7,19,-8.5,weak,2026-10-27

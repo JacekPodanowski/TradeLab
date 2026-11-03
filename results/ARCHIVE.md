@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **eth_ema_pullback_reclaim**: 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
-- strategy **gold_propfirm_session_mr**: 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
@@ -15,6 +14,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-03 · **nas100_tiny_gap_fade** · 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 818: none overall
 - strategy: 2026-11-03 · **mtf_confluence_trend** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-03 · **macd_4h_rhythm** · 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
+- strategy: 2026-11-03 · **gold_zone_rejection** · 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on 6840: none overall
 - strategy: 2026-11-03 · **gold_propfirm_session_mr** · 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
 - strategy: 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
 - strategy: 2026-11-03 · **eth_ema_pullback_reclaim** · 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
@@ -155,6 +155,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
 - strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
 - strategy: 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
+- formation: 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
 - formation: 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
 - formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
 - formation: 2026-11-03 · **magic_hours_premarket_reversion** · rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262

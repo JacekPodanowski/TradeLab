@@ -41,8 +41,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-03 | `formations/volatility_spike_reversal.yaml` | explore-20261024-1312#2 | testing |
-| 2026-11-03 | `strategies/gold_zone_rejection/v1.tsf.yaml` | explore-20261024-1312#1 | testing |
+| 2026-11-03 | `volatility_spike_reversal` |  | archived: rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542 |
+| 2026-11-03 | `gold_zone_rejection` | explore-20261024-1312#1 | archived: 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on |
 | 2026-11-03 | `eth_ema_pullback_reclaim` | explore-20261024-1231#2 | archived: 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0 |
 | 2026-11-03 | `gold_propfirm_session_mr` | explore-20261024-1231#1 | archived: 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on  |
 | 2026-11-03 | `td_sequential_exhaustion_reversal` |  | archived: rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863 |
