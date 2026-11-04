@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1718` since 2026-11-04T02:41:51Z
+**Agent:** running `explore-20261024-1759` since 2026-11-04T03:02:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `strategies/intraday_overextension_fade/v1.tsf.yaml` | explore-20261024-1718#1 | testing |
 | 2026-11-04 | `strategies/first_hour_range_continuation/v1.tsf.yaml` | explore-20261024-1637#4 | testing |
 | 2026-11-04 | `overnight_gap_first30_fade` | explore-20261024-1637#3 | archived: 6-month check failed: -58.5R on 262 trades |
 | 2026-11-04 | `nextday_intraday_asymmetry` | explore-20261024-1637#2 | archived: 6-month check failed: -13.6R on 262 trades |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `td_sequential_exhaustion_reversal` |  | archived: rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863 |
 | 2026-11-03 | `macd_4h_rhythm` | explore-20261024-1150#3 | archived: 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit re |
 | 2026-11-03 | `rsi14_ema_pullback_reversion` | explore-20261024-1150#2 | invalid: dry run: never fires: true on 0 of 1554 EURUSD H4 bars in the last year (a condi |
-| 2026-11-03 | `td_sequential_reversal` | explore-20261024-1150#1 | archived: 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0 |

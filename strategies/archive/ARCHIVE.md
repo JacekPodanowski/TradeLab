@@ -319,3 +319,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
 - 2026-11-04 · **nextday_intraday_asymmetry** · 6-month check failed: -13.6R on 262 trades
 - 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
+- 2026-11-04 · **intraday_overextension_fade** · 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0

@@ -1,0 +1,89 @@
+# Harvested from explore-20261024-1718#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: intraday_overextension_fade
+  version: 1
+  name: Intraday overextension fade (opening move)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. US cash session (America/New_York). On M5, if by 30 minutes after the open
+    price has moved more than threshold_pct (default 1.0%) from the session open, fade that move: short when the move up exceeds
+    the threshold, long when it falls below it, entered at the next bar''s open and held to a time exit near the close (with
+    a wide ATR stop as a safety net). Source: solste7en/strategy-research (Intraday Overextension), rule restated from strategy/strategies/intraday_overextension.py.
+
+    '
+  tags:
+  - intraday
+  - mean_reversion
+  - fade
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1718#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '10:05'
+  flatten:
+    before_weekend: true
+  max_hold: 390m
+params:
+  threshold_pct: 0.01
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+filters: []
+open:
+  long:
+    trigger: (sr.open - close) / sr.open >= $threshold_pct
+    order:
+      type: market
+  short:
+    trigger: (close - sr.open) / sr.open >= $threshold_pct
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 345m
+evolution:
+  tune:
+    threshold_pct:
+      role: entry
+      min: 0.005
+      max: 0.03
+      step: 0.005
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

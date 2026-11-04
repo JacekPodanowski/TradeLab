@@ -776,3 +776,5 @@
 {"name": "eod_reversal_last_half_hour", "kind": "strategy", "source": "explore-20261024-1637#1", "date": "2026-11-04", "state": "archived", "why": "3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0"}
 {"name": "nextday_intraday_asymmetry", "kind": "strategy", "source": "explore-20261024-1637#2", "date": "2026-11-04", "state": "archived", "why": "6-month check failed: -13.6R on 262 trades"}
 {"name": "overnight_gap_first30_fade", "kind": "strategy", "source": "explore-20261024-1637#3", "date": "2026-11-04", "state": "archived", "why": "6-month check failed: -58.5R on 262 trades"}
+{"name": "intraday_overextension_fade", "kind": "strategy", "source": "explore-20261024-1718#1", "title": "Intraday overextension fade (opening move)", "date": "2026-11-04", "state": "imported", "why": "", "file": "strategies/intraday_overextension_fade/v1.tsf.yaml", "fingerprint": "8699acee5037e5e4"}
+{"name": "intraday_overextension_fade", "kind": "strategy", "source": "explore-20261024-1718#1", "date": "2026-11-04", "state": "archived", "why": "5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0"}
