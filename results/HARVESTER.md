@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1937` since 2026-11-04T01:59:45Z
+**Agent:** running `explore-20261024-1637` since 2026-11-04T02:21:42Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/btc_large_move_reversal/v1.tsf.yaml` | explore-20261024-1515#2 | testing |
-| 2026-11-04 | `strategies/oil_first30_last30/v1.tsf.yaml` | explore-20261024-1515#1 | testing |
+| 2026-11-04 | `strategies/nas100_vxn_band_reversion/v1.tsf.yaml` | explore-20261017-1937#2 | testing |
+| 2026-11-04 | `strategies/h_usdjpy_london_open_momentum/v1.tsf.yaml` | explore-20261017-1937#1 | testing |
+| 2026-11-04 | `btc_large_move_reversal` | explore-20261024-1515#2 | archived: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
+| 2026-11-04 | `oil_first30_last30` | explore-20261024-1515#1 | archived: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
 | 2026-11-04 | `session_close_location_continuation` |  | archived: rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850 |
 | 2026-11-04 | `structure_break_continuation` | explore-20261024-1556#1 | archived: 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0 |
 | 2026-11-04 | `tdi_cross_momentum` |  | archived: rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `vortex_trend_h1` | explore-20261024-1109#4 | archived: 6-month check failed: -28.3R on 165 trades |
 | 2026-11-03 | `aroon_trend_h1` | explore-20261024-1109#3 | archived: 6-month check failed: -11.5R on 43 trades |
 | 2026-11-03 | `initial_balance_break_continuation` |  | archived: rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353 |
-| 2026-11-03 | `magic_hours_premarket_reversion` |  | archived: rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262 |
-| 2026-11-03 | `williams_r_zone_scalper` | explore-20261024-1028#4 | archived: 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 4 |

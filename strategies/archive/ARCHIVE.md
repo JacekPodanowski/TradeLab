@@ -312,3 +312,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **gold_zone_rejection** · 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on 6840: none overall
 - 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
 - 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
+- 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
+- 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0

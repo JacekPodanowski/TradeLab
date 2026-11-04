@@ -1,4 +1,4 @@
-# GATE  2026-11-04 01:49 UTC
+# GATE  2026-11-04 02:09 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -15,6 +15,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
+| btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | archive: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
@@ -118,6 +119,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_midnight_open_retrace@v1 | - | - | - | -47.6R 262tr | fail | - |
 | nas100_tiny_gap_fade@v1 | - | 3 of 11 | - | -0.7R 30tr | weak | - |
+| oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | archive: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
@@ -127,7 +129,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
 | sma200_pullback_xauusd_m15@v1 | - | 1 of 11 | - | -29.4R 379tr | fail | - |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
-| structure_break_continuation@v1 | - | 1 of 10 | - | -36.6R 314tr | fail | archive: 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0 |
+| structure_break_continuation@v1 | - | 1 of 10 | - | -36.6R 314tr | fail | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |
 | supertrend_ema200_trend@v10 | 2023 27% | 8 of 11 | +172.4R 1635tr | +8.7R 113tr | pass | keep: 3Y +0.256R/tr on 579, 10Y +224.1R (+0.14R/tr) on 1635 |
 | supertrend_ema200_trend@v11 | 2023 34% | 9 of 11 | +114.8R 707tr | +12.3R 52tr | pass | keep: 3Y +0.317R/tr on 247, 10Y +143.6R (+0.20R/tr) on 707 |

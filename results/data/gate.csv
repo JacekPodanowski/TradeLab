@@ -24,6 +24,7 @@ btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
 btc_cme_close_reversal@v1,10,0,2026,,0.948,,,,,,
 btc_ema_regime_long@v1,10,4,2023,,1.8,,,,,,
+btc_large_move_reversal@v1,10,0,2026,,0.459,,,392,-14.75,weak,2026-11-04
 btc_monday_hour_drift@v1,10,2,2024,,1.019,,,52,-10.56,weak,2026-11-01
 bullion_horizon_confluence@v1,11,2,2022,,0.94,,,,,,
 chande_kroll_trend@v1,11,5,2023,,0.341,,,,,,
@@ -224,6 +225,7 @@ nasdaq100_peak_hours@v1,11,4,2021,,1.039,,,,,,
 nq_intraday_breakout_fill_audit@v1,11,0,2026,,1.307,,,,,,
 nr4_breakout@v1,11,3,2024,,0.883,,,,,,
 ny_orb_xauusd@v1,11,2,2025,,1.45,,,,,,
+oil_first30_last30@v1,10,0,2021,,1.16,,,131,2.63,pass,2026-11-04
 open_drive_displacement@v1,11,1,2022,,0.992,,,388,-12.97,weak,2026-10-30
 opening_range_breakout@v1,11,4,2022,,1.769,,,,,,
 opex_week_long@v1,11,5,2019,,1.349,,,,,,
