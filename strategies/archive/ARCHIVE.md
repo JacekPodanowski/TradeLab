@@ -326,3 +326,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **kama_cross_trend** · 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0
 - 2026-11-04 · **gold_h1_bb_newhigh_breakout** · 10Y: only 5 of 11 years positive (under 60%)
 - 2026-11-04 · **jpn225_quiet_drift_long** · 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 236: none overall
+- 2026-11-04 · **option_expiry_week_long** · 6-month check failed: -12.2R on 12 trades

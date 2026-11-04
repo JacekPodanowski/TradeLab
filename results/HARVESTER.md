@@ -39,7 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/option_expiry_week_long/v1.tsf.yaml` | explore-20261024-2044#1 | testing |
+| 2026-11-04 | `option_expiry_week_long` | explore-20261024-2044#1 | archived: 6-month check failed: -12.2R on 12 trades |
 | 2026-11-04 | `range_expansion_reversal` |  | archived: rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604 |
 | 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
 | 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |

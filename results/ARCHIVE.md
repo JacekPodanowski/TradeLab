@@ -3,11 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **option_expiry_week_long**: 6-month check failed: -12.2R on 12 trades
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
 - strategy: 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
+- strategy: 2026-11-04 · **option_expiry_week_long** · 6-month check failed: -12.2R on 12 trades
 - strategy: 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0
 - strategy: 2026-11-04 · **nr7_range_contraction_breakout** · 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on 7848: none overall
 - strategy: 2026-11-04 · **nextday_intraday_asymmetry** · 6-month check failed: -13.6R on 262 trades

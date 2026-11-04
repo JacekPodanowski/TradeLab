@@ -242,6 +242,7 @@ open_drive_displacement@v1,11,1,2022,,0.992,,,388,-12.97,weak,2026-10-30
 opening_range_breakout@v1,11,4,2022,,1.769,,,,,,
 opex_week_long@v1,11,5,2019,,1.349,,,,,,
 opex_week_mon_fri_long@v1,11,4,2019,4.082,1.768,,,18,-13.38,fail,2026-11-01
+option_expiry_week_long@v1,11,3,2019,,1.68,,,12,-12.25,fail,2026-11-04
 orb_audit_gapthrough@v1,11,0,2026,,1.285,,,,,,
 orb_dynamic_range@v1,11,4,2021,,1.255,,,,,,
 orb_range_stop@v1,11,3,2022,,0.964,,,,,,

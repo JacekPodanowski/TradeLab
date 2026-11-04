@@ -794,3 +794,4 @@
 {"name": "jpn225_quiet_drift_long", "kind": "strategy", "source": "explore-20261024-2003#1", "date": "2026-11-04", "state": "archived", "why": "3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 236: none overall"}
 {"name": "range_expansion_reversal", "kind": "formation", "source": "", "date": "2026-11-04", "state": "archived", "why": "rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604"}
 {"name": "option_expiry_week_long", "kind": "strategy", "source": "explore-20261024-2044#1", "title": "Long US index during the option-expiration week", "date": "2026-11-04", "state": "imported", "why": "", "file": "strategies/option_expiry_week_long/v1.tsf.yaml", "fingerprint": "b2f9af4919022ed9"}
+{"name": "option_expiry_week_long", "kind": "strategy", "source": "explore-20261024-2044#1", "date": "2026-11-04", "state": "archived", "why": "6-month check failed: -12.2R on 12 trades"}
