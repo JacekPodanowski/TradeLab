@@ -3,9 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **pattern_rotation_vol_filter**: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
-- strategy **pullback_reversion_ma**: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall
-- strategy **vwap_band_reversion_adx**: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0

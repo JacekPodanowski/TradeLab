@@ -801,3 +801,4 @@
 {"name": "pattern_rotation_vol_filter", "kind": "strategy", "source": "explore-20261024-2125#1", "date": "2026-11-04", "state": "archived", "why": "3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall"}
 {"name": "pullback_reversion_ma", "kind": "strategy", "source": "explore-20261024-2125#2", "date": "2026-11-04", "state": "archived", "why": "3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall"}
 {"name": "vwap_band_reversion_adx", "kind": "strategy", "source": "explore-20261024-2125#3", "date": "2026-11-04", "state": "archived", "why": "3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0"}
+{"name": "fibo_correction", "kind": "strategy", "source": "explore-20261024-2205#1", "title": "Fibo 61.8% correction entry", "date": "2026-11-04", "state": "imported", "why": "", "file": "strategies/fibo_correction/v1.tsf.yaml", "fingerprint": "44c3ce20d7153df3"}
