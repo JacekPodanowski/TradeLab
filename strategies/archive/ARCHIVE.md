@@ -330,3 +330,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **pattern_rotation_vol_filter** · 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
 - 2026-11-04 · **pullback_reversion_ma** · 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall
 - 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
+- 2026-11-04 · **fibo_correction** · 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on 3769: none overall

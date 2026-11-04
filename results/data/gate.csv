@@ -24,6 +24,7 @@ btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
 btc_cme_close_reversal@v1,10,0,2026,,0.948,,,,,,
 btc_ema_regime_long@v1,10,4,2023,,1.8,,,,,,
+btc_h1_macd_d1_trend@v1,,,,,,,,61,6.22,pass,2026-11-04
 btc_large_move_reversal@v1,10,0,2026,,0.459,,,392,-14.75,weak,2026-11-04
 btc_monday_hour_drift@v1,10,2,2024,,1.019,,,52,-10.56,weak,2026-11-01
 bullion_horizon_confluence@v1,11,2,2022,,0.94,,,,,,
@@ -78,6 +79,7 @@ ewmac_slow_250_20@v1,10,4,2026,,0.532,,,,,,
 expiry_overnight_long@v1,11,3,2019,,0.782,,,,,,
 fade_the_open@v1,11,3,2024,,0.681,,,,,,
 fib_retracement_pullback@v1,11,4,2023,,1.161,,,,,,
+fibo_correction@v1,11,3,2024,,0.844,,,207,-14.77,weak,2026-11-04
 first_hour_range_continuation@v1,11,7,2017,0.455,2.703,100,46.1,1,-1.0,few,2026-11-04
 formed_orb@v1,10,5,2021,,3.355,,,,,,
 fractal_bos_displacement@v1,11,0,2026,,0.984,,,,,,

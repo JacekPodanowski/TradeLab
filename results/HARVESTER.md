@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-2246` since 2026-11-04T05:26:09Z
+**Agent:** running `explore-20261024-2328` since 2026-11-04T05:45:14Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,7 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/fibo_correction/v1.tsf.yaml` | explore-20261024-2205#1 | testing |
+| 2026-11-04 | `strategies/btc_h1_macd_d1_trend/v1.tsf.yaml` | explore-20261024-2246#1 | testing |
+| 2026-11-04 | `fibo_correction` | explore-20261024-2205#1 | archived: 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on |
 | 2026-11-04 | `vwap_band_reversion_adx` | explore-20261024-2125#3 | archived: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |
 | 2026-11-04 | `pullback_reversion_ma` | explore-20261024-2125#2 | archived: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on  |
 | 2026-11-04 | `pattern_rotation_vol_filter` | explore-20261024-2125#1 | archived: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `nextday_intraday_asymmetry` | explore-20261024-1637#2 | archived: 6-month check failed: -13.6R on 262 trades |
 | 2026-11-04 | `eod_reversal_last_half_hour` | explore-20261024-1637#1 | archived: 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0 |
 | 2026-11-04 | `nas100_vxn_band_reversion` | explore-20261017-1937#2 | archived: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 22 |
-| 2026-11-04 | `h_usdjpy_london_open_momentum` | explore-20261017-1937#1 | archived: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on |

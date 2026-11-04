@@ -1,4 +1,4 @@
-# GATE  2026-11-04 05:15 UTC
+# GATE  2026-11-04 05:46 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -15,6 +15,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
+| btc_h1_macd_d1_trend@v1 | - | - | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
@@ -36,6 +37,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
+| fibo_correction@v1 | - | 3 of 11 | - | -14.8R 207tr | weak | archive: 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0. |
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
 | fusion_sniper_momentum@v1 | - | 2 of 11 | - | +19.6R 145tr | pass | - |
@@ -137,9 +139,9 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
-| pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | archive: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0. |
+| pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
-| pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | archive: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.0 |
+| pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | - |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
 | silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
@@ -177,7 +179,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |
-| vwap_band_reversion_adx@v1 | - | 0 of 11 | - | -7.8R 214tr | weak | archive: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |
+| vwap_band_reversion_adx@v1 | - | 0 of 11 | - | -7.8R 214tr | weak | - |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
 | vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |
