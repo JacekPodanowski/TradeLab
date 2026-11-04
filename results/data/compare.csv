@@ -566,6 +566,12 @@ tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M5,10Y,2016-04-01,585,4.4376,-20.9
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,3Y,2023-04-01,354,,,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,5Y,2021-04-01,582,,,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,10Y,2016-04-01,1170,,,,,,,,
+usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,3Y,2023-05-01,197,2.1506,-15.8,0.761,-23.4,sma200,0.391,1.39,
+usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,5Y,2021-05-01,332,3.6408,-14.6,1.489,-25.3,mom12,1.084,2.152,
+usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,10Y,2016-05-01,638,3.493,-24.1,1.335,-30.2,mom12v,0.961,2.158,
+usdjpy_h1_donchian_engine@v1,drift,False,ALL,ALL,3Y,2023-05-01,197,2.1506,-15.8,,,,,,
+usdjpy_h1_donchian_engine@v1,drift,False,ALL,ALL,5Y,2021-05-01,332,3.6408,-14.6,,,,,,
+usdjpy_h1_donchian_engine@v1,drift,False,ALL,ALL,10Y,2016-05-01,638,3.493,-24.1,,,,,,
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,3Y,2023-04-01,179,1.2705,-15.6,,,,,,baseline from 2023-05-01: not this period
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,5Y,2021-04-01,311,0.8731,-35.9,,,,,,baseline from 2021-05-01: not this period
 usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,10Y,2016-04-01,593,1.3646,-46.5,,,,,,baseline from 2016-05-01: not this period

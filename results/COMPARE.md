@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-04 00:06 UTC)
+# Strategies against their yardsticks (2026-11-04 22:17 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -43,6 +43,7 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi_fade@v1 | trading |  | – | +0.168 vs -0.041, p 0.001 · +0.091 vs -0.056, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
+| usdjpy_h1_donchian_engine@v1 | drift |  | beats holding: 1 (tracks) | +0.433 vs +0.093, p 0.001 · +0.294 vs +0.022, p 0.001 | beats random entries | not measured yet |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | no yardstick | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | no yardstick | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v1 | drift |  | under 50 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -267,6 +268,13 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XAGUSD H4 | 27 · 44 · 85 | 1.06 / 0.72 · dd -9 / -25 · trend 0.69 | 0.77 / 0.59 · dd -21 / -32 · trend 0.53 | 0.60 / 0.46 · dd -39 / -44 · trend 0.51 | under 50 trades |
 | XAUUSD H4 | 30 · 44 · 81 | 1.13 / 1.58 · dd -11 / -22 · trend 1.63 | 1.27 / 1.45 · dd -13 / -28 · trend 1.60 | 1.33 / 1.14 · dd -21 / -37 · trend 1.39 | under 50 trades |
 | whole version | 217 · 338 · 651 | 2.59 · dd -8 | 2.75 · dd -9 | 2.29 · dd -39 | no single yardstick |
+
+### usdjpy_h1_donchian_engine@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| USDJPY H1 | 197 · 332 · 638 | 2.15 / 0.76 · dd -16 / -23 · trend 0.39 | 3.64 / 1.49 · dd -15 / -25 · trend 1.08 | 3.49 / 1.33 · dd -24 / -30 · trend 0.96 | beats holding |
+| whole version | 197 · 332 · 638 | 2.15 · dd -16 | 3.64 · dd -15 | 3.49 · dd -24 | no single yardstick |
 
 ### usdjpy_spx_selloff_rebound@v1
 
