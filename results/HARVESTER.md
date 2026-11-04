@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** free limit hit: waiting until 2026-11-04T23:24:36Z
+**Agent:** running `turnaround-tuesday-index-evidence` since 2026-11-04T23:24:37Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `turnaround-tuesday-index-evidence` | queued (retry 1) |
+| `turnaround-tuesday-index-evidence` | running |
 | ↳ 2026-11-04T22:44 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
 | ↳ 2026-11-04T22:59 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
 | ↳ 2026-11-04T22:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
