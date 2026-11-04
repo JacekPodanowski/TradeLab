@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **intraday_overextension_fade**: 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0

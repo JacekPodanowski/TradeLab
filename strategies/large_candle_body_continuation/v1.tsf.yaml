@@ -1,0 +1,101 @@
+# Harvested from explore-20261024-1759#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: large_candle_body_continuation
+  version: 1
+  name: Large candle body continuation (SpeedUp M1)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY, XAUUSD, NAS100, BTCUSD, XTIUSD. Enters in the direction of a candle
+    whose body (abs(close-open)) is at least min_body_pips, on the premise that an unusually large bar marks the start of
+    a short impulse. Fixed pip stop and target (default 1:3), optional pip trailing. Source: StockSharp port of MetaTrader
+    5 "Alexav SpeedUp M1" EA (entry on a finished candle whose body exceeds MinimumBodySizePips; SL/TP/trailing in pips).
+
+    '
+  tags:
+  - momentum
+  - breakout
+  - candle-body
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1759#1
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - XAUUSD
+  - NAS100
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M1
+  - M5
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  min_body_pips: 10
+  sl_pips: 30
+  tp_pips: 90
+  trail_stop_pips: 10
+  trail_step_pips: 5
+indicators: {}
+filters: []
+open:
+  long:
+    trigger: close > open and abs(close - open) >= pips($min_body_pips)
+    order:
+      type: market
+  short:
+    trigger: close < open and abs(close - open) >= pips($min_body_pips)
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  trailing:
+    type: pips
+    mult: $trail_stop_pips
+    activate_r: 0.5
+evolution:
+  tune:
+    min_body_pips:
+      role: entry
+      min: 5
+      max: 20
+      step: 5
+    sl_pips:
+      role: stop
+      min: 15
+      max: 50
+      step: 5
+    tp_pips:
+      role: exit
+      min: 45
+      max: 135
+      step: 15
+  constraints:
+  - tp_pips >= sl_pips
+risk:
+  size: default
