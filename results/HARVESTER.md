@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1637` since 2026-11-04T02:21:42Z
+**Agent:** running `explore-20261024-1718` since 2026-11-04T02:41:51Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `strategies/first_hour_range_continuation/v1.tsf.yaml` | explore-20261024-1637#4 | testing |
+| 2026-11-04 | `overnight_gap_first30_fade` | explore-20261024-1637#3 | archived: 6-month check failed: -58.5R on 262 trades |
+| 2026-11-04 | `nextday_intraday_asymmetry` | explore-20261024-1637#2 | archived: 6-month check failed: -13.6R on 262 trades |
+| 2026-11-04 | `eod_reversal_last_half_hour` | explore-20261024-1637#1 | archived: 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0 |
 | 2026-11-04 | `nas100_vxn_band_reversion` | explore-20261017-1937#2 | archived: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 22 |
 | 2026-11-04 | `h_usdjpy_london_open_momentum` | explore-20261017-1937#1 | archived: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on |
 | 2026-11-04 | `btc_large_move_reversal` | explore-20261024-1515#2 | archived: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
@@ -55,7 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `macd_4h_rhythm` | explore-20261024-1150#3 | archived: 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit re |
 | 2026-11-03 | `rsi14_ema_pullback_reversion` | explore-20261024-1150#2 | invalid: dry run: never fires: true on 0 of 1554 EURUSD H4 bars in the last year (a condi |
 | 2026-11-03 | `td_sequential_reversal` | explore-20261024-1150#1 | archived: 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0 |
-| 2026-11-03 | `aroon_levels_mr` | explore-20261024-1109#5 | archived: 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0 |
-| 2026-11-03 | `vortex_trend_h1` | explore-20261024-1109#4 | archived: 6-month check failed: -28.3R on 165 trades |
-| 2026-11-03 | `aroon_trend_h1` | explore-20261024-1109#3 | archived: 6-month check failed: -11.5R on 43 trades |
-| 2026-11-03 | `initial_balance_break_continuation` |  | archived: rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353 |

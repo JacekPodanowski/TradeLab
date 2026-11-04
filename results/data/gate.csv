@@ -60,6 +60,7 @@ ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
 engulfing_zone_retest@v1,11,0,2026,,0.914,,,,,,
 envelope_reversion_index@v1,10,6,2021,0.63,0.599,342,8.8,,,,
+eod_reversal_last_half_hour@v1,11,0,2025,,0.837,,,254,-4.47,weak,2026-11-04
 eth_ema_pullback_reclaim@v1,10,0,2025,,1.261,,,362,-72.73,fail,2026-11-03
 eu_close_selloff_continuation_f@v1,11,7,2018,0.416,1.225,313,52.3,11,0.16,pass,2026-10-27
 eu_close_selloff_continuation_f@v2,11,7,2018,0.472,1.201,881,12.1,37,-11.95,weak,2026-10-27
@@ -77,6 +78,7 @@ ewmac_slow_250_20@v1,10,4,2026,,0.532,,,,,,
 expiry_overnight_long@v1,11,3,2019,,0.782,,,,,,
 fade_the_open@v1,11,3,2024,,0.681,,,,,,
 fib_retracement_pullback@v1,11,4,2023,,1.161,,,,,,
+first_hour_range_continuation@v1,11,7,2017,0.455,2.703,,,1,-1.0,few,2026-11-04
 formed_orb@v1,10,5,2021,,3.355,,,,,,
 fractal_bos_displacement@v1,11,0,2026,,0.984,,,,,,
 ftse_event_day_auction_short@v1,11,8,2018,0.451,1.037,78,13.4,3,0.08,few,2026-11-01
@@ -224,6 +226,7 @@ nas100_tiny_gap_fade@v1,11,3,2024,,0.189,,,30,-0.67,weak,2026-11-03
 nas100_torb_t1@v1,11,2,2026,,3.301,,,,,,
 nas100_vxn_band_reversion@v1,6,1,2018,,1.36,,,0,0.0,few,2026-11-04
 nasdaq100_peak_hours@v1,11,4,2021,,1.039,,,,,,
+nextday_intraday_asymmetry@v1,11,4,2020,,0.365,,,262,-13.59,fail,2026-11-04
 nq_intraday_breakout_fill_audit@v1,11,0,2026,,1.307,,,,,,
 nr4_breakout@v1,11,3,2024,,0.883,,,,,,
 ny_orb_xauusd@v1,11,2,2025,,1.45,,,,,,
@@ -237,6 +240,7 @@ orb_dynamic_range@v1,11,4,2021,,1.255,,,,,,
 orb_range_stop@v1,11,3,2022,,0.964,,,,,,
 outside_day@v1,11,4,2016,,0.893,,,,,,
 overnight_extreme_fade@v1,11,0,2026,,1.197,,,,,,
+overnight_gap_first30_fade@v1,11,1,2025,,2.069,,,262,-58.48,fail,2026-11-04
 overnight_intraday_reversal@v1,11,6,2024,1.276,2.473,,,104,-30.91,weak,2026-11-01
 pdh_failed_breakout_short@v1,11,4,2021,,1.829,,,102,12.47,pass,2026-10-30
 pension_rebalance_month_end@v1,11,5,2016,35.15,0.586,,,,,,

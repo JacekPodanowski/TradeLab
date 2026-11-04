@@ -1,4 +1,4 @@
-# GATE  2026-11-04 02:30 UTC
+# GATE  2026-11-04 02:50 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -27,6 +27,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
+| eod_reversal_last_half_hour@v1 | - | 0 of 11 | - | -4.5R 254tr | weak | archive: 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0 |
 | eth_ema_pullback_reclaim@v1 | - | 0 of 10 | - | -72.7R 362tr | fail | - |
 | eu_close_selloff_continuation_f@v1 | 2018 42% | 7 of 11 | +52.3R 313tr | +0.2R 11tr | pass | keep: 3Y +0.169R/tr on 85, 10Y +64.5R (+0.21R/tr) on 313 |
 | eu_close_selloff_continuation_f@v2 | 2018 47% | 7 of 11 | +12.1R 881tr | -11.9R 37tr | weak | archive: 10Y at 3x slippage +12.1R (+0.014R/tr) on 881: under the +0.03R a trad |
@@ -35,6 +36,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
+| first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | - | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
 | fusion_sniper_momentum@v1 | - | 2 of 11 | - | +19.6R 145tr | pass | - |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
@@ -72,7 +74,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
-| h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | archive: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0. |
+| h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | - |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - | - |
 | index_orb@v1 | 2018 27% | 9 of 11 | - | +0.3R 93tr | pass | wait: its periods are not finished |
 | index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | +0.3R 93tr | pass | wait: its periods are not finished |
@@ -120,10 +122,12 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_midnight_open_retrace@v1 | - | - | - | -47.6R 262tr | fail | - |
 | nas100_tiny_gap_fade@v1 | - | 3 of 11 | - | -0.7R 30tr | weak | - |
-| nas100_vxn_band_reversion@v1 | - | 1 of 6 | - | +0.0R 0tr | few | archive: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R |
+| nas100_vxn_band_reversion@v1 | - | 1 of 6 | - | +0.0R 0tr | few | - |
+| nextday_intraday_asymmetry@v1 | - | 4 of 11 | - | -13.6R 262tr | fail | archive: 6-month check failed: -13.6R on 262 trades |
 | oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
+| overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | archive: 6-month check failed: -58.5R on 262 trades |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |

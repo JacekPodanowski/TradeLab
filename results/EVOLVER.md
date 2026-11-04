@@ -37,6 +37,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | ema_pullback>XTIUSD | ema_pullback@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:24 | refused | 0.15 | 51 | 0 | no finding: best +fresh_trend: d +0.04R < 0.10 p=0.0848 (148 tried in the family) |
 | envelope_reversion_index | envelope_reversion_index@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 116 | 0 | no evolution: no step better on train, at full and half steps |
 | eu_close_selloff_continuation_f | eu_close_selloff_continuation_f@v5 · costs_v3 · climb4 | 2026-10-26T17:21 | nothing | 0.07 | 76 | 2 | no evolution: no step better on train, at full and half steps |
+| first_hour_range_continuation | first_hour_range_continuation@v1 · costs_v3 · climb4 | 2026-11-04T02:48 | refused | 0.00 | 2 | 2 | the base on train: 73 trades < 100 |
 | fx_carry_calm | fx_carry_calm@v1 · costs_v3 · climb4 | 2026-10-16T07:30 | too_few | 0.16 | 252 | 8 | too few trades to check (each evolution under 100 on check) |
 | fx_ema_cross_daily_trend | fx_ema_cross_daily_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.15 | 223 | 2 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | ger40_four_ema_long | ger40_four_ema_long@v2 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.02 | 115 | 0 | no evolution: no step better on train, at full and half steps |
@@ -144,8 +145,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
-- 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
 - 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-23T01:25 REFUSED xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02
@@ -174,3 +173,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-03T05:12 REFUSED macd_4h_rhythm variant=macd_4h_rhythm@v1 search=C-0336: too few trades to check (each evolution under 100 on check)
 - 2026-11-04T00:21 SEARCH usdjpy_h1_donchian_engine variant=usdjpy_h1_donchian_engine@v1 search=C-0337: climb (10Y +187.9R on 638): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-04T00:33 REFUSED usdjpy_h1_donchian_engine variant=usdjpy_h1_donchian_engine@v1 search=C-0337: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-11-04T02:48 SEARCH first_hour_range_continuation variant=first_hour_range_continuation@v1 search=C-0338: climb (10Y +60.6R on 100): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-04T02:48 REFUSED first_hour_range_continuation variant=first_hour_range_continuation@v1 search=C-0338: the base on train: 73 trades < 100

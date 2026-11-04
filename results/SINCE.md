@@ -5,53 +5,54 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
-- backfill: 3 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 5 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - usdjpy_h1_donchian_engine@v1 (new): 3Y +0.31R/tr ±0.24 on 197 · 5Y +0.43R/tr ±0.19 on 332 · 10Y +0.29R/tr ±0.14 on 638
-  - nas100_vxn_band_reversion@v1 (new): 3Y -0.28R/tr ±0.52 on 31 · 5Y -0.10R/tr ±0.26 on 96 · 10Y -0.09R/tr ±0.15 on 223
-  - h_usdjpy_london_open_momentum@v1 (new): 3Y +0.01R/tr ±0.06 on 2334 · 5Y -0.00R/tr ±0.04 on 3888 · 10Y -0.02R/tr ±0.03 on 7773
+  - first_hour_range_continuation@v1 (new): 3Y +0.54R/tr ±0.68 on 27 · 5Y +0.40R/tr ±0.52 on 37 · 10Y +0.61R/tr ±0.44 on 100
+  - nextday_intraday_asymmetry@v1 (new): 3Y -0.02R/tr ±0.02 on 1549 · 5Y -0.01R/tr ±0.01 on 2578 · 10Y -0.02R/tr ±0.01 on 5142
+  - … 2 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - session_close_location_continuation: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.36R after costs on 9850)
-- job answers: 9 new → results/jobs/<name>.md: auto-news-mtf_confluence_trend-v1, auto-news-usdjpy_h1_donchian_engine-v1, auto-placebo-mtf_confluence_trend-v1 …
-- evolver: 3 search(es) → results/EVOLVER.md: 3 kept, 0 refused, 0 error(s)
+- job answers: 10 new → results/jobs/<name>.md: auto-news-mtf_confluence_trend-v1, auto-news-usdjpy_h1_donchian_engine-v1, auto-placebo-mtf_confluence_trend-v1 …
+- evolver: 4 search(es) → results/EVOLVER.md: 3 kept, 1 refused, 0 error(s)
   - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
   - macd_4h_rhythm: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 32 archived, 33 imported, 1 invalid
-- archived: 33 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 35 archived, 37 imported, 1 invalid
+- archived: 36 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 31 more
+  - … 34 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (77 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.2 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.8 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (40.4 h old, limit 25 h)
+- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.2 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.8 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (40.7 h old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
 - with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
-- backfill: 4 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
   - usdjpy_h1_donchian_engine@v1 (new): 3Y +0.31R/tr ±0.24 on 197 · 5Y +0.43R/tr ±0.19 on 332 · 10Y +0.29R/tr ±0.14 on 638
-  - nas100_vxn_band_reversion@v1 (new): 3Y -0.28R/tr ±0.52 on 31 · 5Y -0.10R/tr ±0.26 on 96 · 10Y -0.09R/tr ±0.15 on 223
-  - … 1 more
+  - first_hour_range_continuation@v1 (new): 3Y +0.54R/tr ±0.68 on 27 · 5Y +0.40R/tr ±0.52 on 37 · 10Y +0.61R/tr ±0.44 on 100
+  - … 3 more
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - session_close_location_continuation: rejected (no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.36R after costs on 9850)
-- job answers: 15 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-news-mtf_confluence_trend-v1, auto-news-usdjpy_h1_donchian_engine-v1 …
-- evolver: 4 search(es) → results/EVOLVER.md: 4 kept, 0 refused, 0 error(s)
+- job answers: 16 new → results/jobs/<name>.md: auto-news-keltner_d1_trend-v8, auto-news-mtf_confluence_trend-v1, auto-news-usdjpy_h1_donchian_engine-v1 …
+- evolver: 5 search(es) → results/EVOLVER.md: 4 kept, 1 refused, 0 error(s)
   - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
   - keltner_d1_trend: nothing (no evolution: no step better on train, at full and half steps)
-- drafts from the free agents → research/intake.jsonl: 32 archived, 33 imported, 1 invalid
-- archived: 33 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 35 archived, 37 imported, 1 invalid
+- archived: 36 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 31 more
+  - … 34 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
-## Inbox: 18 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 19 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
 - explore-20261018-0854: testable 2 (2 strategy), files imported 2
@@ -67,6 +68,7 @@ Decisions left for the Inventor:
 - explore-20261024-1434: testable 2 (1 formation, 1 rule), files imported 1
 - explore-20261024-1515: testable 3 (2 strategy, 1 rule), files imported 2
 - explore-20261024-1556: testable 2 (1 strategy, 1 formation), files imported 2
+- explore-20261024-1637: testable 4 (4 strategy), files imported 4
 - gold-day-of-week-drift-evidence: testable 2 (1 strategy, 1 rule), files imported 1
 - index-200dma-regime-gate-h4-evidence: testable 3 (1 strategy, 2 rule), files imported 0
 - usdjpy-h1-breakout-trend-evidence: testable 2 (1 strategy, 1 rule), files imported 1

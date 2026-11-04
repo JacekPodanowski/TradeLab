@@ -3,13 +3,18 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **eod_reversal_last_half_hour**: 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
+- strategy **nextday_intraday_asymmetry**: 6-month check failed: -13.6R on 262 trades
+- strategy **overnight_gap_first30_fade**: 6-month check failed: -58.5R on 262 trades
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
+- strategy: 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
 - strategy: 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0
+- strategy: 2026-11-04 · **nextday_intraday_asymmetry** · 6-month check failed: -13.6R on 262 trades
 - strategy: 2026-11-04 · **nas100_vxn_band_reversion** · 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 223: none overall
 - strategy: 2026-11-04 · **h_usdjpy_london_open_momentum** · 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on 7773: none overall
+- strategy: 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
 - strategy: 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
 - strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall

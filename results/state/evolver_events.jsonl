@@ -677,3 +677,5 @@
 {"at":"2026-11-03T05:12:08+00:00","event":"REFUSED","family":"macd_4h_rhythm","search":"C-0336","why":"too few trades to check (each evolution under 100 on check)","variant":"macd_4h_rhythm@v1"}
 {"at":"2026-11-04T00:21:22+00:00","event":"SEARCH","family":"usdjpy_h1_donchian_engine","variant":"usdjpy_h1_donchian_engine@v1","search":"C-0337","why":"climb (10Y +187.9R on 638): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
 {"at":"2026-11-04T00:33:53+00:00","event":"REFUSED","family":"usdjpy_h1_donchian_engine","search":"C-0337","why":"no evolution holds on check: at least the base's score there, on a total above 0","variant":"usdjpy_h1_donchian_engine@v1"}
+{"at":"2026-11-04T02:48:28+00:00","event":"SEARCH","family":"first_hour_range_continuation","variant":"first_hour_range_continuation@v1","search":"C-0338","why":"climb (10Y +60.6R on 100): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
+{"at":"2026-11-04T02:48:28+00:00","event":"REFUSED","family":"first_hour_range_continuation","search":"C-0338","why":"the base on train: 73 trades < 100","variant":"first_hour_range_continuation@v1"}

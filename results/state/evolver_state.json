@@ -1612,9 +1612,20 @@
    "backtest_s": 250.4,
    "backtests": 110,
    "from_cells": 0
+  },
+  "first_hour_range_continuation": {
+   "key": "first_hour_range_continuation@v1|costs_v3|climb4",
+   "at": "2026-11-04T02:48:28+00:00",
+   "outcome": "refused",
+   "why": "the base on train: 73 trades < 100",
+   "search": "C-0338",
+   "duration_s": 0.0,
+   "backtest_s": 0.0,
+   "backtests": 2,
+   "from_cells": 2
   }
  },
- "seq": 337,
+ "seq": 338,
  "lifecycle_day": "2026-11-04",
  "noise_done": [
   "C-0141"
