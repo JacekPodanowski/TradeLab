@@ -2,6 +2,24 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## btc_h1_macd_d1_trend: C-0340 from btc_h1_macd_d1_trend@v1 · 2026-11-04 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +5.3R on 450, 5Y +4.8R on 709; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 192 backtests (2 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_h4_min [invented: trend_h4 >= 7.224] | -45.6R (-0.065R/tr, 701, score -1.09) | +24.4R (+0.174R/tr, 140, score 1.08) | 19 (invented: body >= 0.631, trend >= 2.83, trend_h4 >= 7.224; 70 cuts made) | 1 | losers at +1R first 10%, winners' MFE 2.01R, TP 0%, stops back +1R 28% | yes |
+| 2 | e2 | sl_atr 2.0→1.5 | +24.4R (+0.174R/tr, 140, score 1.08) | +33.9R (+0.242R/tr, 140, score 1.21) | 20 (invented: trend <= 5.466, body >= 0.29, trend_d1 >= 9.833; 15 cuts made) | 1 | losers at +1R first 9%, winners' MFE 1.99R, TP 0%, stops back +1R 36% | yes |
+| 3 | e3 | +inv_trend_max [invented: trend <= 5.466] | +33.9R (+0.242R/tr, 140, score 1.21) | +42.6R (+0.384R/tr, 111, score 1.55) | 19 (invented: trend <= 5.466, body >= 0.29, trend_d1 >= 9.833; 15 cuts made) | 1 | losers at +1R first 16%, winners' MFE 2.63R, TP 0%, stops back +1R 25% | yes |
+| 4 | e4 | - | +42.6R (+0.384R/tr, 111, score 1.55) | - | 17 | 0 | losers at +1R first 16%, winners' MFE 2.89R, TP 0%, stops back +1R 28% | no |
+| 5 (½ step) | e4 | - | +42.6R (+0.384R/tr, 111, score 1.55) | - | 1 | 0 | losers at +1R first 16%, winners' MFE 2.89R, TP 0%, stops back +1R 28% | no |
+
+Check (base: +5.3R (+0.012R/tr, 450, score 0.19)):
+
+- e1 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]): train +24.4R (+0.174R/tr, 140, score 1.08), check +5.2R (+0.064R/tr, 81): 81 trades < 100
+- e2 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]; sl_atr 2.0→1.5): train +33.9R (+0.242R/tr, 140, score 1.21), check +8.4R (+0.104R/tr, 81): 81 trades < 100
+- e3 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]; sl_atr 2.0→1.5; +inv_trend_max [invented: trend <= 5.466]): train +42.6R (+0.384R/tr, 111, score 1.55), check -0.9R (-0.013R/tr, 68): 68 trades < 100
+
 ## first_hour_range_continuation: C-0338 from first_hour_range_continuation@v1 · 2026-11-04 · **refused**
 
 the base on train: 73 trades < 100. Qualified by 10Y +60.6R on 100; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: -; 2 backtests (2 from backfill cells), 0.0 h.

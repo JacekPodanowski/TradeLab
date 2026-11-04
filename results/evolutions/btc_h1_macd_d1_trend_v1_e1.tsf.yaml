@@ -1,0 +1,84 @@
+# Evolution e1 of btc_h1_macd_d1_trend@v1 (C-0340): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/btc_h1_macd_d1_trend/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: btc_h1_macd_d1_trend
+  version: 1e1
+  name: BTC H1 MACD with Daily Trend Filter
+  author: webharvester
+  created: 2026-11-04
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD. Long-only trend following: enter on H1 MACD line crossing above its
+    signal when the daily MACD is already positive (D1 trend up); exit when the H1 MACD crosses back below its signal.
+    Source: QuantPedia, "How to Design a Simple Multi-Timeframe Trend Strategy on Bitcoin" (2025-11-13).
+
+    '
+  tags: [trend, macd, multi-timeframe]
+  lineage:
+    parent: btc_h1_macd_d1_trend@v1
+    origin: evolver
+    created: 2026-11-04T05:52Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_h4_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_h4, op: '>=', cut: 7.224, side: null}
+    evidence:
+      chain: C-0340
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_h4_min [invented: trend_h4 >= 7.224]']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 701, total_r: -45.65, r_per_trade: -0.065, score: -1.093}
+        new: {n: 140, total_r: 24.42, r_per_trade: 0.174, score: 1.077}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_h4_min [invented: trend_h4 >= 7.224]']
+  source: explore-20261024-2246#1
+market:
+  symbols: [BTCUSD]
+  timeframes: [H1]
+  context_timeframes: [D1, H4]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 72h
+params: {fast: 12, slow: 26, signal: 9, sl_atr: 2.0}
+indicators:
+  macd_h1: {fn: macd, fast: $fast, slow: $slow, signal: $signal}
+  macd_d1: {fn: macd, fast: $fast, slow: $slow, signal: $signal, tf: D1}
+  atr: {fn: atr, length: 14}
+  inv_ema50_h4: {fn: ema, source: close, length: 50, tf: H4}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+  long:
+  - {name: daily_uptrend, when: macd_d1.line > macd_d1.signal}
+  both:
+  - {name: inv_trend_h4_min, when: ((close - inv_ema50_h4) / inv_atr14) >= 7.224}
+open:
+  long:
+    trigger: cross_above(macd_h1.line, macd_h1.signal)
+    order: {type: market}
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: cross_below(macd_h1.line, macd_h1.signal)
+evolution:
+  tune:
+    sl_atr: {role: stop, min: 1.5, max: 3.0, step: 0.5}
+    fast:
+      role: entry
+      choices: [8, 12]
+    slow:
+      role: entry
+      choices: [21, 26]
+  optional_filters:
+  - {name: inv_trend_h4_min, when: ((close - inv_ema50_h4) / inv_atr14) >= 7.224}
+risk: {size: default}

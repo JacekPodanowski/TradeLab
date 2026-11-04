@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **btc_h1_macd_d1_trend**: 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
@@ -26,6 +26,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-04 · **fibo_correction** · 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on 3769: none overall
 - strategy: 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
 - strategy: 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
+- strategy: 2026-11-04 · **btc_h1_macd_d1_trend** · 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
 - strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
 - strategy: 2026-11-03 · **williams_r_zone_scalper** · 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 435: none overall

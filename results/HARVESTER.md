@@ -39,7 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/btc_h1_macd_d1_trend/v1.tsf.yaml` | explore-20261024-2246#1 | testing |
+| 2026-11-04 | `btc_h1_macd_d1_trend` | explore-20261024-2246#1 | archived: 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1 |
 | 2026-11-04 | `fibo_correction` | explore-20261024-2205#1 | archived: 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on |
 | 2026-11-04 | `vwap_band_reversion_adx` | explore-20261024-2125#3 | archived: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |
 | 2026-11-04 | `pullback_reversion_ma` | explore-20261024-2125#2 | archived: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on  |

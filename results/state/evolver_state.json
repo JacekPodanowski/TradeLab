@@ -1634,9 +1634,20 @@
    "backtest_s": 74.7,
    "backtests": 39,
    "from_cells": 1
+  },
+  "btc_h1_macd_d1_trend": {
+   "key": "btc_h1_macd_d1_trend@v1|costs_v3|climb4",
+   "at": "2026-11-04T05:54:48+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0340",
+   "duration_s": 196.6,
+   "backtest_s": 391.6,
+   "backtests": 192,
+   "from_cells": 2
   }
  },
- "seq": 339,
+ "seq": 340,
  "lifecycle_day": "2026-11-04",
  "noise_done": [
   "C-0141"
