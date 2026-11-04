@@ -1,0 +1,106 @@
+# Harvested from explore-20261024-1921#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_h1_bb_newhigh_breakout
+  version: 1
+  name: Gold H1 breakout to new 53-bar high, filtered by Bollinger band
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long only. On H1, buy when price breaks to a new 53-bar high but is not already
+    stretched (close below the upper Bollinger Band(15, 2.0)): a fresh breakout that has not yet reached the top of the volatility
+    envelope. Stop 2.9 ATR(9), target 5.8 ATR(9) (~2R). Source: ProRealCode "Gold (1h): Intraday Bollinger Breakout with ATR
+    Targets", PF 1.26, Sharpe 0.65, 108 trades, 2024-01 to 2026-04, no costs modelled. Revisits the failed Donchian/Turtle
+    continuation line with a BB stretch filter.
+
+    '
+  tags:
+  - breakout
+  - trend
+  - gold
+  - bollinger
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1921#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  bb_len: 15
+  bb_dev: 2.0
+  dc_len: 53
+  atr_len: 9
+  sl_atr: 2.9
+  rr_tp: 2.0
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_dev
+  dc:
+    fn: donchian
+    length: $dc_len
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: close > dc.upper[1] and close < bb.upper
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $rr_tp
+evolution:
+  tune:
+    bb_dev:
+      role: entry
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    dc_len:
+      role: entry
+      choices:
+      - 20
+      - 53
+      - 100
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    rr_tp:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints:
+  - rr_tp >= 1.5
+risk:
+  size: default

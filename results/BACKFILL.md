@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-04 03:47 UTC
-cells 1476: done 1476
+# BACKFILL  2026-11-04 04:07 UTC
+cells 1456: done 1456
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -29,7 +29,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_calendar_long@v1 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.8R 151tr (+0.08R/tr ±0.10) score +1.42 | +15.4R 254tr (+0.06R/tr ±0.07) score +1.34 | +29.5R 507tr (+0.06R/tr ±0.05) score +1.88 |
 | gold_friday_calendar_long@v2 | +4.7R 49tr (+0.10R/tr ±0.16) score +0.99 n<100 | +12.6R 130tr (+0.10R/tr ±0.11) score +1.45 | +11.9R 138tr (+0.09R/tr ±0.11) score +1.35 | +13.6R 234tr (+0.06R/tr ±0.07) score +1.29 |
 | gold_friday_calendar_long@v3 | +7.1R 36tr (+0.20R/tr ±0.18) score +1.74 n<100 | +17.3R 108tr (+0.16R/tr ±0.12) score +2.11 | +20.1R 184tr (+0.11R/tr ±0.09) score +1.92 | +31.0R 358tr (+0.09R/tr ±0.06) score +2.28 |
-| gold_morning_short_sma@v1 | -0.9R 99tr (-0.01R/tr ±0.10) score -0.16 n<100 | -6.3R 315tr (-0.02R/tr ±0.05) score -0.73 | -6.8R 565tr (-0.01R/tr ±0.03) score -0.59 | -0.6R 1183tr (-0.00R/tr ±0.02) score -0.04 |
+| gold_h1_bb_newhigh_breakout@v1 | +22.2R 72tr (+0.31R/tr ±0.16) score +2.88 n<100 | +24.4R 174tr (+0.14R/tr ±0.10) score +2.18 | +0.5R 256tr (+0.00R/tr ±0.08) score +0.03 | +5.4R 456tr (+0.01R/tr ±0.06) score +0.31 |
 | gold_offcalendar_shock_absorption@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
@@ -50,7 +50,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v5 | +10.2R 132tr (+0.08R/tr ±0.26) score +0.48 | +66.4R 428tr (+0.16R/tr ±0.17) score +1.50 | +120.3R 628tr (+0.19R/tr ±0.14) score +2.19 | +247.6R 1116tr (+0.22R/tr ±0.11) score +3.21 |
 | index_orb@v6 | +36.2R 76tr (+0.48R/tr ±0.41) score +1.90 n<100 | +89.7R 257tr (+0.35R/tr ±0.23) score +2.44 | +127.8R 400tr (+0.32R/tr ±0.18) score +2.84 | +229.2R 706tr (+0.32R/tr ±0.15) score +3.63 |
 | index_orb@v7 | +41.4R 50tr (+0.83R/tr ±0.54) score +2.42 n<100 | +109.7R 160tr (+0.69R/tr ±0.33) score +3.34 | +157.0R 261tr (+0.60R/tr ±0.25) score +3.81 | +212.7R 464tr (+0.46R/tr ±0.19) score +3.91 |
-| kama_cross_trend@v1 | -48.1R 1009tr (-0.05R/tr ±0.03) score -2.30 | -110.8R 2978tr (-0.04R/tr ±0.02) score -3.05 | -162.9R 5042tr (-0.03R/tr ±0.01) score -3.39 | -348.0R 9547tr (-0.04R/tr ±0.01) score -5.35 ! |
 | keltner_breakout@v1 | -1.4R 554tr (-0.00R/tr ±0.07) score -0.04 | +109.0R 1641tr (+0.07R/tr ±0.05) score +1.84 | +106.0R 2660tr (+0.04R/tr ±0.04) score +1.46 | +131.1R 4926tr (+0.03R/tr ±0.03) score +1.33 ! |
 | keltner_breakout@v10 | +59.5R 370tr (+0.16R/tr ±0.14) score +1.53 | +204.0R 1129tr (+0.18R/tr ±0.09) score +3.01 | +159.2R 1728tr (+0.09R/tr ±0.07) score +2.02 | +232.9R 3139tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v11 | +68.1R 152tr score +2.94 | +165.8R 533tr score +3.46 | +170.6R 617tr (+0.28R/tr ±0.12) score +3.41 | +248.0R 1145tr (+0.22R/tr ±0.09) score +3.71 ! |
@@ -142,7 +141,6 @@ Data warnings (months without bars or thin ones):
 - crypto_donchian_trend@v4|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v4|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - elder_ray_bull_bear_power@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)
-- kama_cross_trend@v1|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - keltner_breakout@v1|XTIUSD|H1|10Y: 15 of 120 months without bars (2016-04 .. 2017-06); 1 thin months (2017-07)

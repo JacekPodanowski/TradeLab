@@ -324,3 +324,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **nr7_range_contraction_breakout** · 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on 7848: none overall
 - 2026-11-04 · **gold_morning_short_sma** · 6-month check failed: -10.1R on 78 trades
 - 2026-11-04 · **kama_cross_trend** · 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0
+- 2026-11-04 · **gold_h1_bb_newhigh_breakout** · 10Y: only 5 of 11 years positive (under 60%)

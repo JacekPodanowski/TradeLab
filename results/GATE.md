@@ -1,4 +1,4 @@
-# GATE  2026-11-04 03:52 UTC
+# GATE  2026-11-04 04:12 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -54,9 +54,10 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_friday_calendar_long@v2 | 2024 47% | 7 of 10 | +11.7R 234tr | -0.9R 20tr | weak | keep: 3Y +0.097R/tr on 130, 10Y +13.6R (+0.06R/tr) on 234 |
 | gold_friday_calendar_long@v3 | 2017 32% | 9 of 11 | +26.8R 358tr | -0.7R 22tr | weak | keep: 3Y +0.160R/tr on 108, 10Y +31.0R (+0.09R/tr) on 358 |
 | gold_friday_calendar_long@v4 | - | 6 of 11 | - | -5.8R 58tr | weak | - |
+| gold_h1_bb_newhigh_breakout@v1 | 2025 471% | 5 of 11 | - | -0.4R 19tr | weak | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - | - |
 | gold_monday_short@v1 | - | 5 of 11 | - | +7.7R 26tr | pass | - |
-| gold_morning_short_sma@v1 | - | 5 of 11 | - | -10.1R 78tr | fail | archive: 6-month check failed: -10.1R on 78 trades |
+| gold_morning_short_sma@v1 | - | 5 of 11 | - | -10.1R 78tr | fail | - |
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
 | gold_propfirm_session_mr@v1 | - | 2 of 11 | - | +2.3R 33tr | pass | - |
@@ -87,7 +88,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
 | intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
 | jpn225_quiet_drift@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
-| kama_cross_trend@v1 | - | 1 of 11 | - | -2.3R 522tr | weak | archive: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |
+| kama_cross_trend@v1 | - | 1 of 11 | - | -2.3R 522tr | weak | - |
 | kama_er_sma_trend@v1 | - | 4 of 11 | - | -1.8R 30tr | weak | - |
 | keltner_breakout@v1 | 2020 49% | 8 of 11 | - | +44.3R 244tr | pass | archive: 10Y: 2020 is 49% of the total and the other years earn +0.014R/tr (the |
 | keltner_breakout@v10 | 2024 31% | 7 of 10 | +68.8R 3139tr | +18.8R 171tr | pass | keep: 3Y +0.181R/tr on 1129, 10Y +232.9R (+0.07R/tr) on 3139 |

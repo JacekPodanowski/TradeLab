@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1921` since 2026-11-04T03:44:28Z
+**Agent:** running `explore-20261024-2003` since 2026-11-04T04:03:35Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `gold_morning_short_sma` | explore-20261024-1840#3 | archived: 6-month check failed: -10.1R on 78 trades |
 | 2026-11-04 | `kama_cross_trend` | explore-20261024-1840#2 | archived: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |
 | 2026-11-04 | `chop_filtered_trend` | explore-20261024-1840#1 | invalid: dry run: never enters: the trigger is true on 92 of 1566 BTCUSD H4 bars in the l |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `tdi_cross_momentum` |  | archived: rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546 |
 | 2026-11-04 | `strategies/usdjpy_h1_donchian_engine/v1.tsf.yaml` | usdjpy-h1-breakout-trend-evidence#1 | testing |
 | 2026-11-03 | `volatility_spike_reversal` |  | archived: rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542 |
-| 2026-11-03 | `gold_zone_rejection` | explore-20261024-1312#1 | archived: 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on |

@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **gold_morning_short_sma**: 6-month check failed: -10.1R on 78 trades
-- strategy **kama_cross_trend**: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0
+- strategy **gold_h1_bb_newhigh_breakout**: 10Y: only 5 of 11 years positive (under 60%)
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
@@ -18,6 +17,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-04 · **intraday_overextension_fade** · 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0
 - strategy: 2026-11-04 · **h_usdjpy_london_open_momentum** · 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on 7773: none overall
 - strategy: 2026-11-04 · **gold_morning_short_sma** · 6-month check failed: -10.1R on 78 trades
+- strategy: 2026-11-04 · **gold_h1_bb_newhigh_breakout** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
 - strategy: 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
 - strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version

@@ -49,6 +49,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | gold_day_session_trend | gold_day_session_trend@v1 · costs_v3 · climb4 | 2026-10-15T06:56 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
 | gold_friday_calendar_long | gold_friday_calendar_long@v3 · costs_v3 · climb4 | 2026-10-28T09:55 | too_few | 0.53 | 96 | 2 | too few trades to check (each evolution under 100 on check) |
 | gold_friday_reversal | gold_friday_reversal@v1 · costs_v3 · climb4 | 2026-10-14T13:58 | nothing | 0.04 | 192 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
+| gold_h1_bb_newhigh_breakout | gold_h1_bb_newhigh_breakout@v1 · costs_v3 · climb4 | 2026-11-04T04:12 | gone | 0.04 | 39 | 1 | strategies/gold_h1_bb_newhigh_breakout/v1.tsf.yaml is gone (archived or removed) |
 | gold_h4_donchian_2r | gold_h4_donchian_2r@v1 · costs_v3 · climb4 | 2026-10-14T14:00 | too_few | 0.02 | 100 | 0 | too few trades to check (each evolution under 100 on check) |
 | gold_turn_of_month | gold_turn_of_month@v1 · costs_v3 · climb4 | 2026-10-14T14:01 | nothing | 0.00 | 48 | 0 | no evolution: no step better on train, at full and half steps |
 | golden_cross_h1_gold | golden_cross_h1_gold@v1 · costs_v3 · climb4 | 2026-10-15T04:45 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
@@ -145,7 +146,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
 - 2026-10-23T00:27 SEARCH xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: climb (10Y +32.0R on 835): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-23T01:25 REFUSED xauusd_forecast_to_fill variant=xauusd_forecast_to_fill@v1 search=C-0324: the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02
 - 2026-10-25T07:23 SEARCH pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: climb (10Y +71.2R on 1077): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
@@ -175,3 +175,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-04T00:33 REFUSED usdjpy_h1_donchian_engine variant=usdjpy_h1_donchian_engine@v1 search=C-0337: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-11-04T02:48 SEARCH first_hour_range_continuation variant=first_hour_range_continuation@v1 search=C-0338: climb (10Y +60.6R on 100): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-04T02:48 REFUSED first_hour_range_continuation variant=first_hour_range_continuation@v1 search=C-0338: the base on train: 73 trades < 100
+- 2026-11-04T04:12 SEARCH gold_h1_bb_newhigh_breakout variant=gold_h1_bb_newhigh_breakout@v1 search=C-0339: climb (10Y +5.4R on 456): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
