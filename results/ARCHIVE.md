@@ -3,7 +3,9 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **btc_h1_macd_d1_trend**: 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
+- strategy **ema9_21_rsi_session_scalp**: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0
+- strategy **opening_closing_time_v2_gold**: 6-month check failed: -23.7R on 131 trades
+- strategy **opentime_gold_nightly_short**: 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2531: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
@@ -12,6 +14,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-04 · **pattern_rotation_vol_filter** · 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
 - strategy: 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
 - strategy: 2026-11-04 · **option_expiry_week_long** · 6-month check failed: -12.2R on 12 trades
+- strategy: 2026-11-04 · **opentime_gold_nightly_short** · 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2531: none overall
+- strategy: 2026-11-04 · **opening_closing_time_v2_gold** · 6-month check failed: -23.7R on 131 trades
 - strategy: 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0
 - strategy: 2026-11-04 · **nr7_range_contraction_breakout** · 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on 7848: none overall
 - strategy: 2026-11-04 · **nextday_intraday_asymmetry** · 6-month check failed: -13.6R on 262 trades
@@ -25,6 +29,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-04 · **gold_h1_bb_newhigh_breakout** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-04 · **fibo_correction** · 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on 3769: none overall
 - strategy: 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
+- strategy: 2026-11-04 · **ema9_21_rsi_session_scalp** · 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0
 - strategy: 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
 - strategy: 2026-11-04 · **btc_h1_macd_d1_trend** · 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
 - strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version

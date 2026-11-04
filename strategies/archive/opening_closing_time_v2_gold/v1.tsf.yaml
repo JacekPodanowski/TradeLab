@@ -1,0 +1,96 @@
+# Harvested from explore-20261024-2328#3 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opening_closing_time_v2_gold
+  version: 1
+  name: Opening-Closing on Time v2 (gold, EMA50/200 direction)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. At 05:00 UTC enter long if EMA50 > EMA200 else short; flat at ~21:00 UTC (16h).
+    Stop 30 pips, target 50 pips. A timetable with a daily trend filter. Source: cloudQuant backtrader time-session compendium,
+    test_0005 (XAUUSD M15).
+
+    '
+  tags:
+  - intraday
+  - time_session
+  - trend
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2328#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 05:00
+    - 05:15
+  flatten:
+    before_weekend: true
+  max_hold: 16h
+params:
+  ema_fast: 50
+  ema_slow: 200
+  sl_pips: 30
+  tp_pips: 50
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: time_is('05:00') and ema_fast > ema_slow
+    order:
+      type: market
+  short:
+    trigger: time_is('05:00') and ema_fast < ema_slow
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  time_exit: 16h
+evolution:
+  tune:
+    sl_pips:
+      role: stop
+      choices:
+      - 20
+      - 30
+      - 50
+    tp_pips:
+      role: exit
+      choices:
+      - 40
+      - 50
+      - 80
+  constraints:
+  - tp_pips >= sl_pips
+risk:
+  size: default

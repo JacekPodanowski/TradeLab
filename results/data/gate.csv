@@ -58,6 +58,7 @@ elder_impulse@v1,11,3,2020,,1.621,,,,,,
 elder_ray_bull_bear@v1,11,0,2026,,0.319,,,,,,
 elder_ray_bull_bear_power@v1,11,4,2024,,1.289,,,57,-5.18,weak,2026-10-30
 ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
+ema9_21_rsi_session_scalp@v1,11,0,2022,,0.945,,,184,-9.74,weak,2026-11-04
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
 engulfing_zone_retest@v1,11,0,2026,,0.914,,,,,,
 envelope_reversion_index@v1,10,6,2021,0.63,0.599,342,8.8,,,,
@@ -241,7 +242,9 @@ nr7_range_contraction_breakout@v1,11,2,2021,,0.978,,,415,-22.35,weak,2026-11-04
 ny_orb_xauusd@v1,11,2,2025,,1.45,,,,,,
 oil_first30_last30@v1,10,0,2021,,1.16,,,131,2.63,pass,2026-11-04
 open_drive_displacement@v1,11,1,2022,,0.992,,,388,-12.97,weak,2026-10-30
+opening_closing_time_v2_gold@v1,11,3,2026,,1.251,,,131,-23.72,fail,2026-11-04
 opening_range_breakout@v1,11,4,2022,,1.769,,,,,,
+opentime_gold_nightly_short@v1,11,1,2020,,0.138,,,127,2.4,pass,2026-11-04
 opex_week_long@v1,11,5,2019,,1.349,,,,,,
 opex_week_mon_fri_long@v1,11,4,2019,4.082,1.768,,,18,-13.38,fail,2026-11-01
 option_expiry_week_long@v1,11,3,2019,,1.68,,,12,-12.25,fail,2026-11-04

@@ -1,4 +1,4 @@
-# GATE  2026-11-04 05:56 UTC
+# GATE  2026-11-04 06:17 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -15,7 +15,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
-| btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | archive: 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04 |
+| btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
@@ -27,6 +27,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | daily_gap_fade_us500@v1 | 2022 65% | 5 of 10 | - | -0.5R 3tr | few | - |
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
+| ema9_21_rsi_session_scalp@v1 | - | 0 of 11 | - | -9.7R 184tr | weak | archive: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
 | eod_reversal_last_half_hour@v1 | - | 0 of 11 | - | -4.5R 254tr | weak | - |
 | eth_ema_pullback_reclaim@v1 | - | 0 of 10 | - | -72.7R 362tr | fail | - |
@@ -135,6 +136,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nr7_range_contraction_breakout@v1 | - | 2 of 11 | - | -22.4R 415tr | weak | - |
 | oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
+| opening_closing_time_v2_gold@v1 | - | 3 of 11 | - | -23.7R 131tr | fail | archive: 6-month check failed: -23.7R on 131 trades |
+| opentime_gold_nightly_short@v1 | - | 1 of 11 | - | +2.4R 127tr | pass | archive: 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01 |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |

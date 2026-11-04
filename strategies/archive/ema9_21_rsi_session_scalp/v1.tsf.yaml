@@ -1,0 +1,120 @@
+# Harvested from explore-20261024-2328#4 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ema9_21_rsi_session_scalp
+  version: 1
+  name: EMA 9/21 + RSI(14) session scalp (gold)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. EMA9/21 crossover confirmed by RSI(14) > 50 (long) / < 50 (short), only during
+    London+NY (08:00-17:00 UTC). ATR(14) x1.5 stop, x3.0 target. Source: rdgsc/precision-scalper-ea.
+
+    '
+  tags:
+  - intraday
+  - trend
+  - ema
+  - rsi
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2328#4
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '17:00'
+  flatten:
+    before_weekend: true
+  max_hold: 4h
+params:
+  ema_fast: 9
+  ema_slow: 21
+  rsi_len: 14
+  rsi_mid: 50
+  atr_len: 14
+  sl_atr: 1.5
+  tp_atr: 3.0
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: session
+  when: time_in('08:00','17:00')
+open:
+  long:
+    trigger: cross_above(ema_fast, ema_slow) and rsi > $rsi_mid and time_in('08:00','17:00')
+    order:
+      type: market
+  short:
+    trigger: cross_below(ema_fast, ema_slow) and rsi < $rsi_mid and time_in('08:00','17:00')
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: 16
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 5
+      - 9
+      - 12
+    ema_slow:
+      role: entry
+      choices:
+      - 21
+      - 34
+      - 50
+    rsi_mid:
+      role: filter
+      min: 45
+      max: 55
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 3.0
+      step: 0.5
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default

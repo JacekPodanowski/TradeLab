@@ -332,3 +332,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
 - 2026-11-04 · **fibo_correction** · 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on 3769: none overall
 - 2026-11-04 · **btc_h1_macd_d1_trend** · 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
+- 2026-11-04 · **ema9_21_rsi_session_scalp** · 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0
+- 2026-11-04 · **opening_closing_time_v2_gold** · 6-month check failed: -23.7R on 131 trades
+- 2026-11-04 · **opentime_gold_nightly_short** · 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2531: none overall

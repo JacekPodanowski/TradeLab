@@ -1,18 +1,6 @@
 {
 "peaks": {
 "backfill": [
-86,
-96,
-88,
-97,
-138,
-145,
-132,
-128,
-141,
-151,
-139,
-143,
 146,
 166,
 172,
@@ -20,7 +8,19 @@
 137,
 135,
 161,
-156
+156,
+86,
+90,
+87,
+123,
+128,
+125,
+136,
+140,
+144,
+133,
+148,
+150
 ],
 "backfill|*|H1|*": [
 86,
@@ -243,18 +243,6 @@
 150
 ],
 "backfill|*|M15|*": [
-90,
-129,
-138,
-145,
-85,
-124,
-130,
-139,
-93,
-108,
-107,
-129,
 134,
 129,
 139,
@@ -262,12 +250,21 @@
 154,
 150,
 156,
-154
+154,
+86,
+90,
+87,
+123,
+128,
+125,
+136,
+140,
+144,
+133,
+148,
+150
 ],
 "backfill|*|M15|10Y": [
-144,
-147,
-153,
 153,
 148,
 147,
@@ -284,12 +281,12 @@
 139,
 146,
 156,
-154
+154,
+144,
+148,
+150
 ],
 "backfill|*|M15|1Y": [
-89,
-89,
-89,
 95,
 96,
 86,
@@ -306,12 +303,12 @@
 85,
 93,
 108,
-107
+107,
+86,
+90,
+87
 ],
 "backfill|*|M15|3Y": [
-125,
-132,
-130,
 132,
 133,
 128,
@@ -328,12 +325,12 @@
 124,
 129,
 134,
-129
+129,
+123,
+128,
+125
 ],
 "backfill|*|M15|5Y": [
-136,
-138,
-140,
 139,
 151,
 136,
@@ -350,7 +347,10 @@
 130,
 139,
 154,
-150
+150,
+136,
+140,
+133
 ],
 "backfill|*|M1|*": [
 129,
@@ -1949,6 +1949,18 @@
 "backfill|elder_ray_bull_bear|H4|5Y": [
 139,
 143
+],
+"backfill|ema9_21_rsi_session_scalp|M15|10Y": [
+144
+],
+"backfill|ema9_21_rsi_session_scalp|M15|1Y": [
+87
+],
+"backfill|ema9_21_rsi_session_scalp|M15|3Y": [
+123
+],
+"backfill|ema9_21_rsi_session_scalp|M15|5Y": [
+136
 ],
 "backfill|engulfing_zone_retest|M5|10Y": [
 153
@@ -4605,6 +4617,30 @@
 ],
 "backfill|open_drive_displacement|M1|5Y": [
 164
+],
+"backfill|opening_closing_time_v2_gold|M15|10Y": [
+150
+],
+"backfill|opening_closing_time_v2_gold|M15|1Y": [
+90
+],
+"backfill|opening_closing_time_v2_gold|M15|3Y": [
+128
+],
+"backfill|opening_closing_time_v2_gold|M15|5Y": [
+140
+],
+"backfill|opentime_gold_nightly_short|M15|10Y": [
+148
+],
+"backfill|opentime_gold_nightly_short|M15|1Y": [
+86
+],
+"backfill|opentime_gold_nightly_short|M15|3Y": [
+125
+],
+"backfill|opentime_gold_nightly_short|M15|5Y": [
+133
 ],
 "backfill|opex_week_mon_fri_long|H1|10Y": [
 144,
