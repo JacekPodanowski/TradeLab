@@ -1,4 +1,4 @@
-# RISK · 2026-11-02 08:36 UTC · risk v3
+# RISK · 2026-11-04 00:16 UTC · risk v3
 
 Which strategies are one bet, and does sizing them as one cut the risk? research/risk.py (owner, 2026-10-15). Weekly R of each version's 10Y backfill; the sizing schemes are fitted on the first half of the weeks and scored on the second, all at the same weekly swing of the whole book (units: the book's weekly sd). No strategy is removed for its risk (owner, 2026-10-15); the demo book's verdict sets the demo's sizing by itself (control/sizing.yaml `mode: auto`): equal swing, with the cluster factors when `cluster` wins, with hierarchical risk parity when `hrp` wins (each cluster capped at one strategy's swing), or off.
 
@@ -57,9 +57,9 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 | tokyo_fix_gotobi@v5 | 1.58 | 1.49 | 1.91 |
 | xauusd_h4_donchian@v8 | 2.19 | 2.06 | 3.04 |
 
-## The wide book: 14 strategies
+## The wide book: 15 strategies
 
-**Verdict:** no scheme the Trader can apply beats equal R at the same swing on the second half.
+**Verdict:** equal_swing: Sharpe +3.80 vs +3.43, worst drawdown 2.79 vs 2.84, worst 52 weeks +8.76 vs +7.68 (equal R), at the same swing, on the half its weights never saw.
 
 **Who loses together** (weekly corr ≥ 0.30 or quarterly ≥ 0.40):
 
@@ -69,19 +69,19 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 
 | scheme | Sharpe | total | worst drawdown | worst 52 weeks | weeks |
 |---|---|---|---|---|---|
-| equal_r | +3.17 | +115.57 | +2.81 | +5.53 | 263 |
-| equal_swing | +3.54 | +129.07 | +3.29 | +6.70 | 263 |
-| cluster | +3.31 | +120.76 | +3.80 | +5.70 | 263 |
-| erc | +3.36 | +122.47 | +3.17 | +5.50 | 263 |
-| hrp | +2.61 | +95.05 | +5.65 | +2.06 | 263 |
+| equal_r | +3.43 | +125.07 | +2.84 | +7.68 | 263 |
+| equal_swing | +3.80 | +138.56 | +2.79 | +8.76 | 263 |
+| cluster | +3.59 | +131.08 | +3.11 | +9.17 | 263 |
+| erc | +3.64 | +132.69 | +3.00 | +8.55 | 263 |
+| hrp | +2.71 | +98.99 | +5.45 | +2.13 | 263 |
 
 **Stress windows** (book R in weekly-swing units, full-sample weights):
 
 | window | equal_r | equal_swing | cluster | erc | hrp |
 |---|---|---|---|---|---|
-| gold fall 2020-08..2022-09 | +30.72 | +20.39 | +20.70 | +23.68 | +11.98 |
-| bear 2022 | +7.55 | +12.59 | +13.29 | +13.50 | +11.90 |
-| covid crash 2020-02..04 | +6.18 | +8.37 | +8.01 | +7.93 | +4.78 |
+| gold fall 2020-08..2022-09 | +38.14 | +27.81 | +30.34 | +32.33 | +19.08 |
+| bear 2022 | +13.08 | +17.76 | +20.00 | +19.62 | +16.72 |
+| covid crash 2020-02..04 | +7.00 | +9.12 | +8.93 | +8.63 | +5.49 |
 
 **The most related pairs:**
 
@@ -100,4 +100,4 @@ Which strategies are one bet, and does sizing them as one cut the risk? research
 | keltner_d1_trend@v8 | xrp_d1_bb_breakout_wide@v2 | +0.07 | +0.41 | 520 |
 | keltner_breakout@v13 | xauusd_h4_breakout_ema@v4 | +0.24 | +0.40 | 523 |
 
-**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): eu_close_selloff_continuation_f@v6 1.36, ger40_h1_dual_ma_long_trend@v6 1.36, gold_friday_calendar_long@v3 1.36, golden_master@v10 1.36, index_orb@v5 1.36, keltner_breakout@v13 0.73, keltner_d1_trend@v8 0.73, supertrend_ema200_trend@v13 1.36, tokyo_fix_gotobi@v5 0.70, tokyo_fix_gotobi_fade@v1 0.70, usdjpy_spx_selloff_rebound@v1 1.36, xauusd_h4_breakout_ema@v4 0.70, xauusd_h4_donchian@v8 0.70, xrp_d1_bb_breakout_wide@v2 0.73
+**Cluster factors** (× the equal-swing weight, applied when `cluster` is the demo verdict): eu_close_selloff_continuation_f@v6 1.33, ger40_h1_dual_ma_long_trend@v6 1.33, gold_friday_calendar_long@v3 1.33, golden_master@v10 1.33, index_orb@v5 1.33, keltner_breakout@v13 0.72, keltner_d1_trend@v8 0.72, supertrend_ema200_trend@v13 1.33, tokyo_fix_gotobi@v5 0.69, tokyo_fix_gotobi_fade@v1 0.69, usdjpy_h1_donchian_engine@v1 1.33, usdjpy_spx_selloff_rebound@v1 1.33, xauusd_h4_breakout_ema@v4 0.69, xauusd_h4_donchian@v8 0.69, xrp_d1_bb_breakout_wide@v2 0.72

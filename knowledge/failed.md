@@ -406,6 +406,7 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **Pretty Good Oscillator breakout (exact pgo) (as a strategy)** · strategy pgo_exact_f → archived: 10Y: 2020 is 43% of the total (at 40% or more the profit rests on one year) (2026-10-26)
 - **Month-end dollar hedge flow into the London 4 pm fix** · strategy usd_month_end_hedge_flow → archived: 10Y: only 5 of 11 years positive (under 60%) (2026-10-26)
 - **EURJPY H4 Donchian channel breakout (carry-cross trend) (as a strategy)** · strategy eurjpy_donchian_breakout_f → archived: 3Y -0.028R/tr on 410 (not above +0.02: no edge now), 10Y -26.1R (-0.02R/tr) on 1381: none overall (2026-10-28)
+- **Bollinger-band squeeze breakout (bandwidth at 6-month low) (as a strategy)** · strategy bb_squeeze_breakout_6m_low_f → archived: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version (2026-11-04)
 ## Filters
 - **H4 / daily market-structure trend, room to the next H1 level** (levels-trend-filters-orb, -others, 2026-10-06) · no family improved: + and - within each other's intervals (index_orb 10Y +trend_d1 +0.16 vs -trend_d1 +0.14)
 - **Narrow CPR, beyond yesterday's high/low, easier open, daily EMA 50/200, beyond yesterday's first 5-minute bar** (orb-research-filters, 2026-10-06) · none passes for index_orb or nas100_orb30_break; narrow CPR was the worse side (index_orb 10Y +0.06 vs wide +0.22, intervals overlapping)

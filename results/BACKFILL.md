@@ -1,12 +1,11 @@
-# BACKFILL  2026-11-03 05:33 UTC
-cells 1460: done 1460
+# BACKFILL  2026-11-04 00:16 UTC
+cells 1444: done 1444
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
-| bb_squeeze_breakout_6m_low_f@v1 | +3.7R 33tr (+0.11R/tr ±0.31) score +0.48 n<100 | +9.0R 80tr (+0.11R/tr ±0.20) score +0.84 n<100 | +7.7R 141tr (+0.05R/tr ±0.14) score +0.61 ! | -2.4R 195tr (-0.01R/tr ±0.12) score -0.16 ! |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
@@ -31,7 +30,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | gold_friday_calendar_long@v3 | +7.1R 36tr (+0.20R/tr ±0.18) score +1.74 n<100 | +17.3R 108tr (+0.16R/tr ±0.12) score +2.11 | +20.1R 184tr (+0.11R/tr ±0.09) score +1.92 | +31.0R 358tr (+0.09R/tr ±0.06) score +2.28 |
 | gold_offcalendar_shock_absorption@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
 | gold_turn_of_month@v1 | +6.4R 14tr (+0.46R/tr ±0.53) score +1.37 n<100 | +10.4R 45tr (+0.23R/tr ±0.28) score +1.34 n<100 | +15.0R 75tr (+0.20R/tr ±0.21) score +1.59 n<100 | +21.3R 150tr (+0.14R/tr ±0.14) score +1.65 |
-| gold_zone_rejection@v1 | +6.2R 649tr (+0.01R/tr ±0.12) score +0.13 | -79.9R 1997tr (-0.04R/tr ±0.07) score -0.95 | -198.3R 3402tr (-0.06R/tr ±0.05) score -1.78 | -842.7R 6840tr (-0.12R/tr ±0.04) score -5.42 |
 | golden_master@v1 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +43.0R 141tr (+0.31R/tr ±0.24) score +2.10 | +47.4R 228tr (+0.21R/tr ±0.18) score +1.86 | +26.3R 429tr (+0.06R/tr ±0.13) score +0.78 |
 | golden_master@v10 | +5.6R 44tr (+0.13R/tr ±0.43) score +0.47 n<100 | +60.5R 141tr (+0.43R/tr ±0.27) score +2.54 | +66.2R 183tr (+0.36R/tr ±0.23) score +2.50 | +55.4R 311tr (+0.18R/tr ±0.17) score +1.68 |
 | golden_master@v2 | +1.0R 44tr (+0.02R/tr ±0.39) score +0.10 n<100 | +36.4R 133tr (+0.27R/tr ±0.24) score +1.82 | +49.4R 195tr (+0.25R/tr ±0.20) score +2.04 | +38.1R 369tr (+0.10R/tr ±0.14) score +1.19 |
@@ -94,6 +92,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | tokyo_fix_gotobi@v5 | +28.8R 162tr (+0.18R/tr ±0.06) score +2.76 | +64.0R 492tr (+0.13R/tr ±0.03) score +3.63 | +94.6R 813tr (+0.12R/tr ±0.02) score +4.60 | +95.4R 1629tr (+0.06R/tr ±0.02) score +3.79 |
 | tokyo_fix_gotobi_fade@v1 | +52.1R 232tr (+0.22R/tr ±0.07) score +2.64 | +125.5R 708tr (+0.18R/tr ±0.04) score +3.41 | +195.8R 1164tr (+0.17R/tr ±0.03) score +4.51 | +213.8R 2340tr (+0.09R/tr ±0.02) score +4.04 |
 | trend_filter_200dma_h4@v1 | +0.0R 3tr (+0.01R/tr ±0.12) score +0.15 n<100 | +0.5R 10tr (+0.05R/tr ±0.13) score +0.63 n<100 | -0.2R 28tr (-0.01R/tr ±0.05) score -0.25 n<100 | +0.1R 48tr (+0.00R/tr ±0.04) score +0.07 n<100 |
+| usdjpy_h1_donchian_engine@v1 | +27.5R 63tr (+0.44R/tr ±0.43) score +1.64 n<100 | +61.0R 197tr (+0.31R/tr ±0.24) score +2.15 | +143.7R 332tr (+0.43R/tr ±0.19) score +3.64 | +187.9R 638tr (+0.29R/tr ±0.14) score +3.49 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
@@ -131,11 +130,6 @@ Newly last in the queue:
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
-- bb_squeeze_breakout_6m_low_f@v1|SOLUSD|H4|5Y: 11 of 60 months without bars (2021-04 .. 2022-02); 1 thin months (2022-03)
-- bb_squeeze_breakout_6m_low_f@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
-- bb_squeeze_breakout_6m_low_f@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- bb_squeeze_breakout_6m_low_f@v1|SOLUSD|H4|10Y: 71 of 120 months without bars (2016-04 .. 2022-02); 1 thin months (2022-03)
-- bb_squeeze_breakout_6m_low_f@v1|XRPUSD|H4|10Y: 1 of 120 months without bars (2016-04); 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_donchian_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

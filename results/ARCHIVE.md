@@ -6,6 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
 - strategy: 2026-11-03 · **williams_r_zone_scalper** · 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 435: none overall
 - strategy: 2026-11-03 · **vortex_trend_h1** · 6-month check failed: -28.3R on 165 trades
@@ -144,17 +145,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-21 · **gap_up_tuesday_pdh** · 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on 166: none overall
 - strategy: 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none overall
-- strategy: 2026-10-20 · **xauusd_vwap_ema_regime** · 3Y +0.065R/tr on 1219 works now, but 10Y -395.0R (-0.09R/tr) on 4237: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **turtle_fixed_bracket** · 3Y +0.043R/tr on 280 works now, but 10Y -66.0R (-0.07R/tr) on 891: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **nasdaq100_peak_hours** · 3Y +0.019R/tr on 2783 (not above +0.02: no edge now), 10Y -257.1R (-0.03R/tr) on 9086: none overall
-- strategy: 2026-10-20 · **ichimoku_tk_cloud** · 3Y +0.159R/tr on 1451 works now, but 10Y -97.3R (-0.02R/tr) on 4506: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **ichimoku_dax_kumo** · 3Y +0.040R/tr on 124 works now, but 10Y -17.5R (-0.04R/tr) on 470: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **ichimoku_chikou_kijun_di** · 3Y +0.043R/tr on 157 works now, but 10Y -32.6R (-0.06R/tr) on 546: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **gaussian_macd_rsi** · 3Y +0.052R/tr on 123 works now, but 10Y -3.9R (-0.01R/tr) on 455: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-20 · **eurusd_h1_safe_bot** · 3Y -0.067R/tr on 1011 (not above +0.02: no edge now), 10Y -336.8R (-0.09R/tr) on 3676: none overall
-- strategy: 2026-10-20 · **elder_ray_bull_bear** · 3Y -0.03R/tr ±0.01 on 4758: loses now, the interval is below 0
-- strategy: 2026-10-20 · **chande_kroll_trend** · 3Y -0.017R/tr on 743 (not above +0.02: no edge now), 10Y -52.9R (-0.02R/tr) on 2436: none overall
-- strategy: 2026-10-20 · **bullion_horizon_confluence** · 3Y -0.053R/tr on 779 (not above +0.02: no edge now), 10Y -184.4R (-0.07R/tr) on 2506: none overall
 - formation: 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
 - formation: 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
 - formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
@@ -210,9 +200,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
 - formation: 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
 - formation: 2026-10-21 · **eod_losers_only_bounce** · rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227
-- formation: 2026-10-20 · **quarter_hour_boundary_reversal** · worker died 3 times at ~5 GB on 10Y of M1 crypto (96 time_is terms); a one-minute reversal is below the crypto round-trip cost and the paper (arXiv 2607.09426) has no net-of-cost test; not tested, archived by the Executor 2026-10-20
-- formation: 2026-10-20 · **nikkei_tokyo_fix_dip** · rejected; 2,572 events; excess -0.00 R; as a trade -0.04R after costs on 2,572
-- formation: 2026-10-20 · **letf_big_day_close** · rejected; 323 events; excess +0.00 R; as a trade -0.02R after costs on 323
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
@@ -221,10 +208,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **bb_squeeze_breakout_6m_low_f**: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck? (with the Inventor since 2026-10-28)
 - **elder_ray_bull_bear_power**: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck? (with the Inventor since 2026-10-30)
 - **pdh_failed_breakout_short**: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck? (with the Inventor since 2026-10-30)
-- **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-10-28)
+- **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-04)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing

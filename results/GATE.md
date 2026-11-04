@@ -1,4 +1,4 @@
-# GATE  2026-11-03 05:35 UTC
+# GATE  2026-11-04 00:16 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -11,7 +11,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | band_ibs_daily_reversion@v1 | 2017 28% | 8 of 11 | +9.4R 289tr | +1.0R 7tr | few | keep: 3Y +0.063R/tr on 82, 10Y +10.8R (+0.04R/tr) on 289 |
 | bb_rsi_mean_reversion_h4@v1 | 2023 543% | 6 of 11 | -6.6R 1302tr | not opened | - | - |
 | bb_rsi_mean_reversion_h4@v2 | 2023 104% | 6 of 11 | +6.9R 1319tr | not opened | - | - |
-| bb_squeeze_breakout_6m_low_f@v1 | - | 5 of 10 | - | -0.5R 23tr | weak | inventor: 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new |
+| bb_squeeze_breakout_6m_low_f@v1 | - | 5 of 10 | - | -0.5R 23tr | weak | - |
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
@@ -57,7 +57,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
 | gold_propfirm_session_mr@v1 | - | 2 of 11 | - | +2.3R 33tr | pass | - |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | +19.1R 150tr | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
-| gold_zone_rejection@v1 | - | 2 of 11 | - | +13.6R 352tr | pass | archive: 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0. |
+| gold_zone_rejection@v1 | - | 2 of 11 | - | +13.6R 352tr | pass | - |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | weak | archive: 10Y: 2024 is 105% of the total and the other years earn -0.003R/tr (th |
 | golden_master@v10 | 2024 64% | 7 of 10 | +35.0R 311tr | -5.0R 12tr | weak | keep: 3Y +0.429R/tr on 141, 10Y +55.4R (+0.18R/tr) on 311 |
 | golden_master@v2 | 2024 63% | 6 of 11 | +21.7R 369tr | -0.3R 7tr | few | keep: 3Y +0.274R/tr on 133, 10Y +38.1R (+0.10R/tr) on 369 |
@@ -152,6 +152,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | trend_filter_200dma_h4@v1 | 2019 812% | 3 of 7 | - | +0.5R 1tr | few | inventor: 10Y done with 48 trades: too few to ever conclude (more symbols?) |
 | trend_safety_switch@v1 | - | 4 of 11 | - | -0.8R 4tr | few | - |
 | us500_overnight_gap_fade@v1 | - | 1 of 11 | - | -119.1R 256tr | fail | - |
+| usdjpy_h1_donchian_engine@v1 | 2022 34% | 8 of 11 | - | -11.0R 48tr | weak | keep: 3Y +0.310R/tr on 197, 10Y +187.9R (+0.29R/tr) on 638 |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |

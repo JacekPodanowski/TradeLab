@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** free limit hit: waiting until 2026-11-04T00:07:42Z
+**Agent:** running `explore-20261024-1434` since 2026-11-04T00:15:18Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -15,7 +15,7 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-11-03T21:46 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
 | ↳ 2026-11-03T22:01 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
 | ↳ 2026-11-03T22:01 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `usdjpy-h1-breakout-trend-evidence` | queued (retry 1) |
+| `usdjpy-h1-breakout-trend-evidence` | result in research/inbox/free/usdjpy-h1-breakout-trend-evidence.md (2026-11-04) · 10 searches of about 10 |
 | ↳ 2026-11-03T23:27 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
 | ↳ 2026-11-03T23:27 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-11-03T23:42 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `strategies/usdjpy_h1_donchian_engine/v1.tsf.yaml` | usdjpy-h1-breakout-trend-evidence#1 | testing |
 | 2026-11-03 | `volatility_spike_reversal` |  | archived: rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542 |
 | 2026-11-03 | `gold_zone_rejection` | explore-20261024-1312#1 | archived: 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on |
 | 2026-11-03 | `eth_ema_pullback_reclaim` | explore-20261024-1231#2 | archived: 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `mtf_confluence_trend` | explore-20261024-1028#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-03 | `nas100_tiny_gap_fade` | explore-20261024-0947#2 | archived: 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 81 |
 | 2026-11-03 | `eight_am_hour_reversion` | explore-20261024-0947#1 | archived: 10Y: only 5 of 9 years positive (under 60%) |
-| 2026-11-03 | `h_zscore_extreme_reversion` |  | archived: rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170 |
