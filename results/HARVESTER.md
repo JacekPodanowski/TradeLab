@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1556` since 2026-11-04T01:21:07Z
+**Agent:** running `explore-20261024-1515` since 2026-11-04T01:40:44Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `session_close_location_continuation` |  | archived: rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850 |
+| 2026-11-04 | `structure_break_continuation` | explore-20261024-1556#1 | archived: 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0 |
 | 2026-11-04 | `tdi_cross_momentum` |  | archived: rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546 |
 | 2026-11-04 | `strategies/usdjpy_h1_donchian_engine/v1.tsf.yaml` | usdjpy-h1-breakout-trend-evidence#1 | testing |
 | 2026-11-03 | `volatility_spike_reversal` |  | archived: rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-03 | `williams_r_zone_scalper` | explore-20261024-1028#4 | archived: 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 4 |
 | 2026-11-03 | `daily_gap_fade_us500` | explore-20261024-1028#3 | archived: 10Y: only 5 of 10 years positive (under 60%) |
 | 2026-11-03 | `asia_range_sweep_reclaim` |  | archived: rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442 |
-| 2026-11-03 | `mtf_confluence_trend` | explore-20261024-1028#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
-| 2026-11-03 | `nas100_tiny_gap_fade` | explore-20261024-0947#2 | archived: 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 81 |

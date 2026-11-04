@@ -516,3 +516,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
 - 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
 - 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
+- 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850

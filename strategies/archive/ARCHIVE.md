@@ -311,3 +311,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-03 · **gold_propfirm_session_mr** · 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
 - 2026-11-03 · **gold_zone_rejection** · 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on 6840: none overall
 - 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
