@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-2125` since 2026-11-04T04:46:13Z
+**Agent:** running `explore-20261024-2205` since 2026-11-04T05:06:40Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `strategies/vwap_band_reversion_adx/v1.tsf.yaml` | explore-20261024-2125#3 | testing |
+| 2026-11-04 | `strategies/pullback_reversion_ma/v1.tsf.yaml` | explore-20261024-2125#2 | testing |
+| 2026-11-04 | `strategies/pattern_rotation_vol_filter/v1.tsf.yaml` | explore-20261024-2125#1 | testing |
 | 2026-11-04 | `option_expiry_week_long` | explore-20261024-2044#1 | archived: 6-month check failed: -12.2R on 12 trades |
 | 2026-11-04 | `range_expansion_reversal` |  | archived: rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604 |
 | 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
@@ -56,6 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `nas100_vxn_band_reversion` | explore-20261017-1937#2 | archived: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 22 |
 | 2026-11-04 | `h_usdjpy_london_open_momentum` | explore-20261017-1937#1 | archived: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on |
 | 2026-11-04 | `btc_large_move_reversal` | explore-20261024-1515#2 | archived: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
-| 2026-11-04 | `oil_first30_last30` | explore-20261024-1515#1 | archived: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
-| 2026-11-04 | `session_close_location_continuation` |  | archived: rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850 |
-| 2026-11-04 | `structure_break_continuation` | explore-20261024-1556#1 | archived: 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0 |

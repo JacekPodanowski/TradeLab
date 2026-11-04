@@ -1,0 +1,99 @@
+# Harvested from explore-20261024-2125#3 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: vwap_band_reversion_adx
+  version: 1
+  name: VWAP band mean reversion with ADX regime filter
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, US500. Intraday VWAP mean reversion (HorizonAI build). Enter long when
+    a bar closes below the 2-SD VWAP lower band and closes above its open (reversal close) while ADX(14) < 25; short is the
+    mirror above the upper band. Exit when price reverts to VWAP, or on a 1.5 ATR stop, or after 24 bars. Session 08:00-21:00
+    UTC. Source: https://www.horizontrading.ai/learn/build-a-vwap-mean-reversion-strategy-in-pine-script-v6
+
+    '
+  tags:
+  - mean-reversion
+  - vwap
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2125#3
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '21:00'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  vwap_sd: 2.0
+  adx_len: 14
+  adx_max: 25
+  atr_len: 14
+  sl_atr: 1.5
+  time_exit_bars: 24
+indicators:
+  vwap:
+    fn: vwap
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: close < vwap.lower2 and close > open and adx.adx < $adx_max
+    order:
+      type: market
+  short:
+    trigger: close > vwap.upper2 and close < open and adx.adx < $adx_max
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close > vwap.value
+    short: close < vwap.value
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    adx_max:
+      role: filter
+      min: 20
+      max: 30
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

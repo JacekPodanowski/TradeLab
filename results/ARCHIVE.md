@@ -3,10 +3,15 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **option_expiry_week_long**: 6-month check failed: -12.2R on 12 trades
+- strategy **pattern_rotation_vol_filter**: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
+- strategy **pullback_reversion_ma**: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall
+- strategy **vwap_band_reversion_adx**: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
+- strategy: 2026-11-04 · **pullback_reversion_ma** · 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall
+- strategy: 2026-11-04 · **pattern_rotation_vol_filter** · 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
 - strategy: 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
 - strategy: 2026-11-04 · **option_expiry_week_long** · 6-month check failed: -12.2R on 12 trades
 - strategy: 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0

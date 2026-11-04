@@ -1,4 +1,4 @@
-# GATE  2026-11-04 04:54 UTC
+# GATE  2026-11-04 05:15 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -134,10 +134,12 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
-| option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | archive: 6-month check failed: -12.2R on 12 trades |
+| option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
+| pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | archive: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0. |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
+| pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | archive: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.0 |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
 | silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
@@ -175,6 +177,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |
+| vwap_band_reversion_adx@v1 | - | 0 of 11 | - | -7.8R 214tr | weak | archive: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |
 | vwap_trend_pullback@v1 | 2024 61% | 7 of 10 | +27.6R 1282tr | not opened | - | - |
 | vwap_zscore_mr_us_indices@v1 | - | 0 of 11 | - | +1.9R 427tr | pass | - |
 | w52wh_long@v1 | 2025 36% | 6 of 10 | +18.1R 227tr | +0.5R 7tr | few | wait: its periods are not finished |

@@ -250,11 +250,13 @@ outside_day@v1,11,4,2016,,0.893,,,,,,
 overnight_extreme_fade@v1,11,0,2026,,1.197,,,,,,
 overnight_gap_first30_fade@v1,11,1,2025,,2.069,,,262,-58.48,fail,2026-11-04
 overnight_intraday_reversal@v1,11,6,2024,1.276,2.473,,,104,-30.91,weak,2026-11-01
+pattern_rotation_vol_filter@v1,11,0,2024,,0.965,,,300,-13.19,weak,2026-11-04
 pdh_failed_breakout_short@v1,11,4,2021,,1.829,,,102,12.47,pass,2026-10-30
 pension_rebalance_month_end@v1,11,5,2016,35.15,0.586,,,,,,
 pgo_breakout_f@v1,11,7,2024,0.443,1.399,,,,,,
 pgo_exact_f@v1,11,6,2020,0.426,1.385,,,,,,
 pivot_boundary_breakout@v1,11,2,2023,,1.478,,,,,,
+pullback_reversion_ma@v1,11,4,2025,,0.907,,,188,-4.46,weak,2026-11-04
 pwh_pwl_sweep_reversal_eurusd_wide_f@v1,11,4,2023,,1.176,,,,,,
 r_breaker@v1,11,3,2024,,1.561,,,,,,
 range_midpoint_reversion@v1,11,0,2026,,1.497,,,1673,-32.8,weak,2026-10-30
@@ -344,6 +346,7 @@ volatility_regime_momentum@v1,10,6,2025,2.258,0.467,689,1.8,,,,
 vortex_pure_cross@v1,11,1,2025,,0.718,,,4714,-245.1,fail,2026-10-30
 vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vortex_trend_h1@v1,11,1,2022,,0.944,,,165,-28.31,fail,2026-11-03
+vwap_band_reversion_adx@v1,11,0,2026,,1.259,,,214,-7.85,weak,2026-11-04
 vwap_mean_reversion@v2,11,0,2026,,0.721,,,,,,
 vwap_reversion@v1,11,4,2024,,0.867,,,,,,
 vwap_trend_pullback@v1,10,7,2024,0.609,2.285,1282,27.6,,,,

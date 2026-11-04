@@ -1,0 +1,106 @@
+# Harvested from explore-20261024-2125#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: pattern_rotation_vol_filter
+  version: 1
+  name: Pattern Rotation - volatility-filtered Donchian breakout
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, XAUUSD. Volatility-filtered Donchian breakout (Fractiz Pattern Rotation).
+    On H1, enter long when close breaks above the prior N-bar Donchian upper band and recent ATR(14)/baseline ATR(50) >= 1.0
+    (expansion regime); short on a break below the lower band in expansion. Stay flat in contraction. Fixed bracket 200/100
+    points (2R). Source: https://www.fractiz.com/strategies/pattern-rotation/
+
+    '
+  tags:
+  - breakout
+  - volatility-regime
+  - donchian
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2125#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  dc_len: 20
+  atr_fast_len: 14
+  atr_slow_len: 50
+  regime_threshold: 1.0
+  sl_pips: 100
+  tp_pips: 200
+indicators:
+  dc:
+    fn: donchian
+    length: $dc_len
+  atr_fast:
+    fn: atr
+    length: $atr_fast_len
+  atr_slow:
+    fn: atr
+    length: $atr_slow_len
+filters: []
+open:
+  long:
+    trigger: close > dc.upper[1] and (atr_fast / atr_slow) >= $regime_threshold
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1] and (atr_fast / atr_slow) >= $regime_threshold
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    dc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    regime_threshold:
+      role: filter
+      min: 0.9
+      max: 1.2
+      step: 0.1
+    sl_pips:
+      role: stop
+    tp_pips:
+      role: exit
+      min: 100
+      max: 300
+      step: 50
+  constraints:
+  - tp_pips >= sl_pips
+risk:
+  size: default
