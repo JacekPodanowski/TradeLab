@@ -1,4 +1,4 @@
-# SINCE · 2026-11-03
+# SINCE · 2026-11-04
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
@@ -22,10 +22,11 @@ Research queue: empty: the cores are free.
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (76 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.1 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.7 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (37.5 h old, limit 25 h)
+- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.1 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.7 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (37.8 h old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
-- with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
+- archive rule lists 2 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
+- with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
 - backfill: 2 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -45,7 +46,7 @@ Decisions left for the Executor:
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): bb_squeeze_breakout_6m_low_f, elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
+- with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short
 
 ## Inbox: 13 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
