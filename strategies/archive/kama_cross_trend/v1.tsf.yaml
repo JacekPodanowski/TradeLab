@@ -1,0 +1,116 @@
+# Harvested from explore-20261024-1840#2 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: kama_cross_trend
+  version: 1
+  name: KAMA cross trend
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, NAS100, XAUUSD, EURUSD, GBPUSD. Kaufman Adaptive Moving Average (10,2,30) trend
+    filter: long when price crosses above KAMA, short when it crosses below; exit on the opposite cross. Adapted from Kaufman
+    (1995) and the CE Market Solutions KAMA cross backtests on NQ/ES.
+
+    '
+  tags:
+  - trend
+  - kama
+  - adaptive
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1840#2
+market:
+  symbols:
+  - BTCUSD
+  - NAS100
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 48h
+params:
+  er_len: 10
+  fast: 2
+  slow: 30
+  sl_atr: 2.0
+  tp_atr: 4.0
+indicators:
+  kama:
+    fn: kama
+    length: $er_len
+    fast: $fast
+    slow: $slow
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: cross_above(close, kama.value)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, kama.value)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  exit_when:
+    long: cross_below(close, kama.value)
+    short: cross_above(close, kama.value)
+  time_exit_bars: 12
+evolution:
+  tune:
+    er_len:
+      role: entry
+      choices:
+      - 10
+      - 14
+    fast:
+      role: entry
+      choices:
+      - 2
+      - 5
+    slow:
+      role: entry
+      choices:
+      - 20
+      - 30
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 6.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 2.0*sl_atr
+risk:
+  size: default
