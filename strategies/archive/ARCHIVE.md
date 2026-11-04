@@ -335,3 +335,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **ema9_21_rsi_session_scalp** · 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0
 - 2026-11-04 · **opening_closing_time_v2_gold** · 6-month check failed: -23.7R on 131 trades
 - 2026-11-04 · **opentime_gold_nightly_short** · 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2531: none overall
+- 2026-11-04 · **xauusd_h4_donchian_ema200** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall

@@ -6,6 +6,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
+- strategy: 2026-11-04 · **xauusd_h4_donchian_ema200** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
 - strategy: 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
 - strategy: 2026-11-04 · **pullback_reversion_ma** · 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall

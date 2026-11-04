@@ -385,7 +385,7 @@ xauusd_h4_donchian@v5,11,8,2024,0.463,1.297,301,42.2,9,0.78,few,2026-10-27
 xauusd_h4_donchian@v6,10,4,2025,0.533,1.444,215,39.1,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v7,10,6,2025,0.446,1.459,160,48.2,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v8,10,7,2025,0.409,1.219,189,62.7,10,-2.76,weak,2026-10-27
-xauusd_h4_donchian_ema200@v1,,,,,,,,10,0.07,pass,2026-11-04
+xauusd_h4_donchian_ema200@v1,11,5,2025,1.157,0.9,,,10,0.07,pass,2026-11-04
 xauusd_liquidity_sweep@v1,11,0,2026,,1.173,,,,,,
 xauusd_london_continuation@v1,11,2,2024,,0.877,,,,,,
 xauusd_london_open_break@v1,11,4,2025,,1.181,,,,,,
@@ -396,7 +396,7 @@ xauusd_power_of_3@v1,11,3,2025,,1.628,,,,,,
 xauusd_propfirm_mr@v1,11,4,2023,,0.981,,,,,,
 xauusd_quiet_donchian@v1,8,4,2025,0.912,,,,,,,
 xauusd_rsi_momentum_f@v1,11,3,2025,,0.969,,,,,,
-xauusd_stoch_bb_daily_breakout@v1,,,,,,,,13,-3.54,weak,2026-11-04
+xauusd_stoch_bb_daily_breakout@v1,11,3,2024,,0.962,,,13,-3.54,weak,2026-11-04
 xauusd_vwap_ema_pullback@v1,11,2,2026,,2.026,,,,,,
 xauusd_vwap_ema_regime@v1,11,3,2020,,3.028,,,,,,
 xauusd_xagusd_ema_rsi@v1,11,3,2025,,1.286,,,,,,

@@ -1,4 +1,4 @@
-# GATE  2026-11-04 06:27 UTC
+# GATE  2026-11-04 06:37 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -27,7 +27,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | daily_gap_fade_us500@v1 | 2022 65% | 5 of 10 | - | -0.5R 3tr | few | - |
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
-| ema9_21_rsi_session_scalp@v1 | - | 0 of 11 | - | -9.7R 184tr | weak | archive: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
+| ema9_21_rsi_session_scalp@v1 | - | 0 of 11 | - | -9.7R 184tr | weak | - |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
 | eod_reversal_last_half_hour@v1 | - | 0 of 11 | - | -4.5R 254tr | weak | - |
 | eth_ema_pullback_reclaim@v1 | - | 0 of 10 | - | -72.7R 362tr | fail | - |
@@ -136,8 +136,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nr7_range_contraction_breakout@v1 | - | 2 of 11 | - | -22.4R 415tr | weak | - |
 | oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
-| opening_closing_time_v2_gold@v1 | - | 3 of 11 | - | -23.7R 131tr | fail | archive: 6-month check failed: -23.7R on 131 trades |
-| opentime_gold_nightly_short@v1 | - | 1 of 11 | - | +2.4R 127tr | pass | archive: 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01 |
+| opening_closing_time_v2_gold@v1 | - | 3 of 11 | - | -23.7R 131tr | fail | - |
+| opentime_gold_nightly_short@v1 | - | 1 of 11 | - | +2.4R 127tr | pass | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |
@@ -204,9 +204,9 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_h4_donchian@v6 | 2025 53% | 4 of 10 | +39.1R 215tr | -0.2R 9tr | few | archive: 10Y: only 4 of 10 years positive (under 60%) |
 | xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | -0.2R 9tr | few | keep: 3Y +0.577R/tr on 95, 10Y +49.9R (+0.31R/tr) on 160 |
 | xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | -2.8R 10tr | weak | keep: 3Y +0.507R/tr on 112, 10Y +64.7R (+0.34R/tr) on 189 |
-| xauusd_h4_donchian_ema200@v1 | - | - | - | +0.1R 10tr | pass | - |
+| xauusd_h4_donchian_ema200@v1 | 2025 116% | 5 of 11 | - | +0.1R 10tr | pass | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | - |
-| xauusd_stoch_bb_daily_breakout@v1 | - | - | - | -3.5R 13tr | weak | - |
+| xauusd_stoch_bb_daily_breakout@v1 | - | 3 of 11 | - | -3.5R 13tr | weak | archive: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | keep: 3Y +0.292R/tr on 111, 10Y +57.7R (+0.25R/tr) on 235 |

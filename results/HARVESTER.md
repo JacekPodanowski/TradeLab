@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/xauusd_h4_donchian_ema200/v1.tsf.yaml` | explore-20261025-0047#2 | testing |
-| 2026-11-04 | `strategies/xauusd_stoch_bb_daily_breakout/v1.tsf.yaml` | explore-20261025-0047#1 | testing |
+| 2026-11-04 | `xauusd_h4_donchian_ema200` | explore-20261025-0047#2 | archived: 10Y: only 5 of 11 years positive (under 60%) |
+| 2026-11-04 | `xauusd_stoch_bb_daily_breakout` | explore-20261025-0047#1 | archived: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 12 |
 | 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
 | 2026-11-04 | `opening_closing_time_v2_gold` | explore-20261024-2328#3 | archived: 6-month check failed: -23.7R on 131 trades |
 | 2026-11-04 | `night_channel_quadrant_mr` | explore-20261024-2328#2 | invalid: dry run: never fires: true on 0 of 1285 XAUUSD M15 bars in the last year (a cond |
