@@ -1,6 +1,20 @@
-# EVOLUTIONS · 2026-11-03
+# EVOLUTIONS · 2026-11-04
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## usdjpy_h1_donchian_engine: C-0337 from usdjpy_h1_donchian_engine@v1 · 2026-11-04 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +187.9R on 638; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 110 backtests (0 from backfill cells), 0.21 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | trail_atr 8.0→7.0 | +126.1R (+0.285R/tr, 442, score 2.76) | +128.4R (+0.290R/tr, 442, score 2.81) | 23 (invented: trend >= 2.581, body >= 0.706, range100 >= 0.582; 55 cuts made) | 1 | losers at +1R first 35%, winners' MFE 3.20R, TP 0%, stops back +1R 36% | yes |
+| 2 | e2 | - | +128.4R (+0.290R/tr, 442, score 2.81) | - | 23 (invented: trend >= 2.581, body >= 0.706, range100 >= 0.582; 55 cuts made) | 0 | losers at +1R first 34%, winners' MFE 3.20R, TP 0%, stops back +1R 35% | no |
+| 3 (½ step) | e2 | - | +128.4R (+0.290R/tr, 442, score 2.81) | - | 6 | 0 | losers at +1R first 34%, winners' MFE 3.20R, TP 0%, stops back +1R 35% | no |
+
+Check (base: +61.0R (+0.310R/tr, 197, score 2.15)):
+
+- e1 (trail_atr 8.0→7.0): train +128.4R (+0.290R/tr, 442, score 2.81), check +56.0R (+0.284R/tr, 197, score 2.05): check score +2.15→+2.05, total +61.0→+56.0R: below the base
 
 ## macd_4h_rhythm: C-0336 from macd_4h_rhythm@v1 · 2026-11-03 · **too_few**
 

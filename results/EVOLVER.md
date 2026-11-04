@@ -1,4 +1,4 @@
-# EVOLVER · 2026-11-03
+# EVOLVER · 2026-11-04
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -123,6 +123,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | tsmom_sign_12m_monthly | tsmom_sign_12m_monthly@v1 · costs_v3 · climb4 | 2026-10-15T11:07 | nothing | 0.10 | 176 | 0 | no evolution: no step better on train, at full and half steps |
 | turtle_fixed_bracket | turtle_fixed_bracket@v2 · costs_v3 · climb4 | 2026-10-15T06:53 | nothing | 0.01 | 66 | 0 | no evolution: no step better on train, at full and half steps |
 | usd_month_end_hedge_flow | usd_month_end_hedge_flow@v1 · costs_v3 · climb4 | 2026-10-16T02:45 | too_few | 0.13 | 664 | 4 | too few trades to check (each evolution under 100 on check) |
+| usdjpy_h1_donchian_engine | usdjpy_h1_donchian_engine@v1 · costs_v3 · climb4 | 2026-11-04T00:33 | nothing | 0.21 | 110 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | usdjpy_spx_selloff_rebound | usdjpy_spx_selloff_rebound@v1 · costs_v3 · climb4 | 2026-10-15T04:02 | too_few | 0.03 | 98 | 2 | too few trades to check (each evolution under 100 on check) |
 | vol_regime_momentum_d1 | vol_regime_momentum_d1@v1 · costs_v3 · climb2 | 2026-10-13T13:31 | gone | 1.57 | 111 | 6 | strategies/vol_regime_momentum_d1/v1.tsf.yaml is gone (archived or removed) |
 | volatility_regime_momentum | volatility_regime_momentum@v1 · costs_v3 · climb4 | 2026-10-15T04:47 | nothing | 0.03 | 228 | 0 | no evolution: no step better on train, at full and half steps |
@@ -143,8 +144,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-21T05:17 REFUSED btc_asia_drift_us_open variant=btc_asia_drift_us_open@v1 search=C-0321: too few trades to check (each evolution under 100 on check)
-- 2026-10-21T05:57 SEARCH three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: climb (10Y +10.4R on 114): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-21T05:57 REFUSED three_red_vol_reversion variant=three_red_vol_reversion@v1 search=C-0322: the base on train: 75 trades < 100
 - 2026-10-22T00:59 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: climb (10Y +64.5R on 313): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-22T01:04 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v1 search=C-0323: too few trades to check (each evolution under 100 on check)
@@ -173,3 +172,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-03T04:07 SEARCH eight_am_hour_reversion variant=eight_am_hour_reversion@v1 search=C-0335: climb (10Y +31.8R on 940): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-03T05:09 SEARCH macd_4h_rhythm variant=macd_4h_rhythm@v1 search=C-0336: climb (10Y +15.1R on 826): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-03T05:12 REFUSED macd_4h_rhythm variant=macd_4h_rhythm@v1 search=C-0336: too few trades to check (each evolution under 100 on check)
+- 2026-11-04T00:21 SEARCH usdjpy_h1_donchian_engine variant=usdjpy_h1_donchian_engine@v1 search=C-0337: climb (10Y +187.9R on 638): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
+- 2026-11-04T00:33 REFUSED usdjpy_h1_donchian_engine variant=usdjpy_h1_donchian_engine@v1 search=C-0337: no evolution holds on check: at least the base's score there, on a total above 0

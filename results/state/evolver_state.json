@@ -1601,9 +1601,20 @@
    "backtest_s": 293.0,
    "backtests": 142,
    "from_cells": 4
+  },
+  "usdjpy_h1_donchian_engine": {
+   "key": "usdjpy_h1_donchian_engine@v1|costs_v3|climb4",
+   "at": "2026-11-04T00:33:53+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0337",
+   "duration_s": 742.7,
+   "backtest_s": 250.4,
+   "backtests": 110,
+   "from_cells": 0
   }
  },
- "seq": 336,
+ "seq": 337,
  "lifecycle_day": "2026-11-04",
  "noise_done": [
   "C-0141"

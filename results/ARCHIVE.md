@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **tdi_cross_momentum**: rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -145,6 +145,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-21 · **gap_up_tuesday_pdh** · 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on 166: none overall
 - strategy: 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none overall
+- formation: 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 - formation: 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
 - formation: 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
 - formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
