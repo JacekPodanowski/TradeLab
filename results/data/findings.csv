@@ -1,1 +1,2 @@
 variant,family,kind,dim,value,n,e,n_rest,e_rest,effect,se,p,q,kept,note
+keltner_breakout@v10,keltner_breakout,mfe,losers_mfe_1r,0.07,15,0.494,,,0.0667,,,,0,losers first reached +1R: target or break-even too far
