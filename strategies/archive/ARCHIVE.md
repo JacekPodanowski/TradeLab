@@ -314,3 +314,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
 - 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
 - 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0
+- 2026-11-04 · **h_usdjpy_london_open_momentum** · 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on 7773: none overall
+- 2026-11-04 · **nas100_vxn_band_reversion** · 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 223: none overall

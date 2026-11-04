@@ -1,4 +1,4 @@
-# GATE  2026-11-04 02:09 UTC
+# GATE  2026-11-04 02:30 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -15,7 +15,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
-| btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | archive: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
+| btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
@@ -72,6 +72,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
+| h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | archive: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0. |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - | - |
 | index_orb@v1 | 2018 27% | 9 of 11 | - | +0.3R 93tr | pass | wait: its periods are not finished |
 | index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | +0.3R 93tr | pass | wait: its periods are not finished |
@@ -119,7 +120,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_macd_session@v4 | 2024 39% | 8 of 10 | - | -1.5R 37tr | weak | - |
 | nas100_midnight_open_retrace@v1 | - | - | - | -47.6R 262tr | fail | - |
 | nas100_tiny_gap_fade@v1 | - | 3 of 11 | - | -0.7R 30tr | weak | - |
-| oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | archive: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
+| nas100_vxn_band_reversion@v1 | - | 1 of 6 | - | +0.0R 0tr | few | archive: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R |
+| oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |

@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/nas100_vxn_band_reversion/v1.tsf.yaml` | explore-20261017-1937#2 | testing |
-| 2026-11-04 | `strategies/h_usdjpy_london_open_momentum/v1.tsf.yaml` | explore-20261017-1937#1 | testing |
+| 2026-11-04 | `nas100_vxn_band_reversion` | explore-20261017-1937#2 | archived: 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 22 |
+| 2026-11-04 | `h_usdjpy_london_open_momentum` | explore-20261017-1937#1 | archived: 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on |
 | 2026-11-04 | `btc_large_move_reversal` | explore-20261024-1515#2 | archived: 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0 |
 | 2026-11-04 | `oil_first30_last30` | explore-20261024-1515#1 | archived: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
 | 2026-11-04 | `session_close_location_continuation` |  | archived: rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850 |
