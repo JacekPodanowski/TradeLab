@@ -15,19 +15,18 @@ Research queue: empty: the cores are free.
 - evolver: 5 search(es) → results/EVOLVER.md: 4 kept, 1 refused, 0 error(s)
   - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
   - gold_h1_bb_newhigh_breakout: gone (strategies/gold_h1_bb_newhigh_breakout/v1.tsf.yaml is gone (archived or removed))
-- drafts from the free agents → research/intake.jsonl: 41 archived, 45 imported, 2 invalid
-- archived: 42 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 43 archived, 45 imported, 2 invalid
+- archived: 44 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 40 more
+  - … 42 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (77 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.3 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.9 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (42.3 h old, limit 25 h)
+- routine stopped (tradelab doctor): Developer last wrote 2026-10-31 22:00 UTC (3.3 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (2.9 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (42.5 h old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 1 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un
-- archive rule lists 1 strategy family(ies), 1 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short, trend_filter_200dma_h4
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
@@ -42,11 +41,11 @@ Decisions left for the Executor:
 - evolver: 6 search(es) → results/EVOLVER.md: 5 kept, 1 refused, 0 error(s)
   - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
   - gold_h1_bb_newhigh_breakout: gone (strategies/gold_h1_bb_newhigh_breakout/v1.tsf.yaml is gone (archived or removed))
-- drafts from the free agents → research/intake.jsonl: 41 archived, 45 imported, 2 invalid
-- archived: 42 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 43 archived, 45 imported, 2 invalid
+- archived: 44 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 40 more
+  - … 42 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
@@ -76,4 +75,4 @@ Decisions left for the Inventor:
 - explore-20261024-2003: testable 2 (1 strategy, 1 formation), files imported 2
 - gold-day-of-week-drift-evidence: testable 2 (1 strategy, 1 rule), files imported 1
 - index-200dma-regime-gate-h4-evidence: testable 3 (1 strategy, 2 rule), files imported 0
-- … 1 more files: the Executor's task 4 lists them
+- usdjpy-h1-breakout-trend-evidence: testable 2 (1 strategy, 1 rule), files imported 1

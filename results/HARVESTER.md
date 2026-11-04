@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-2044` since 2026-11-04T04:25:49Z
+**Agent:** running `explore-20261024-2125` since 2026-11-04T04:46:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `formations/range_expansion_reversal.yaml` | explore-20261024-2003#2 | testing |
-| 2026-11-04 | `strategies/jpn225_quiet_drift_long/v1.tsf.yaml` | explore-20261024-2003#1 | testing |
+| 2026-11-04 | `strategies/option_expiry_week_long/v1.tsf.yaml` | explore-20261024-2044#1 | testing |
+| 2026-11-04 | `range_expansion_reversal` |  | archived: rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604 |
+| 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
 | 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `gold_morning_short_sma` | explore-20261024-1840#3 | archived: 6-month check failed: -10.1R on 78 trades |
 | 2026-11-04 | `kama_cross_trend` | explore-20261024-1840#2 | archived: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `oil_first30_last30` | explore-20261024-1515#1 | archived: 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0 |
 | 2026-11-04 | `session_close_location_continuation` |  | archived: rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850 |
 | 2026-11-04 | `structure_break_continuation` | explore-20261024-1556#1 | archived: 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0 |
-| 2026-11-04 | `tdi_cross_momentum` |  | archived: rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546 |

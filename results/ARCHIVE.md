@@ -14,6 +14,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-04 · **nas100_vxn_band_reversion** · 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 223: none overall
 - strategy: 2026-11-04 · **large_candle_body_continuation** · 3Y -0.52R/tr ±0.01 on 81928: loses now, the interval is below 0
 - strategy: 2026-11-04 · **kama_cross_trend** · 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0
+- strategy: 2026-11-04 · **jpn225_quiet_drift_long** · 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 236: none overall
 - strategy: 2026-11-04 · **intraday_overextension_fade** · 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0
 - strategy: 2026-11-04 · **h_usdjpy_london_open_momentum** · 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on 7773: none overall
 - strategy: 2026-11-04 · **gold_morning_short_sma** · 6-month check failed: -10.1R on 78 trades
@@ -161,6 +162,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none overall
 - formation: 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 - formation: 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850
+- formation: 2026-11-04 · **range_expansion_reversal** · rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604
 - formation: 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
 - formation: 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
 - formation: 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
