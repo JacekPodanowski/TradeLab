@@ -1645,9 +1645,20 @@
    "backtest_s": 391.6,
    "backtests": 192,
    "from_cells": 2
+  },
+  "xauusd_h4_donchian_ema200": {
+   "key": "xauusd_h4_donchian_ema200@v1|costs_v3|climb4",
+   "at": "2026-11-04T06:36:20+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0341",
+   "duration_s": 77.0,
+   "backtest_s": 137.0,
+   "backtests": 53,
+   "from_cells": 1
   }
  },
- "seq": 340,
+ "seq": 341,
  "lifecycle_day": "2026-11-04",
  "noise_done": [
   "C-0141"

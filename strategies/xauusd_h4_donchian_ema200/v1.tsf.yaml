@@ -1,0 +1,103 @@
+# Harvested from explore-20261025-0047#2 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_h4_donchian_ema200
+  version: 1
+  name: Gold H4 Donchian 20-bar breakout with 200 EMA trend filter
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long-only: buy when an H4 bar closes above the highest high of the previous 20
+    bars, only if close is above the 200 EMA. Stop 2 ATR below fill, target 2R (4 ATR). Source: MQL5 code base "Gold Breakout
+    EA for XAUUSD H4", Ali Akbar, 2026.
+
+    '
+  tags:
+  - breakout
+  - trend
+  - donchian
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0047#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  channel: 20
+  ema_len: 200
+  sl_atr: 2.0
+  tp_rr: 2.0
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+  ema:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long:
+  - name: above_ema
+    when: close > ema
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_rr
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+      - 300
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_rr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

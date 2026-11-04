@@ -141,14 +141,13 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | xauusd_forecast_to_fill | xauusd_forecast_to_fill@v1 · costs_v3 · climb4 | 2026-10-23T01:25 | noise | 0.96 | 1216 | 2 | the climb finds as much on shuffled prices: gain +2.489R a trade; 2 of 9 shuffled paths at least as good (best +4.140), p ≥ 0.030 > 0.02 |
 | xauusd_h4_breakout_ema | xauusd_h4_breakout_ema@v4 · costs_v3 · climb4 | 2026-10-19T01:42 | refused | 0.00 | 1 | 1 | the base on train: 83 trades < 100 |
 | xauusd_h4_donchian | xauusd_h4_donchian@v8 · costs_v3 · climb4 | 2026-10-19T07:24 | refused | 0.00 | 1 | 1 | the base on train: 77 trades < 100 |
+| xauusd_h4_donchian_ema200 | xauusd_h4_donchian_ema200@v1 · costs_v3 · climb4 | 2026-11-04T06:36 | nothing | 0.02 | 53 | 1 | no evolution: no step better on train, at full and half steps |
 | xrp_d1_adx_directional_wide | xrp_d1_adx_directional_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:42 | too_few | 0.04 | 292 | 8 | too few trades to check (each evolution under 100 on check) |
 | xrp_d1_bb_breakout_wide | xrp_d1_bb_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:40 | nothing | 0.02 | 136 | 4 | no evolution: no step better on train, at full and half steps |
 | zz_pending_check | zz_pending_check@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T13:01 | refused | 0.00 | 0 | 0 | evidence (backfill IS): parent n=1, E +0.08 ±-R; needs ≥100 trades |
 
 ## Last 30 events
 
-- 2026-10-25T07:23 SEARCH pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: climb (10Y +71.2R on 1077): train 2016-04-01..2023-04-01, check ..2026-04-01, 5 tracks
-- 2026-10-25T07:49 REFUSED pgo_exact_f variant=pgo_exact_f@v1 search=C-0325: the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), p ≥ 0.030 > 0.02
 - 2026-10-26T07:36 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: climb (10Y +82.5R on 575): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-26T08:00 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-26T17:17 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: climb (10Y +59.3R on 237): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
@@ -177,3 +176,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-04T04:12 SEARCH gold_h1_bb_newhigh_breakout variant=gold_h1_bb_newhigh_breakout@v1 search=C-0339: climb (10Y +5.4R on 456): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-04T05:51 SEARCH btc_h1_macd_d1_trend variant=btc_h1_macd_d1_trend@v1 search=C-0340: climb (3Y +5.3R on 450, 5Y +4.8R on 709): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-04T05:54 REFUSED btc_h1_macd_d1_trend variant=btc_h1_macd_d1_trend@v1 search=C-0340: too few trades to check (each evolution under 100 on check)
+- 2026-11-04T06:35 SEARCH xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: climb (10Y +9.8R on 476): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
+- 2026-11-04T06:36 REFUSED xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: no evolution: no step better on train, at full and half steps

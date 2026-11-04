@@ -2,6 +2,15 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## xauusd_h4_donchian_ema200: C-0341 from xauusd_h4_donchian_ema200@v1 · 2026-11-04 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +9.8R on 476; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 53 backtests (1 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -17.6R (-0.059R/tr, 298, score -1.15) | - | 21 (invented: weekday >= 3, vol <= 0.975, trend_d1 >= 5.16; 54 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 39%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | -17.6R (-0.059R/tr, 298, score -1.15) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 39%, stops back +1R 18% | no |
+
 ## btc_h1_macd_d1_trend: C-0340 from btc_h1_macd_d1_trend@v1 · 2026-11-04 · **too_few**
 
 too few trades to check (each evolution under 100 on check). Qualified by 3Y +5.3R on 450, 5Y +4.8R on 709; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 192 backtests (2 from backfill cells), 0.05 h.

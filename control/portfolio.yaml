@@ -31,6 +31,8 @@ families:
   ftse_event_day_auction_short: {enabled: false}   # harvested explore-20261018-1827#1 2026-11-01
   usdjpy_h1_donchian_engine: {enabled: false}   # harvested usdjpy-h1-breakout-trend-evidence#1 2026-11-04
   first_hour_range_continuation: {enabled: false}   # harvested explore-20261024-1637#4 2026-11-04
+  xauusd_stoch_bb_daily_breakout: {enabled: false}   # harvested explore-20261025-0047#1 2026-11-04
+  xauusd_h4_donchian_ema200: {enabled: false}   # harvested explore-20261025-0047#2 2026-11-04
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

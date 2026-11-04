@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0047` since 2026-11-04T06:06:42Z
+**Agent:** running `explore-20261025-0214` since 2026-11-04T06:26:27Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-04 | `strategies/xauusd_h4_donchian_ema200/v1.tsf.yaml` | explore-20261025-0047#2 | testing |
+| 2026-11-04 | `strategies/xauusd_stoch_bb_daily_breakout/v1.tsf.yaml` | explore-20261025-0047#1 | testing |
 | 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
 | 2026-11-04 | `opening_closing_time_v2_gold` | explore-20261024-2328#3 | archived: 6-month check failed: -23.7R on 131 trades |
 | 2026-11-04 | `night_channel_quadrant_mr` | explore-20261024-2328#2 | invalid: dry run: never fires: true on 0 of 1285 XAUUSD M15 bars in the last year (a cond |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `chop_filtered_trend` | explore-20261024-1840#1 | invalid: dry run: never enters: the trigger is true on 92 of 1566 BTCUSD H4 bars in the l |
 | 2026-11-04 | `nr7_range_contraction_breakout` | explore-20261024-1759#2 | archived: 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on |
 | 2026-11-04 | `large_candle_body_continuation` | explore-20261024-1759#1 | archived: 3Y -0.52R/tr ±0.01 on 81928: loses now, the interval is below 0 |
-| 2026-11-04 | `intraday_overextension_fade` | explore-20261024-1718#1 | archived: 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0 |
-| 2026-11-04 | `strategies/first_hour_range_continuation/v1.tsf.yaml` | explore-20261024-1637#4 | testing |

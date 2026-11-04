@@ -682,3 +682,5 @@
 {"at":"2026-11-04T04:12:14+00:00","event":"SEARCH","family":"gold_h1_bb_newhigh_breakout","variant":"gold_h1_bb_newhigh_breakout@v1","search":"C-0339","why":"climb (10Y +5.4R on 456): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
 {"at":"2026-11-04T05:51:29+00:00","event":"SEARCH","family":"btc_h1_macd_d1_trend","variant":"btc_h1_macd_d1_trend@v1","search":"C-0340","why":"climb (3Y +5.3R on 450, 5Y +4.8R on 709): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
 {"at":"2026-11-04T05:54:48+00:00","event":"REFUSED","family":"btc_h1_macd_d1_trend","search":"C-0340","why":"too few trades to check (each evolution under 100 on check)","variant":"btc_h1_macd_d1_trend@v1"}
+{"at":"2026-11-04T06:35:00+00:00","event":"SEARCH","family":"xauusd_h4_donchian_ema200","variant":"xauusd_h4_donchian_ema200@v1","search":"C-0341","why":"climb (10Y +9.8R on 476): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
+{"at":"2026-11-04T06:36:20+00:00","event":"REFUSED","family":"xauusd_h4_donchian_ema200","search":"C-0341","why":"no evolution: no step better on train, at full and half steps","variant":"xauusd_h4_donchian_ema200@v1"}
