@@ -316,7 +316,7 @@ us_close_trend_long@v1,11,2,2018,,1.188,,,,,,
 us_open_orb@v1,11,0,2025,,2.078,,,,,,
 usd_month_end_hedge_flow@v1,11,5,2023,1.285,0.644,,,,,,
 usdjpy_dom7_short@v1,11,3,2023,,1.576,,,,,,
-usdjpy_h1_donchian_engine@v1,11,8,2022,0.345,2.137,,,48,-10.98,weak,2026-11-04
+usdjpy_h1_donchian_engine@v1,11,8,2022,0.345,2.137,638,169.1,48,-10.98,weak,2026-11-04
 usdjpy_london_open_momentum@v1,11,5,2024,,2.687,,,,,,
 usdjpy_spx_selloff_rebound@v1,11,8,2024,0.377,1.286,593,31.2,31,-7.07,weak,2026-10-26
 utbot_stc_h1@v1,11,1,2026,,1.325,,,,,,
