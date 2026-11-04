@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261024-1840` since 2026-11-04T03:23:49Z
+**Agent:** running `explore-20261024-1921` since 2026-11-04T03:44:28Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-04 | `strategies/nr7_range_contraction_breakout/v1.tsf.yaml` | explore-20261024-1759#2 | testing |
-| 2026-11-04 | `strategies/large_candle_body_continuation/v1.tsf.yaml` | explore-20261024-1759#1 | testing |
+| 2026-11-04 | `nr7_range_contraction_breakout` | explore-20261024-1759#2 | archived: 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on |
+| 2026-11-04 | `large_candle_body_continuation` | explore-20261024-1759#1 | archived: 3Y -0.52R/tr ±0.01 on 81928: loses now, the interval is below 0 |
 | 2026-11-04 | `intraday_overextension_fade` | explore-20261024-1718#1 | archived: 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0 |
 | 2026-11-04 | `strategies/first_hour_range_continuation/v1.tsf.yaml` | explore-20261024-1637#4 | testing |
 | 2026-11-04 | `overnight_gap_first30_fade` | explore-20261024-1637#3 | archived: 6-month check failed: -58.5R on 262 trades |

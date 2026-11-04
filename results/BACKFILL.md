@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-04 03:29 UTC
-cells 1536: done 1497, empty 37, running 2
+# BACKFILL  2026-11-04 03:36 UTC
+cells 1480: done 1480
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -70,8 +70,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
 | keltner_d1_trend@v8 | +78.5R 70tr (+1.12R/tr ±1.07) score +1.66 n<100 | +176.0R 217tr (+0.81R/tr ±0.48) score +2.59 | +216.6R 338tr (+0.64R/tr ±0.36) score +2.75 | +214.2R 651tr (+0.33R/tr ±0.22) score +2.29 ! |
-| large_candle_body_continuation@v1 | -14052.8R 30916tr (-0.45R/tr ±0.01) score -26.13 | -42472.5R 81928tr (-0.52R/tr ±0.01) score -48.47 | 1/14 empty | 0/14 empty |
-| nr7_range_contraction_breakout@v1 | -30.5R 793tr (-0.04R/tr ±0.06) score -1.04 | -35.5R 2394tr (-0.01R/tr ±0.03) score -0.72 | 2/7 running | 0/7 empty |
+| nr7_range_contraction_breakout@v1 | -30.5R 793tr (-0.04R/tr ±0.06) score -1.04 | -35.5R 2394tr (-0.01R/tr ±0.03) score -0.72 | -132.8R 4032tr (-0.03R/tr ±0.03) score -2.05 | -421.6R 7848tr (-0.05R/tr ±0.02) score -4.67 ! |
 | pdh_failed_breakout_short@v1 | +30.7R 190tr (+0.16R/tr ±0.23) score +0.98 | +27.8R 575tr (+0.05R/tr ±0.14) score +0.49 | +7.7R 915tr (+0.01R/tr ±0.10) score +0.11 | -191.5R 1891tr (-0.10R/tr ±0.07) score -2.02 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |
@@ -210,6 +209,8 @@ Data warnings (months without bars or thin ones):
 - keltner_d1_trend@v7|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - keltner_d1_trend@v8|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - keltner_d1_trend@v8|ETHUSD|H4|10Y: 16 of 120 months without bars (2016-05 .. 2017-08); 2 thin months (2017-09, 2018-10)
+- nr7_range_contraction_breakout@v1|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
+- nr7_range_contraction_breakout@v1|XTIUSD|H4|10Y: 14 of 120 months without bars (2016-05 .. 2017-06); 1 thin months (2017-07)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

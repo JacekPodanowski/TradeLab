@@ -192,6 +192,7 @@ keltner_d1_trend@v7,11,7,2024,0.383,2.919,602,135.9,29,13.24,pass,2026-10-31
 keltner_d1_trend@v8,11,8,2024,0.365,3.454,651,187.0,31,-1.27,weak,2026-11-02
 keltner_ema_scalper@v1,11,0,2026,,1.316,,,589,-27.67,weak,2026-11-01
 keltner_first_pullback@v1,11,2,2024,,1.463,,,,,,
+large_candle_body_continuation@v1,8,2,2026,,1.079,,,16332,-7376.62,fail,2026-11-04
 liquidity_sweep_mtf_xauusd@v1,6,0,2023,,0.442,,,,,,
 london_breakout_au@v1,11,1,2025,,1.19,,,,,,
 london_gold_asian_range_breakout@v1,11,3,2017,,1.142,,,100,27.77,pass,2026-11-01
@@ -230,6 +231,7 @@ nasdaq100_peak_hours@v1,11,4,2021,,1.039,,,,,,
 nextday_intraday_asymmetry@v1,11,4,2020,,0.365,,,262,-13.59,fail,2026-11-04
 nq_intraday_breakout_fill_audit@v1,11,0,2026,,1.307,,,,,,
 nr4_breakout@v1,11,3,2024,,0.883,,,,,,
+nr7_range_contraction_breakout@v1,11,2,2021,,0.978,,,415,-22.35,weak,2026-11-04
 ny_orb_xauusd@v1,11,2,2025,,1.45,,,,,,
 oil_first30_last30@v1,10,0,2021,,1.16,,,131,2.63,pass,2026-11-04
 open_drive_displacement@v1,11,1,2022,,0.992,,,388,-12.97,weak,2026-10-30

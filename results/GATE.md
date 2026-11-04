@@ -1,4 +1,4 @@
-# GATE  2026-11-04 03:11 UTC
+# GATE  2026-11-04 03:42 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -84,7 +84,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | weak | keep: 3Y +0.349R/tr on 257, 10Y +229.2R (+0.32R/tr) on 706 |
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
-| intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | archive: 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0 |
+| intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
 | jpn225_quiet_drift@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
 | kama_er_sma_trend@v1 | - | 4 of 11 | - | -1.8R 30tr | weak | - |
 | keltner_breakout@v1 | 2020 49% | 8 of 11 | - | +44.3R 244tr | pass | archive: 10Y: 2020 is 49% of the total and the other years earn +0.014R/tr (the |
@@ -110,6 +110,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | keltner_d1_trend@v7 | 2024 38% | 7 of 11 | +135.9R 602tr | +13.2R 29tr | pass | keep: 3Y +0.586R/tr on 207, 10Y +156.0R (+0.26R/tr) on 602 |
 | keltner_d1_trend@v8 | 2024 36% | 8 of 11 | +187.0R 651tr | -1.3R 31tr | weak | keep: 3Y +0.811R/tr on 217, 10Y +214.2R (+0.33R/tr) on 651 |
 | keltner_ema_scalper@v1 | - | 0 of 11 | - | -27.7R 589tr | weak | - |
+| large_candle_body_continuation@v1 | - | 2 of 8 | - | -7376.6R 16332tr | fail | - |
 | london_gold_asian_range_breakout@v1 | - | 3 of 11 | - | +27.8R 100tr | pass | - |
 | macd_4h_rhythm@v1 | 2025 60% | 7 of 11 | - | -9.2R 38tr | weak | - |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
@@ -125,6 +126,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | nas100_tiny_gap_fade@v1 | - | 3 of 11 | - | -0.7R 30tr | weak | - |
 | nas100_vxn_band_reversion@v1 | - | 1 of 6 | - | +0.0R 0tr | few | - |
 | nextday_intraday_asymmetry@v1 | - | 4 of 11 | - | -13.6R 262tr | fail | - |
+| nr7_range_contraction_breakout@v1 | - | 2 of 11 | - | -22.4R 415tr | weak | archive: 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0. |
 | oil_first30_last30@v1 | - | 0 of 10 | - | +2.6R 131tr | pass | - |
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
