@@ -521,3 +521,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
 - 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 - 2026-11-05 · **liquidity_sweep_reversal_xauusd** · rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180
+- 2026-11-05 · **asia_session_expansion_reversal** · rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811

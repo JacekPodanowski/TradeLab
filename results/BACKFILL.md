@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-05 03:43 UTC
-cells 1468: done 1468
+# BACKFILL  2026-11-05 04:03 UTC
+cells 1472: done 1472
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -70,6 +70,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
 | keltner_d1_trend@v8 | +78.5R 70tr (+1.12R/tr ±1.07) score +1.66 n<100 | +176.0R 217tr (+0.81R/tr ±0.48) score +2.59 | +216.6R 338tr (+0.64R/tr ±0.36) score +2.75 | +214.2R 651tr (+0.33R/tr ±0.22) score +2.29 ! |
+| manipulation_candle_trap@v1 | -232.3R 2433tr (-0.10R/tr ±0.03) score -4.91 | -987.6R 7116tr (-0.14R/tr ±0.02) score -11.95 | -1940.3R 12123tr (-0.16R/tr ±0.01) score -17.42 | -5578.2R 23627tr (-0.24R/tr ±0.01) score -34.96 |
 | pdh_failed_breakout_short@v1 | +30.7R 190tr (+0.16R/tr ±0.23) score +0.98 | +27.8R 575tr (+0.05R/tr ±0.14) score +0.49 | +7.7R 915tr (+0.01R/tr ±0.10) score +0.11 | -191.5R 1891tr (-0.10R/tr ±0.07) score -2.02 |
 | rsi2_us_index_dip@v1 | +2.5R 26tr (+0.10R/tr ±0.05) score +1.98 n<100 | +7.6R 78tr (+0.10R/tr ±0.03) score +3.74 n<100 | +9.2R 114tr (+0.08R/tr ±0.03) score +2.87 | +0.0R 198tr (+0.00R/tr ±0.04) score +0.00 |
 | stagge_dax_turnaround@v1 | +4.4R 18tr (+0.24R/tr ±0.45) score +0.91 n<100 | +6.6R 46tr (+0.14R/tr ±0.24) score +0.97 n<100 | +13.0R 89tr (+0.15R/tr ±0.18) score +1.35 n<100 | +23.7R 182tr (+0.13R/tr ±0.12) score +1.82 |
@@ -98,7 +99,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | usdjpy_h1_donchian_engine@v1 | +27.5R 63tr (+0.44R/tr ±0.43) score +1.64 n<100 | +61.0R 197tr (+0.31R/tr ±0.24) score +2.15 | +143.7R 332tr (+0.43R/tr ±0.19) score +3.64 | +187.9R 638tr (+0.29R/tr ±0.14) score +3.49 |
 | usdjpy_spx_selloff_rebound@v1 | +11.8R 59tr (+0.20R/tr ±0.29) score +1.13 n<100 | +22.3R 179tr (+0.12R/tr ±0.16) score +1.27 | +19.5R 311tr (+0.06R/tr ±0.12) score +0.87 | +42.8R 593tr (+0.07R/tr ±0.09) score +1.36 |
 | w52wh_long@v1 | +3.9R 45tr (+0.09R/tr ±0.23) score +0.59 n<100 | +8.7R 85tr (+0.10R/tr ±0.16) score +1.02 n<100 | +13.7R 105tr (+0.13R/tr ±0.14) score +1.50 | +18.9R 227tr (+0.08R/tr ±0.09) score +1.43 |
-| xauusd_brussels_firstbreak@v1 | -81.8R 258tr (-0.32R/tr ±0.08) score -6.27 | -211.6R 774tr (-0.27R/tr ±0.05) score -9.66 | -311.9R 1289tr (-0.24R/tr ±0.04) score -11.15 | -537.3R 2579tr (-0.21R/tr ±0.02) score -13.76 |
 | xauusd_h4_breakout_ema@v1 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +45.7R 168tr (+0.27R/tr ±0.18) score +2.50 | +32.6R 325tr (+0.10R/tr ±0.13) score +1.32 |
 | xauusd_h4_breakout_ema@v2 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +43.4R 114tr (+0.38R/tr ±0.22) score +2.76 | +46.6R 142tr (+0.33R/tr ±0.19) score +2.73 | +40.9R 241tr (+0.17R/tr ±0.15) score +1.91 |
 | xauusd_h4_breakout_ema@v3 | +23.8R 43tr (+0.55R/tr ±0.36) score +2.35 n<100 | +48.4R 106tr (+0.46R/tr ±0.23) score +3.14 | +46.2R 111tr (+0.42R/tr ±0.22) score +2.94 | +47.5R 178tr (+0.27R/tr ±0.17) score +2.51 |

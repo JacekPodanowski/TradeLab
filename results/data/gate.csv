@@ -220,6 +220,7 @@ macd_sma200_cross@v1,10,3,2018,,1.097,,,,,,
 macd_v_70_77@v1,11,6,2024,,1.337,,,,,,
 macd_zero_cross@v1,11,4,2020,,1.522,,,493,-7.32,weak,2026-10-30
 magic_hours_mean_reversion@v1,11,0,2026,,0.928,,,602,-64.81,fail,2026-10-30
+manipulation_candle_trap@v1,11,0,2026,,0.94,,,1323,-65.41,fail,2026-11-05
 metals_january_long@v1,10,5,2025,0.817,,,,,,,
 mtf_confluence_trend@v1,11,5,2026,3.212,1.739,,,16,-0.58,weak,2026-11-03
 narrow_body_candle_breakout@v1,11,0,2026,,1.296,,,1507,-164.29,fail,2026-10-30

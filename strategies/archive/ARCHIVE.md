@@ -346,3 +346,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
 - 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 - 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
+- 2026-11-05 · **manipulation_candle_trap** · 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0

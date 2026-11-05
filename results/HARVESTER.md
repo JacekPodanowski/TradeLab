@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1048` since 2026-11-05T03:57:31Z
+**Agent:** running `explore-20261025-1130` since 2026-11-05T04:15:24Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `formations/asia_session_expansion_reversal.yaml` | explore-20261025-1008#2 | testing |
-| 2026-11-05 | `strategies/manipulation_candle_trap/v1.tsf.yaml` | explore-20261025-1008#1 | testing |
+| 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
+| 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
 | 2026-11-05 | `liquidity_sweep_reversal_xauusd` |  | archived: rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180 |
 | 2026-11-05 | `xauusd_brussels_firstbreak` | explore-20261025-0927#1 | archived: 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0 |
 | 2026-11-05 | `strategies/rsi2_us_index_dip/v1.tsf.yaml` | explore-20261025-0723#1 | testing |
