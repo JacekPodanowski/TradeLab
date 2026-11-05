@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0600` since 2026-11-05T00:53:23Z
+**Agent:** running `explore-20261025-0723` since 2026-11-05T01:24:10Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/opex_third_friday_overnight_long/v1.tsf.yaml` | explore-20261025-0641#2 | testing |
+| 2026-11-05 | `strategies/opex_third_friday_reversal/v1.tsf.yaml` | explore-20261025-0641#1 | testing |
+| 2026-11-05 | `inrange_open_prior_close_long` | explore-20261025-0600#1 | archived: 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on  |
+| 2026-11-05 | `inrange_open_prior_close_short` | explore-20261025-0600#1 | archived: 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0 |
 | 2026-11-05 | `btc_turn_of_month` | explore-20261025-0519#1 | archived: 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106 |
 | 2026-11-05 | `strategies/stagge_dax_turnaround/v1.tsf.yaml` | turnaround-tuesday-index-evidence#3 | testing |
 | 2026-11-05 | `xauusd_am_fix_short` |  | archived: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462 |
@@ -55,7 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `vwap_band_reversion_adx` | explore-20261024-2125#3 | archived: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |
 | 2026-11-04 | `pullback_reversion_ma` | explore-20261024-2125#2 | archived: 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on  |
 | 2026-11-04 | `pattern_rotation_vol_filter` | explore-20261024-2125#1 | archived: 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on |
-| 2026-11-04 | `option_expiry_week_long` | explore-20261024-2044#1 | archived: 6-month check failed: -12.2R on 12 trades |
-| 2026-11-04 | `range_expansion_reversal` |  | archived: rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604 |
-| 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
-| 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |

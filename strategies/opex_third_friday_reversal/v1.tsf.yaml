@@ -1,0 +1,81 @@
+# Harvested from explore-20261025-0641#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opex_third_friday_reversal
+  version: 1
+  name: Third-Friday OPEX intraday reversal short
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. On the third Friday of each month (a.m.-settled US index option expiry),
+    short the index in the first minute after the 09:30 regular-session open and cover at 16:00 ET. The source documents the
+    S&P 500 opening about 10 bp above the prior close on 3rd Fridays and fully reversing by midday: the open-to-close return
+    averages -15.1 bp (t = -3.57, Nov 1992-Dec 2023), the open-to-noon reversal regression slope is about -0.4 on the overnight
+    return, and the preceding overnight spike is stronger on quarterly expiries (15.5 bp) than non-quarterly (7.0 bp). No
+    stop is specified by the source; this draft uses a wide 2x session-ATR stop so the close exit dominates. Source: Baltussen,
+    Terstegge & Whelan, "The Third Friday Price Spike" (Aug 2026), https://julianterstegge.com/assets/papers/third_friday_price_spike.pdf
+
+    '
+  tags:
+  - calendar
+  - opex
+  - reversal
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0641#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M1
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:32
+  flatten:
+    before_weekend: false
+  max_hold: 7h
+params:
+  sl_atr: 2.0
+  atr_len: 390
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  short:
+    trigger: nth_weekday(3, fri)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 389m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    atr_len:
+      role: stop
+      choices:
+      - 195
+      - 390
+      - 780
+  constraints: []
+risk:
+  size: default

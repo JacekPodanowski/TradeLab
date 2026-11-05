@@ -1,4 +1,4 @@
-# GATE  2026-11-05 01:01 UTC
+# GATE  2026-11-05 01:21 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -19,7 +19,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
-| btc_turn_of_month@v1 | - | 4 of 10 | - | -0.4R 6tr | few | archive: 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/ |
+| btc_turn_of_month@v1 | - | 4 of 10 | - | -0.4R 6tr | few | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
 | crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | +69.5R 119tr | +7.2R 8tr | few | keep: 5Y +0.741R/tr on 69, 10Y +73.7R (+0.62R/tr) on 119 |
@@ -90,6 +90,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass | keep: 3Y +0.155R/tr on 428, 10Y +247.6R (+0.22R/tr) on 1116 |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | weak | keep: 3Y +0.349R/tr on 257, 10Y +229.2R (+0.32R/tr) on 706 |
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
+| inrange_open_prior_close_long@v1 | - | 2 of 11 | - | +6.4R 79tr | pass | archive: 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.3 |
+| inrange_open_prior_close_short@v1 | - | - | - | -18.4R 107tr | fail | - |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
 | intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
 | jpn225_quiet_drift@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |

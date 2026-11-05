@@ -3,9 +3,11 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **btc_turn_of_month**: 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
+- strategy **inrange_open_prior_close_long**: 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
+- strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 - strategy: 2026-11-05 · **btc_turn_of_month** · 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
 - strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
