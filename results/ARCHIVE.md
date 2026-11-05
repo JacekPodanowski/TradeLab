@@ -161,16 +161,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-21 · **xauusd_vwap_ema_pullback** · 3Y -0.030R/tr on 2896 (not above +0.02: no edge now), 10Y -828.7R (-0.09R/tr) on 9700: none overall
-- strategy: 2026-10-21 · **xauusd_m1_momentum** · 3Y -1.32R/tr ±0.00 on 77305: loses now, the interval is below 0
-- strategy: 2026-10-21 · **swing_bos_continuation** · 3Y +0.005R/tr on 501 (not above +0.02: no edge now), 10Y -19.4R (-0.01R/tr) on 1610: none overall
-- strategy: 2026-10-21 · **sr_touch_breakout_h4** · 3Y -0.10R/tr ±0.07 on 547: loses now, the interval is below 0
-- strategy: 2026-10-21 · **silver_rsi4_recovery** · 10Y -0.018R/tr on 143 (not above +0.02: no edge now), 10Y -2.6R (-0.02R/tr) on 143: none overall
-- strategy: 2026-10-21 · **second_candle_trend_us** · 3Y -0.039R/tr on 1393 (not above +0.02: no edge now), 10Y -497.0R (-0.11R/tr) on 4562: none overall
-- strategy: 2026-10-21 · **nas100_torb_t1** · 3Y -0.082R/tr on 2922 (not above +0.02: no edge now), 10Y -2025.1R (-0.21R/tr) on 9805: none overall
-- strategy: 2026-10-21 · **nas100_macd_us_session** · 3Y +0.036R/tr on 371 works now, but 10Y -40.8R (-0.03R/tr) on 1207: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-21 · **gap_up_tuesday_pdh** · 10Y -0.158R/tr on 166 (not above +0.02: no edge now), 10Y -26.3R (-0.16R/tr) on 166: none overall
-- strategy: 2026-10-21 · **crypto_coin_rotation** · 3Y -0.058R/tr on 181 (not above +0.02: no edge now), 10Y -11.2R (-0.03R/tr) on 339: none overall
 - formation: 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 - formation: 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850
 - formation: 2026-11-04 · **range_expansion_reversal** · rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604
@@ -228,7 +218,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-22 · **nas100_stress_day_peak_fade** · superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rejected); 120 events; excess +0.19 R; as a trade +0.07R after costs on 120
 - formation: 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
 - formation: 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
-- formation: 2026-10-21 · **eod_losers_only_bounce** · rejected; 2,230 events; excess +0.00 R; as a trade -0.18R after costs on 2,227
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
