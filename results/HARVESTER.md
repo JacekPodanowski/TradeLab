@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `intraday_prior_day_level_breakout` | explore-20261025-1048#1 | archived: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
 | 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
 | 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
 | 2026-11-05 | `liquidity_sweep_reversal_xauusd` |  | archived: rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `xauusd_h4_donchian_ema200` | explore-20261025-0047#2 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `xauusd_stoch_bb_daily_breakout` | explore-20261025-0047#1 | archived: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 12 |
 | 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
-| 2026-11-04 | `opening_closing_time_v2_gold` | explore-20261024-2328#3 | archived: 6-month check failed: -23.7R on 131 trades |

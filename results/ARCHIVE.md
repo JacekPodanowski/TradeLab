@@ -3,14 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **manipulation_candle_trap**: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0
-- formation **asia_session_expansion_reversal**: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811
+- strategy **intraday_prior_day_level_breakout**: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
 - strategy: 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-05 · **opex_third_friday_overnight_long** · 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 236: none overall
 - strategy: 2026-11-05 · **manipulation_candle_trap** · 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0
+- strategy: 2026-11-05 · **intraday_prior_day_level_breakout** · 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall

@@ -1,0 +1,91 @@
+# Harvested from explore-20261025-1048#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: intraday_prior_day_level_breakout
+  version: 1
+  name: Intraday breakout continuation beyond the prior day's high/low
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. On M5/H1, buy when price breaks above the previous session''s high, sell
+    when it breaks below the previous session''s low, with a 1-ATR stop and a 2-ATR target, flattened by the session close.
+    Nocap.trade backtested 28 intraday setups on 5-minute Alpaca data (SPY, QQQ, NVDA, TSLA, Jan-Jun 2026): prior-day high
+    breakouts led the table at +0.20 average R over 153 trades, prior-day low breakdowns also positive; VWAP crosses and lunch
+    ranges were flat or negative. FXAbsolute tested 20 XAUUSD setups on 1.87M M1 candles: the same prior-day high/low breakout
+    continuation was +0.0068R on gold (essentially zero), so this is an index effect, not gold. Source: https://nocap.trade/blog/top-intraday-strategy-backtest-2026
+    and https://fxabsolute.com/research/xauusd-strategy-backtest
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - continuation
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1048#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:35
+    - '15:30'
+  flatten:
+    before_weekend: true
+  max_hold: 380m
+params:
+  sl_atr: 1.0
+  tp_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pdh:
+    fn: prev_day
+open:
+  long:
+    trigger: cross_above(close, pdh.high)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, pdh.low)
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

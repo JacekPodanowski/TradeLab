@@ -1,4 +1,4 @@
-# GATE  2026-11-05 04:05 UTC
+# GATE  2026-11-05 04:26 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -96,6 +96,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | inrange_open_prior_close_short@v1 | - | - | - | -18.4R 107tr | fail | - |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
 | intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
+| intraday_prior_day_level_breakout@v1 | - | 0 of 11 | - | -43.6R 448tr | fail | archive: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
 | jpn225_quiet_drift@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
 | jpn225_quiet_drift_long@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
 | kama_cross_trend@v1 | - | 1 of 11 | - | -2.3R 522tr | weak | - |
@@ -128,7 +129,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | macd_4h_rhythm@v1 | 2025 60% | 7 of 11 | - | -9.2R 38tr | weak | - |
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
-| manipulation_candle_trap@v1 | - | 0 of 11 | - | -65.4R 1323tr | fail | archive: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
+| manipulation_candle_trap@v1 | - | 0 of 11 | - | -65.4R 1323tr | fail | - |
 | mtf_confluence_trend@v1 | 2026 321% | 5 of 11 | - | -0.6R 16tr | weak | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
 | nas100_london_breakout_ny@v1 | - | 3 of 11 | - | -54.9R 262tr | fail | - |
