@@ -3,13 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **index_overnight_tuesday_nas100**: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
-- strategy **monday_antiusd_drift_fx**: 6-month check failed: -5.4R on 25 trades
-- strategy **stoch_pullback_continuation_xauusd_m15_long**: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on 1702: none overall
-- strategy **stoch_pullback_continuation_xauusd_m15_short**: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
+- strategy **tokyo_range_fade_long**: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
+- strategy **tokyo_range_fade_short**: 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
+- formation **session_vwap_deviation_breakout**: rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
+- strategy: 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
+- strategy: 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
 - strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
 - strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_long** · 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on 1702: none overall
 - strategy: 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
@@ -183,6 +184,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 - formation: 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
+- formation: 2026-11-05 · **session_vwap_deviation_breakout** · rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
 - formation: 2026-11-05 · **liquidity_sweep_reversal_xauusd** · rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180
 - formation: 2026-11-05 · **asia_session_expansion_reversal** · rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811
 - formation: 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546

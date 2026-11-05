@@ -1,4 +1,4 @@
-# GATE  2026-11-05 05:07 UTC
+# GATE  2026-11-05 05:28 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -94,7 +94,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass | keep: 3Y +0.155R/tr on 428, 10Y +247.6R (+0.22R/tr) on 1116 |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | weak | keep: 3Y +0.349R/tr on 257, 10Y +229.2R (+0.32R/tr) on 706 |
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
-| index_overnight_tuesday_nas100@v1 | 2020 32% | 9 of 11 | - | +0.4R 26tr | pass | archive: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum |
+| index_overnight_tuesday_nas100@v1 | 2020 32% | 9 of 11 | - | +0.4R 26tr | pass | - |
 | inrange_open_prior_close_long@v1 | - | 2 of 11 | - | +6.4R 79tr | pass | - |
 | inrange_open_prior_close_short@v1 | - | - | - | -18.4R 107tr | fail | - |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
@@ -133,7 +133,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | macd_zero_cross@v1 | - | 4 of 11 | - | -7.3R 493tr | weak | - |
 | magic_hours_mean_reversion@v1 | - | 0 of 11 | - | -64.8R 602tr | fail | - |
 | manipulation_candle_trap@v1 | - | 0 of 11 | - | -65.4R 1323tr | fail | - |
-| monday_antiusd_drift_fx@v1 | - | 5 of 11 | - | -5.4R 25tr | fail | archive: 6-month check failed: -5.4R on 25 trades |
+| monday_antiusd_drift_fx@v1 | - | 5 of 11 | - | -5.4R 25tr | fail | - |
 | mtf_confluence_trend@v1 | 2026 321% | 5 of 11 | - | -0.6R 16tr | weak | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
 | nas100_london_breakout_ny@v1 | - | 3 of 11 | - | -54.9R 262tr | fail | - |
@@ -166,8 +166,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | sma200_pullback_xauusd_m15@v1 | - | 1 of 11 | - | -29.4R 379tr | fail | - |
 | stagge_dax_turnaround@v1 | 2020 24% | 10 of 11 | +21.4R 182tr | +1.0R 8tr | few | keep: 5Y +0.146R/tr on 89, 10Y +23.7R (+0.13R/tr) on 182 |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
-| stoch_pullback_continuation_xauusd_m15_long@v1 | - | 2 of 11 | - | +11.5R 81tr | pass | archive: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.0 |
-| stoch_pullback_continuation_xauusd_m15_short@v1 | - | 0 of 11 | - | -3.2R 96tr | weak | archive: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0 |
+| stoch_pullback_continuation_xauusd_m15_long@v1 | - | 2 of 11 | - | +11.5R 81tr | pass | - |
+| stoch_pullback_continuation_xauusd_m15_short@v1 | - | 0 of 11 | - | -3.2R 96tr | weak | - |
 | structure_break_continuation@v1 | - | 1 of 10 | - | -36.6R 314tr | fail | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |
 | supertrend_ema200_trend@v10 | 2023 27% | 8 of 11 | +172.4R 1635tr | +8.7R 113tr | pass | keep: 3Y +0.256R/tr on 579, 10Y +224.1R (+0.14R/tr) on 1635 |
@@ -191,6 +191,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | +10.5R 81tr | pass | archive: 10Y at 3x slippage +22.2R (+0.014R/tr) on 1629: under the +0.03R a tra |
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass | keep: 3Y +0.130R/tr on 492, 10Y +95.4R (+0.06R/tr) on 1629 |
 | tokyo_fix_gotobi_fade@v1 | 2025 37% | 8 of 11 | +128.0R 2340tr | +11.0R 112tr | pass | keep: 3Y +0.177R/tr on 708, 10Y +213.8R (+0.09R/tr) on 2340 |
+| tokyo_range_fade_long@v1 | - | - | - | -77.0R 158tr | fail | archive: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0 |
+| tokyo_range_fade_short@v1 | - | - | - | -78.8R 182tr | fail | archive: 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0 |
 | trend_filter_200dma_h4@v1 | 2019 812% | 3 of 7 | - | +0.5R 1tr | few | inventor: 10Y done with 48 trades: too few to ever conclude (more symbols?) |
 | trend_safety_switch@v1 | - | 4 of 11 | - | -0.8R 4tr | few | - |
 | us500_overnight_gap_fade@v1 | - | 1 of 11 | - | -119.1R 256tr | fail | - |
@@ -224,6 +226,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | -0.2R 9tr | few | keep: 3Y +0.577R/tr on 95, 10Y +49.9R (+0.31R/tr) on 160 |
 | xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | -2.8R 10tr | weak | keep: 3Y +0.507R/tr on 112, 10Y +64.7R (+0.34R/tr) on 189 |
 | xauusd_h4_donchian_ema200@v1 | 2025 116% | 5 of 11 | - | +0.1R 10tr | pass | - |
+| xauusd_m5_rsi_ema_phamtam@v1 | - | - | - | -335.3R 820tr | fail | wait: its periods are not finished |
 | xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | - |
 | xauusd_stoch_bb_daily_breakout@v1 | - | 3 of 11 | - | -3.5R 13tr | weak | - |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |

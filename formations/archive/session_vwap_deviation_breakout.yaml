@@ -1,0 +1,67 @@
+# Harvested from explore-20261025-1252#5 by the free research agents (2026-11-05); imported untested (T-64).
+formation: '1'
+id: session_vwap_deviation_breakout
+name: Session VWAP deviation breakout (BankNifty-style)
+kind: breakout
+source:
+  type: practitioner
+  ref: AdityaMedidala/bank-nifty (VWAP deviation z-score breakout)
+  link: https://github.com/AdityaMedidala/bank-nifty
+  summary: 'Momentum breakout when intraday price deviates >2.5 sigma from the session anchor (expanding mean from session
+    open); z = (close - vwap) / rolling_std.
+
+    '
+  harvest: explore-20261025-1252#5
+description: 'Intraday momentum breakout: price stretched beyond 2.5 standard deviations from the session VWAP tends to keep
+  moving until the order flow completes.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  z_thresh: 2.5
+indicators:
+  vwap:
+    fn: vwap
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: zscore(close - vwap.value, 20) > $z_thresh
+  short: zscore(close - vwap.value, 20) < -$z_thresh
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-05'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4763
+  excess_r: -0.002
+  ci: [-0.03, 0.027]
+  p: 0.92791
+  q: 1.0
+  hit: 0.496
+  baseline_hit: 0.493
+  backtest:
+    trades: 7933
+    e_r: -0.144
+    ci: [-0.166, -0.123]
+    pf: 0.73
+    total_r: -1145.3
+    cost_atr: 0.198
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.14R after costs on 7933'
+  report: results/formations/session_vwap_deviation_breakout.md
