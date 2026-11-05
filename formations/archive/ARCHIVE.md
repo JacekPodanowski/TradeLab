@@ -518,3 +518,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 - 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850
 - 2026-11-04 · **range_expansion_reversal** · rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604
+- 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
+- 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462

@@ -3,7 +3,8 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **brent_hour11_minus_hour17**: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
+- formation **xauusd_5th_halfhour_momentum**: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
+- formation **xauusd_am_fix_short**: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
@@ -162,6 +163,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
+- formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
+- formation: 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
 - formation: 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
 - formation: 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850
 - formation: 2026-11-04 · **range_expansion_reversal** · rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604

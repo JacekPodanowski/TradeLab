@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0437` since 2026-11-05T00:17:09Z
+**Agent:** running `turnaround-tuesday-index-evidence` since 2026-11-05T00:26:49Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `turnaround-tuesday-index-evidence` | queued (retry 2) |
+| `turnaround-tuesday-index-evidence` | running |
 | ↳ 2026-11-04T22:59 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
 | ↳ 2026-11-04T22:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-11-04T23:24 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
@@ -39,7 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/brent_hour11_minus_hour17/v1.tsf.yaml` | explore-20261017-1835#1 | testing |
+| 2026-11-05 | `xauusd_am_fix_short` |  | archived: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462 |
+| 2026-11-05 | `xauusd_5th_halfhour_momentum` |  | archived: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486 |
+| 2026-11-05 | `brent_hour11_minus_hour17` | explore-20261017-1835#1 | archived: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0 |
 | 2026-11-04 | `xauusd_h4_donchian_ema200` | explore-20261025-0047#2 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `xauusd_stoch_bb_daily_breakout` | explore-20261025-0047#1 | archived: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 12 |
 | 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `gold_morning_short_sma` | explore-20261024-1840#3 | archived: 6-month check failed: -10.1R on 78 trades |
 | 2026-11-04 | `kama_cross_trend` | explore-20261024-1840#2 | archived: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |
-| 2026-11-04 | `chop_filtered_trend` | explore-20261024-1840#1 | invalid: dry run: never enters: the trigger is true on 92 of 1566 BTCUSD H4 bars in the l |
-| 2026-11-04 | `nr7_range_contraction_breakout` | explore-20261024-1759#2 | archived: 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on |
