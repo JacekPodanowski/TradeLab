@@ -1,4 +1,4 @@
-# GATE  2026-11-05 01:31 UTC
+# GATE  2026-11-05 02:53 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -40,6 +40,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
+| eurusd_h1_bb_band_fade@v1 | - | 1 of 11 | - | -5.3R 172tr | weak | archive: 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0. |
 | fibo_correction@v1 | - | 3 of 11 | - | -14.8R 207tr | weak | - |
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
@@ -78,6 +79,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | -4.2R 19tr | weak | archive: 10Y: 2024 is 80% of the total and the other years earn +0.020R/tr (the |
 | golden_master@v8 | 2024 73% | 7 of 11 | +35.0R 431tr | -4.8R 19tr | weak | keep: 3Y +0.432R/tr on 138, 10Y +58.7R (+0.14R/tr) on 430 |
 | golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | weak | inventor: 3Y +0.055R/tr on 152 works now, but 10Y -14.8R (-0.03R/tr) on 471: a n |
+| h_gold_offcalendar_shock_absorption@v1 | - | 3 of 11 | - | -3.2R 3tr | few | archive: 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
@@ -142,8 +144,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opening_closing_time_v2_gold@v1 | - | 3 of 11 | - | -23.7R 131tr | fail | - |
 | opentime_gold_nightly_short@v1 | - | 1 of 11 | - | +2.4R 127tr | pass | - |
-| opex_third_friday_overnight_long@v1 | - | 3 of 11 | - | -7.1R 12tr | weak | archive: 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R |
-| opex_third_friday_reversal@v1 | 2025 85% | 5 of 11 | - | +41.1R 12tr | pass | archive: 10Y: only 5 of 11 years positive (under 60%) |
+| opex_third_friday_overnight_long@v1 | - | 3 of 11 | - | -7.1R 12tr | weak | - |
+| opex_third_friday_reversal@v1 | 2025 85% | 5 of 11 | - | +41.1R 12tr | pass | - |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |

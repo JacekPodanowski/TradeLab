@@ -1,0 +1,107 @@
+# Harvested from explore-20261025-0803#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_h1_bb_band_fade
+  version: 1
+  name: EURUSD H1 London-session Bollinger band fade
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. 20-bar H1 Bollinger band mean reversion, entries only during the London session
+    (bars opening 07:00-16:00 Europe/London); short above upper band, long below lower.
+
+    '
+  tags:
+  - fx
+  - mean-reversion
+  - bollinger
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0803#2
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '16:00'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  bb_len: 20
+  bb_mult: 2.0
+  stop_atr_mult: 1.5
+  atr_len: 20
+  hold_bars: 12
+indicators:
+  sma:
+    fn: sma
+    length: $bb_len
+  sd:
+    fn: stdev
+    length: $bb_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+- name: london_session
+  when: time_in('07:00','16:00')
+open:
+  long:
+    trigger: close < sma - $bb_mult * sd and time_in('07:00','16:00')
+    order:
+      type: market
+  short:
+    trigger: close > sma + $bb_mult * sd and time_in('07:00','16:00')
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr_mult
+  exit_when:
+    long: close >= sma
+    short: close <= sma
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    bb_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    bb_mult:
+      role: entry
+      choices:
+      - 1.5
+      - 2.0
+      - 2.5
+    stop_atr_mult:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    hold_bars:
+      role: exit
+      choices:
+      - 6
+      - 12
+      - 24
+risk:
+  size: default

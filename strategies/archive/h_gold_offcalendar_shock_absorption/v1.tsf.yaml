@@ -1,0 +1,98 @@
+# Harvested from explore-20261025-0803#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_gold_offcalendar_shock_absorption
+  version: 1
+  name: Gold off-calendar liquidity-shock absorption
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Buy a >=k-sigma 1H down-bar in XAUUSD outside US macro windows, 18-bar clock exit,
+    ATR stop.
+
+    '
+  tags:
+  - gold
+  - shock
+  - mean-reversion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0803#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 18h
+params:
+  shock_k: 3.0
+  sigma_lookback: 20
+  hold_bars: 18
+  stop_atr_mult: 0.5
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  sd:
+    fn: stdev
+    length: $sigma_lookback
+filters:
+- name: outside_macro
+  when: not (time_in('08:00','11:00') and weekday_in('mon','tue','wed','thu','fri')) and not time_in('14:00','15:00')
+open:
+  long:
+    trigger: close < close[1] - $shock_k * sd and not (time_in('08:00','11:00') and weekday_in('mon','tue','wed','thu','fri'))
+      and not time_in('14:00','15:00')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr_mult
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    shock_k:
+      role: entry
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    sigma_lookback:
+      role: entry
+      min: 10
+      max: 40
+      step: 5
+    stop_atr_mult:
+      role: stop
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    hold_bars:
+      role: exit
+      choices:
+      - 12
+      - 18
+      - 24
+risk:
+  size: default

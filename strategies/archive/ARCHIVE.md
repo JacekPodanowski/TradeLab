@@ -343,3 +343,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 - 2026-11-05 · **opex_third_friday_overnight_long** · 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 236: none overall
 - 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
+- 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall

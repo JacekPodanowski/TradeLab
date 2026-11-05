@@ -3,13 +3,16 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **eurusd_h1_bb_band_fade**: 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
+- strategy **h_gold_offcalendar_shock_absorption**: 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-05 · **opex_third_friday_overnight_long** · 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 236: none overall
 - strategy: 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
+- strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
+- strategy: 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
 - strategy: 2026-11-05 · **btc_turn_of_month** · 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
 - strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall

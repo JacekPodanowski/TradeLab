@@ -1,14 +1,6 @@
 {
 "peaks": {
 "backfill": [
-140,
-150,
-137,
-149,
-87,
-88,
-108,
-108,
 128,
 129,
 147,
@@ -20,17 +12,17 @@
 149,
 144,
 166,
-170
+170,
+87,
+86,
+124,
+123,
+134,
+139,
+145,
+150
 ],
 "backfill|*|H1|*": [
-141,
-151,
-139,
-143,
-146,
-166,
-172,
-148,
 137,
 135,
 161,
@@ -42,11 +34,17 @@
 210,
 211,
 205,
-206
+206,
+87,
+86,
+124,
+123,
+134,
+139,
+145,
+150
 ],
 "backfill|*|H1|10Y": [
-148,
-144,
 142,
 140,
 151,
@@ -64,11 +62,11 @@
 148,
 156,
 141,
-206
+206,
+145,
+150
 ],
 "backfill|*|H1|1Y": [
-93,
-85,
 87,
 87,
 88,
@@ -86,11 +84,11 @@
 97,
 137,
 86,
-210
+210,
+87,
+86
 ],
 "backfill|*|H1|3Y": [
-130,
-123,
 121,
 124,
 130,
@@ -108,11 +106,11 @@
 128,
 135,
 122,
-211
+211,
+124,
+123
 ],
 "backfill|*|H1|5Y": [
-147,
-133,
 135,
 130,
 137,
@@ -130,7 +128,9 @@
 146,
 161,
 136,
-205
+205,
+134,
+139
 ],
 "backfill|*|H4|*": [
 114,
@@ -2152,6 +2152,18 @@
 "backfill|eurusd_dom16_long|H1|5Y": [
 137
 ],
+"backfill|eurusd_h1_bb_band_fade|H1|10Y": [
+150
+],
+"backfill|eurusd_h1_bb_band_fade|H1|1Y": [
+87
+],
+"backfill|eurusd_h1_bb_band_fade|H1|3Y": [
+123
+],
+"backfill|eurusd_h1_bb_band_fade|H1|5Y": [
+139
+],
 "backfill|eurusd_h1_safe_bot|H1|10Y": [
 154
 ],
@@ -2912,6 +2924,18 @@
 "backfill|h_eu_open_index_long|M15|5Y": [
 134,
 139
+],
+"backfill|h_gold_offcalendar_shock_absorption|H1|10Y": [
+145
+],
+"backfill|h_gold_offcalendar_shock_absorption|H1|1Y": [
+86
+],
+"backfill|h_gold_offcalendar_shock_absorption|H1|3Y": [
+124
+],
+"backfill|h_gold_offcalendar_shock_absorption|H1|5Y": [
+134
 ],
 "backfill|h_ichimoku_tk_cloud|H1|10Y": [
 156,
