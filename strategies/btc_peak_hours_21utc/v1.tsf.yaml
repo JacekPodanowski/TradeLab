@@ -1,0 +1,90 @@
+# Harvested from explore-20261025-1414#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_peak_hours_21utc
+  version: 1
+  name: BTC peak-hours intraday seasonality (21:00-23:00 UTC)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. QuantPedia/QuantifiedStrategies: BTC returns concentrated 21:00-23:00 UTC (peak
+    hour 22:00 UTC, ~0.07%/h); rule: buy at 21:00 UTC, sell at 23:00 UTC; 200-day SMA filter keeps long-only in uptrends.
+    Source: QuantPedia "Are There Seasonal Intraday or Overnight Anomalies in Bitcoin?" (mpadysak), QuantifiedStrategies "Bitcoin
+    Intraday Seasonality" (Oddmund Groette).
+
+    '
+  tags:
+  - seasonality
+  - intraday
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1414#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - '21:00'
+    - '21:15'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  sma_len: 200
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  sma200:
+    fn: sma
+    length: $sma_len
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: uptrend
+  when: close > sma200
+open:
+  long:
+    trigger: time_in('21:00','21:15')
+    order:
+      type: market
+  short:
+    trigger: 'false'
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 2h
+evolution:
+  tune:
+    sma_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+  constraints: []
+risk:
+  size: default

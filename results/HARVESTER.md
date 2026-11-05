@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1414` since 2026-11-05T05:43:36Z
+**Agent:** running `explore-20261025-1455` since 2026-11-05T06:04:57Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,9 +39,11 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/xagusd_intraday_mom_r12/v1.tsf.yaml` | explore-20261025-1333#3 | testing |
-| 2026-11-05 | `strategies/xauusd_intraday_mom_r5/v1.tsf.yaml` | explore-20261025-1333#2 | testing |
-| 2026-11-05 | `strategies/xtiusd_intraday_mom_r1/v1.tsf.yaml` | explore-20261025-1333#1 | testing |
+| 2026-11-05 | `strategies/gold_session_momentum/v1.tsf.yaml` | explore-20261025-1414#2 | testing |
+| 2026-11-05 | `strategies/btc_peak_hours_21utc/v1.tsf.yaml` | explore-20261025-1414#1 | testing |
+| 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |
+| 2026-11-05 | `xauusd_intraday_mom_r5` | explore-20261025-1333#2 | archived: 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0 |
+| 2026-11-05 | `xtiusd_intraday_mom_r1` | explore-20261025-1333#1 | archived: 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0 |
 | 2026-11-05 | `session_vwap_deviation_breakout` |  | archived: rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933 |
 | 2026-11-05 | `noise_band_vwap_breakout` | explore-20261025-1252#4 | invalid: dry run: a state, not a one-bar event: 88% of its 2063 true US500 M15 bars in th |
 | 2026-11-05 | `xauusd_m5_rsi_ema_phamtam` | explore-20261025-1252#3 | archived: 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
 | 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
 | 2026-11-05 | `liquidity_sweep_reversal_xauusd` |  | archived: rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180 |
-| 2026-11-05 | `xauusd_brussels_firstbreak` | explore-20261025-0927#1 | archived: 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0 |
-| 2026-11-05 | `strategies/rsi2_us_index_dip/v1.tsf.yaml` | explore-20261025-0723#1 | testing |

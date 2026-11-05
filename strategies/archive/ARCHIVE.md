@@ -357,3 +357,6 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
 - 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
 - 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
+- 2026-11-05 · **xagusd_intraday_mom_r12** · 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0
+- 2026-11-05 · **xauusd_intraday_mom_r5** · 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0
+- 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0

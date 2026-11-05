@@ -384,6 +384,7 @@ wvf_fear_regime@v1,11,0,2026,,0.698,,,,,,
 xagusd_h1_ema_cross@v1,3,3,2026,0.888,,,,,,,
 xagusd_h1_ema_cross@v2,8,5,2026,0.502,,,,,,,
 xagusd_h1_ema_cross_wide@v1,11,2,2022,,1.211,,,,,,
+xagusd_intraday_mom_r12@v1,11,0,2026,,0.452,,,127,-16.16,fail,2026-11-05
 xagusd_london_momentum_atr@v1,11,1,2026,,0.949,,,,,,
 xagusd_three_high_fade@v1,11,0,2026,,0.599,,,,,,
 xauusd_asia_drift@v1,11,4,2026,,1.121,,,,,,
@@ -407,6 +408,7 @@ xauusd_h4_donchian@v6,10,4,2025,0.533,1.444,215,39.1,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v7,10,6,2025,0.446,1.459,160,48.2,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v8,10,7,2025,0.409,1.219,189,62.7,10,-2.76,weak,2026-10-27
 xauusd_h4_donchian_ema200@v1,11,5,2025,1.157,0.9,,,10,0.07,pass,2026-11-04
+xauusd_intraday_mom_r5@v1,11,1,2026,,0.469,,,127,-3.79,weak,2026-11-05
 xauusd_liquidity_sweep@v1,11,0,2026,,1.173,,,,,,
 xauusd_london_continuation@v1,11,2,2024,,0.877,,,,,,
 xauusd_london_open_break@v1,11,4,2025,,1.181,,,,,,
@@ -430,6 +432,7 @@ xrp_d1_bb_breakout@v1,10,6,2024,0.512,3.353,60,34.5,,,,
 xrp_d1_bb_breakout_wide@v1,10,7,2024,0.481,1.867,235,49.3,24,2.95,pass,2026-11-01
 xrp_d1_bb_breakout_wide@v2,10,6,2024,0.576,5.721,249,126.6,25,4.03,pass,2026-11-01
 xtiusd_below_ma20_reversion@v1,8,4,2023,,0.776,,,,,,
+xtiusd_intraday_mom_r1@v1,10,0,2026,,0.34,,,127,-8.34,fail,2026-11-05
 xtiusd_ma_cross_long@v1,8,2,2026,,,,,,,,
 xtiusd_pit_orb@v1,10,3,2018,,2.049,,,,,,
 xtiusd_seasonal_driving_long@v1,8,4,2022,0.738,,,,,,,

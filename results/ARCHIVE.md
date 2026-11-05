@@ -3,11 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **xauusd_m5_rsi_ema_phamtam**: 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
+- strategy: 2026-11-05 · **xauusd_intraday_mom_r5** · 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
+- strategy: 2026-11-05 · **xagusd_intraday_mom_r12** · 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0
 - strategy: 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
 - strategy: 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
 - strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
