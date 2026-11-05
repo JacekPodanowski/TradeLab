@@ -2,14 +2,14 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `turnaround-tuesday-index-evidence` since 2026-11-05T00:26:49Z
+**Agent:** running `explore-20261025-0519` since 2026-11-05T00:39:21Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
 | topic | state |
 |---|---|
 | `levels-close-confirmed-break-and-flip-evidence` | result in research/inbox/free/levels-close-confirmed-break-and-flip-evidence.md (2026-10-15) · 21 searches of about 10 |
-| `turnaround-tuesday-index-evidence` | running |
+| `turnaround-tuesday-index-evidence` | result in research/inbox/free/turnaround-tuesday-index-evidence.md (2026-11-05) · 15 searches of about 10 |
 | ↳ 2026-11-04T22:59 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
 | ↳ 2026-11-04T22:59 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-11-04T23:24 | provider_error on `opencode/crouton-alpha-free`, 0 min, exit 1, 0 searches:  / > build · crouton-alpha-free /  / Error: This model is not available in your country |
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/stagge_dax_turnaround/v1.tsf.yaml` | turnaround-tuesday-index-evidence#3 | testing |
 | 2026-11-05 | `xauusd_am_fix_short` |  | archived: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462 |
 | 2026-11-05 | `xauusd_5th_halfhour_momentum` |  | archived: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486 |
 | 2026-11-05 | `brent_hour11_minus_hour17` | explore-20261017-1835#1 | archived: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
 | 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `gold_morning_short_sma` | explore-20261024-1840#3 | archived: 6-month check failed: -10.1R on 78 trades |
-| 2026-11-04 | `kama_cross_trend` | explore-20261024-1840#2 | archived: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |

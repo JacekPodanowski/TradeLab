@@ -1,0 +1,80 @@
+# Evolution e1 of stagge_dax_turnaround@v1 (C-0342): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/stagge_dax_turnaround/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: stagge_dax_turnaround
+  version: 1e1
+  name: Stagge DAX Turnaround Tuesday (34-day MA, Monday to Wednesday)
+  author: webharvester
+  created: 2026-11-05
+  scope: {type: general}
+  description: '[GENERAL] Works on: GER40. Long only. If the DAX is below its 34-day SMA at Monday''s cash close,
+    buy at 17:45 Europe/Berlin and hold to Wednesday 09:20. Emergency stop 200 index points; no target. This is
+    a new-evidence variant of the failed h_turnaround_tuesday line: it replaces the down-Monday trigger with a daily
+    SMA34 filter, enters after the Monday cash close, holds into Wednesday, and uses the source''s fixed 200-point
+    stop instead of an ATR stop. The source says "hold about 36 hours", but its exact automated times (17:45 Mon
+    to 09:20 Wed) imply about 39h35m; this draft uses the exact times. Source: https://www.whselfinvest.com/en-ch/trading-platform/free-trading-strategies/tradingsystem/60-dax-turnaround-tuesday-andre-stagge-free
+
+    '
+  tags: [mean-reversion, calendar, index]
+  lineage:
+    parent: stagge_dax_turnaround@v1
+    origin: evolver
+    created: 2026-11-05T00:53Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_h4_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_h4, op: '>=', cut: -17.121, side: null}
+    evidence:
+      chain: C-0342
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_h4_min [invented: trend_h4 >= -17.121]']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 136, total_r: 17.11, r_per_trade: 0.126, score: 1.539}
+        new: {n: 109, total_r: 23.43, r_per_trade: 0.215, score: 2.338}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_h4_min [invented: trend_h4 >= -17.121]']
+  source: turnaround-tuesday-index-evidence#3
+market:
+  symbols: [GER40]
+  timeframes: [M5]
+  context_timeframes: [D1, H4]
+session:
+  timezone: Europe/Berlin
+  days: [mon, tue, wed]
+  entry_windows:
+  - ['17:45', '17:55']
+  flatten: {before_weekend: false}
+  max_hold: 40h
+params: {ma_len: 34, sl_points: 200}
+indicators:
+  sma_d: {fn: sma, length: $ma_len, tf: D1}
+  inv_ema50_h4: {fn: ema, source: close, length: 50, tf: H4}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+- {name: inv_trend_h4_min, when: ((close - inv_ema50_h4) / inv_atr14) >= -17.121}
+open:
+  long:
+    trigger: weekday_in(mon) and close < sma_d
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {pips: $sl_points}
+  exit_when: weekday_in(wed) and time_in('09:20','09:30')
+evolution:
+  tune:
+    ma_len:
+      role: filter
+      choices: [20, 34, 50, 100]
+    sl_points: {role: stop, min: 150, max: 250, step: 25}
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_h4_min, when: ((close - inv_ema50_h4) / inv_atr14) >= -17.121}
+risk: {size: default}

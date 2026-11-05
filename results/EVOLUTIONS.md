@@ -1,6 +1,8 @@
-# EVOLUTIONS · 2026-11-04
+# EVOLUTIONS · 2026-11-05
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+**Now:** C-0342 stagge_dax_turnaround@v1 (10Y +23.7R on 182), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
 
 ## xauusd_h4_donchian_ema200: C-0341 from xauusd_h4_donchian_ema200@v1 · 2026-11-04 · **nothing**
 

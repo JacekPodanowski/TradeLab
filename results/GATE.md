@@ -1,4 +1,4 @@
-# GATE  2026-11-05 00:20 UTC
+# GATE  2026-11-05 00:50 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -15,7 +15,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
-| brent_hour11_minus_hour17@v1 | - | 0 of 10 | - | -4.0R 262tr | weak | archive: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0 |
+| brent_hour11_minus_hour17@v1 | - | 0 of 10 | - | -4.0R 262tr | weak | - |
 | btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
@@ -150,6 +150,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
 | silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
 | sma200_pullback_xauusd_m15@v1 | - | 1 of 11 | - | -29.4R 379tr | fail | - |
+| stagge_dax_turnaround@v1 | 2020 24% | 10 of 11 | - | +1.0R 8tr | few | keep: 5Y +0.146R/tr on 89, 10Y +23.7R (+0.13R/tr) on 182 |
 | stoch_daily_breakout_xauusd_h1@v1 | 2025 162% | 7 of 11 | +4.5R 659tr | not opened | - | - |
 | structure_break_continuation@v1 | - | 1 of 10 | - | -36.6R 314tr | fail | - |
 | supertrend_ema200_trend@v1 | 2020 34% | 7 of 11 | - | +7.7R 116tr | pass | wait: its periods are not finished |

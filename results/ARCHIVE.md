@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- formation **xauusd_5th_halfhour_momentum**: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
-- formation **xauusd_am_fix_short**: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0

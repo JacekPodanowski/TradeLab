@@ -1,9 +1,9 @@
-# EVOLVER · 2026-11-04
+# EVOLVER · 2026-11-05
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** nothing
+- **climbing:** C-0342 stagge_dax_turnaround@v1, stage variants, e1, round 2, since 2026-11-05T00:49, 62 backtests (1 from backfill cells), 31 queued
 
 ## Last search per family
 
@@ -148,7 +148,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-26T07:36 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: climb (10Y +82.5R on 575): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-26T08:00 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-26T17:17 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: climb (10Y +59.3R on 237): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-26T17:21 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: no evolution: no step better on train, at full and half steps
@@ -178,3 +177,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-04T05:54 REFUSED btc_h1_macd_d1_trend variant=btc_h1_macd_d1_trend@v1 search=C-0340: too few trades to check (each evolution under 100 on check)
 - 2026-11-04T06:35 SEARCH xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: climb (10Y +9.8R on 476): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-04T06:36 REFUSED xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: no evolution: no step better on train, at full and half steps
+- 2026-11-05T00:49 SEARCH stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks

@@ -684,3 +684,4 @@
 {"at":"2026-11-04T05:54:48+00:00","event":"REFUSED","family":"btc_h1_macd_d1_trend","search":"C-0340","why":"too few trades to check (each evolution under 100 on check)","variant":"btc_h1_macd_d1_trend@v1"}
 {"at":"2026-11-04T06:35:00+00:00","event":"SEARCH","family":"xauusd_h4_donchian_ema200","variant":"xauusd_h4_donchian_ema200@v1","search":"C-0341","why":"climb (10Y +9.8R on 476): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
 {"at":"2026-11-04T06:36:20+00:00","event":"REFUSED","family":"xauusd_h4_donchian_ema200","search":"C-0341","why":"no evolution: no step better on train, at full and half steps","variant":"xauusd_h4_donchian_ema200@v1"}
+{"at":"2026-11-05T00:49:35+00:00","event":"SEARCH","family":"stagge_dax_turnaround","variant":"stagge_dax_turnaround@v1","search":"C-0342","why":"climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}

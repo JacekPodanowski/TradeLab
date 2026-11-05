@@ -1,5 +1,1725 @@
 {
- "search": null,
+ "search": {
+  "id": "C-0342",
+  "family": "stagge_dax_turnaround",
+  "parent": "stagge_dax_turnaround@v1",
+  "path": "strategies/stagge_dax_turnaround/v1.tsf.yaml",
+  "key": "stagge_dax_turnaround@v1|costs_v3|climb4",
+  "window": {
+   "train": [
+    "2016-05-01T00:00:00+00:00",
+    "2023-05-01T00:00:00+00:00"
+   ],
+   "check": [
+    "2023-05-01T00:00:00+00:00",
+    "2026-05-01T00:00:00+00:00"
+   ]
+  },
+  "tracks": [
+   [
+    "GER40",
+    "M5"
+   ]
+  ],
+  "started_at": "2026-11-05T00:49:35+00:00",
+  "t0": 1793839778.2875667,
+  "cpu_s": 336.78291153907776,
+  "costs_v": 3,
+  "climb": 4,
+  "qualified": "10Y +23.7R on 182",
+  "stage": "variants",
+  "variants": {
+   "P": {
+    "changes": [],
+    "role": "base"
+   },
+   "R1F": {
+    "changes": [],
+    "role": "features",
+    "features": true,
+    "round": 1
+   },
+   "R1V1": {
+    "changes": [
+     {
+      "path": "params.sl_points",
+      "from": 200,
+      "to": 175
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_points",
+     "from": 200,
+     "to": 175
+    },
+    "round": 1,
+    "n": 136,
+    "total": 17.4481,
+    "mean": 0.1283,
+    "d": 0.0024566176470588452,
+    "se": 0.030719085557513306,
+    "p": 0.4681866945942677,
+    "ok": false,
+    "why": "gain -0.40 se < 1 (score +1.54\u2192+1.41, gain -0.40 se, 62% of years; total +17.1\u2192+17.4R)",
+    "score": 1.4137,
+    "score_base": 1.5387,
+    "z": -0.398
+   },
+   "R1V2": {
+    "changes": [
+     {
+      "path": "params.sl_points",
+      "from": 200,
+      "to": 225
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_points",
+     "from": 200,
+     "to": 225
+    },
+    "round": 1,
+    "n": 136,
+    "total": 14.1795,
+    "mean": 0.1043,
+    "d": -0.021577205882352943,
+    "se": 0.021527532408688328,
+    "p": 0.8410316036436423,
+    "ok": false,
+    "why": "gain -0.57 se < 1; better in 3 of 8 years (score +1.54\u2192+1.41, gain -0.57 se, 38% of years; total +17.1\u2192+14.2R)",
+    "score": 1.4064,
+    "score_base": 1.5387,
+    "z": -0.5706
+   },
+   "R1V3": {
+    "changes": [
+     {
+      "path": "params.ma_len",
+      "from": 34,
+      "to": 20
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.ma_len",
+     "from": 34,
+     "to": 20
+    },
+    "round": 1,
+    "n": 146,
+    "total": 12.0141,
+    "mean": 0.0823,
+    "d": -0.043549879129734084,
+    "se": 0.03427117445367185,
+    "p": 0.8971678165741962,
+    "ok": false,
+    "why": "gain -1.05 se < 1; better in 2 of 8 years (score +1.54\u2192+1.07, gain -1.05 se, 25% of years; total +17.1\u2192+12.0R)",
+    "score": 1.0725,
+    "score_base": 1.5387,
+    "z": -1.0539
+   },
+   "R1V4": {
+    "changes": [
+     {
+      "path": "params.ma_len",
+      "from": 34,
+      "to": 50
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.ma_len",
+     "from": 34,
+     "to": 50
+    },
+    "round": 1,
+    "n": 130,
+    "total": 15.0286,
+    "mean": 0.1156,
+    "d": -0.01023361990950225,
+    "se": 0.036342738137096285,
+    "p": 0.6106743090778373,
+    "ok": false,
+    "why": "gain -0.39 se < 1; better in 3 of 8 years (score +1.54\u2192+1.37, gain -0.39 se, 38% of years; total +17.1\u2192+15.0R)",
+    "score": 1.3703,
+    "score_base": 1.5387,
+    "z": -0.3876
+   },
+   "R1V5": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_trend_h4_min",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "trend_h4",
+      "op": ">=",
+      "cut": -17.121,
+      "side": null
+     }
+    },
+    "round": 1,
+    "n": 109,
+    "total": 23.4281,
+    "mean": 0.2149,
+    "d": 0.08909846195358878,
+    "se": 0.04169190502905769,
+    "p": 0.017197591388013855,
+    "ok": true,
+    "why": "score +1.54\u2192+2.34, gain +1.80 se, 62% of years; total +17.1\u2192+23.4R",
+    "score": 2.3383,
+    "score_base": 1.5387,
+    "z": 1.802,
+    "evolution": 1
+   },
+   "R1V6": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_body_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "body",
+       "op": ">=",
+       "cut": -0.413,
+       "side": null
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_body_min",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "body",
+      "op": ">=",
+      "cut": -0.413,
+      "side": null
+     }
+    },
+    "round": 1,
+    "n": 136,
+    "total": 16.9024,
+    "mean": 0.1243,
+    "d": -0.0015558823529411708,
+    "se": 0.0015345188528337504,
+    "p": 0.8437831262143306,
+    "ok": false,
+    "why": "gain -0.96 se < 1.5; better in 3 of 8 years (score +1.54\u2192+1.52, gain -0.96 se, 38% of years; total +17.1\u2192+16.9R)",
+    "score": 1.5207,
+    "score_base": 1.5387,
+    "z": -0.9617
+   },
+   "R1V7": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend",
+       "op": ">=",
+       "cut": -2.505,
+       "side": null
+      }
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_trend_min",
+     "from": "off",
+     "to": "on",
+     "invented": {
+      "feature": "trend",
+      "op": ">=",
+      "cut": -2.505,
+      "side": null
+     }
+    },
+    "round": 1,
+    "n": 116,
+    "total": 17.1274,
+    "mean": 0.1477,
+    "d": 0.021811764705882364,
+    "se": 0.03041813477096874,
+    "p": 0.23728655500401252,
+    "ok": false,
+    "why": "gain +0.28 se < 1.5 (score +1.54\u2192+1.63, gain +0.28 se, 62% of years; total +17.1\u2192+17.1R)",
+    "score": 1.6306,
+    "score_base": 1.5387,
+    "z": 0.276
+   },
+   "R1V8": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XAUUSD"
+      ],
+      "group": "au"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XAUUSD"
+     ],
+     "group": "au"
+    },
+    "round": 1,
+    "n": 307,
+    "total": 6.9332,
+    "mean": 0.0226,
+    "d": -0.10325452193906877,
+    "se": 0.04655743493016663,
+    "p": 0.986263842298222,
+    "ok": false,
+    "why": "gain -2.01 se < 1; better in 3 of 8 years (score +1.54\u2192+0.45, gain -2.01 se, 38% of years; total +17.1\u2192+6.9R)",
+    "score": 0.448,
+    "score_base": 1.5387,
+    "z": -2.0111
+   },
+   "R1V9": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XAGUSD"
+      ],
+      "group": "ag"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XAGUSD"
+     ],
+     "group": "ag"
+    },
+    "round": 1,
+    "n": 320,
+    "total": 13.2614,
+    "mean": 0.0414,
+    "d": -0.08439636029411764,
+    "se": 0.046341312554888506,
+    "p": 0.965115833590191,
+    "ok": false,
+    "why": "gain -2.16 se < 1; better in 1 of 8 years (score +1.54\u2192+1.14, gain -2.16 se, 12% of years; total +17.1\u2192+13.3R)",
+    "score": 1.1368,
+    "score_base": 1.5387,
+    "z": -2.1567
+   },
+   "R1V10": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "EURUSD",
+       "GBPUSD",
+       "USDJPY",
+       "AUDUSD",
+       "USDCHF",
+       "USDCAD",
+       "NZDUSD"
+      ],
+      "group": "fx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "NZDUSD"
+     ],
+     "group": "fx"
+    },
+    "round": 1,
+    "n": 1433,
+    "total": -4.3085,
+    "mean": -0.003,
+    "d": -0.12884486474282664,
+    "se": 0.07053156419856535,
+    "p": 0.9657564288194117,
+    "ok": false,
+    "why": "total -4.3R not above 0; R/trade -0.003 under 1\u00d7 its costs (0.008R); gain -2.70 se < 1; better in 2 of 8 years (score +1.54\u2192-0.21, gain -2.70 se, 25% of years; total +17.1\u2192-4.3R)",
+    "score": -0.2091,
+    "score_base": 1.5387,
+    "z": -2.6957
+   },
+   "R1V11": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "EURUSD",
+       "EURJPY"
+      ],
+      "group": "eur"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "EURUSD",
+      "EURJPY"
+     ],
+     "group": "eur"
+    },
+    "round": 1,
+    "n": 500,
+    "total": 13.1443,
+    "mean": 0.0263,
+    "d": -0.09954963529411764,
+    "se": 0.05873307822000749,
+    "p": 0.9544245186038651,
+    "ok": false,
+    "why": "gain -1.21 se < 1; better in 2 of 8 years (score +1.54\u2192+0.94, gain -1.21 se, 25% of years; total +17.1\u2192+13.1R)",
+    "score": 0.9372,
+    "score_base": 1.5387,
+    "z": -1.2108
+   },
+   "R1V12": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "USDJPY",
+       "EURJPY",
+       "GBPJPY"
+      ],
+      "group": "jpy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "USDJPY",
+      "EURJPY",
+      "GBPJPY"
+     ],
+     "group": "jpy"
+    },
+    "round": 1,
+    "n": 667,
+    "total": 33.0857,
+    "mean": 0.0496,
+    "d": -0.0762344871681806,
+    "se": 0.0636076567031798,
+    "p": 0.8841802822581636,
+    "ok": false,
+    "why": "gain +0.18 se < 1 (score +1.54\u2192+1.67, gain +0.18 se, 62% of years; total +17.1\u2192+33.1R)",
+    "score": 1.6732,
+    "score_base": 1.5387,
+    "z": 0.1837
+   },
+   "R1V13": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "NAS100",
+       "US500"
+      ],
+      "group": "usidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "NAS100",
+      "US500"
+     ],
+     "group": "usidx"
+    },
+    "round": 1,
+    "n": 360,
+    "total": 16.8663,
+    "mean": 0.0469,
+    "d": -0.07898740196078431,
+    "se": 0.04218589243592072,
+    "p": 0.9687335823296254,
+    "ok": false,
+    "why": "gain -1.46 se < 1; better in 1 of 8 years (score +1.54\u2192+0.83, gain -1.46 se, 12% of years; total +17.1\u2192+16.9R)",
+    "score": 0.825,
+    "score_base": 1.5387,
+    "z": -1.4607
+   },
+   "R1V14": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "UK100"
+      ],
+      "group": "euidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "UK100"
+     ],
+     "group": "euidx"
+    },
+    "round": 1,
+    "n": 277,
+    "total": 25.2194,
+    "mean": 0.091,
+    "d": -0.034793469951157355,
+    "se": 0.03383192923458657,
+    "p": 0.8474771891393575,
+    "ok": false,
+    "why": "gain +0.50 se < 1 (score +1.54\u2192+1.68, gain +0.50 se, 62% of years; total +17.1\u2192+25.2R)",
+    "score": 1.6773,
+    "score_base": 1.5387,
+    "z": 0.4967
+   },
+   "R1V15": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "BTCUSD",
+       "ETHUSD",
+       "XRPUSD",
+       "SOLUSD",
+       "XMRUSD"
+      ],
+      "group": "crypto"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "BTCUSD",
+      "ETHUSD",
+      "XRPUSD",
+      "SOLUSD",
+      "XMRUSD"
+     ],
+     "group": "crypto"
+    },
+    "round": 1,
+    "n": 518,
+    "total": -157.061,
+    "mean": -0.3032,
+    "d": -0.4290447990006814,
+    "se": 0.08016838128781661,
+    "p": 0.9999999232414702,
+    "ok": false,
+    "why": "total -157.1R not above 0; R/trade -0.303 under 1\u00d7 its costs (0.259R); gain -5.63 se < 1; better in 0 of 8 years (score +1.54\u2192-4.24, gain -5.63 se, 0% of years; total +17.1\u2192-157.1R)",
+    "score": -4.2397,
+    "score_base": 1.5387,
+    "z": -5.6336
+   },
+   "R1V16": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "JP225"
+      ],
+      "group": "apidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "JP225"
+     ],
+     "group": "apidx"
+    },
+    "round": 1,
+    "n": 264,
+    "total": -3.0225,
+    "mean": -0.0114,
+    "d": -0.13728709893048127,
+    "se": 0.2513062576311526,
+    "p": 0.707326403207531,
+    "ok": false,
+    "why": "total -3.0R not above 0; R/trade -0.011 under 1\u00d7 its costs (0.570R); gain -1.34 se < 1; better in 2 of 8 years (score +1.54\u2192-0.04, gain -1.34 se, 25% of years; total +17.1\u2192-3.0R)",
+    "score": -0.0436,
+    "score_base": 1.5387,
+    "z": -1.3444
+   },
+   "R1V17": {
+    "changes": [
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XTIUSD",
+       "XNGUSD"
+      ],
+      "group": "energy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XTIUSD",
+      "XNGUSD"
+     ],
+     "group": "energy"
+    },
+    "round": 1,
+    "n": 404,
+    "total": -80.5703,
+    "mean": -0.1994,
+    "d": -0.325269670937682,
+    "se": 0.070690484501709,
+    "p": 0.9999969567991744,
+    "ok": false,
+    "why": "total -80.6R not above 0; R/trade -0.199 under 1\u00d7 its costs (0.273R); gain -5.13 se < 1; better in 0 of 8 years (score +1.54\u2192-3.36, gain -5.13 se, 0% of years; total +17.1\u2192-80.6R)",
+    "score": -3.3641,
+    "score_base": 1.5387,
+    "z": -5.1317
+   },
+   "R1V18": {
+    "changes": [
+     {
+      "path": "market.timeframes",
+      "from": [
+       "M5"
+      ],
+      "to": [
+       "M1",
+       "M5"
+      ]
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.timeframes",
+     "from": [
+      "M5"
+     ],
+     "to": [
+      "M1",
+      "M5"
+     ]
+    },
+    "round": 1,
+    "n": 272,
+    "total": 34.233,
+    "mean": 0.1259,
+    "d": 1.8382352941187508e-05,
+    "se": 1.8382352968257552e-05,
+    "p": 0.1595497805028092,
+    "ok": false,
+    "why": "gain +0.81 se < 1; better in 2 of 8 years (score +1.54\u2192+1.54, gain +0.81 se, 25% of years; total +17.1\u2192+34.2R)",
+    "score": 1.5389,
+    "score_base": 1.5387,
+    "z": 0.8074
+   },
+   "R1V19": {
+    "changes": [
+     {
+      "path": "market.timeframes",
+      "from": [
+       "M5"
+      ],
+      "to": [
+       "M5",
+       "M15"
+      ]
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.timeframes",
+     "from": [
+      "M5"
+     ],
+     "to": [
+      "M5",
+      "M15"
+     ]
+    },
+    "round": 1,
+    "n": 271,
+    "total": 35.0233,
+    "mean": 0.1292,
+    "d": 0.0033990340785760853,
+    "se": 0.0042908038795135385,
+    "p": 0.21482649576831336,
+    "ok": false,
+    "why": "gain +0.25 se < 1 (score +1.54\u2192+1.55, gain +0.25 se, 62% of years; total +17.1\u2192+35.0R)",
+    "score": 1.5517,
+    "score_base": 1.5387,
+    "z": 0.2532
+   },
+   "R2F": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     }
+    ],
+    "role": "features",
+    "features": true,
+    "round": 2
+   },
+   "R2V1": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "params.sl_points",
+      "from": 200,
+      "to": 175
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_points",
+     "from": 200,
+     "to": 175
+    },
+    "round": 2
+   },
+   "R2V2": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "params.sl_points",
+      "from": 200,
+      "to": 225
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.sl_points",
+     "from": 200,
+     "to": 225
+    },
+    "round": 2
+   },
+   "R2V3": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "params.ma_len",
+      "from": 34,
+      "to": 20
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.ma_len",
+     "from": 34,
+     "to": 20
+    },
+    "round": 2
+   },
+   "R2V4": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "params.ma_len",
+      "from": 34,
+      "to": 50
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "params.ma_len",
+     "from": 34,
+     "to": 50
+    },
+    "round": 2
+   },
+   "R2V5": {
+    "changes": [],
+    "role": "variant",
+    "step": {
+     "path": "evolution.optional_filters.inv_trend_h4_min",
+     "from": "on",
+     "to": "off"
+    },
+    "round": 2
+   },
+   "R2V6": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XAUUSD"
+      ],
+      "group": "au"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XAUUSD"
+     ],
+     "group": "au"
+    },
+    "round": 2
+   },
+   "R2V7": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XAGUSD"
+      ],
+      "group": "ag"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XAGUSD"
+     ],
+     "group": "ag"
+    },
+    "round": 2
+   },
+   "R2V8": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "EURUSD",
+       "GBPUSD",
+       "USDJPY",
+       "AUDUSD",
+       "USDCHF",
+       "USDCAD",
+       "NZDUSD"
+      ],
+      "group": "fx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD",
+      "USDCHF",
+      "USDCAD",
+      "NZDUSD"
+     ],
+     "group": "fx"
+    },
+    "round": 2
+   },
+   "R2V9": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "EURUSD",
+       "EURJPY"
+      ],
+      "group": "eur"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "EURUSD",
+      "EURJPY"
+     ],
+     "group": "eur"
+    },
+    "round": 2
+   },
+   "R2V10": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "USDJPY",
+       "EURJPY",
+       "GBPJPY"
+      ],
+      "group": "jpy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "USDJPY",
+      "EURJPY",
+      "GBPJPY"
+     ],
+     "group": "jpy"
+    },
+    "round": 2
+   },
+   "R2V11": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "NAS100",
+       "US500"
+      ],
+      "group": "usidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "NAS100",
+      "US500"
+     ],
+     "group": "usidx"
+    },
+    "round": 2
+   },
+   "R2V12": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "UK100"
+      ],
+      "group": "euidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "UK100"
+     ],
+     "group": "euidx"
+    },
+    "round": 2
+   },
+   "R2V13": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "BTCUSD",
+       "ETHUSD",
+       "XRPUSD",
+       "SOLUSD",
+       "XMRUSD"
+      ],
+      "group": "crypto"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "BTCUSD",
+      "ETHUSD",
+      "XRPUSD",
+      "SOLUSD",
+      "XMRUSD"
+     ],
+     "group": "crypto"
+    },
+    "round": 2
+   },
+   "R2V14": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "JP225"
+      ],
+      "group": "apidx"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "JP225"
+     ],
+     "group": "apidx"
+    },
+    "round": 2
+   },
+   "R2V15": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.symbols",
+      "from": [
+       "GER40"
+      ],
+      "to": [
+       "GER40",
+       "XTIUSD",
+       "XNGUSD"
+      ],
+      "group": "energy"
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.symbols",
+     "from": [
+      "GER40"
+     ],
+     "to": [
+      "GER40",
+      "XTIUSD",
+      "XNGUSD"
+     ],
+     "group": "energy"
+    },
+    "round": 2
+   },
+   "R2V16": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.timeframes",
+      "from": [
+       "M5"
+      ],
+      "to": [
+       "M1",
+       "M5"
+      ]
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.timeframes",
+     "from": [
+      "M5"
+     ],
+     "to": [
+      "M1",
+      "M5"
+     ]
+    },
+    "round": 2
+   },
+   "R2V17": {
+    "changes": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     },
+     {
+      "path": "market.timeframes",
+      "from": [
+       "M5"
+      ],
+      "to": [
+       "M5",
+       "M15"
+      ]
+     }
+    ],
+    "role": "variant",
+    "step": {
+     "path": "market.timeframes",
+     "from": [
+      "M5"
+     ],
+     "to": [
+      "M5",
+      "M15"
+     ]
+    },
+    "round": 2
+   }
+  },
+  "todo": [
+   [
+    "R2V6",
+    "XAUUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V7",
+    "XAGUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "EURUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "GBPUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "USDJPY",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "AUDUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "USDCHF",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "USDCAD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V8",
+    "NZDUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V9",
+    "EURUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V9",
+    "EURJPY",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V10",
+    "USDJPY",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V10",
+    "EURJPY",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V10",
+    "GBPJPY",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V11",
+    "NAS100",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V11",
+    "US500",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V12",
+    "UK100",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V13",
+    "BTCUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V13",
+    "ETHUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V13",
+    "XRPUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V13",
+    "SOLUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V13",
+    "XMRUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V14",
+    "JP225",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V15",
+    "XTIUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V15",
+    "XNGUSD",
+    "M5",
+    "train"
+   ],
+   [
+    "R2V16",
+    "GER40",
+    "M1",
+    "train"
+   ],
+   [
+    "R2V17",
+    "GER40",
+    "M15",
+    "train"
+   ]
+  ],
+  "results": {
+   "P|GER40|M5|train": "50272ffb11da5188",
+   "R1F|GER40|M5|train": "ddd905941bd10ec2",
+   "R1V8|GER40|M5|train": "50272ffb11da5188",
+   "R1V9|GER40|M5|train": "50272ffb11da5188",
+   "R1V10|GER40|M5|train": "50272ffb11da5188",
+   "R1V11|GER40|M5|train": "50272ffb11da5188",
+   "R1V12|GER40|M5|train": "50272ffb11da5188",
+   "R1V13|GER40|M5|train": "50272ffb11da5188",
+   "R1V14|GER40|M5|train": "50272ffb11da5188",
+   "R1V15|GER40|M5|train": "50272ffb11da5188",
+   "R1V16|GER40|M5|train": "50272ffb11da5188",
+   "R1V17|GER40|M5|train": "50272ffb11da5188",
+   "R1V18|GER40|M5|train": "50272ffb11da5188",
+   "R1V19|GER40|M5|train": "50272ffb11da5188",
+   "R1V2|GER40|M5|train": "a4738ac302155b2c",
+   "R1V3|GER40|M5|train": "12b0ba15f8660ad1",
+   "R1V1|GER40|M5|train": "5f2dd86a2e6b56e8",
+   "R1V4|GER40|M5|train": "482ec63c27bd7c95",
+   "R1V5|GER40|M5|train": "1e379f136a64db4b",
+   "R1V7|GER40|M5|train": "58d0c215c9b15cba",
+   "R1V8|XAUUSD|M5|train": "1f2c531d3f28fd5a",
+   "R1V6|GER40|M5|train": "d0c5f4222bb155ad",
+   "R1V9|XAGUSD|M5|train": "b98598ace79a5e57",
+   "R1V10|EURUSD|M5|train": "5a711446270aa0a0",
+   "R1V11|EURUSD|M5|train": "5a711446270aa0a0",
+   "R1V10|GBPUSD|M5|train": "be4c0d86ec0ba33f",
+   "R1V10|USDJPY|M5|train": "ca5090a9d57ac5d3",
+   "R1V12|USDJPY|M5|train": "ca5090a9d57ac5d3",
+   "R1V10|AUDUSD|M5|train": "61383615137fcb5d",
+   "R1V10|USDCHF|M5|train": "d79c1cad68ce9b47",
+   "R1V10|USDCAD|M5|train": "195efd4cfba7f7b0",
+   "R1V10|NZDUSD|M5|train": "dfa80f5a8b4f19a2",
+   "R1V12|EURJPY|M5|train": "60fce773c801e4c9",
+   "R1V11|EURJPY|M5|train": "60fce773c801e4c9",
+   "R1V12|GBPJPY|M5|train": "87c9648aff9a3e6a",
+   "R1V13|NAS100|M5|train": "92106aaf108db8af",
+   "R1V15|BTCUSD|M5|train": "77e641bf21c1e454",
+   "R1V15|ETHUSD|M5|train": "16ed503779081c1e",
+   "R1V13|US500|M5|train": "dbb0cb03c6ec6cd1",
+   "R1V14|UK100|M5|train": "3fdf7baac4ec3e2c",
+   "R1V15|XMRUSD|M5|train": "753576a45c5871e9",
+   "R1V15|SOLUSD|M5|train": "22ca6edbc1d43a43",
+   "R1V15|XRPUSD|M5|train": "eb2b63bf129c41ce",
+   "R1V16|JP225|M5|train": "089cf7389e4915f5",
+   "R1V17|XNGUSD|M5|train": "8c37a23dc67e933b",
+   "R1V17|XTIUSD|M5|train": "d63bec9c44ffae8a",
+   "R1V19|GER40|M15|train": "3e91dd8541e86756",
+   "R1V18|GER40|M1|train": "d63105bb0e9c2f4d",
+   "R2F|GER40|M5|train": "d2336f435e84c05a",
+   "R2V5|GER40|M5|train": "50272ffb11da5188",
+   "R2V6|GER40|M5|train": "1e379f136a64db4b",
+   "R2V7|GER40|M5|train": "1e379f136a64db4b",
+   "R2V8|GER40|M5|train": "1e379f136a64db4b",
+   "R2V9|GER40|M5|train": "1e379f136a64db4b",
+   "R2V10|GER40|M5|train": "1e379f136a64db4b",
+   "R2V11|GER40|M5|train": "1e379f136a64db4b",
+   "R2V12|GER40|M5|train": "1e379f136a64db4b",
+   "R2V13|GER40|M5|train": "1e379f136a64db4b",
+   "R2V14|GER40|M5|train": "1e379f136a64db4b",
+   "R2V15|GER40|M5|train": "1e379f136a64db4b",
+   "R2V16|GER40|M5|train": "1e379f136a64db4b",
+   "R2V17|GER40|M5|train": "1e379f136a64db4b",
+   "R2V3|GER40|M5|train": "053727a48a313419",
+   "R2V2|GER40|M5|train": "a5ec3246afb8c8dc",
+   "R2V4|GER40|M5|train": "6fd0b3bc0f24e53a",
+   "R2V1|GER40|M5|train": "b6913e17307024d8"
+  },
+  "units": 66,
+  "best": "R1V5",
+  "k": 1,
+  "round": 2,
+  "half": false,
+  "rounds": [
+   {
+    "round": 1,
+    "k": 1,
+    "half": false,
+    "from": "P",
+    "before": {
+     "n": 136,
+     "total": 17.114,
+     "mean": 0.1258,
+     "score": 1.5387
+    },
+    "hints": {
+     "n": 136,
+     "measured": 136,
+     "losers_1r": 0.036,
+     "winners_mfe": 0.854,
+     "tp_share": 0.0,
+     "stops_back_1r": 0.219
+    },
+    "invented": {
+     "measured": 136,
+     "cuts": 14,
+     "tried": [
+      "trend_h4 >= -17.121",
+      "body >= -0.413",
+      "trend >= -2.505"
+     ]
+    },
+    "tried": 19,
+    "better": 1,
+    "kept": true,
+    "vid": "R1V5",
+    "steps": [
+     {
+      "path": "evolution.optional_filters.inv_trend_h4_min",
+      "from": "off",
+      "to": "on",
+      "invented": {
+       "feature": "trend_h4",
+       "op": ">=",
+       "cut": -17.121,
+       "side": null
+      }
+     }
+    ],
+    "change": "+inv_trend_h4_min [invented: trend_h4 >= -17.121]",
+    "after": {
+     "n": 109,
+     "total": 23.4281,
+     "mean": 0.2149,
+     "score": 2.3383
+    },
+    "file": "results/evolutions/stagge_dax_turnaround_v1_e1.tsf.yaml"
+   },
+   {
+    "round": 2,
+    "k": 2,
+    "half": false,
+    "from": "R1V5",
+    "before": {
+     "n": 109,
+     "total": 23.4281,
+     "mean": 0.2149,
+     "score": 2.3383
+    },
+    "hints": {
+     "n": 109,
+     "measured": 109,
+     "losers_1r": 0.051,
+     "winners_mfe": 0.84,
+     "tp_share": 0.0,
+     "stops_back_1r": 0.263
+    },
+    "invented": {
+     "measured": 109,
+     "cuts": 0,
+     "tried": []
+    },
+    "tried": 17
+   }
+  ],
+  "evolutions": [
+   "R1V5"
+  ],
+  "reused": 1,
+  "base_train": {
+   "n": 136,
+   "total": 17.114,
+   "mean": 0.1258,
+   "score": 1.5387
+  }
+ },
  "done": {
   "donchian_trend": {
    "key": "donchian_trend@v1|2023-04-01|costs_v2|ev2",
@@ -1658,7 +3378,7 @@
    "from_cells": 1
   }
  },
- "seq": 341,
+ "seq": 342,
  "lifecycle_day": "2026-11-05",
  "noise_done": [
   "C-0141"
