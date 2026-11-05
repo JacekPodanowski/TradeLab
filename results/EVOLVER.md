@@ -3,7 +3,7 @@
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
 - **waits:** no
-- **climbing:** C-0342 stagge_dax_turnaround@v1, stage variants, e1, round 2, since 2026-11-05T00:49, 62 backtests (1 from backfill cells), 31 queued
+- **climbing:** nothing
 
 ## Last search per family
 
@@ -107,6 +107,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | squeeze_breakout>NAS100 | squeeze_breakout@v1>NAS100 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:16 | refused | 0.14 | 48 | 0 | no finding: best min_squeeze_bars 6→3: d +0.01R < 0.10 p=0.399 (97 tried in the family) |
 | squeeze_breakout>XAUUSD | squeeze_breakout@v1>XAUUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:48 | refused | 0.15 | 48 | 0 | no finding: best kc_mult 1.5→1.25: trades 132 of 305 < 60% (128 tried in the family) |
 | squeeze_breakout>XTIUSD | squeeze_breakout@v1>XTIUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T19:38 | refused | 0.17 | 49 | 0 | no finding: best -M15 (timeframe): p 0.0173 > level 1.76e-05 (LORD++ test 118, 0 earlier discoveries) (118 tried in the family) |
+| stagge_dax_turnaround | stagge_dax_turnaround@v1 · costs_v3 · climb4 | 2026-11-05T00:56 | too_few | 0.11 | 97 | 2 | too few trades to check (each evolution under 100 on check) |
 | stoch_daily_breakout_xauusd_h1 | stoch_daily_breakout_xauusd_h1@v1 · costs_v3 · climb4 | 2026-10-15T04:41 | nothing | 0.01 | 59 | 0 | no evolution: no step better on train, at full and half steps |
 | stoch_oversold_gold_h4 | stoch_oversold_gold_h4@v1 · costs_v3 · climb4 | 2026-10-21T03:10 | nothing | 0.02 | 51 | 0 | no evolution: no step better on train, at full and half steps |
 | supertrend_adx | supertrend_adx@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T16:32 | refused | 0.59 | 235 | 0 | no finding: best +adx_rising: trades 251 of 3610 < 60% (84 tried in the family) |
@@ -148,7 +149,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-26T08:00 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v4 search=C-0326: no evolution holds on check: at least the base's score there, on a total above 0
 - 2026-10-26T17:17 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: climb (10Y +59.3R on 237): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-26T17:21 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: no evolution: no step better on train, at full and half steps
 - 2026-10-28T01:26 SEARCH keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
@@ -178,3 +178,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-04T06:35 SEARCH xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: climb (10Y +9.8R on 476): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-04T06:36 REFUSED xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: no evolution: no step better on train, at full and half steps
 - 2026-11-05T00:49 SEARCH stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
+- 2026-11-05T00:56 REFUSED stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: too few trades to check (each evolution under 100 on check)

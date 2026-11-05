@@ -2,7 +2,19 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
-**Now:** C-0342 stagge_dax_turnaround@v1 (10Y +23.7R on 182), stage variants, e1 after 2 round(s); each round's numbers below once it ends.
+## stagge_dax_turnaround: C-0342 from stagge_dax_turnaround@v1 · 2026-11-05 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +23.7R on 182; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 97 backtests (2 from backfill cells), 0.11 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_h4_min [invented: trend_h4 >= -17.121] | +17.1R (+0.126R/tr, 136, score 1.54) | +23.4R (+0.215R/tr, 109, score 2.34) | 19 (invented: trend_h4 >= -17.121, body >= -0.413, trend >= -2.505; 14 cuts made) | 1 | losers at +1R first 4%, winners' MFE 0.85R, TP 0%, stops back +1R 22% | yes |
+| 2 | e2 | - | +23.4R (+0.215R/tr, 109, score 2.34) | - | 17 (invented: none; 0 cuts made) | 0 | losers at +1R first 5%, winners' MFE 0.84R, TP 0%, stops back +1R 26% | no |
+| 3 (½ step) | e2 | - | +23.4R (+0.215R/tr, 109, score 2.34) | - | 2 | 0 | losers at +1R first 5%, winners' MFE 0.84R, TP 0%, stops back +1R 26% | no |
+
+Check (base: +6.6R (+0.144R/tr, 46, score 0.97)):
+
+- e1 (+inv_trend_h4_min [invented: trend_h4 >= -17.121]): train +23.4R (+0.215R/tr, 109, score 2.34), check +5.3R (+0.127R/tr, 42): 42 trades < 100
 
 ## xauusd_h4_donchian_ema200: C-0341 from xauusd_h4_donchian_ema200@v1 · 2026-11-04 · **nothing**
 

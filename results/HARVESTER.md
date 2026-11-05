@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0519` since 2026-11-05T00:39:21Z
+**Agent:** running `explore-20261025-0600` since 2026-11-05T00:53:23Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `btc_turn_of_month` | explore-20261025-0519#1 | archived: 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106 |
 | 2026-11-05 | `strategies/stagge_dax_turnaround/v1.tsf.yaml` | turnaround-tuesday-index-evidence#3 | testing |
 | 2026-11-05 | `xauusd_am_fix_short` |  | archived: rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462 |
 | 2026-11-05 | `xauusd_5th_halfhour_momentum` |  | archived: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `range_expansion_reversal` |  | archived: rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604 |
 | 2026-11-04 | `jpn225_quiet_drift_long` | explore-20261024-2003#1 | archived: 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 23 |
 | 2026-11-04 | `gold_h1_bb_newhigh_breakout` | explore-20261024-1921#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
-| 2026-11-04 | `gold_morning_short_sma` | explore-20261024-1840#3 | archived: 6-month check failed: -10.1R on 78 trades |
