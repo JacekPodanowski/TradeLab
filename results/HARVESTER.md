@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/gold_session_momentum/v1.tsf.yaml` | explore-20261025-1414#2 | testing |
-| 2026-11-05 | `strategies/btc_peak_hours_21utc/v1.tsf.yaml` | explore-20261025-1414#1 | testing |
+| 2026-11-05 | `gold_session_momentum` | explore-20261025-1414#2 | archived: 6-month check failed: -17.5R on 132 trades |
+| 2026-11-05 | `btc_peak_hours_21utc` | explore-20261025-1414#1 | archived: 10Y: only 4 of 7 years positive (under 60%) |
 | 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |
 | 2026-11-05 | `xauusd_intraday_mom_r5` | explore-20261025-1333#2 | archived: 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0 |
 | 2026-11-05 | `xtiusd_intraday_mom_r1` | explore-20261025-1333#1 | archived: 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0 |

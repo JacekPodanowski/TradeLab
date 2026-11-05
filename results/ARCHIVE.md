@@ -24,9 +24,11 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 - strategy: 2026-11-05 · **index_overnight_tuesday_nas100** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
+- strategy: 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
 - strategy: 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
 - strategy: 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades
 - strategy: 2026-11-05 · **btc_turn_of_month** · 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
+- strategy: 2026-11-05 · **btc_peak_hours_21utc** · 10Y: only 4 of 7 years positive (under 60%)
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
 - strategy: 2026-11-05 · **aroon_bb_dip_scalp** · 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit rests on one year)
 - strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
