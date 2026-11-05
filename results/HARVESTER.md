@@ -39,10 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/index_overnight_tuesday_nas100/v1.tsf.yaml` | explore-20261025-1211#3 | testing |
-| 2026-11-05 | `strategies/monday_antiusd_drift_fx/v1.tsf.yaml` | explore-20261025-1211#2 | testing |
-| 2026-11-05 | `strategies/stoch_pullback_continuation_xauusd_m15_short/v1.tsf.yaml` | explore-20261025-1211#1 | testing |
-| 2026-11-05 | `strategies/stoch_pullback_continuation_xauusd_m15_long/v1.tsf.yaml` | explore-20261025-1211#1 | testing |
+| 2026-11-05 | `index_overnight_tuesday_nas100` | explore-20261025-1211#3 | archived: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum |
+| 2026-11-05 | `monday_antiusd_drift_fx` | explore-20261025-1211#2 | archived: 6-month check failed: -5.4R on 25 trades |
+| 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_short` | explore-20261025-1211#1 | archived: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0 |
+| 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_long` | explore-20261025-1211#1 | archived: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on  |
 | 2026-11-05 | `daily_gap_fade` | explore-20261025-1130#2 | archived: 6-month check failed: -9.3R on 77 trades |
 | 2026-11-05 | `aroon_bb_dip_scalp` | explore-20261025-1130#1 | archived: 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit  |
 | 2026-11-05 | `intraday_prior_day_level_breakout` | explore-20261025-1048#1 | archived: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |

@@ -169,6 +169,7 @@ index_orb@v4,11,9,2018,0.274,2.224,1676,87.6,93,0.94,pass,2026-10-26
 index_orb@v5,10,9,2018,0.297,2.307,1116,154.9,93,0.31,pass,2026-10-26
 index_orb@v6,10,9,2018,0.272,2.358,706,171.2,52,-1.52,weak,2026-10-26
 index_orb@v7,10,9,2024,0.246,2.494,464,172.6,26,2.61,pass,2026-10-27
+index_overnight_tuesday_nas100@v1,11,9,2020,0.318,0.269,,,26,0.38,pass,2026-11-05
 index_sma200_timing@v1,10,6,2024,0.602,0.741,,,,,,
 index_tiny_gap_fade@v1,11,5,2026,,3.202,,,,,,
 index_tom_quarter_end@v1,11,7,2019,0.526,1.107,,,,,,
@@ -225,6 +226,7 @@ macd_zero_cross@v1,11,4,2020,,1.522,,,493,-7.32,weak,2026-10-30
 magic_hours_mean_reversion@v1,11,0,2026,,0.928,,,602,-64.81,fail,2026-10-30
 manipulation_candle_trap@v1,11,0,2026,,0.94,,,1323,-65.41,fail,2026-11-05
 metals_january_long@v1,10,5,2025,0.817,,,,,,,
+monday_antiusd_drift_fx@v1,11,5,2026,,0.521,,,25,-5.41,fail,2026-11-05
 mtf_confluence_trend@v1,11,5,2026,3.212,1.739,,,16,-0.58,weak,2026-11-03
 narrow_body_candle_breakout@v1,11,0,2026,,1.296,,,1507,-164.29,fail,2026-10-30
 nas100_close_momentum@v1,11,3,2018,,0.537,,,,,,
@@ -302,6 +304,8 @@ stagge_dax_turnaround@v1,11,10,2020,0.237,0.959,182,21.4,8,0.97,few,2026-11-05
 stc_cycle_reversal@v1,11,2,2025,,0.569,,,,,,
 stoch_daily_breakout_xauusd_h1@v1,11,7,2025,1.623,0.737,659,4.5,,,,
 stoch_oversold_gold_h4@v1,11,5,2025,0.729,1.529,,,,,,
+stoch_pullback_continuation_xauusd_m15_long@v1,11,2,2025,,0.935,,,81,11.51,pass,2026-11-05
+stoch_pullback_continuation_xauusd_m15_short@v1,11,0,2026,,0.944,,,96,-3.21,weak,2026-11-05
 structure_break_continuation@v1,10,1,2022,,0.901,,,314,-36.59,fail,2026-11-04
 supertrend_adx@v1,11,4,2024,,1.051,,,,,,
 supertrend_ema200_trend@v1,11,7,2020,0.336,1.18,,,116,7.66,pass,2026-10-27

@@ -3,17 +3,23 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **aroon_bb_dip_scalp**: 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit rests on one year)
-- strategy **daily_gap_fade**: 6-month check failed: -9.3R on 77 trades
+- strategy **index_overnight_tuesday_nas100**: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
+- strategy **monday_antiusd_drift_fx**: 6-month check failed: -5.4R on 25 trades
+- strategy **stoch_pullback_continuation_xauusd_m15_long**: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on 1702: none overall
+- strategy **stoch_pullback_continuation_xauusd_m15_short**: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
+- strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
+- strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_long** · 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on 1702: none overall
 - strategy: 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-05 · **opex_third_friday_overnight_long** · 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 236: none overall
+- strategy: 2026-11-05 · **monday_antiusd_drift_fx** · 6-month check failed: -5.4R on 25 trades
 - strategy: 2026-11-05 · **manipulation_candle_trap** · 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0
 - strategy: 2026-11-05 · **intraday_prior_day_level_breakout** · 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
+- strategy: 2026-11-05 · **index_overnight_tuesday_nas100** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 - strategy: 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
 - strategy: 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades
