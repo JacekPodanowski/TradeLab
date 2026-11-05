@@ -20,6 +20,7 @@ bear_year_breakdown_reversal@v1,10,3,2023,,0.794,,,,,,
 bearish_comeback_eth_m15@v1,10,0,2021,,1.225,,,637,-143.39,fail,2026-11-03
 bhatti_vwap_regime_xauusd_m15@v1,11,0,2026,,0.831,,,443,10.39,pass,2026-10-30
 bollinger_state_breakout_4h@v1,10,5,2026,,0.799,,,100,0.15,pass,2026-10-28
+brent_hour11_minus_hour17@v1,10,0,2026,,0.17,,,262,-3.99,weak,2026-11-05
 btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
 btc_cme_close_reversal@v1,10,0,2026,,0.948,,,,,,

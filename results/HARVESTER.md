@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261017-1835` since 2026-11-04T23:55:06Z
+**Agent:** running `explore-20261025-0437` since 2026-11-05T00:17:09Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/brent_hour11_minus_hour17/v1.tsf.yaml` | explore-20261017-1835#1 | testing |
 | 2026-11-04 | `xauusd_h4_donchian_ema200` | explore-20261025-0047#2 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-04 | `xauusd_stoch_bb_daily_breakout` | explore-20261025-0047#1 | archived: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 12 |
 | 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `kama_cross_trend` | explore-20261024-1840#2 | archived: 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0 |
 | 2026-11-04 | `chop_filtered_trend` | explore-20261024-1840#1 | invalid: dry run: never enters: the trigger is true on 92 of 1566 BTCUSD H4 bars in the l |
 | 2026-11-04 | `nr7_range_contraction_breakout` | explore-20261024-1759#2 | archived: 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on |
-| 2026-11-04 | `large_candle_body_continuation` | explore-20261024-1759#1 | archived: 3Y -0.52R/tr ±0.01 on 81928: loses now, the interval is below 0 |

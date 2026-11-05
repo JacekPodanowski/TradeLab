@@ -3,9 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **brent_hour11_minus_hour17**: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
 - strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
 - strategy: 2026-11-04 · **xauusd_h4_donchian_ema200** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
