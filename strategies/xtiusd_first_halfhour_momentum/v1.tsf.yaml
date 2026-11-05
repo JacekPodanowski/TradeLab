@@ -1,0 +1,77 @@
+# Harvested from explore-20261025-1617#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_first_halfhour_momentum
+  version: 1
+  name: WTI first-half-hour momentum to close
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Intraday timing: if the first 30-minute return of the US session (09:30-10:00
+    ET) is positive, go long; if negative, go short; hold to the 16:00 close. Source: Wen et al. 2021, Intraday return predictability
+    in crude oil, using USO 2006-2018; annualized 1.85% vs buy-and-hold -17.89%, higher Sharpe, robust in/out of sample.
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - timing
+  - oil
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1617#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M30
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '10:05'
+  flatten:
+    before_weekend: true
+  max_hold: 6h
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close[1] > open[1]
+    order:
+      type: market
+  short:
+    trigger: close[1] < open[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 360m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

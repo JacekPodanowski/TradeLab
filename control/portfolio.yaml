@@ -34,6 +34,8 @@ families:
   stagge_dax_turnaround: {enabled: false}   # harvested turnaround-tuesday-index-evidence#3 2026-11-05
   rsi2_us_index_dip: {enabled: false}   # harvested explore-20261025-0723#1 2026-11-05
   xauusd_horizon_coil_breakout: {enabled: false}   # harvested explore-20261025-1536#3 2026-11-05
+  xtiusd_first_halfhour_momentum: {enabled: false}   # harvested explore-20261025-1617#1 2026-11-05
+  fx_fix_pre_ecb_short: {enabled: false}   # harvested explore-20261025-1617#2 2026-11-05
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

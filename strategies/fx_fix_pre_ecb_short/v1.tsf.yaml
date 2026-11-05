@@ -1,0 +1,76 @@
+# Harvested from explore-20261025-1617#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fx_fix_pre_ecb_short
+  version: 1
+  name: Short EUR/GBP into the ECB fix (USD appreciation)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD. Long USD into the ECB fix: short the foreign currency from 02:00 to 08:15
+    ET (USD appreciates pre-fix), exit at the 08:15 fix. Revisits the failed fx_post_fix_drift line with the pre-fix leg,
+    which has not been tested alone. Source: Krohn, Mueller, Whelan 2021, Foreign Exchange Fixings and Returns Around the
+    Clock (Bank of Canada staff paper), Table I: pre-ECB foreign depreciation -4.54% (EUR) to -5.78% (GBP) annualized, t-stats
+    -7.2 to -4.6, 1999-2019.
+
+    '
+  tags:
+  - intraday
+  - fx
+  - fix
+  - seasonality
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1617#2
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 02:00
+    - 02:05
+  flatten:
+    before_weekend: true
+  max_hold: 7h
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 375m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

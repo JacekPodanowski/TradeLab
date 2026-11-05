@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1617` since 2026-11-05T06:43:43Z
+**Agent:** running `explore-20261025-1658` since 2026-11-05T07:04:22Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/fx_fix_pre_ecb_short/v1.tsf.yaml` | explore-20261025-1617#2 | testing |
+| 2026-11-05 | `strategies/xtiusd_first_halfhour_momentum/v1.tsf.yaml` | explore-20261025-1617#1 | testing |
 | 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
 | 2026-11-05 | `xauusd_horizon_trend_rider` | explore-20261025-1536#2 | invalid: dry run: never fires: true on 0 of 1546 XAUUSD H4 bars in the last year (a condi |
 | 2026-11-05 | `breakout_follow_trend_xauusd` | explore-20261025-1536#1 | archived: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `monday_antiusd_drift_fx` | explore-20261025-1211#2 | archived: 6-month check failed: -5.4R on 25 trades |
 | 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_short` | explore-20261025-1211#1 | archived: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0 |
 | 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_long` | explore-20261025-1211#1 | archived: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on  |
-| 2026-11-05 | `daily_gap_fade` | explore-20261025-1130#2 | archived: 6-month check failed: -9.3R on 77 trades |
-| 2026-11-05 | `aroon_bb_dip_scalp` | explore-20261025-1130#1 | archived: 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit  |
