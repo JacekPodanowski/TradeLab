@@ -356,3 +356,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
 - 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
 - 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
+- 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0

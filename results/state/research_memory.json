@@ -1,18 +1,6 @@
 {
 "peaks": {
 "backfill": [
-153,
-86,
-96,
-88,
-119,
-107,
-116,
-137,
-140,
-273,
-129,
-150,
 143,
 273,
 141,
@@ -20,7 +8,19 @@
 161,
 157,
 153,
-299
+299,
+84,
+86,
+84,
+125,
+126,
+123,
+132,
+144,
+136,
+134,
+143,
+144
 ],
 "backfill|*|H1|*": [
 133,
@@ -463,18 +463,6 @@
 155
 ],
 "backfill|*|M30|*": [
-135,
-156,
-177,
-169,
-156,
-169,
-192,
-169,
-85,
-127,
-135,
-151,
 88,
 88,
 126,
@@ -482,12 +470,21 @@
 141,
 151,
 151,
-158
+158,
+84,
+86,
+84,
+125,
+126,
+123,
+132,
+144,
+136,
+134,
+143,
+144
 ],
 "backfill|*|M30|10Y": [
-271,
-237,
-181,
 164,
 168,
 184,
@@ -504,12 +501,12 @@
 167,
 151,
 151,
-158
+158,
+144,
+143,
+144
 ],
 "backfill|*|M30|1Y": [
-210,
-216,
-232,
 190,
 232,
 190,
@@ -526,12 +523,12 @@
 135,
 85,
 88,
-88
+88,
+84,
+86,
+84
 ],
 "backfill|*|M30|3Y": [
-140,
-141,
-143,
 145,
 143,
 143,
@@ -548,12 +545,12 @@
 169,
 127,
 126,
-130
+130,
+125,
+126,
+123
 ],
 "backfill|*|M30|5Y": [
-505,
-443,
-414,
 189,
 178,
 178,
@@ -570,7 +567,10 @@
 168,
 135,
 141,
-151
+151,
+132,
+136,
+134
 ],
 "backfill|*|M5|*": [
 129,
@@ -7194,6 +7194,18 @@
 193,
 211
 ],
+"backfill|xagusd_intraday_mom_r12|M30|10Y": [
+144
+],
+"backfill|xagusd_intraday_mom_r12|M30|1Y": [
+84
+],
+"backfill|xagusd_intraday_mom_r12|M30|3Y": [
+125
+],
+"backfill|xagusd_intraday_mom_r12|M30|5Y": [
+132
+],
 "backfill|xauusd_bhatti_vwap_ema_m15|M15|10Y": [
 153
 ],
@@ -7344,6 +7356,18 @@
 541,
 549,
 524
+],
+"backfill|xauusd_intraday_mom_r5|M30|10Y": [
+144
+],
+"backfill|xauusd_intraday_mom_r5|M30|1Y": [
+86
+],
+"backfill|xauusd_intraday_mom_r5|M30|3Y": [
+126
+],
+"backfill|xauusd_intraday_mom_r5|M30|5Y": [
+136
 ],
 "backfill|xauusd_liquidity_sweep|M1|10Y": [
 161
@@ -7690,6 +7714,18 @@
 ],
 "backfill|xtiusd_below_ma20_reversion|H4|5Y": [
 141
+],
+"backfill|xtiusd_intraday_mom_r1|M30|10Y": [
+143
+],
+"backfill|xtiusd_intraday_mom_r1|M30|1Y": [
+84
+],
+"backfill|xtiusd_intraday_mom_r1|M30|3Y": [
+123
+],
+"backfill|xtiusd_intraday_mom_r1|M30|5Y": [
+134
 ],
 "backfill|xtiusd_intraday_momentum|M1|1Y": [
 219

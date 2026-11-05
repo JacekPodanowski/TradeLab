@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1333` since 2026-11-05T05:25:12Z
+**Agent:** running `explore-20261025-1414` since 2026-11-05T05:43:36Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,9 +39,12 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/xagusd_intraday_mom_r12/v1.tsf.yaml` | explore-20261025-1333#3 | testing |
+| 2026-11-05 | `strategies/xauusd_intraday_mom_r5/v1.tsf.yaml` | explore-20261025-1333#2 | testing |
+| 2026-11-05 | `strategies/xtiusd_intraday_mom_r1/v1.tsf.yaml` | explore-20261025-1333#1 | testing |
 | 2026-11-05 | `session_vwap_deviation_breakout` |  | archived: rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933 |
 | 2026-11-05 | `noise_band_vwap_breakout` | explore-20261025-1252#4 | invalid: dry run: a state, not a one-bar event: 88% of its 2063 true US500 M15 bars in th |
-| 2026-11-05 | `strategies/xauusd_m5_rsi_ema_phamtam/v1.tsf.yaml` | explore-20261025-1252#3 | testing |
+| 2026-11-05 | `xauusd_m5_rsi_ema_phamtam` | explore-20261025-1252#3 | archived: 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0 |
 | 2026-11-05 | `tokyo_range_fade_short` | explore-20261025-1252#2 | archived: 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0 |
 | 2026-11-05 | `tokyo_range_fade_long` | explore-20261025-1252#1 | archived: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0 |
 | 2026-11-05 | `index_overnight_tuesday_nas100` | explore-20261025-1211#3 | archived: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum |
@@ -56,6 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `liquidity_sweep_reversal_xauusd` |  | archived: rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180 |
 | 2026-11-05 | `xauusd_brussels_firstbreak` | explore-20261025-0927#1 | archived: 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0 |
 | 2026-11-05 | `strategies/rsi2_us_index_dip/v1.tsf.yaml` | explore-20261025-0723#1 | testing |
-| 2026-11-05 | `eurusd_h1_bb_band_fade` | explore-20261025-0803#2 | archived: 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on |
-| 2026-11-05 | `h_gold_offcalendar_shock_absorption` | explore-20261025-0803#1 | archived: 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63 |
-| 2026-11-05 | `opex_third_friday_overnight_long` | explore-20261025-0641#2 | archived: 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 23 |

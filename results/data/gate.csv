@@ -342,7 +342,7 @@ tokyo_fix_gotobi@v6,11,2,2022,,0.652,,,,,,
 tokyo_fix_gotobi@v7,11,2,2022,,0.707,,,,,,
 tokyo_fix_gotobi_fade@v1,11,8,2025,0.367,0.564,2340,128.0,112,11.04,pass,2026-10-28
 tokyo_range_fade_long@v1,,,,,,,,158,-77.02,fail,2026-11-05
-tokyo_range_fade_short@v1,,,,,,,,182,-78.77,fail,2026-11-05
+tokyo_range_fade_short@v1,10,0,2026,,1.776,,,182,-78.77,fail,2026-11-05
 trend_filter_200dma_h4@v1,7,3,2019,8.12,0.174,,,1,0.51,few,2026-10-28
 trend_safety_switch@v1,11,4,2019,,0.595,,,4,-0.76,few,2026-11-03
 tsmom_12m@v1,11,6,2022,,0.925,,,,,,
@@ -411,7 +411,7 @@ xauusd_liquidity_sweep@v1,11,0,2026,,1.173,,,,,,
 xauusd_london_continuation@v1,11,2,2024,,0.877,,,,,,
 xauusd_london_open_break@v1,11,4,2025,,1.181,,,,,,
 xauusd_m1_momentum@v1,11,0,2026,,0.801,,,,,,
-xauusd_m5_rsi_ema_phamtam@v1,,,,,,,,820,-335.3,fail,2026-11-05
+xauusd_m5_rsi_ema_phamtam@v1,11,0,2026,,1.225,,,820,-335.3,fail,2026-11-05
 xauusd_ma_cross_rsi_h1@v1,11,5,2020,,1.117,,,47,-17.94,fail,2026-10-30
 xauusd_orb_m15ny@v1,11,1,2026,,1.324,,,,,,
 xauusd_power_of_3@v1,11,3,2025,,1.628,,,,,,

@@ -1,4 +1,4 @@
-# GATE  2026-11-05 05:28 UTC
+# GATE  2026-11-05 05:38 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -191,8 +191,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | tokyo_fix_gotobi@v4 | 2025 48% | 6 of 11 | +22.2R 1629tr | +10.5R 81tr | pass | archive: 10Y at 3x slippage +22.2R (+0.014R/tr) on 1629: under the +0.03R a tra |
 | tokyo_fix_gotobi@v5 | 2025 38% | 8 of 11 | +40.5R 1629tr | +6.7R 81tr | pass | keep: 3Y +0.130R/tr on 492, 10Y +95.4R (+0.06R/tr) on 1629 |
 | tokyo_fix_gotobi_fade@v1 | 2025 37% | 8 of 11 | +128.0R 2340tr | +11.0R 112tr | pass | keep: 3Y +0.177R/tr on 708, 10Y +213.8R (+0.09R/tr) on 2340 |
-| tokyo_range_fade_long@v1 | - | - | - | -77.0R 158tr | fail | archive: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0 |
-| tokyo_range_fade_short@v1 | - | - | - | -78.8R 182tr | fail | archive: 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0 |
+| tokyo_range_fade_long@v1 | - | - | - | -77.0R 158tr | fail | - |
+| tokyo_range_fade_short@v1 | - | 0 of 10 | - | -78.8R 182tr | fail | - |
 | trend_filter_200dma_h4@v1 | 2019 812% | 3 of 7 | - | +0.5R 1tr | few | inventor: 10Y done with 48 trades: too few to ever conclude (more symbols?) |
 | trend_safety_switch@v1 | - | 4 of 11 | - | -0.8R 4tr | few | - |
 | us500_overnight_gap_fade@v1 | - | 1 of 11 | - | -119.1R 256tr | fail | - |
@@ -226,7 +226,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_h4_donchian@v7 | 2025 45% | 6 of 10 | +48.2R 160tr | -0.2R 9tr | few | keep: 3Y +0.577R/tr on 95, 10Y +49.9R (+0.31R/tr) on 160 |
 | xauusd_h4_donchian@v8 | 2025 41% | 7 of 10 | +62.7R 189tr | -2.8R 10tr | weak | keep: 3Y +0.507R/tr on 112, 10Y +64.7R (+0.34R/tr) on 189 |
 | xauusd_h4_donchian_ema200@v1 | 2025 116% | 5 of 11 | - | +0.1R 10tr | pass | - |
-| xauusd_m5_rsi_ema_phamtam@v1 | - | - | - | -335.3R 820tr | fail | wait: its periods are not finished |
+| xauusd_m5_rsi_ema_phamtam@v1 | - | 0 of 11 | - | -335.3R 820tr | fail | archive: 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0 |
 | xauusd_ma_cross_rsi_h1@v1 | - | 5 of 11 | - | -17.9R 47tr | fail | - |
 | xauusd_stoch_bb_daily_breakout@v1 | - | 3 of 11 | - | -3.5R 13tr | weak | - |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |

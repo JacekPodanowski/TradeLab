@@ -3,11 +3,10 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **tokyo_range_fade_long**: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
-- strategy **tokyo_range_fade_short**: 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
-- formation **session_vwap_deviation_breakout**: rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
+- strategy **xauusd_m5_rsi_ema_phamtam**: 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
 - strategy: 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
 - strategy: 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
