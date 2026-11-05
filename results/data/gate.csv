@@ -21,6 +21,7 @@ bear_year_breakdown_reversal@v1,10,3,2023,,0.794,,,,,,
 bearish_comeback_eth_m15@v1,10,0,2021,,1.225,,,637,-143.39,fail,2026-11-03
 bhatti_vwap_regime_xauusd_m15@v1,11,0,2026,,0.831,,,443,10.39,pass,2026-10-30
 bollinger_state_breakout_4h@v1,10,5,2026,,0.799,,,100,0.15,pass,2026-10-28
+breakout_follow_trend_xauusd@v1,11,0,2026,,0.965,,,501,-28.61,weak,2026-11-05
 brent_hour11_minus_hour17@v1,10,0,2026,,0.17,,,262,-3.99,weak,2026-11-05
 btc_asia_drift_us_open@v1,10,6,2024,,0.708,,,,,,
 btc_asian_sweep_reclaim@v1,10,3,2023,,0.996,,,,,,
@@ -62,7 +63,7 @@ eight_am_hour_reversion@v1,9,5,2022,0.831,1.587,,,116,-17.79,weak,2026-11-03
 elder_impulse@v1,11,3,2020,,1.621,,,,,,
 elder_ray_bull_bear@v1,11,0,2026,,0.319,,,,,,
 elder_ray_bull_bear_power@v1,11,4,2024,,1.289,,,57,-5.18,weak,2026-10-30
-elder_ray_power@v1,,,,,,,,820,5.79,pass,2026-11-05
+elder_ray_power@v1,11,2,2026,,1.215,,,820,5.79,pass,2026-11-05
 ema200_adx_gold_cross@v1,11,3,2024,,1.89,,,,,,
 ema9_21_rsi_session_scalp@v1,11,0,2022,,0.945,,,184,-9.74,weak,2026-11-04
 ema_pullback@v1,11,3,2025,,1.155,,,,,,
@@ -411,6 +412,7 @@ xauusd_h4_donchian@v6,10,4,2025,0.533,1.444,215,39.1,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v7,10,6,2025,0.446,1.459,160,48.2,9,-0.24,few,2026-10-27
 xauusd_h4_donchian@v8,10,7,2025,0.409,1.219,189,62.7,10,-2.76,weak,2026-10-27
 xauusd_h4_donchian_ema200@v1,11,5,2025,1.157,0.9,,,10,0.07,pass,2026-11-04
+xauusd_horizon_coil_breakout@v1,11,6,2020,0.703,1.555,,,0,0.0,few,2026-11-05
 xauusd_intraday_mom_r5@v1,11,1,2026,,0.469,,,127,-3.79,weak,2026-11-05
 xauusd_liquidity_sweep@v1,11,0,2026,,1.173,,,,,,
 xauusd_london_continuation@v1,11,2,2024,,0.877,,,,,,

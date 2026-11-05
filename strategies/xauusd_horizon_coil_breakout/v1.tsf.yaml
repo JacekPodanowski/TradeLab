@@ -1,0 +1,109 @@
+# Harvested from explore-20261025-1536#3 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_horizon_coil_breakout
+  version: 1
+  name: XAUUSD Horizon T2 Coil Breakout (H4)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. H4 swing: measure the 5-day range and only act when compressed to <= 1.2 x ATR(14,
+    daily). Bracket the box with stop orders; enter on a close beyond the box edge, invalidation at the opposite edge (capped
+    at 1.5 ATR). Half closes at 2R, remainder trails 2.5 daily ATR. Source: bshojaei, XAUUSD Horizon, TradingView script Z7fOCxG0.
+    Note: dynamic stop at the opposite box edge approximated by a 1.5 ATR stop (box-edge stop not expressible); partial TP
+    approximated by trailing activation at 2R.
+
+    '
+  tags:
+  - breakout
+  - compression
+  - h4
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1536#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  box_len: 5
+  atr_d_len: 14
+  compress_mult: 1.2
+  sl_atr: 1.5
+  trail_atr: 2.5
+  trail_activate_r: 2.0
+indicators:
+  box_high:
+    fn: highest
+    length: $box_len
+    tf: D1
+  box_low:
+    fn: lowest
+    length: $box_len
+    tf: D1
+  atr_d:
+    fn: atr
+    length: $atr_d_len
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: box_high[1] - box_low[1] <= $compress_mult * atr_d[1] and close > box_high[1]
+    order:
+      type: market
+  short:
+    trigger: box_high[1] - box_low[1] <= $compress_mult * atr_d[1] and close < box_low[1]
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: $trail_activate_r
+evolution:
+  tune:
+    compress_mult:
+      role: filter
+      choices:
+      - 1.0
+      - 1.2
+      - 1.5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 2.0
+      max: 3.5
+      step: 0.5
+risk:
+  size: default

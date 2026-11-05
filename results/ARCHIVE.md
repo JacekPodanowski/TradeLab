@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **breakout_follow_trend_xauusd**: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
@@ -26,10 +26,12 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 - strategy: 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
 - strategy: 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
+- strategy: 2026-11-05 · **elder_ray_power** · 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0
 - strategy: 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades
 - strategy: 2026-11-05 · **btc_turn_of_month** · 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
 - strategy: 2026-11-05 · **btc_peak_hours_21utc** · 10Y: only 4 of 7 years positive (under 60%)
 - strategy: 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
+- strategy: 2026-11-05 · **breakout_follow_trend_xauusd** · 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0
 - strategy: 2026-11-05 · **aroon_bb_dip_scalp** · 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit rests on one year)
 - strategy: 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
 - strategy: 2026-11-04 · **xauusd_h4_donchian_ema200** · 10Y: only 5 of 11 years positive (under 60%)
@@ -251,6 +253,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
+- strategy **xauusd_horizon_coil_breakout**: v1: 31 trades over 10Y (under 50): untestable, the rules are too narrow
 
 ## The rule says archive, but left (pinned, `# iterating`, or trading on the demo: the owner decides)
 - nothing
@@ -260,6 +263,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **pdh_failed_breakout_short**: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck? (with the Inventor since 2026-10-30)
 - **rsi2_us_index_dip**: 3Y +0.097R/tr on 78 works now, but 10Y +0.0R (+0.00R/tr) on 198: a new regime, or luck? (with the Inventor since 2026-11-05)
 - **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-04)
+- **xauusd_horizon_coil_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-05)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing

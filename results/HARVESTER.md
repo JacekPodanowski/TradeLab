@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1536` since 2026-11-05T06:23:14Z
+**Agent:** running `explore-20261025-1617` since 2026-11-05T06:43:43Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,7 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/elder_ray_power/v1.tsf.yaml` | explore-20261025-1455#1 | testing |
+| 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
+| 2026-11-05 | `xauusd_horizon_trend_rider` | explore-20261025-1536#2 | invalid: dry run: never fires: true on 0 of 1546 XAUUSD H4 bars in the last year (a condi |
+| 2026-11-05 | `breakout_follow_trend_xauusd` | explore-20261025-1536#1 | archived: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |
+| 2026-11-05 | `elder_ray_power` | explore-20261025-1455#1 | archived: 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0 |
 | 2026-11-05 | `gold_session_momentum` | explore-20261025-1414#2 | archived: 6-month check failed: -17.5R on 132 trades |
 | 2026-11-05 | `btc_peak_hours_21utc` | explore-20261025-1414#1 | archived: 10Y: only 4 of 7 years positive (under 60%) |
 | 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |
@@ -56,6 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_long` | explore-20261025-1211#1 | archived: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on  |
 | 2026-11-05 | `daily_gap_fade` | explore-20261025-1130#2 | archived: 6-month check failed: -9.3R on 77 trades |
 | 2026-11-05 | `aroon_bb_dip_scalp` | explore-20261025-1130#1 | archived: 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit  |
-| 2026-11-05 | `intraday_prior_day_level_breakout` | explore-20261025-1048#1 | archived: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
-| 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
-| 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |

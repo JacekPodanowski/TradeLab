@@ -362,3 +362,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
 - 2026-11-05 · **btc_peak_hours_21utc** · 10Y: only 4 of 7 years positive (under 60%)
 - 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
+- 2026-11-05 · **elder_ray_power** · 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0
+- 2026-11-05 · **breakout_follow_trend_xauusd** · 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0
