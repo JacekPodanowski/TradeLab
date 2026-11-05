@@ -99,6 +99,7 @@ fusion_sniper_momentum@v1,11,2,2025,,2.057,,,145,19.64,pass,2026-10-30
 fx_carry_calm@v1,10,4,2021,4.903,0.776,,,,,,
 fx_ema_cross_daily_trend@v1,10,4,2023,,1.393,,,,,,
 fx_ema_cross_daily_trend@v2,10,6,2025,,2.094,,,,,,
+fx_fix_pre_ecb_short@v1,11,3,2017,,2.594,,,262,-83.29,fail,2026-11-05
 fx_tsmom_d1@v1,10,3,2022,,1.409,,,,,,
 gap_up_tuesday_pdh@v1,11,5,2016,,1.544,,,,,,
 gaussian_macd_rsi@v1,11,6,2025,,0.96,,,,,,
@@ -437,6 +438,7 @@ xrp_d1_bb_breakout@v1,10,6,2024,0.512,3.353,60,34.5,,,,
 xrp_d1_bb_breakout_wide@v1,10,7,2024,0.481,1.867,235,49.3,24,2.95,pass,2026-11-01
 xrp_d1_bb_breakout_wide@v2,10,6,2024,0.576,5.721,249,126.6,25,4.03,pass,2026-11-01
 xtiusd_below_ma20_reversion@v1,8,4,2023,,0.776,,,,,,
+xtiusd_first_halfhour_momentum@v1,10,2,2022,,1.206,,,131,-21.41,weak,2026-11-05
 xtiusd_intraday_mom_r1@v1,10,0,2026,,0.34,,,127,-8.34,fail,2026-11-05
 xtiusd_ma_cross_long@v1,8,2,2026,,,,,,,,
 xtiusd_pit_orb@v1,10,3,2018,,2.049,,,,,,

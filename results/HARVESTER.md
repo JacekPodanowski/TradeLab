@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/fx_fix_pre_ecb_short/v1.tsf.yaml` | explore-20261025-1617#2 | testing |
-| 2026-11-05 | `strategies/xtiusd_first_halfhour_momentum/v1.tsf.yaml` | explore-20261025-1617#1 | testing |
+| 2026-11-05 | `fx_fix_pre_ecb_short` | explore-20261025-1617#2 | archived: 6-month check failed: -83.3R on 262 trades |
+| 2026-11-05 | `xtiusd_first_halfhour_momentum` | explore-20261025-1617#1 | archived: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
 | 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
 | 2026-11-05 | `xauusd_horizon_trend_rider` | explore-20261025-1536#2 | invalid: dry run: never fires: true on 0 of 1546 XAUUSD H4 bars in the last year (a condi |
 | 2026-11-05 | `breakout_follow_trend_xauusd` | explore-20261025-1536#1 | archived: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |

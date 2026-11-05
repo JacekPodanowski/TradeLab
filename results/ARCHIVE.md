@@ -7,6 +7,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
+- strategy: 2026-11-05 · **xtiusd_first_halfhour_momentum** · 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_intraday_mom_r5** · 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
@@ -25,6 +26,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-05 · **index_overnight_tuesday_nas100** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 - strategy: 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
+- strategy: 2026-11-05 · **fx_fix_pre_ecb_short** · 6-month check failed: -83.3R on 262 trades
 - strategy: 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
 - strategy: 2026-11-05 · **elder_ray_power** · 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0
 - strategy: 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades

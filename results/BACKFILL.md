@@ -1,12 +1,11 @@
-# BACKFILL  2026-11-05 06:45 UTC
-cells 1472: done 1472
+# BACKFILL  2026-11-05 07:11 UTC
+cells 1480: done 1480
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
-| breakout_follow_trend_xauusd@v1 | +0.8R 975tr (+0.00R/tr ±0.05) score +0.02 | -221.0R 3147tr (-0.07R/tr ±0.03) score -3.98 | -413.8R 5360tr (-0.08R/tr ±0.02) score -5.80 | -895.1R 10769tr (-0.08R/tr ±0.02) score -9.01 |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
@@ -20,6 +19,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | eu_close_selloff_continuation_f@v6 | +6.2R 40tr (+0.16R/tr ±0.28) score +0.70 n<100 | +11.1R 108tr (+0.10R/tr ±0.17) score +0.81 | +25.5R 258tr (+0.10R/tr ±0.11) score +1.21 | +67.9R 438tr (+0.15R/tr ±0.09) score +2.42 |
 | first_hour_range_continuation@v1 | -3.7R 11tr (-0.34R/tr ±0.46) score -1.10 n<100 | +14.6R 27tr (+0.54R/tr ±0.68) score +1.06 n<100 | +14.6R 37tr (+0.40R/tr ±0.52) score +1.02 n<100 | +60.6R 100tr (+0.61R/tr ±0.44) score +1.75 |
 | ftse_event_day_auction_short@v1 | +1.6R 8tr (+0.20R/tr ±0.42) score +0.80 n<100 | +5.1R 24tr (+0.21R/tr ±0.24) score +1.41 n<100 | +5.5R 39tr (+0.14R/tr ±0.23) score +1.01 n<100 | +22.1R 78tr (+0.28R/tr ±0.19) score +2.34 n<100 |
+| fx_fix_pre_ecb_short@v1 | -60.4R 518tr (-0.12R/tr ±0.16) score -1.00 | -147.7R 1556tr (-0.09R/tr ±0.10) score -1.25 | -223.9R 2594tr (-0.09R/tr ±0.08) score -1.42 | -310.0R 5184tr (-0.06R/tr ±0.06) score -1.40 |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) score +0.99 n<100 | +72.4R 283tr (+0.26R/tr ±0.13) score +3.28 | +71.7R 477tr (+0.15R/tr ±0.10) score +2.59 | +102.2R 950tr (+0.11R/tr ±0.07) score +2.76 |
 | ger40_h1_dual_ma_long_trend@v2 | +11.6R 89tr (+0.13R/tr ±0.22) score +0.98 n<100 | +70.1R 283tr (+0.25R/tr ±0.13) score +3.27 | +72.1R 477tr (+0.15R/tr ±0.10) score +2.65 | +76.6R 950tr (+0.08R/tr ±0.07) score +2.00 |
 | ger40_h1_dual_ma_long_trend@v3 | +15.5R 89tr (+0.17R/tr ±0.24) score +1.22 n<100 | +48.9R 283tr (+0.17R/tr ±0.11) score +2.63 | +47.7R 477tr (+0.10R/tr ±0.08) score +2.10 | +80.6R 950tr (+0.08R/tr ±0.05) score +2.59 |
@@ -114,6 +114,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | xauusd_horizon_coil_breakout@v1 | +4.1R 6tr (+0.69R/tr ±0.65) score +1.51 n<100 | +4.3R 10tr (+0.43R/tr ±0.55) score +1.24 n<100 | +0.3R 17tr (+0.02R/tr ±0.45) score +0.08 n<100 | +6.4R 31tr (+0.21R/tr ±0.46) score +0.75 n<100 |
 | xrp_d1_bb_breakout_wide@v1 | +3.3R 36tr (+0.09R/tr ±0.17) score +0.88 n<100 | +32.4R 111tr (+0.29R/tr ±0.34) score +1.39 ! | +39.2R 154tr (+0.25R/tr ±0.26) score +1.62 ! | +57.7R 235tr (+0.25R/tr ±0.20) score +1.97 ! |
 | xrp_d1_bb_breakout_wide@v2 | +10.4R 38tr (+0.27R/tr ±0.53) score +0.82 n<100 | +116.5R 115tr (+1.01R/tr ±1.15) score +1.44 ! | +126.3R 160tr (+0.79R/tr ±0.85) score +1.51 ! | +169.0R 249tr (+0.68R/tr ±0.60) score +1.83 ! |
+| xtiusd_first_halfhour_momentum@v1 | -38.6R 255tr (-0.15R/tr ±0.10) score -2.45 | -59.9R 767tr (-0.08R/tr ±0.07) score -1.94 | -53.9R 1279tr (-0.04R/tr ±0.05) score -1.29 | -152.2R 2241tr (-0.07R/tr ±0.04) score -2.67 ! |
 
 ## Costs: the old cost model next to v3
 Per period: the cells measured under an older cost model (`costs_v` in brackets): their pooled mean R per trade and trades then, and the same cells under costs v3 (`k/m` = redone of them; 5Y/10Y cells the new 3Y result finds not promising run again last, in the Lab's free time).
@@ -258,3 +259,4 @@ Data warnings (months without bars or thin ones):
 - xrp_d1_bb_breakout_wide@v2|XRPUSD|H4|10Y: 54 thin months (2016-05, 2016-06, 2016-07, 2016-08 ...)
 - xrp_d1_bb_breakout_wide@v2|SOLUSD|H4|10Y: 70 of 120 months without bars (2016-05 .. 2022-02); 1 thin months (2022-03)
 - xrp_d1_bb_breakout_wide@v2|XMRUSD|H4|10Y: 103 of 120 months without bars (2016-05 .. 2024-11)
+- xtiusd_first_halfhour_momentum@v1|XTIUSD|M30|10Y: 14 of 120 months without bars (2016-05 .. 2017-06); 1 thin months (2017-07)

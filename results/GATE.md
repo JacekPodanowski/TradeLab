@@ -1,4 +1,4 @@
-# GATE  2026-11-05 06:50 UTC
+# GATE  2026-11-05 07:11 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -16,7 +16,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | bearish_comeback_eth_m15@v1 | - | 0 of 10 | - | -143.4R 637tr | fail | - |
 | bhatti_vwap_regime_xauusd_m15@v1 | - | 0 of 11 | - | +10.4R 443tr | pass | - |
 | bollinger_state_breakout_4h@v1 | - | 5 of 10 | - | +0.1R 100tr | pass | - |
-| breakout_follow_trend_xauusd@v1 | - | 0 of 11 | - | -28.6R 501tr | weak | archive: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |
+| breakout_follow_trend_xauusd@v1 | - | 0 of 11 | - | -28.6R 501tr | weak | - |
 | brent_hour11_minus_hour17@v1 | - | 0 of 10 | - | -4.0R 262tr | weak | - |
 | btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
@@ -50,6 +50,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
 | fusion_sniper_momentum@v1 | - | 2 of 11 | - | +19.6R 145tr | pass | - |
+| fx_fix_pre_ecb_short@v1 | - | 3 of 11 | - | -83.3R 262tr | fail | archive: 6-month check failed: -83.3R on 262 trades |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | weak | keep: 3Y +0.256R/tr on 283, 10Y +102.2R (+0.11R/tr) on 950 |
@@ -240,5 +241,6 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | keep: 3Y +0.292R/tr on 111, 10Y +57.7R (+0.25R/tr) on 235 |
 | xrp_d1_bb_breakout_wide@v2 | 2024 58% | 6 of 10 | +126.6R 249tr | +4.0R 25tr | pass | keep: 3Y +1.013R/tr on 115, 10Y +169.0R (+0.68R/tr) on 249 |
+| xtiusd_first_halfhour_momentum@v1 | - | 2 of 10 | - | -21.4R 131tr | weak | archive: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
 | xtiusd_intraday_mom_r1@v1 | - | 0 of 10 | - | -8.3R 127tr | fail | - |
 | zscore_h4_reversion@v1 | - | - | - | -4.4R 51tr | weak | - |
