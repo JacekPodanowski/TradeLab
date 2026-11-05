@@ -1,4 +1,4 @@
-# BACKFILL  2026-11-05 02:45 UTC
+# BACKFILL  2026-11-05 03:12 UTC
 cells 1464: done 1464
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
@@ -17,7 +17,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | eu_close_selloff_continuation_f@v4 | +12.7R 56tr (+0.23R/tr ±0.23) score +1.28 n<100 | +10.8R 142tr (+0.08R/tr ±0.15) score +0.71 | +20.2R 329tr (+0.06R/tr ±0.10) score +0.85 | +82.5R 575tr (+0.14R/tr ±0.08) score +2.51 |
 | eu_close_selloff_continuation_f@v5 | +9.3R 21tr (+0.44R/tr ±0.45) score +1.17 n<100 | +15.4R 62tr (+0.25R/tr ±0.25) score +1.36 n<100 | +31.0R 140tr (+0.22R/tr ±0.17) score +1.82 | +59.3R 237tr (+0.25R/tr ±0.13) score +2.66 |
 | eu_close_selloff_continuation_f@v6 | +6.2R 40tr (+0.16R/tr ±0.28) score +0.70 n<100 | +11.1R 108tr (+0.10R/tr ±0.17) score +0.81 | +25.5R 258tr (+0.10R/tr ±0.11) score +1.21 | +67.9R 438tr (+0.15R/tr ±0.09) score +2.42 |
-| eurusd_h1_bb_band_fade@v1 | -32.5R 311tr (-0.10R/tr ±0.10) score -1.53 | -59.7R 1052tr (-0.06R/tr ±0.06) score -1.48 | -87.7R 1783tr (-0.05R/tr ±0.05) score -1.66 | -227.8R 3562tr (-0.06R/tr ±0.03) score -3.06 |
 | first_hour_range_continuation@v1 | -3.7R 11tr (-0.34R/tr ±0.46) score -1.10 n<100 | +14.6R 27tr (+0.54R/tr ±0.68) score +1.06 n<100 | +14.6R 37tr (+0.40R/tr ±0.52) score +1.02 n<100 | +60.6R 100tr (+0.61R/tr ±0.44) score +1.75 |
 | ftse_event_day_auction_short@v1 | +1.6R 8tr (+0.20R/tr ±0.42) score +0.80 n<100 | +5.1R 24tr (+0.21R/tr ±0.24) score +1.41 n<100 | +5.5R 39tr (+0.14R/tr ±0.23) score +1.01 n<100 | +22.1R 78tr (+0.28R/tr ±0.19) score +2.34 n<100 |
 | ger40_h1_dual_ma_long_trend@v1 | +13.7R 89tr (+0.15R/tr ±0.26) score +0.99 n<100 | +72.4R 283tr (+0.26R/tr ±0.13) score +3.28 | +71.7R 477tr (+0.15R/tr ±0.10) score +2.59 | +102.2R 950tr (+0.11R/tr ±0.07) score +2.76 |
@@ -42,7 +41,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | golden_master@v7 | +5.6R 44tr (+0.13R/tr ±0.43) score +0.47 n<100 | +64.2R 142tr (+0.45R/tr ±0.27) score +2.67 | +73.2R 230tr (+0.32R/tr ±0.21) score +2.47 | +44.4R 435tr (+0.10R/tr ±0.14) score +1.17 |
 | golden_master@v8 | -2.2R 44tr (-0.05R/tr ±0.39) score -0.21 n<100 | +59.6R 138tr (+0.43R/tr ±0.30) score +2.31 | +77.4R 226tr (+0.34R/tr ±0.24) score +2.34 | +58.7R 430tr (+0.14R/tr ±0.16) score +1.38 |
 | golden_master@v9 | +1.7R 50tr (+0.03R/tr ±0.29) score +0.19 n<100 | +8.4R 152tr (+0.06R/tr ±0.15) score +0.62 | +6.7R 252tr (+0.03R/tr ±0.10) score +0.41 | -14.8R 471tr (-0.03R/tr ±0.08) score -0.66 |
-| h_gold_offcalendar_shock_absorption@v1 | -5.4R 7tr (-0.77R/tr ±0.42) score -2.06 n<100 | -9.8R 17tr (-0.58R/tr ±0.61) score -1.47 n<100 | -16.6R 26tr (-0.64R/tr ±0.44) score -2.15 n<100 | -4.5R 63tr (-0.07R/tr ±0.62) score -0.19 n<100 |
 | h_turnaround_tuesday@v1 | +5.8R 28tr (+0.21R/tr ±0.12) score +2.04 n<100 | +5.6R 85tr (+0.07R/tr ±0.10) score +0.89 n<100 | +17.6R 171tr (+0.10R/tr ±0.07) score +1.92 | +23.1R 350tr (+0.07R/tr ±0.05) score +1.81 |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) score +0.70 | +60.7R 514tr (+0.12R/tr ±0.16) score +1.25 | +125.0R 868tr (+0.14R/tr ±0.12) score +1.94 | +251.7R 1687tr (+0.15R/tr ±0.09) score +2.72 |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) score +0.78 | +65.9R 508tr (+0.13R/tr ±0.16) score +1.36 | +132.2R 860tr (+0.15R/tr ±0.12) score +2.06 | +259.9R 1676tr (+0.16R/tr ±0.09) score +2.81 |
@@ -73,6 +71,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
 | keltner_d1_trend@v8 | +78.5R 70tr (+1.12R/tr ±1.07) score +1.66 n<100 | +176.0R 217tr (+0.81R/tr ±0.48) score +2.59 | +216.6R 338tr (+0.64R/tr ±0.36) score +2.75 | +214.2R 651tr (+0.33R/tr ±0.22) score +2.29 ! |
 | pdh_failed_breakout_short@v1 | +30.7R 190tr (+0.16R/tr ±0.23) score +0.98 | +27.8R 575tr (+0.05R/tr ±0.14) score +0.49 | +7.7R 915tr (+0.01R/tr ±0.10) score +0.11 | -191.5R 1891tr (-0.10R/tr ±0.07) score -2.02 |
+| rsi2_us_index_dip@v1 | +2.5R 26tr (+0.10R/tr ±0.05) score +1.98 n<100 | +7.6R 78tr (+0.10R/tr ±0.03) score +3.74 n<100 | +9.2R 114tr (+0.08R/tr ±0.03) score +2.87 | +0.0R 198tr (+0.00R/tr ±0.04) score +0.00 |
 | stagge_dax_turnaround@v1 | +4.4R 18tr (+0.24R/tr ±0.45) score +0.91 n<100 | +6.6R 46tr (+0.14R/tr ±0.24) score +0.97 n<100 | +13.0R 89tr (+0.15R/tr ±0.18) score +1.35 n<100 | +23.7R 182tr (+0.13R/tr ±0.12) score +1.82 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
 | supertrend_ema200_trend@v10 | +53.0R 212tr (+0.25R/tr ±0.19) score +2.10 | +148.1R 579tr (+0.26R/tr ±0.12) score +3.39 | +168.7R 915tr (+0.18R/tr ±0.09) score +3.20 | +224.1R 1635tr (+0.14R/tr ±0.07) score +3.01 ! |

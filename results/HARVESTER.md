@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-0723` since 2026-11-05T02:44:06Z
+**Agent:** running `explore-20261025-0845` since 2026-11-05T03:04:46Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/rsi2_us_index_dip/v1.tsf.yaml` | explore-20261025-0723#1 | testing |
 | 2026-11-05 | `eurusd_h1_bb_band_fade` | explore-20261025-0803#2 | archived: 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on |
 | 2026-11-05 | `h_gold_offcalendar_shock_absorption` | explore-20261025-0803#1 | archived: 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63 |
 | 2026-11-05 | `opex_third_friday_overnight_long` | explore-20261025-0641#2 | archived: 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 23 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-04 | `opentime_gold_nightly_short` | explore-20261024-2328#1 | archived: 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2 |
 | 2026-11-04 | `btc_h1_macd_d1_trend` | explore-20261024-2246#1 | archived: 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1 |
 | 2026-11-04 | `fibo_correction` | explore-20261024-2205#1 | archived: 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on |
-| 2026-11-04 | `vwap_band_reversion_adx` | explore-20261024-2125#3 | archived: 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0 |

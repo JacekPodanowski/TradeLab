@@ -1,0 +1,88 @@
+# Harvested from explore-20261025-0723#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi2_us_index_dip
+  version: 1
+  name: RSI(2) dip buying on US index CFDs
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Revisits rsi2_index_cfd_dip with Krueger''s exact rules.'
+  tags:
+  - mean_reversion
+  - rsi
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0723#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:55'
+    - '16:00'
+  flatten:
+    before_weekend: false
+  max_hold: 480h
+params:
+  rsi_len: 2
+  sma_trend: 200
+  sma_exit: 5
+  sl_atr: 3.0
+indicators:
+  rsi2:
+    fn: rsi
+    length: $rsi_len
+    tf: D1
+  sma200:
+    fn: sma
+    length: $sma_trend
+    tf: D1
+  sma5:
+    fn: sma
+    length: $sma_exit
+    tf: D1
+  atr:
+    fn: atr
+    length: 10
+    tf: D1
+filters:
+  long:
+  - name: uptrend
+    when: close > sma200
+open:
+  long:
+    trigger: rsi2 < 10
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > sma5
+  time_exit: 480h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      choices:
+      - 2.0
+      - 3.0
+risk:
+  size: default
