@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **intraday_prior_day_level_breakout**: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0

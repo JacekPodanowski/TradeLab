@@ -1,15 +1,17 @@
-# BACKFILL  2026-11-05 04:19 UTC
-cells 1480: done 1480
+# BACKFILL  2026-11-05 04:47 UTC
+cells 1496: done 1492, empty 2, running 2
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
 | strategy | 1Y | 3Y | 5Y | 10Y |
 |---|---|---|---|---|
+| aroon_bb_dip_scalp@v1 | -2.5R 88tr (-0.03R/tr ±0.22) score -0.18 n<100 | -9.3R 259tr (-0.04R/tr ±0.12) score -0.44 | -9.1R 413tr (-0.02R/tr ±0.09) score -0.34 | 1/4 running ! |
 | band_ibs_daily_reversion@v1 | +3.2R 27tr (+0.12R/tr ±0.13) score +1.04 n<100 | +5.2R 82tr (+0.06R/tr ±0.07) score +1.27 n<100 | +8.8R 159tr (+0.06R/tr ±0.04) score +1.75 | +10.8R 289tr (+0.04R/tr ±0.03) score +1.57 |
 | crypto_donchian_trend@v1 | +7.7R 16tr (+0.48R/tr ±1.18) score +0.68 n<100 | +33.4R 45tr (+0.74R/tr ±0.79) score +1.52 n<100 | +51.1R 69tr (+0.74R/tr ±0.59) score +2.00 n<100 | +73.7R 119tr (+0.62R/tr ±0.46) score +2.14 ! |
 | crypto_donchian_trend@v2 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +26.7R 50tr (+0.53R/tr ±0.62) score +1.39 n<100 | +40.4R 75tr (+0.54R/tr ±0.48) score +1.80 n<100 | +67.8R 126tr (+0.54R/tr ±0.39) score +2.20 ! |
 | crypto_donchian_trend@v3 | -1.5R 24tr (-0.06R/tr ±0.76) score -0.13 n<100 | +15.1R 67tr (+0.22R/tr ±0.53) score +0.69 n<100 | +25.9R 106tr (+0.24R/tr ±0.42) score +0.92 | +31.1R 174tr (+0.18R/tr ±0.34) score +0.82 ! |
 | crypto_donchian_trend@v4 | +5.8R 19tr (+0.30R/tr ±0.81) score +0.61 n<100 | +30.6R 57tr (+0.54R/tr ±0.57) score +1.53 n<100 | +36.0R 100tr (+0.36R/tr ±0.38) score +1.52 | +55.0R 163tr (+0.34R/tr ±0.32) score +1.70 ! |
+| daily_gap_fade@v1 | +0.7R 117tr (+0.01R/tr ±0.11) score +0.07 | -17.4R 278tr (-0.06R/tr ±0.06) score -1.19 | -9.8R 460tr (-0.02R/tr ±0.05) score -0.52 | 3/4 empty |
 | elder_ray_bull_bear_power@v1 | +6.1R 147tr (+0.04R/tr ±0.18) score +0.38 | +24.5R 390tr (+0.06R/tr ±0.11) score +0.92 | -6.0R 625tr (-0.01R/tr ±0.09) score -0.18 | -120.1R 1212tr (-0.10R/tr ±0.06) score -2.63 ! |
 | eu_close_selloff_continuation_f@v1 | +12.8R 31tr (+0.41R/tr ±0.34) score +1.46 n<100 | +14.4R 85tr (+0.17R/tr ±0.21) score +1.11 n<100 | +23.4R 183tr (+0.13R/tr ±0.15) score +1.21 | +64.5R 313tr (+0.21R/tr ±0.11) score +2.49 |
 | eu_close_selloff_continuation_f@v2 | +7.4R 96tr (+0.08R/tr ±0.18) score +0.53 n<100 | +21.6R 275tr (+0.08R/tr ±0.11) score +0.88 | +22.5R 516tr (+0.04R/tr ±0.08) score +0.68 | +53.4R 881tr (+0.06R/tr ±0.07) score +1.19 |
@@ -49,7 +51,6 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | index_orb@v5 | +10.2R 132tr (+0.08R/tr ±0.26) score +0.48 | +66.4R 428tr (+0.16R/tr ±0.17) score +1.50 | +120.3R 628tr (+0.19R/tr ±0.14) score +2.19 | +247.6R 1116tr (+0.22R/tr ±0.11) score +3.21 |
 | index_orb@v6 | +36.2R 76tr (+0.48R/tr ±0.41) score +1.90 n<100 | +89.7R 257tr (+0.35R/tr ±0.23) score +2.44 | +127.8R 400tr (+0.32R/tr ±0.18) score +2.84 | +229.2R 706tr (+0.32R/tr ±0.15) score +3.63 |
 | index_orb@v7 | +41.4R 50tr (+0.83R/tr ±0.54) score +2.42 n<100 | +109.7R 160tr (+0.69R/tr ±0.33) score +3.34 | +157.0R 261tr (+0.60R/tr ±0.25) score +3.81 | +212.7R 464tr (+0.46R/tr ±0.19) score +3.91 |
-| intraday_prior_day_level_breakout@v1 | -117.4R 866tr (-0.14R/tr ±0.07) score -2.30 | -468.3R 2808tr (-0.17R/tr ±0.04) score -5.34 | -568.7R 4634tr (-0.12R/tr ±0.03) score -5.02 | -1678.3R 8677tr (-0.19R/tr ±0.02) score -10.94 |
 | keltner_breakout@v1 | -1.4R 554tr (-0.00R/tr ±0.07) score -0.04 | +109.0R 1641tr (+0.07R/tr ±0.05) score +1.84 | +106.0R 2660tr (+0.04R/tr ±0.04) score +1.46 | +131.1R 4926tr (+0.03R/tr ±0.03) score +1.33 ! |
 | keltner_breakout@v10 | +59.5R 370tr (+0.16R/tr ±0.14) score +1.53 | +204.0R 1129tr (+0.18R/tr ±0.09) score +3.01 | +159.2R 1728tr (+0.09R/tr ±0.07) score +2.02 | +232.9R 3139tr (+0.07R/tr ±0.05) score +2.20 ! |
 | keltner_breakout@v11 | +68.1R 152tr score +2.94 | +165.8R 533tr score +3.46 | +170.6R 617tr (+0.28R/tr ±0.12) score +3.41 | +248.0R 1145tr (+0.22R/tr ±0.09) score +3.71 ! |
@@ -134,6 +135,7 @@ Newly last in the queue:
 - w52wh_long@v1|NAS100|H4: 3Y -0.104R/tr n=29 → -0.106R/tr n=29
 
 Data warnings (months without bars or thin ones):
+- aroon_bb_dip_scalp@v1|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - crypto_donchian_trend@v1|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - crypto_donchian_trend@v2|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)

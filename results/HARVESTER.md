@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1130` since 2026-11-05T04:15:24Z
+**Agent:** running `explore-20261025-1211` since 2026-11-05T04:39:52Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/daily_gap_fade/v1.tsf.yaml` | explore-20261025-1130#2 | testing |
+| 2026-11-05 | `strategies/aroon_bb_dip_scalp/v1.tsf.yaml` | explore-20261025-1130#1 | testing |
 | 2026-11-05 | `intraday_prior_day_level_breakout` | explore-20261025-1048#1 | archived: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
 | 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
 | 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `xauusd_5th_halfhour_momentum` |  | archived: rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486 |
 | 2026-11-05 | `brent_hour11_minus_hour17` | explore-20261017-1835#1 | archived: 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0 |
 | 2026-11-04 | `xauusd_h4_donchian_ema200` | explore-20261025-0047#2 | archived: 10Y: only 5 of 11 years positive (under 60%) |
-| 2026-11-04 | `xauusd_stoch_bb_daily_breakout` | explore-20261025-0047#1 | archived: 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 12 |
-| 2026-11-04 | `ema9_21_rsi_session_scalp` | explore-20261024-2328#4 | archived: 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0 |

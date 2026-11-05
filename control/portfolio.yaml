@@ -33,6 +33,8 @@ families:
   first_hour_range_continuation: {enabled: false}   # harvested explore-20261024-1637#4 2026-11-04
   stagge_dax_turnaround: {enabled: false}   # harvested turnaround-tuesday-index-evidence#3 2026-11-05
   rsi2_us_index_dip: {enabled: false}   # harvested explore-20261025-0723#1 2026-11-05
+  aroon_bb_dip_scalp: {enabled: false}   # harvested explore-20261025-1130#1 2026-11-05
+  daily_gap_fade: {enabled: false}   # harvested explore-20261025-1130#2 2026-11-05
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
