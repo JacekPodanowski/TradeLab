@@ -100,6 +100,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | rsi2_reversion>EURUSD | rsi2_reversion@v1>EURUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:34 | refused | 0.22 | 52 | 0 | no finding: best +not_strong_trend: d +0.02R < 0.10 p=0.0292 (93 tried in the family) |
 | rsi2_reversion>GBPUSD | rsi2_reversion@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:45 | refused | 0.17 | 51 | 0 | no finding: best -M15 (timeframe): d +0.02R < 0.10 p=0.0533 (105 tried in the family) |
 | rsi2_reversion>USDJPY | rsi2_reversion@v1>USDJPY · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T18:56 | refused | 0.15 | 49 | 0 | no finding: best -M15 (timeframe): d +0.01R < 0.10 p=0.137 (116 tried in the family) |
+| rsi2_us_index_dip | rsi2_us_index_dip@v1 · costs_v3 · climb4 | 2026-11-05T03:19 | nothing | 0.05 | 52 | 2 | no evolution: nothing left to change |
 | rsi_trend_pullback | rsi_trend_pullback@v1 · costs_v3 · climb4 | 2026-10-15T06:37 | nothing | 0.21 | 708 | 8 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | sqpertrend_ema200_trend | supertrend_ema200_trend@v2 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-07T12:23 | refused | 0.01 | 20 | 1 | no finding: best st_len 10→20: d +0.05R < 0.10 p=0.0424 (16 tried in the family) |
 | squeeze_breakout | squeeze_breakout@v1 · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T15:56 | refused | 0.67 | 266 | 0 | no finding: best min_squeeze_bars 6→3: d +0.02R < 0.10 p=0.0479 (76 tried in the family) |
@@ -150,8 +151,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-26T17:21 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: no evolution: no step better on train, at full and half steps
-- 2026-10-28T01:26 SEARCH keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
 - 2026-10-28T09:20 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: climb (10Y +31.0R on 358): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)
@@ -180,3 +179,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-05T00:49 SEARCH stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-05T00:56 REFUSED stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: too few trades to check (each evolution under 100 on check)
 - 2026-11-05T01:30 SEARCH opex_third_friday_reversal variant=opex_third_friday_reversal@v1 search=C-0343: climb (10Y +217.7R on 233): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-05T03:13 SEARCH rsi2_us_index_dip variant=rsi2_us_index_dip@v1 search=C-0344: climb (10Y +0.0R on 198): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
+- 2026-11-05T03:19 REFUSED rsi2_us_index_dip variant=rsi2_us_index_dip@v1 search=C-0344: no evolution: nothing left to change

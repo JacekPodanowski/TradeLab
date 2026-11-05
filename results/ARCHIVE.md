@@ -238,6 +238,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
 - **elder_ray_bull_bear_power**: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck? (with the Inventor since 2026-10-30)
 - **pdh_failed_breakout_short**: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck? (with the Inventor since 2026-10-30)
+- **rsi2_us_index_dip**: 3Y +0.097R/tr on 78 works now, but 10Y +0.0R (+0.00R/tr) on 198: a new regime, or luck? (with the Inventor since 2026-11-05)
 - **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-04)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)

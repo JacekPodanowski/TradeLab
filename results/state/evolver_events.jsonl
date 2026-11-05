@@ -687,3 +687,5 @@
 {"at":"2026-11-05T00:49:35+00:00","event":"SEARCH","family":"stagge_dax_turnaround","variant":"stagge_dax_turnaround@v1","search":"C-0342","why":"climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks"}
 {"at":"2026-11-05T00:56:17+00:00","event":"REFUSED","family":"stagge_dax_turnaround","search":"C-0342","why":"too few trades to check (each evolution under 100 on check)","variant":"stagge_dax_turnaround@v1"}
 {"at":"2026-11-05T01:30:44+00:00","event":"SEARCH","family":"opex_third_friday_reversal","variant":"opex_third_friday_reversal@v1","search":"C-0343","why":"climb (10Y +217.7R on 233): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
+{"at":"2026-11-05T03:13:39+00:00","event":"SEARCH","family":"rsi2_us_index_dip","variant":"rsi2_us_index_dip@v1","search":"C-0344","why":"climb (10Y +0.0R on 198): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks"}
+{"at":"2026-11-05T03:19:29+00:00","event":"REFUSED","family":"rsi2_us_index_dip","search":"C-0344","why":"no evolution: nothing left to change","variant":"rsi2_us_index_dip@v1"}

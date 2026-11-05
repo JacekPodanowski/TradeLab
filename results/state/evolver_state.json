@@ -1678,9 +1678,20 @@
    "backtest_s": 96.8,
    "backtests": 32,
    "from_cells": 2
+  },
+  "rsi2_us_index_dip": {
+   "key": "rsi2_us_index_dip@v1|costs_v3|climb4",
+   "at": "2026-11-05T03:19:29+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: nothing left to change",
+   "search": "C-0344",
+   "duration_s": 190.8,
+   "backtest_s": 585.2,
+   "backtests": 52,
+   "from_cells": 2
   }
  },
- "seq": 343,
+ "seq": 344,
  "lifecycle_day": "2026-11-05",
  "noise_done": [
   "C-0141"

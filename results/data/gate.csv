@@ -277,6 +277,7 @@ rangerevert_london@v1,11,2,2016,,0.978,,,,,,
 raschke_holy_grail@v1,11,4,2018,,1.081,,,,,,
 round_level_rejection@v1,11,0,2026,,1.188,,,,,,
 rsi2_index_cfd_dip@v1,10,6,2017,0.764,0.822,,,,,,
+rsi2_us_index_dip@v1,10,6,2024,181.242,0.343,,,17,0.25,pass,2026-11-05
 rsi_divergence_reversal_h4@v1,10,3,2022,,0.889,,,,,,
 rsi_trend_pullback@v1,11,5,2023,,1.844,,,,,,
 rsi_trend_pullback@v2,11,5,2023,,1.629,,,,,,
