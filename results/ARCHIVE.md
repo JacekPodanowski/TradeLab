@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **vortex_emergence_chop**: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on 1944: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
