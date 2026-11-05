@@ -1,4 +1,4 @@
-# GATE  2026-11-05 01:21 UTC
+# GATE  2026-11-05 01:31 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -90,7 +90,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | index_orb@v5 | 2018 30% | 9 of 10 | +154.9R 1116tr | +0.3R 93tr | pass | keep: 3Y +0.155R/tr on 428, 10Y +247.6R (+0.22R/tr) on 1116 |
 | index_orb@v6 | 2018 27% | 9 of 10 | +171.2R 706tr | -1.5R 52tr | weak | keep: 3Y +0.349R/tr on 257, 10Y +229.2R (+0.32R/tr) on 706 |
 | index_orb@v7 | 2024 25% | 9 of 10 | +172.6R 464tr | +2.6R 26tr | pass | keep: 3Y +0.686R/tr on 160, 10Y +212.7R (+0.46R/tr) on 464 |
-| inrange_open_prior_close_long@v1 | - | 2 of 11 | - | +6.4R 79tr | pass | archive: 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.3 |
+| inrange_open_prior_close_long@v1 | - | 2 of 11 | - | +6.4R 79tr | pass | - |
 | inrange_open_prior_close_short@v1 | - | - | - | -18.4R 107tr | fail | - |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
 | intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
@@ -142,6 +142,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | open_drive_displacement@v1 | - | 1 of 11 | - | -13.0R 388tr | weak | - |
 | opening_closing_time_v2_gold@v1 | - | 3 of 11 | - | -23.7R 131tr | fail | - |
 | opentime_gold_nightly_short@v1 | - | 1 of 11 | - | +2.4R 127tr | pass | - |
+| opex_third_friday_overnight_long@v1 | - | 3 of 11 | - | -7.1R 12tr | weak | archive: 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R |
+| opex_third_friday_reversal@v1 | 2025 85% | 5 of 11 | - | +41.1R 12tr | pass | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |

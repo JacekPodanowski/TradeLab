@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/opex_third_friday_overnight_long/v1.tsf.yaml` | explore-20261025-0641#2 | testing |
-| 2026-11-05 | `strategies/opex_third_friday_reversal/v1.tsf.yaml` | explore-20261025-0641#1 | testing |
+| 2026-11-05 | `opex_third_friday_overnight_long` | explore-20261025-0641#2 | archived: 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 23 |
+| 2026-11-05 | `opex_third_friday_reversal` | explore-20261025-0641#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-05 | `inrange_open_prior_close_long` | explore-20261025-0600#1 | archived: 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on  |
 | 2026-11-05 | `inrange_open_prior_close_short` | explore-20261025-0600#1 | archived: 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0 |
 | 2026-11-05 | `btc_turn_of_month` | explore-20261025-0519#1 | archived: 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106 |

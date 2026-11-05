@@ -1667,9 +1667,20 @@
    "backtest_s": 564.1,
    "backtests": 97,
    "from_cells": 2
+  },
+  "opex_third_friday_reversal": {
+   "key": "opex_third_friday_reversal@v1|costs_v3|climb4",
+   "at": "2026-11-05T01:31:24+00:00",
+   "outcome": "gone",
+   "why": "strategies/opex_third_friday_reversal/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0343",
+   "duration_s": 167.0,
+   "backtest_s": 96.8,
+   "backtests": 32,
+   "from_cells": 2
   }
  },
- "seq": 342,
+ "seq": 343,
  "lifecycle_day": "2026-11-05",
  "noise_done": [
   "C-0141"

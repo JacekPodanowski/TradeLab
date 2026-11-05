@@ -83,6 +83,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | nas100_orb_retrace | nas100_orb_retrace@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 22 | 0 | no finding: best break_frac 0.25→0.0: p 0.136 > level 6.92e-05 (LORD++ test 30, 0 earlier discoveries) (30 tried in the family) |
 | nas100_overnight_drift | nas100_overnight_drift@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 10 | 0 | no finding: best sl_atr 1.0→0.5: d +0.00R < 0.10 p=0.395 (12 tried in the family) |
 | opening_range_breakout | opening_range_breakout@v1 · costs_v3 · climb4 | 2026-10-15T04:51 | nothing | 0.06 | 72 | 2 | no evolution: no step better on train, at full and half steps |
+| opex_third_friday_reversal | opex_third_friday_reversal@v1 · costs_v3 · climb4 | 2026-11-05T01:31 | gone | 0.05 | 32 | 2 | strategies/opex_third_friday_reversal/v1.tsf.yaml is gone (archived or removed) |
 | opex_week_mon_fri_long | opex_week_mon_fri_long@v1 · costs_v3 · climb4 | 2026-11-01T01:37 | nothing | 0.02 | 68 | 2 | no evolution: no step better on train, at full and half steps |
 | orb_dynamic_range | orb_dynamic_range@v1 · costs_v3 · climb4 | 2026-10-15T05:00 | nothing | 0.11 | 72 | 2 | no evolution: no step better on train, at full and half steps |
 | pdh_failed_breakout_short | pdh_failed_breakout_short@v1 · costs_v3 · climb4 | 2026-10-30T03:13 | nothing | 0.02 | 68 | 2 | no evolution: no step better on train, at full and half steps |
@@ -149,7 +150,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-26T17:17 SEARCH eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: climb (10Y +59.3R on 237): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-26T17:21 REFUSED eu_close_selloff_continuation_f variant=eu_close_selloff_continuation_f@v5 search=C-0327: no evolution: no step better on train, at full and half steps
 - 2026-10-28T01:26 SEARCH keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: climb (10Y +56.7R on 299): train 2016-04-01..2023-04-01, check ..2026-04-01, 8 tracks
 - 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
@@ -179,3 +179,4 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-04T06:36 REFUSED xauusd_h4_donchian_ema200 variant=xauusd_h4_donchian_ema200@v1 search=C-0341: no evolution: no step better on train, at full and half steps
 - 2026-11-05T00:49 SEARCH stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: climb (10Y +23.7R on 182): train 2016-05-01..2023-05-01, check ..2026-05-01, 1 tracks
 - 2026-11-05T00:56 REFUSED stagge_dax_turnaround variant=stagge_dax_turnaround@v1 search=C-0342: too few trades to check (each evolution under 100 on check)
+- 2026-11-05T01:30 SEARCH opex_third_friday_reversal variant=opex_third_friday_reversal@v1 search=C-0343: climb (10Y +217.7R on 233): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
