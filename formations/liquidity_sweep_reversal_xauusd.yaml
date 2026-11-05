@@ -1,0 +1,64 @@
+# Harvested from explore-20261025-0927#2 by the free research agents (2026-11-05); imported untested (T-64).
+formation: '1'
+id: liquidity_sweep_reversal_xauusd
+name: Single-candle liquidity sweep reversal (XAUUSD)
+kind: reversal
+source:
+  type: practitioner
+  ref: TradingView open-source strategy 'Strategy 461 - TS M15' by Fran_Pineda
+  link: https://www.tradingview.com/script/8Evzyktw/
+  summary: 'A 15-minute candle sweeps the previous candle''s high or low, rejects it, and closes back in the opposite direction
+    with directional strength. Optional EMA200 bias filter.
+
+    '
+  harvest: explore-20261025-0927#2
+description: 'Previous candle bearish; current candle sweeps its low (low < previous low), does not sweep its high, closes
+  bullish and closes back above the previous low -> long. Mirror for short. Stop beyond the sweep candle extreme plus a tick
+  buffer; target by RR.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 08:00
+    - '20:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[1] < open[1] and low < low[1] and high <= high[1] and close > open and close > low[1]
+  short: close[1] > open[1] and high > high[1] and low >= low[1] and close < open and close < high[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-05'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 12248
+  excess_r: -0.002
+  ci: [-0.015, 0.01]
+  p: 0.74818
+  q: 1.0
+  hit: 0.451
+  baseline_hit: 0.455
+  backtest:
+    trades: 14180
+    e_r: -0.17
+    ci: [-0.183, -0.157]
+    pf: 0.69
+    total_r: -2410.9
+    cost_atr: 0.182
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.17R after costs on 14180'
+  report: results/formations/liquidity_sweep_reversal_xauusd.md
