@@ -1,9 +1,10 @@
-# GATE  2026-11-05 04:26 UTC
+# GATE  2026-11-05 04:57 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
 |---|---|---|---|---|---|---|
 | adx_trend_initiation@v1 | - | 1 of 11 | - | -21.4R 357tr | weak | - |
+| aroon_bb_dip_scalp@v1 | 2021 7441% | 6 of 10 | - | -7.3R 35tr | weak | archive: 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (t |
 | aroon_crossover@v1 | - | 2 of 11 | - | -17.7R 569tr | weak | - |
 | aroon_levels_mr@v1 | - | 0 of 11 | - | -4.1R 913tr | weak | - |
 | aroon_trend_h1@v1 | - | 3 of 11 | - | -11.5R 43tr | fail | - |
@@ -26,6 +27,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few | keep: 3Y +0.534R/tr on 50, 10Y +67.8R (+0.54R/tr) on 126 |
 | crypto_donchian_trend@v3 | 2021 89% | 5 of 10 | - | +7.7R 10tr | pass | archive: 10Y: only 5 of 10 years positive (under 60%) |
 | crypto_donchian_trend@v4 | 2021 40% | 7 of 10 | +50.0R 163tr | +7.9R 9tr | few | keep: 3Y +0.537R/tr on 57, 10Y +55.0R (+0.34R/tr) on 163 |
+| daily_gap_fade@v1 | - | 5 of 11 | - | -9.3R 77tr | fail | archive: 6-month check failed: -9.3R on 77 trades |
 | daily_gap_fade_us500@v1 | 2022 65% | 5 of 10 | - | -0.5R 3tr | few | - |
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
@@ -96,7 +98,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | inrange_open_prior_close_short@v1 | - | - | - | -18.4R 107tr | fail | - |
 | intraday_overextension@v1 | - | 3 of 10 | - | +1.2R 7tr | few | - |
 | intraday_overextension_fade@v1 | - | 4 of 10 | - | +1.1R 9tr | few | - |
-| intraday_prior_day_level_breakout@v1 | - | 0 of 11 | - | -43.6R 448tr | fail | archive: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
+| intraday_prior_day_level_breakout@v1 | - | 0 of 11 | - | -43.6R 448tr | fail | - |
 | jpn225_quiet_drift@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
 | jpn225_quiet_drift_long@v1 | - | 2 of 11 | - | -1.3R 4tr | few | - |
 | kama_cross_trend@v1 | - | 1 of 11 | - | -2.3R 522tr | weak | - |

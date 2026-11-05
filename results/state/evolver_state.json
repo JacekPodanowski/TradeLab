@@ -1689,9 +1689,20 @@
    "backtest_s": 585.2,
    "backtests": 52,
    "from_cells": 2
+  },
+  "aroon_bb_dip_scalp": {
+   "key": "aroon_bb_dip_scalp@v1|costs_v3|climb4",
+   "at": "2026-11-05T04:55:38+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0345",
+   "duration_s": 348.3,
+   "backtest_s": 795.1,
+   "backtests": 308,
+   "from_cells": 8
   }
  },
- "seq": 344,
+ "seq": 345,
  "lifecycle_day": "2026-11-05",
  "noise_done": [
   "C-0141"

@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
+Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
 - backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -13,14 +13,14 @@ Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only 
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - asia_session_expansion_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.43R after costs on 44811)
 - job answers: 20 new → results/jobs/<name>.md: auto-news-gold_h1_bb_newhigh_breakout-v1, auto-news-mtf_confluence_trend-v1, auto-news-usdjpy_h1_donchian_engine-v1 …
-- evolver: 10 search(es) → results/EVOLVER.md: 9 kept, 1 refused, 0 error(s)
+- evolver: 11 search(es) → results/EVOLVER.md: 10 kept, 1 refused, 0 error(s)
+  - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-  - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
-- drafts from the free agents → research/intake.jsonl: 69 archived, 75 imported, 3 invalid
-- archived: 70 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 71 archived, 79 imported, 3 invalid
+- archived: 72 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 68 more
+  - … 70 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
@@ -39,20 +39,20 @@ Decisions left for the Executor:
 - formation verdicts: 1 new or moved → results/formations/INDEX.md:
   - asia_session_expansion_reversal: rejected (no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.43R after costs on 44811)
 - job answers: 26 new → results/jobs/<name>.md: auto-news-gold_h1_bb_newhigh_breakout-v1, auto-news-keltner_d1_trend-v8, auto-news-mtf_confluence_trend-v1 …
-- evolver: 11 search(es) → results/EVOLVER.md: 10 kept, 1 refused, 0 error(s)
+- evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
+  - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-  - eight_am_hour_reversion: gone (strategies/eight_am_hour_reversion/v1.tsf.yaml is gone (archived or removed))
-- drafts from the free agents → research/intake.jsonl: 69 archived, 75 imported, 3 invalid
-- archived: 70 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 71 archived, 79 imported, 3 invalid
+- archived: 72 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 68 more
+  - … 70 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short, rsi2_us_index_dip, trend_filter_200dma_h4
 
-## Inbox: 43 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 44 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -76,4 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1921: testable 1 (1 strategy), files imported 1
 - explore-20261024-2003: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261024-2044: testable 2 (1 strategy, 1 rule), files imported 1
-- … 20 more files: the Executor's task 4 lists them
+- … 21 more files: the Executor's task 4 lists them

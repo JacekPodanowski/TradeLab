@@ -348,3 +348,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
 - 2026-11-05 · **manipulation_candle_trap** · 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0
 - 2026-11-05 · **intraday_prior_day_level_breakout** · 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
+- 2026-11-05 · **aroon_bb_dip_scalp** · 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit rests on one year)
+- 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades

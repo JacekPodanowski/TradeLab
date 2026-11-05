@@ -1,0 +1,94 @@
+# Harvested from explore-20261025-1211#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: monday_antiusd_drift_fx
+  version: 1
+  name: Monday anti-USD drift (GBPUSD/AUDUSD)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GBPUSD, AUDUSD. Long-only Monday hold: enter on the first completed bar of Monday 00:00-00:59
+    UTC (after weekend rollover), only when the previous completed daily close is above SMA(50) of daily closes (USD-weakness
+    regime gate). SL = 1.0 x daily ATR. No take profit; time exit ~21:00 UTC (max_hold 21h). One trade per week. Source: https://github.com/vrd07/Quant_Trading
+    (src/strategies/monday_drift_strategy.py); research_monday_drift.py (2.5y Dukascopy, 2bp costs): GBPUSD PF 1.95 all /
+    1.54 IS / 4.17 OOS; AUDUSD PF 1.59 all / 1.21 IS / 2.60 OOS. Revisits the failed overnight-FX drift line with a Monday-only
+    + SMA(50) regime gate.
+
+    '
+  tags:
+  - calendar
+  - drift
+  - fx
+  - long-only
+  - weekly
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1211#2
+market:
+  symbols:
+  - GBPUSD
+  - AUDUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 01:00
+  flatten:
+    before_weekend: false
+  max_hold: 21h
+params:
+  sma_period: 50
+  stop_atr_mult: 1.0
+indicators:
+  sma_d:
+    fn: sma
+    length: $sma_period
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+  prev_day:
+    fn: prev_day
+filters:
+- name: monday_only
+  when: weekday_in('mon')
+open:
+  long:
+    trigger: prev_day.close > sma_d
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $stop_atr_mult
+  time_exit_bars: 84
+evolution:
+  tune:
+    sma_period:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+    stop_atr_mult:
+      role: stop
+      min: 0.75
+      max: 1.25
+      step: 0.25
+risk:
+  size: default

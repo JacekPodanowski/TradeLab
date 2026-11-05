@@ -10,6 +10,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | family | key | at | outcome | hours | backtests | from cells | why |
 |---|---|---|---|---|---|---|---|
 | apex_180d_breakout_wide | apex_180d_breakout_wide@v1 · costs_v3 · climb4 | 2026-10-18T11:38 | nothing | 0.91 | 556 | 24 | no evolution holds on check: at least the base's score there, on a total above 0 |
+| aroon_bb_dip_scalp | aroon_bb_dip_scalp@v1 · costs_v3 · climb4 | 2026-11-05T04:55 | nothing | 0.10 | 308 | 8 | no evolution holds on check: at least the base's score there, on a total above 0 |
 | band_ibs_daily_reversion | band_ibs_daily_reversion@v1 · costs_v3 · climb4 | 2026-10-21T02:46 | nothing | 0.04 | 88 | 2 | no evolution: no step better on train, at full and half steps |
 | bb_rsi_mean_reversion_h4 | bb_rsi_mean_reversion_h4@v2 · costs_v3 · climb4 | 2026-10-15T04:37 | noise | 0.51 | 1095 | 1 | the climb finds as much on shuffled prices: gain +2.141R a trade; 2 of 4 shuffled paths at least as good (best +3.925), p ≥ 0.030 > 0.02 |
 | btc_asia_drift_us_open | btc_asia_drift_us_open@v1 · costs_v3 · climb4 | 2026-10-21T05:17 | too_few | 0.03 | 113 | 2 | too few trades to check (each evolution under 100 on check) |
@@ -151,8 +152,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-28T01:36 REFUSED keltner_d1_trend variant=keltner_d1_trend@v5 search=C-0328: no evolution: no step better on train, at full and half steps
-- 2026-10-28T09:20 SEARCH gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: climb (10Y +31.0R on 358): train 2016-04-01..2023-04-01, check ..2026-04-01, 1 tracks
 - 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)
 - 2026-10-28T14:00 SEARCH tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: climb (10Y +213.8R on 2340): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-28T14:04 REFUSED tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: no evolution: no step better on train, at full and half steps
@@ -181,3 +180,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-05T01:30 SEARCH opex_third_friday_reversal variant=opex_third_friday_reversal@v1 search=C-0343: climb (10Y +217.7R on 233): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-05T03:13 SEARCH rsi2_us_index_dip variant=rsi2_us_index_dip@v1 search=C-0344: climb (10Y +0.0R on 198): train 2016-05-01..2023-05-01, check ..2026-05-01, 2 tracks
 - 2026-11-05T03:19 REFUSED rsi2_us_index_dip variant=rsi2_us_index_dip@v1 search=C-0344: no evolution: nothing left to change
+- 2026-11-05T04:49 SEARCH aroon_bb_dip_scalp variant=aroon_bb_dip_scalp@v1 search=C-0345: climb (10Y +0.3R on 692): train 2016-05-01..2023-05-01, check ..2026-05-01, 4 tracks
+- 2026-11-05T04:55 REFUSED aroon_bb_dip_scalp variant=aroon_bb_dip_scalp@v1 search=C-0345: no evolution holds on check: at least the base's score there, on a total above 0

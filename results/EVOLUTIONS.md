@@ -2,6 +2,20 @@
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
 
+## aroon_bb_dip_scalp: C-0345 from aroon_bb_dip_scalp@v1 · 2026-11-05 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +0.3R on 692; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 308 backtests (8 from backfill cells), 0.1 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_d1_min [invented: trend_d1 >= 4.452] | +9.6R (+0.022R/tr, 433, score 0.34) | +26.9R (+0.099R/tr, 272, score 1.08) | 22 (invented: hour <= 4, body >= -0.889, trend_d1 >= 4.452; 56 cuts made) | 1 | losers at +1R first 7%, winners' MFE 0.99R, TP 0%, stops back +1R 19% | yes |
+| 2 | e2 | - | +26.9R (+0.099R/tr, 272, score 1.08) | - | 23 (invented: trend <= 1.742, trend_h4 <= 6.064, range100 <= 0.787; 47 cuts made) | 0 | losers at +1R first 10%, winners' MFE 1.34R, TP 0%, stops back +1R 24% | no |
+| 3 (½ step) | e2 | - | +26.9R (+0.099R/tr, 272, score 1.08) | - | 2 | 0 | losers at +1R first 10%, winners' MFE 1.34R, TP 0%, stops back +1R 24% | no |
+
+Check (base: -9.3R (-0.036R/tr, 259, score -0.44)):
+
+- e1 (+inv_trend_d1_min [invented: trend_d1 >= 4.452]): train +26.9R (+0.099R/tr, 272, score 1.08), check -3.2R (-0.019R/tr, 164, score -0.18): check score -0.44→-0.18, total -9.3→-3.2R: below the base
+
 ## rsi2_us_index_dip: C-0344 from rsi2_us_index_dip@v1 · 2026-11-05 · **nothing**
 
 no evolution: nothing left to change. Qualified by 10Y +0.0R on 198; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: nothing left to change; 52 backtests (2 from backfill cells), 0.05 h.
