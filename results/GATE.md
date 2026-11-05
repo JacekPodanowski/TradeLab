@@ -1,4 +1,4 @@
-# GATE  2026-11-05 06:09 UTC
+# GATE  2026-11-05 06:30 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -20,7 +20,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | btc_h1_macd_d1_trend@v1 | - | 5 of 10 | - | +6.2R 61tr | pass | - |
 | btc_large_move_reversal@v1 | - | 0 of 10 | - | -14.8R 392tr | weak | - |
 | btc_monday_hour_drift@v1 | - | 2 of 10 | - | -10.6R 52tr | weak | - |
-| btc_peak_hours_21utc@v1 | 2025 104% | 4 of 7 | - | -4.0R 74tr | weak | archive: 10Y: only 4 of 7 years positive (under 60%) |
+| btc_peak_hours_21utc@v1 | 2025 104% | 4 of 7 | - | -4.0R 74tr | weak | - |
 | btc_turn_of_month@v1 | - | 4 of 10 | - | -0.4R 6tr | few | - |
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
@@ -32,6 +32,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | daily_gap_fade_us500@v1 | 2022 65% | 5 of 10 | - | -0.5R 3tr | few | - |
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
 | elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
+| elder_ray_power@v1 | - | - | - | +5.8R 820tr | pass | wait: its periods are not finished |
 | ema9_21_rsi_session_scalp@v1 | - | 0 of 11 | - | -9.7R 184tr | weak | - |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
 | eod_reversal_last_half_hour@v1 | - | 0 of 11 | - | -4.5R 254tr | weak | - |
@@ -70,7 +71,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
 | gold_propfirm_session_mr@v1 | - | 2 of 11 | - | +2.3R 33tr | pass | - |
-| gold_session_momentum@v1 | - | 1 of 11 | - | -17.5R 132tr | fail | archive: 6-month check failed: -17.5R on 132 trades |
+| gold_session_momentum@v1 | - | 1 of 11 | - | -17.5R 132tr | fail | - |
 | gold_turn_of_month@v1 | 2025 37% | 8 of 11 | +19.1R 150tr | -0.7R 9tr | few | keep: 5Y +0.200R/tr on 75, 10Y +21.3R (+0.14R/tr) on 150 |
 | gold_zone_rejection@v1 | - | 2 of 11 | - | +13.6R 352tr | pass | - |
 | golden_master@v1 | 2024 105% | 6 of 11 | +7.7R 429tr | -8.5R 19tr | weak | archive: 10Y: 2024 is 105% of the total and the other years earn -0.003R/tr (th |

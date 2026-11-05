@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1455` since 2026-11-05T06:04:57Z
+**Agent:** running `explore-20261025-1536` since 2026-11-05T06:23:14Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/elder_ray_power/v1.tsf.yaml` | explore-20261025-1455#1 | testing |
 | 2026-11-05 | `gold_session_momentum` | explore-20261025-1414#2 | archived: 6-month check failed: -17.5R on 132 trades |
 | 2026-11-05 | `btc_peak_hours_21utc` | explore-20261025-1414#1 | archived: 10Y: only 4 of 7 years positive (under 60%) |
 | 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `intraday_prior_day_level_breakout` | explore-20261025-1048#1 | archived: 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0 |
 | 2026-11-05 | `asia_session_expansion_reversal` |  | archived: rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811 |
 | 2026-11-05 | `manipulation_candle_trap` | explore-20261025-1008#1 | archived: 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0 |
-| 2026-11-05 | `liquidity_sweep_reversal_xauusd` |  | archived: rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180 |

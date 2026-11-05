@@ -879,3 +879,4 @@
 {"name": "gold_session_momentum", "kind": "strategy", "source": "explore-20261025-1414#2", "title": "Gold/silver session momentum into Asia (long-only)", "date": "2026-11-05", "state": "imported", "why": "", "file": "strategies/gold_session_momentum/v1.tsf.yaml", "fingerprint": "5a5549977ab95d71"}
 {"name": "btc_peak_hours_21utc", "kind": "strategy", "source": "explore-20261025-1414#1", "date": "2026-11-05", "state": "archived", "why": "10Y: only 4 of 7 years positive (under 60%)"}
 {"name": "gold_session_momentum", "kind": "strategy", "source": "explore-20261025-1414#2", "date": "2026-11-05", "state": "archived", "why": "6-month check failed: -17.5R on 132 trades"}
+{"name": "elder_ray_power", "kind": "strategy", "source": "explore-20261025-1455#1", "title": "Elder Ray Power (Bull/Bear Power trend pullback)", "date": "2026-11-05", "state": "imported", "why": "", "file": "strategies/elder_ray_power/v1.tsf.yaml", "fingerprint": "5355dd1604e6c01b"}
