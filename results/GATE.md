@@ -1,4 +1,4 @@
-# GATE  2026-11-05 07:11 UTC
+# GATE  2026-11-05 07:32 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -50,7 +50,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
 | fusion_sniper_momentum@v1 | - | 2 of 11 | - | +19.6R 145tr | pass | - |
-| fx_fix_pre_ecb_short@v1 | - | 3 of 11 | - | -83.3R 262tr | fail | archive: 6-month check failed: -83.3R on 262 trades |
+| fx_fix_pre_ecb_short@v1 | - | 3 of 11 | - | -83.3R 262tr | fail | - |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
 | ger40_h1_dual_ma_long_trend@v1 | 2020 24% | 8 of 11 | +69.9R 950tr | -9.2R 43tr | weak | keep: 3Y +0.256R/tr on 283, 10Y +102.2R (+0.11R/tr) on 950 |
@@ -88,6 +88,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | weak | inventor: 3Y +0.055R/tr on 152 works now, but 10Y -14.8R (-0.03R/tr) on 471: a n |
 | h_gold_offcalendar_shock_absorption@v1 | - | 3 of 11 | - | -3.2R 3tr | few | - |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
+| h_td_sequential_reversal@v1 | - | - | - | -85.2R 746tr | fail | wait: its periods are not finished |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
 | h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | - |
@@ -204,6 +205,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | usdjpy_h1_donchian_engine@v1 | 2022 34% | 8 of 11 | +169.1R 638tr | -11.0R 48tr | weak | keep: 3Y +0.310R/tr on 197, 10Y +187.9R (+0.29R/tr) on 638 |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
+| vortex_emergence_chop@v1 | - | - | - | -13.6R 80tr | weak | wait: its periods are not finished |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |
@@ -241,6 +243,6 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
 | xrp_d1_bb_breakout_wide@v1 | 2024 48% | 7 of 10 | +49.3R 235tr | +3.0R 24tr | pass | keep: 3Y +0.292R/tr on 111, 10Y +57.7R (+0.25R/tr) on 235 |
 | xrp_d1_bb_breakout_wide@v2 | 2024 58% | 6 of 10 | +126.6R 249tr | +4.0R 25tr | pass | keep: 3Y +1.013R/tr on 115, 10Y +169.0R (+0.68R/tr) on 249 |
-| xtiusd_first_halfhour_momentum@v1 | - | 2 of 10 | - | -21.4R 131tr | weak | archive: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
+| xtiusd_first_halfhour_momentum@v1 | - | 2 of 10 | - | -21.4R 131tr | weak | - |
 | xtiusd_intraday_mom_r1@v1 | - | 0 of 10 | - | -8.3R 127tr | fail | - |
 | zscore_h4_reversion@v1 | - | - | - | -4.4R 51tr | weak | - |

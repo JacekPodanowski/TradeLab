@@ -152,6 +152,7 @@ golden_master@v9,11,5,2025,,1.01,,,24,-3.33,weak,2026-10-27
 h_eu_open_index_long@v1,11,0,2020,,0.435,,,,,,
 h_gold_offcalendar_shock_absorption@v1,11,3,2016,,2.986,,,3,-3.17,few,2026-11-05
 h_ichimoku_tk_cloud@v1,11,7,2020,0.662,1.534,7282,-93.6,,,,
+h_td_sequential_reversal@v1,,,,,,,,746,-85.19,fail,2026-11-05
 h_td_sequential_setup@v1,11,3,2023,,0.827,,,689,-44.2,fail,2026-10-30
 h_turnaround_tuesday@v1,11,8,2022,0.348,0.547,350,18.1,21,0.15,pass,2026-10-26
 h_usdjpy_london_open_momentum@v1,11,4,2026,,1.533,,,393,-41.94,weak,2026-11-04
@@ -373,6 +374,7 @@ vol_gated_donchian@v1,11,2,2024,,1.372,,,,,,
 vol_regime_momentum_d1@v1,10,5,2025,,0.185,,,,,,
 vol_squeeze_breakout@v1,11,1,2026,,1.098,,,,,,
 volatility_regime_momentum@v1,10,6,2025,2.258,0.467,689,1.8,,,,
+vortex_emergence_chop@v1,,,,,,,,80,-13.6,weak,2026-11-05
 vortex_pure_cross@v1,11,1,2025,,0.718,,,4714,-245.1,fail,2026-10-30
 vortex_trend@v1,,,,,,,,601,-34.38,weak,2026-10-30
 vortex_trend_h1@v1,11,1,2022,,0.944,,,165,-28.31,fail,2026-11-03

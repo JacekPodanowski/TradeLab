@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-1658` since 2026-11-05T07:04:22Z
+**Agent:** running `explore-20261025-1738` since 2026-11-05T07:28:31Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-05 | `strategies/vortex_emergence_chop/v1.tsf.yaml` | explore-20261025-1658#2 | testing |
+| 2026-11-05 | `strategies/h_td_sequential_reversal/v1.tsf.yaml` | explore-20261025-1658#1 | testing |
 | 2026-11-05 | `fx_fix_pre_ecb_short` | explore-20261025-1617#2 | archived: 6-month check failed: -83.3R on 262 trades |
 | 2026-11-05 | `xtiusd_first_halfhour_momentum` | explore-20261025-1617#1 | archived: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
 | 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `tokyo_range_fade_long` | explore-20261025-1252#1 | archived: 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0 |
 | 2026-11-05 | `index_overnight_tuesday_nas100` | explore-20261025-1211#3 | archived: 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum |
 | 2026-11-05 | `monday_antiusd_drift_fx` | explore-20261025-1211#2 | archived: 6-month check failed: -5.4R on 25 trades |
-| 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_short` | explore-20261025-1211#1 | archived: 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0 |
-| 2026-11-05 | `stoch_pullback_continuation_xauusd_m15_long` | explore-20261025-1211#1 | archived: 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on  |

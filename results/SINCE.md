@@ -2,7 +2,7 @@
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
-Research queue: empty: the cores are free.
+Research queue: all done: about under 1 hour with the PC, under 1 hour VPS only (at the measured speed).
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
 - backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -16,7 +16,7 @@ Research queue: empty: the cores are free.
 - evolver: 11 search(es) → results/EVOLVER.md: 10 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 88 archived, 93 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 88 archived, 95 imported, 5 invalid
 - archived: 89 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -42,7 +42,7 @@ Decisions left for the Executor:
 - evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 88 archived, 93 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 88 archived, 95 imported, 5 invalid
 - archived: 89 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -52,7 +52,7 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): elder_ray_bull_bear_power, pdh_failed_breakout_short, rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
-## Inbox: 50 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 51 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -76,4 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1921: testable 1 (1 strategy), files imported 1
 - explore-20261024-2003: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261024-2044: testable 2 (1 strategy, 1 rule), files imported 1
-- … 27 more files: the Executor's task 4 lists them
+- … 28 more files: the Executor's task 4 lists them

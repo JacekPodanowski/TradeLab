@@ -1,0 +1,99 @@
+# Harvested from explore-20261025-1658#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_td_sequential_reversal
+  version: 1
+  name: TD Sequential Exhaustion Reversal
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, BTCUSD. Tom DeMark TD Sequential exhaustion reversal:
+    enter against the trend when a 13-count countdown completes (buy countdown -> long, sell countdown -> short), with ATR
+    stop and target, time exit. Source: Tom DeMark TD Sequential (chartsandmarkets.com, tradingcenter.org, nexusfi.com).
+
+    '
+  tags:
+  - reversal
+  - td-sequential
+  - exhaustion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1658#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  td_lookback: 4
+  td_setup: 9
+  td_countdown: 13
+  td_cd_lookback: 2
+  sl_atr: 1.5
+  tp_atr: 2.0
+indicators:
+  td:
+    fn: td
+    lookback: $td_lookback
+    setup: $td_setup
+    countdown: $td_countdown
+    cd_lookback: $td_cd_lookback
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: td.buy_countdown >= 13
+    order:
+      type: market
+  short:
+    trigger: td.sell_countdown >= 13
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: 40
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 1.5
+      max: 4.0
+      step: 0.5
+risk:
+  size: default
