@@ -1,4 +1,4 @@
-# GATE  2026-11-05 07:32 UTC
+# GATE  2026-11-05 07:53 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -88,7 +88,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | weak | inventor: 3Y +0.055R/tr on 152 works now, but 10Y -14.8R (-0.03R/tr) on 471: a n |
 | h_gold_offcalendar_shock_absorption@v1 | - | 3 of 11 | - | -3.2R 3tr | few | - |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
-| h_td_sequential_reversal@v1 | - | - | - | -85.2R 746tr | fail | wait: its periods are not finished |
+| h_td_sequential_reversal@v1 | - | 0 of 11 | - | -85.2R 746tr | fail | - |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
 | h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | - |
@@ -205,7 +205,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | usdjpy_h1_donchian_engine@v1 | 2022 34% | 8 of 11 | +169.1R 638tr | -11.0R 48tr | weak | keep: 3Y +0.310R/tr on 197, 10Y +187.9R (+0.29R/tr) on 638 |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
-| vortex_emergence_chop@v1 | - | - | - | -13.6R 80tr | weak | wait: its periods are not finished |
+| vortex_emergence_chop@v1 | - | 2 of 11 | - | -13.6R 80tr | weak | archive: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.1 |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |

@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **vortex_emergence_chop**: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on 1944: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
@@ -12,6 +12,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-05 · **xauusd_intraday_mom_r5** · 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xagusd_intraday_mom_r12** · 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0
+- strategy: 2026-11-05 · **vortex_emergence_chop** · 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on 1944: none overall
 - strategy: 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
 - strategy: 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
 - strategy: 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
@@ -24,6 +25,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
 - strategy: 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
 - strategy: 2026-11-05 · **index_overnight_tuesday_nas100** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
+- strategy: 2026-11-05 · **h_td_sequential_reversal** · 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0
 - strategy: 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
 - strategy: 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
 - strategy: 2026-11-05 · **fx_fix_pre_ecb_short** · 6-month check failed: -83.3R on 262 trades

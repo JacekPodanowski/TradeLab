@@ -366,3 +366,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **breakout_follow_trend_xauusd** · 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0
 - 2026-11-05 · **fx_fix_pre_ecb_short** · 6-month check failed: -83.3R on 262 trades
 - 2026-11-05 · **xtiusd_first_halfhour_momentum** · 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0
+- 2026-11-05 · **h_td_sequential_reversal** · 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0
+- 2026-11-05 · **vortex_emergence_chop** · 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on 1944: none overall

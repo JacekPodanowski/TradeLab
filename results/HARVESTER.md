@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-05 | `strategies/vortex_emergence_chop/v1.tsf.yaml` | explore-20261025-1658#2 | testing |
-| 2026-11-05 | `strategies/h_td_sequential_reversal/v1.tsf.yaml` | explore-20261025-1658#1 | testing |
+| 2026-11-05 | `vortex_emergence_chop` | explore-20261025-1658#2 | archived: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on  |
+| 2026-11-05 | `h_td_sequential_reversal` | explore-20261025-1658#1 | archived: 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0 |
 | 2026-11-05 | `fx_fix_pre_ecb_short` | explore-20261025-1617#2 | archived: 6-month check failed: -83.3R on 262 trades |
 | 2026-11-05 | `xtiusd_first_halfhour_momentum` | explore-20261025-1617#1 | archived: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
 | 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
