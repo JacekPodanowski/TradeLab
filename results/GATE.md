@@ -1,4 +1,4 @@
-# GATE  2026-11-06 00:37 UTC
+# GATE  2026-11-06 00:47 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -143,7 +143,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | monday_antiusd_drift_fx@v1 | - | 5 of 11 | - | -5.4R 25tr | fail | - |
 | mtf_confluence_trend@v1 | 2026 321% | 5 of 11 | - | -0.6R 16tr | weak | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
-| nas100_floor_pivot_bounce@v1 | - | - | - | -83.2R 406tr | fail | wait: its periods are not finished |
+| nas100_floor_pivot_bounce@v1 | - | 3 of 11 | - | -83.2R 406tr | fail | archive: 6-month check failed: -83.2R on 406 trades |
 | nas100_london_breakout_ny@v1 | - | 3 of 11 | - | -54.9R 262tr | fail | - |
 | nas100_macd_session@v1 | - | 4 of 11 | - | -13.3R 57tr | fail | - |
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |

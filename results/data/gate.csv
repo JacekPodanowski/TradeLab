@@ -237,7 +237,7 @@ monday_antiusd_drift_fx@v1,11,5,2026,,0.521,,,25,-5.41,fail,2026-11-05
 mtf_confluence_trend@v1,11,5,2026,3.212,1.739,,,16,-0.58,weak,2026-11-03
 narrow_body_candle_breakout@v1,11,0,2026,,1.296,,,1507,-164.29,fail,2026-10-30
 nas100_close_momentum@v1,11,3,2018,,0.537,,,,,,
-nas100_floor_pivot_bounce@v1,,,,,,,,406,-83.16,fail,2026-11-06
+nas100_floor_pivot_bounce@v1,11,3,2024,,2.16,,,406,-83.16,fail,2026-11-06
 nas100_london_breakout_ny@v1,11,3,2025,,1.734,,,262,-54.9,fail,2026-11-01
 nas100_macd_session@v1,11,4,2024,,1.003,,,57,-13.31,fail,2026-10-27
 nas100_macd_session@v2,10,8,2024,0.752,0.993,,,37,-1.5,weak,2026-10-27

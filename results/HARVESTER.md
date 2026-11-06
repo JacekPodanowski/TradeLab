@@ -39,7 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `strategies/nas100_floor_pivot_bounce/v1.tsf.yaml` | explore-20261024-1353#1 | testing |
+| 2026-11-06 | `nas100_floor_pivot_bounce` | explore-20261024-1353#1 | archived: 6-month check failed: -83.2R on 406 trades |
 | 2026-11-06 | `european_open_index_long` | explore-20261025-1819#1 | archived: 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0 |
 | 2026-11-05 | `vortex_emergence_chop` | explore-20261025-1658#2 | archived: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on  |
 | 2026-11-05 | `h_td_sequential_reversal` | explore-20261025-1658#1 | archived: 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0 |
