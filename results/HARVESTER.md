@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-2104` since 2026-11-06T02:43:08Z
+**Agent:** running `explore-20261025-2145` since 2026-11-06T03:05:49Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `formations/crypto_weekend_negative_monday_decline.yaml` | explore-20261025-2022#2 | testing |
-| 2026-11-06 | `strategies/overnight_gap_reversal/v1.tsf.yaml` | explore-20261025-2022#1 | testing |
+| 2026-11-06 | `strategies/overnight_nasdaq_3down/v1.tsf.yaml` | explore-20261025-2104#2 | testing |
+| 2026-11-06 | `crypto_weekend_negative_monday_decline` |  | archived: rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916 |
+| 2026-11-06 | `overnight_gap_reversal` | explore-20261025-2022#1 | archived: 6-month check failed: -50.4R on 255 trades |
 | 2026-11-06 | `kairos_bb_mr_short_m5` | explore-20261025-1941#1 | archived: 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0 |
 | 2026-11-06 | `kairos_bb_mr_long_m5` | explore-20261025-1941#1 | archived: 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0 |
 | 2026-11-06 | `nas100_floor_pivot_bounce` | explore-20261024-1353#1 | archived: 6-month check failed: -83.2R on 406 trades |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |
 | 2026-11-05 | `xauusd_intraday_mom_r5` | explore-20261025-1333#2 | archived: 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0 |
 | 2026-11-05 | `xtiusd_intraday_mom_r1` | explore-20261025-1333#1 | archived: 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0 |
-| 2026-11-05 | `session_vwap_deviation_breakout` |  | archived: rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933 |

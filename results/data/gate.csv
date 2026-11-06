@@ -278,6 +278,7 @@ orb_range_stop@v1,11,3,2022,,0.964,,,,,,
 outside_day@v1,11,4,2016,,0.893,,,,,,
 overnight_extreme_fade@v1,11,0,2026,,1.197,,,,,,
 overnight_gap_first30_fade@v1,11,1,2025,,2.069,,,262,-58.48,fail,2026-11-04
+overnight_gap_reversal@v1,11,4,2022,,1.739,,,255,-50.37,fail,2026-11-06
 overnight_intraday_reversal@v1,11,6,2024,1.276,2.473,,,104,-30.91,weak,2026-11-01
 pattern_rotation_vol_filter@v1,11,0,2024,,0.965,,,300,-13.19,weak,2026-11-04
 pdh_failed_breakout_short@v1,11,4,2021,,1.829,,,102,12.47,pass,2026-10-30
