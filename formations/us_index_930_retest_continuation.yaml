@@ -1,0 +1,67 @@
+# Harvested from explore-20261026-0242#1 by the free research agents (2026-11-06); imported untested (T-64).
+formation: '1'
+id: us_index_930_retest_continuation
+name: US index 09:30 wide-body candle retest continuation
+kind: continuation
+source:
+  type: lead
+  ref: biagDev/nq-edge-system, 9:30 followthrough study (NQ 15m, 232 days, as of 2026-04-26)
+  link: https://github.com/biagDev/nq-edge-system
+  summary: 'On NQ 15m, when the 09:30-09:45 bar is green with a wide body (>=50% of its range) and the 09:45-10:00 bar retests
+    its high, the day closes green ~77% of the time (n=39); the mirror red setup closes red ~80% (n=49). Wrong-side retest
+    (green + low retest) is a coin flip. Mean follow-through past the 09:30 high = 1.21x the 9:30 range.
+
+    '
+  harvest: explore-20261026-0242#1
+description: 'The first 15-minute bar of the US session (09:30-09:45 ET) sets a directional "setup" candle. If it has a wide
+  body (body >= 50% of its range) and the next bar retests its high (green) or low (red), the session tends to close in that
+  direction. Tested on NAS100 and US500 M15.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - '10:00'
+    - '10:15'
+params:
+  body_min: 0.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[2] > open[2] and (close[2]-open[2]) >= $body_min*(high[2]-low[2]) and high[1] >= high[2]
+  short: close[2] < open[2] and (open[2]-close[2]) >= $body_min*(high[2]-low[2]) and low[1] <= low[2]
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.2
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 3728
+  excess_r: 0.023
+  ci: [-0.011, 0.057]
+  p: 0.2687
+  q: 0.6798
+  hit: 0.466
+  baseline_hit: 0.456
+  backtest:
+    trades: 3973
+    e_r: -0.151
+    ci: [-0.183, -0.119]
+    pf: 0.74
+    total_r: -600.2
+    cost_atr: 0.207
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.15R after costs on 3973'
+  report: results/formations/us_index_930_retest_continuation.md

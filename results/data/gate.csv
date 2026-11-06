@@ -404,8 +404,8 @@ xagusd_intraday_mom_r12@v1,11,0,2026,,0.452,,,127,-16.16,fail,2026-11-05
 xagusd_london_momentum_atr@v1,11,1,2026,,0.949,,,,,,
 xagusd_three_high_fade@v1,11,0,2026,,0.599,,,,,,
 xauusd_asia_drift@v1,11,4,2026,,1.121,,,,,,
-xauusd_asia_europe_session_long@v1,,,,,,,,260,-18.43,weak,2026-11-06
-xauusd_asia_up_europe_long@v1,,,,,,,,121,7.92,pass,2026-11-06
+xauusd_asia_europe_session_long@v1,11,2,2025,,1.059,,,260,-18.43,weak,2026-11-06
+xauusd_asia_up_europe_long@v1,11,2,2024,,1.094,,,121,7.92,pass,2026-11-06
 xauusd_bhatti_vwap_ema_m15@v1,11,3,2026,,0.918,,,103,5.97,pass,2026-11-01
 xauusd_brussels_firstbreak@v1,11,0,2021,,0.764,,,131,-22.88,fail,2026-11-05
 xauusd_cme_reopen_drift@v1,11,4,2025,,0.336,,,,,,

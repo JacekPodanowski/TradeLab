@@ -11,5 +11,5 @@ Excess = the claim's trade in R before costs vs the same trade on random bars at
 | [disc_nas100_h1_252699_up06](disc_nas100_h1_252699_up06.md) | needs_more_data | 817 | +0.154 R | [+0.083, +0.225] | 0.0075 | +0.054R | edge +0.15 R (q 0.008), +0.05R/trade, CI spans 0 |
 | [pgo_breakout](pgo_breakout.md) | needs_more_data | 598 | +0.136 R | [+0.066, +0.205] | 0.0288 | +0.003R | edge +0.14 R (q 0.029), +0.00R/trade, CI spans 0 |
 | [pgo_exact](pgo_exact.md) | needs_more_data | 751 | +0.108 R | [+0.045, +0.170] | 0.0674 | +0.001R | edge +0.11 R (q 0.067), +0.00R/trade, CI spans 0 |
-| [nas100_vix_band_reversion_inverse](nas100_vix_band_reversion_inverse.md) | rejected | 1281 | +0.088 R | [+0.044, +0.132] | 0.0274 | -0.076R | edge +0.09 R (q 0.027) doesn't pay: -0.08R after costs |
-| [nas100_vix_band_reversion](nas100_vix_band_reversion.md) | rejected | 1281 | -0.085 R | [-0.129, -0.041] | 0.0274 | - | moves the other way: excess -0.09 R (q 0.027); the inverse nas100_vix_band_reversion_inverse: rejected |
+| [us_index_930_retest_continuation](us_index_930_retest_continuation.md) | rejected | 3728 | +0.023 R | [-0.011, +0.057] | 0.6798 | -0.151R | no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.15R after costs on 3973 |
+| [us_index_930_midpoint_reversion](us_index_930_midpoint_reversion.md) | rejected | 8175 | +0.013 R | [-0.002, +0.028] | 0.5187 | -0.172R | no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.17R after costs on 14908 |

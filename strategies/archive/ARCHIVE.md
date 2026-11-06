@@ -377,3 +377,5 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-06 · **overnight_gap_reversal** · 6-month check failed: -50.4R on 255 trades
 - 2026-11-06 · **h_bhatti_vwap_regime_xauusd_m15** · 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0
 - 2026-11-06 · **h_usdjpy_london_open_momentum_2** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-06 · **xauusd_asia_europe_session_long** · 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on 5154: none overall
+- 2026-11-06 · **xauusd_asia_up_europe_long** · 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall

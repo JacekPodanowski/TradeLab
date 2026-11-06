@@ -3,9 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **xauusd_asia_europe_session_long**: 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on 5154: none overall
+- strategy **xauusd_asia_up_europe_long**: 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-06 · **xauusd_asia_up_europe_long** · 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall
+- strategy: 2026-11-06 · **xauusd_asia_europe_session_long** · 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on 5154: none overall
 - strategy: 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-06 · **overnight_gap_reversal** · 6-month check failed: -50.4R on 255 trades
 - strategy: 2026-11-06 · **nas100_floor_pivot_bounce** · 6-month check failed: -83.2R on 406 trades

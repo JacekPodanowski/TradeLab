@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261026-0242` since 2026-11-06T04:47:57Z
+**Agent:** running `explore-20261026-0323` since 2026-11-06T05:08:31Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,8 +39,10 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `strategies/xauusd_asia_europe_session_long/v1.tsf.yaml` | explore-20261026-0201#2 | testing |
-| 2026-11-06 | `strategies/xauusd_asia_up_europe_long/v1.tsf.yaml` | explore-20261026-0201#1 | testing |
+| 2026-11-06 | `formations/us_index_930_midpoint_reversion.yaml` | explore-20261026-0242#2 | testing |
+| 2026-11-06 | `formations/us_index_930_retest_continuation.yaml` | explore-20261026-0242#1 | testing |
+| 2026-11-06 | `xauusd_asia_europe_session_long` | explore-20261026-0201#2 | archived: 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on |
+| 2026-11-06 | `xauusd_asia_up_europe_long` | explore-20261026-0201#1 | archived: 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on  |
 | 2026-11-06 | `strategies/h_opex_week_long/v1.tsf.yaml` | explore-20261026-0035#1 | testing |
 | 2026-11-06 | `nas100_vix_band_reversion` |  | archived: rejected (its inverse too); 1,281 events; excess -0.09 R |
 | 2026-11-06 | `nas100_overnight_drift` | explore-20261025-2306#2 | duplicate: knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight,  |
@@ -57,5 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `vortex_emergence_chop` | explore-20261025-1658#2 | archived: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on  |
 | 2026-11-05 | `h_td_sequential_reversal` | explore-20261025-1658#1 | archived: 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0 |
 | 2026-11-05 | `fx_fix_pre_ecb_short` | explore-20261025-1617#2 | archived: 6-month check failed: -83.3R on 262 trades |
-| 2026-11-05 | `xtiusd_first_halfhour_momentum` | explore-20261025-1617#1 | archived: 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0 |
-| 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
