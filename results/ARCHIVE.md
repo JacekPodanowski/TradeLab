@@ -3,7 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- formation **williams_vix_fix_reversal**: rejected (its inverse too); 36,913 events; excess -0.02 R
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -193,6 +193,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-23 · **index_tiny_gap_fade** · 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
+- formation: 2026-11-06 · **williams_vix_fix_reversal** (+ its inverse) · rejected (its inverse too); 36,913 events; excess -0.02 R
 - formation: 2026-11-06 · **crypto_weekend_negative_monday_decline** · rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916
 - formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 - formation: 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
