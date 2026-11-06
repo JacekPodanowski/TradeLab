@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261026-0035` since 2026-11-06T04:09:43Z
+**Agent:** running `explore-20261026-0201` since 2026-11-06T04:30:13Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,7 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-06 | `strategies/h_opex_week_long/v1.tsf.yaml` | explore-20261026-0035#1 | testing |
 | 2026-11-06 | `nas100_vix_band_reversion` |  | archived: rejected (its inverse too); 1,281 events; excess -0.09 R |
 | 2026-11-06 | `nas100_overnight_drift` | explore-20261025-2306#2 | duplicate: knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight,  |
 | 2026-11-06 | `h_usdjpy_london_open_momentum_2` | explore-20261025-2306#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
@@ -58,4 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `strategies/xauusd_horizon_coil_breakout/v1.tsf.yaml` | explore-20261025-1536#3 | testing |
 | 2026-11-05 | `xauusd_horizon_trend_rider` | explore-20261025-1536#2 | invalid: dry run: never fires: true on 0 of 1546 XAUUSD H4 bars in the last year (a condi |
 | 2026-11-05 | `breakout_follow_trend_xauusd` | explore-20261025-1536#1 | archived: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |
-| 2026-11-05 | `elder_ray_power` | explore-20261025-1455#1 | archived: 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0 |

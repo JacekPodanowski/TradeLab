@@ -17,7 +17,7 @@ Research queue: empty: the cores are free.
 - evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 102 archived, 1 duplicate, 106 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 102 archived, 1 duplicate, 107 imported, 5 invalid
   - nas100_overnight_drift: duplicate (knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight, )
 - archived: 103 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
@@ -45,7 +45,7 @@ Decisions left for the Executor:
 - evolver: 13 search(es) → results/EVOLVER.md: 12 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 102 archived, 1 duplicate, 106 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 102 archived, 1 duplicate, 107 imported, 5 invalid
   - nas100_overnight_drift: duplicate (knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight, )
 - archived: 103 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
@@ -56,7 +56,7 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
-## Inbox: 60 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 61 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -76,4 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1556: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261024-1637: testable 4 (4 strategy), files imported 4
 - explore-20261024-1718: testable 1 (1 strategy), files imported 1
-- … 41 more files: the Executor's task 4 lists them
+- … 42 more files: the Executor's task 4 lists them

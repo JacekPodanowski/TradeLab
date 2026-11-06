@@ -154,6 +154,7 @@ h_bhatti_vwap_regime_xauusd_m15@v1,11,1,2026,,1.761,,,394,33.37,pass,2026-11-06
 h_eu_open_index_long@v1,11,0,2020,,0.435,,,,,,
 h_gold_offcalendar_shock_absorption@v1,11,3,2016,,2.986,,,3,-3.17,few,2026-11-05
 h_ichimoku_tk_cloud@v1,11,7,2020,0.662,1.534,7282,-93.6,,,,
+h_opex_week_long@v1,,,,,,,,0,0.0,few,2026-11-06
 h_td_sequential_reversal@v1,11,0,2026,,0.973,,,746,-85.19,fail,2026-11-05
 h_td_sequential_setup@v1,11,3,2023,,0.827,,,689,-44.2,fail,2026-10-30
 h_turnaround_tuesday@v1,11,8,2022,0.348,0.547,350,18.1,21,0.15,pass,2026-10-26
