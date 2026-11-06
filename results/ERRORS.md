@@ -1,29 +1,9 @@
 # VPS errors, last 24h
-Written 2026-11-06 05:28 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
+Written 2026-11-06 05:39 UTC on the VPS from `docker compose logs --since 24h`: errors and tracebacks of every service, grouped by their text (numbers, ids, paths and times stripped), the one most recently seen first. Secrets masked. A closer look: `tradelab ops ask logs service=<service> lines=200 --wait`.
 
-2 group(s), 2 error(s) in total.
+1 group(s), 1 error(s) in total.
 
 ## 1. tradelab-harvester · 1× · first 2026-11-05 20:16:36 UTC · last 2026-11-05 20:16:36 UTC
 ```text
 2026-11-05 20:16:36,917 ERROR harvester: UNRECOVERABLE: 22 topic attempts failed in a row since 2026-11-05T07:58:46Z and none succeeded (reasons: provider_error 56, stalled 278, timeout 4); exiting so Docker restarts the container
-```
-
-## 2. tradelab-lab-sync · 1× · first 2026-11-05 05:31:08 UTC · last 2026-11-05 05:31:08 UTC
-```text
-2026-11-05 05:31:08,108 ERROR <hidden>.lab: lab-sync tick: [Errno 2] No such file or directory: '/repo/strategies/tokyo_range_fade_long/v1.tsf.yaml'
-  File "/repo/src/<hidden>/research/backfill.py", line 744, in grid
-    cells = discover(self.root)
-  File "/repo/src/<hidden>/research/backfill.py", line 310, in discover
-    doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
-    return PathBase.read_text(self, encoding, errors, newline)
-           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/repo/strategies/tokyo_range_fade_long/v1.tsf.yaml'
 ```
