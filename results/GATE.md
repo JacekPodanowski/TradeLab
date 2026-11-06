@@ -1,4 +1,4 @@
-# GATE  2026-11-05 07:53 UTC
+# GATE  2026-11-06 00:16 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -32,7 +32,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | daily_gap_fade@v1 | - | 5 of 11 | - | -9.3R 77tr | fail | - |
 | daily_gap_fade_us500@v1 | 2022 65% | 5 of 10 | - | -0.5R 3tr | few | - |
 | eight_am_hour_reversion@v1 | 2022 83% | 5 of 9 | - | -17.8R 116tr | weak | - |
-| elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | inventor: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a |
+| elder_ray_bull_bear_power@v1 | - | 4 of 11 | - | -5.2R 57tr | weak | - |
 | elder_ray_power@v1 | - | 2 of 11 | - | +5.8R 820tr | pass | - |
 | ema9_21_rsi_session_scalp@v1 | - | 0 of 11 | - | -9.7R 184tr | weak | - |
 | envelope_reversion_index@v1 | 2021 63% | 6 of 10 | +8.8R 342tr | not opened | - | - |
@@ -45,6 +45,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
+| european_open_index_long@v1 | - | 0 of 11 | - | -11.2R 129tr | fail | archive: 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0 |
 | eurusd_h1_bb_band_fade@v1 | - | 1 of 11 | - | -5.3R 172tr | weak | - |
 | fibo_correction@v1 | - | 3 of 11 | - | -14.8R 207tr | weak | - |
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
@@ -163,7 +164,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
 | pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | - |
-| pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | inventor: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a |
+| pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | - |
 | pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | - |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | rsi2_us_index_dip@v1 | 2024 18124% | 6 of 10 | - | +0.2R 17tr | pass | inventor: 3Y +0.097R/tr on 78 works now, but 10Y +0.0R (+0.00R/tr) on 198: a new |
@@ -205,7 +206,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | usdjpy_h1_donchian_engine@v1 | 2022 34% | 8 of 11 | +169.1R 638tr | -11.0R 48tr | weak | keep: 3Y +0.310R/tr on 197, 10Y +187.9R (+0.29R/tr) on 638 |
 | usdjpy_spx_selloff_rebound@v1 | 2024 38% | 8 of 11 | +31.2R 593tr | -7.1R 31tr | weak | keep: 3Y +0.125R/tr on 179, 10Y +42.8R (+0.07R/tr) on 593 |
 | volatility_regime_momentum@v1 | 2025 226% | 6 of 10 | +1.8R 689tr | not opened | - | - |
-| vortex_emergence_chop@v1 | - | 2 of 11 | - | -13.6R 80tr | weak | archive: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.1 |
+| vortex_emergence_chop@v1 | - | 2 of 11 | - | -13.6R 80tr | weak | - |
 | vortex_pure_cross@v1 | - | 1 of 11 | - | -245.1R 4714tr | fail | - |
 | vortex_trend@v1 | - | - | - | -34.4R 601tr | weak | - |
 | vortex_trend_h1@v1 | - | 1 of 11 | - | -28.3R 165tr | fail | - |

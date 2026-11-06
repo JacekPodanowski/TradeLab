@@ -16,16 +16,16 @@ Research queue: empty: the cores are free.
 - evolver: 11 search(es) → results/EVOLVER.md: 10 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 92 archived, 96 imported, 5 invalid
-- archived: 93 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 93 archived, 96 imported, 5 invalid
+- archived: 94 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 91 more
+  - … 92 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (77 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (3.6 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (5.1 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (4.7 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (3.6 days old, limit 25 h)
+- routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (3.7 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (5.1 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (4.7 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (3.6 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 2 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un; strategy xauusd_horizon_coil_breakout: v1: 31 trades over 10Y (under 5
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
@@ -42,17 +42,17 @@ Decisions left for the Executor:
 - evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 92 archived, 96 imported, 5 invalid
-- archived: 93 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
+- drafts from the free agents → research/intake.jsonl: 93 archived, 96 imported, 5 invalid
+- archived: 94 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
-  - … 91 more
+  - … 92 more
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
-## Inbox: 52 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 53 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -76,4 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1921: testable 1 (1 strategy), files imported 1
 - explore-20261024-2003: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261024-2044: testable 2 (1 strategy, 1 rule), files imported 1
-- … 29 more files: the Executor's task 4 lists them
+- … 30 more files: the Executor's task 4 lists them
