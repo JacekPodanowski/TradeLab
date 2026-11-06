@@ -1,0 +1,64 @@
+# Harvested from explore-20261025-2022#2 by the free research agents (2026-11-06); imported untested (T-64).
+formation: '1'
+id: crypto_weekend_negative_monday_decline
+name: Negative weekend crypto return -> Monday equity decline
+kind: timing
+source:
+  type: paper
+  ref: Mourey, Shahrour & Soiman (2025), A crypto-stock weekend effect, Finance Research Letters 86, 108661
+  link: https://www.sciencedirect.com/science/article/pii/S1544612325019154
+  summary: 'Negative weekend cryptocurrency returns significantly predict Monday equity declines (Nasdaq, Russell 2000, S&P
+    sectors); positive weekend returns have no predictive power. Effect strengthened after the May 2022 LUNA/FTX crises.
+
+    '
+  harvest: explore-20261025-2022#2
+description: 'On a Monday, if Bitcoin''s return over the prior two days (weekend) is negative, the equity index tends to decline
+  during the Monday session. Asymmetric: only the negative side carries predictive power.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:30'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  short: day_of_week() == 1 and close@BTCUSD < close@BTCUSD[48]
+  long: day_of_week() == 1 and close@BTCUSD > close@BTCUSD[48]
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 916
+  excess_r: 0.006
+  ci: [-0.064, 0.076]
+  p: 0.8865
+  q: 1.0
+  hit: 0.502
+  baseline_hit: 0.495
+  backtest:
+    trades: 916
+    e_r: -0.103
+    ci: [-0.171, -0.036]
+    pf: 0.81
+    total_r: -94.7
+    cost_atr: 0.107
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.08 < 0.1; as a trade -0.10R after costs on 916'
+  report: results/formations/crypto_weekend_negative_monday_decline.md

@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **kairos_bb_mr_long_m5**: 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0
-- strategy **kairos_bb_mr_short_m5**: 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
