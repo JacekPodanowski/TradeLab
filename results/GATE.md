@@ -1,4 +1,4 @@
-# GATE  2026-11-06 03:52 UTC
+# GATE  2026-11-06 04:12 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -87,13 +87,14 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | golden_master@v7 | 2024 80% | 6 of 11 | +17.4R 435tr | -4.2R 19tr | weak | archive: 10Y: 2024 is 80% of the total and the other years earn +0.020R/tr (the |
 | golden_master@v8 | 2024 73% | 7 of 11 | +35.0R 431tr | -4.8R 19tr | weak | keep: 3Y +0.432R/tr on 138, 10Y +58.7R (+0.14R/tr) on 430 |
 | golden_master@v9 | - | 5 of 11 | - | -3.3R 24tr | weak | inventor: 3Y +0.055R/tr on 152 works now, but 10Y -14.8R (-0.03R/tr) on 471: a n |
-| h_bhatti_vwap_regime_xauusd_m15@v1 | - | 1 of 11 | - | +33.4R 394tr | pass | archive: 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0 |
+| h_bhatti_vwap_regime_xauusd_m15@v1 | - | 1 of 11 | - | +33.4R 394tr | pass | - |
 | h_gold_offcalendar_shock_absorption@v1 | - | 3 of 11 | - | -3.2R 3tr | few | - |
 | h_ichimoku_tk_cloud@v1 | 2020 66% | 7 of 11 | -93.6R 7282tr | not opened | - | - |
 | h_td_sequential_reversal@v1 | - | 0 of 11 | - | -85.2R 746tr | fail | - |
 | h_td_sequential_setup@v1 | - | 3 of 11 | - | -44.2R 689tr | fail | - |
 | h_turnaround_tuesday@v1 | 2022 35% | 8 of 11 | +18.1R 350tr | +0.1R 21tr | pass | keep: 3Y +0.066R/tr on 85, 10Y +23.1R (+0.07R/tr) on 350 |
 | h_usdjpy_london_open_momentum@v1 | - | 4 of 11 | - | -41.9R 393tr | weak | - |
+| h_usdjpy_london_open_momentum_2@v1 | 2025 95203% | 5 of 11 | - | -18.6R 128tr | weak | archive: 10Y: only 5 of 11 years positive (under 60%) |
 | ichimoku_gold_breakout@v1 | 2025 126% | 6 of 11 | +1.0R 1050tr | not opened | - | - |
 | index_orb@v1 | 2018 27% | 9 of 11 | - | +0.3R 93tr | pass | wait: its periods are not finished |
 | index_orb@v2 | 2018 26% | 9 of 11 | +108.6R 1676tr | +0.3R 93tr | pass | wait: its periods are not finished |

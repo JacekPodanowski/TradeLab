@@ -11,6 +11,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-06 · **nas100_floor_pivot_bounce** · 6-month check failed: -83.2R on 406 trades
 - strategy: 2026-11-06 · **kairos_bb_mr_short_m5** · 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
 - strategy: 2026-11-06 · **kairos_bb_mr_long_m5** · 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0
+- strategy: 2026-11-06 · **h_usdjpy_london_open_momentum_2** · 10Y: only 5 of 11 years positive (under 60%)
 - strategy: 2026-11-06 · **h_bhatti_vwap_regime_xauusd_m15** · 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0
 - strategy: 2026-11-06 · **european_open_index_long** · 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0
 - strategy: 2026-11-06 · **elder_ray_bull_bear_power** · 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck?; 7 days with the Inventor, no new version
@@ -195,6 +196,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-06 · **williams_vix_fix_reversal** (+ its inverse) · rejected (its inverse too); 36,913 events; excess -0.02 R
+- formation: 2026-11-06 · **nas100_vix_band_reversion** (+ its inverse) · rejected (its inverse too); 1,281 events; excess -0.09 R
 - formation: 2026-11-06 · **crypto_weekend_negative_monday_decline** · rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916
 - formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 - formation: 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486

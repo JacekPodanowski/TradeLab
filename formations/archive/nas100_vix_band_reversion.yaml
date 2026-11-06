@@ -39,4 +39,18 @@ claim:
   horizon_bars: 6
   direction: with
   move_atr: 1.0
-status: untested
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1281
+  excess_r: -0.085
+  ci: [-0.129, -0.041]
+  p: 0.00146
+  q: 0.0274
+  hit: 0.396
+  baseline_hit: 0.428
+  why: 'moves the other way: excess -0.09 R (q 0.027); the inverse nas100_vix_band_reversion_inverse: rejected'
+  report: results/formations/nas100_vix_band_reversion.md
+  inverse: {id: nas100_vix_band_reversion_inverse, status: rejected, file: formations/nas100_vix_band_reversion_inverse.yaml}

@@ -1,0 +1,48 @@
+# Written by the Formationer: the inverse of nas100_vix_band_reversion (its event study moved against its claim).
+# Rewritten whenever nas100_vix_band_reversion is tested; change nas100_vix_band_reversion, not this file.
+formation: '1'
+id: nas100_vix_band_reversion_inverse
+name: VIX-band intraday mean reversion (Nasdaq-100) (inverse)
+kind: reversal
+source: {type: inverted, ref: nas100_vix_band_reversion, summary: 'The opposite of nas100_vix_band_reversion: its
+    event study moved against its claim (2026-11-06). Written and tested by the Formationer together with it, never
+    on its own.'}
+description: 'When NAS100 moves beyond an implied-volatility band of +/-VIX/16 around the prior session''s close,
+  price reverts toward the prior close within the session. Strongest at VIX extremes.
+
+  '
+market:
+  symbols: [NAS100]
+  timeframes: [M5]
+session:
+  timezone: UTC
+  windows:
+  - ['14:30', '21:00']
+params: {}
+indicators:
+  vix: {fn: vix}
+  prev_day: {fn: prev_day}
+detect: {long: 'cross_below(close, prev_day.close - prev_day.close * vix / 1600) and (vix >= 30 or vix <= 20)',
+  short: 'cross_above(close, prev_day.close + prev_day.close * vix / 1600) and (vix >= 30 or vix <= 20)'}
+claim: {horizon_bars: 6, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  inverted_from: nas100_vix_band_reversion
+  period: 2016-05 .. 2026-05
+  events: 1281
+  excess_r: 0.088
+  ci: [0.044, 0.132]
+  p: 0.00093
+  q: 0.0274
+  backtest:
+    trades: 1494
+    e_r: -0.076
+    ci: [-0.115, -0.038]
+    pf: 0.84
+    total_r: -113.9
+    cost_atr: 0.169
+    bracket: not needed
+  why: 'edge +0.09 R (q 0.027) doesn''t pay: -0.08R after costs'
+  report: results/formations/nas100_vix_band_reversion_inverse.md

@@ -525,3 +525,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-05 · **session_vwap_deviation_breakout** · rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
 - 2026-11-06 · **crypto_weekend_negative_monday_decline** · rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916
 - 2026-11-06 · **williams_vix_fix_reversal** (+ its inverse) · rejected (its inverse too); 36,913 events; excess -0.02 R
+- 2026-11-06 · **nas100_vix_band_reversion** (+ its inverse) · rejected (its inverse too); 1,281 events; excess -0.09 R

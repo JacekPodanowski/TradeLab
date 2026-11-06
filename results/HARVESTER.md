@@ -39,9 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `formations/nas100_vix_band_reversion.yaml` | explore-20261025-2306#3 | testing |
+| 2026-11-06 | `nas100_vix_band_reversion` |  | archived: rejected (its inverse too); 1,281 events; excess -0.09 R |
 | 2026-11-06 | `nas100_overnight_drift` | explore-20261025-2306#2 | duplicate: knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight,  |
-| 2026-11-06 | `strategies/h_usdjpy_london_open_momentum_2/v1.tsf.yaml` | explore-20261025-2306#1 | testing |
+| 2026-11-06 | `h_usdjpy_london_open_momentum_2` | explore-20261025-2306#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
 | 2026-11-06 | `h_bhatti_vwap_regime_xauusd_m15` | explore-20261025-2225#1 | archived: 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0 |
 | 2026-11-06 | `williams_vix_fix_reversal` |  | archived: rejected (its inverse too); 36,913 events; excess -0.02 R |
 | 2026-11-06 | `strategies/overnight_nasdaq_3down/v1.tsf.yaml` | explore-20261025-2104#2 | testing |

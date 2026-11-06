@@ -376,3 +376,4 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-06 · **kairos_bb_mr_short_m5** · 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
 - 2026-11-06 · **overnight_gap_reversal** · 6-month check failed: -50.4R on 255 trades
 - 2026-11-06 · **h_bhatti_vwap_regime_xauusd_m15** · 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0
+- 2026-11-06 · **h_usdjpy_london_open_momentum_2** · 10Y: only 5 of 11 years positive (under 60%)
