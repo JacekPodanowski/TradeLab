@@ -1,0 +1,105 @@
+# Harvested from explore-20261025-2225#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_bhatti_vwap_regime_xauusd_m15
+  version: 1
+  name: Bhatti VWAP Regime Pullback (gold intraday)
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Regime-filtered intraday gold strategy (Bhatti, SSRN 6650958): 200-EMA + session
+    VWAP define the directional regime; entry on a pullback to the 50-EMA that rejects (candle closes back on the regime side
+    of the 50-EMA). Initial stop 1.5 ATR; trailing exit on a close through the 50-EMA (wicks ignored). M15. Source: SSRN 6650958;
+    independent code mrZtrader68/gc-strategies (vwap_regime_strategy.py).
+
+    '
+  tags:
+  - gold
+  - intraday
+  - vwap
+  - ema
+  - regime
+  - pullback
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-2225#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  ema_fast: 50
+  ema_regime: 200
+  atr_len: 14
+  atr_mult: 1.5
+indicators:
+  ema50:
+    fn: ema
+    length: $ema_fast
+  ema200:
+    fn: ema
+    length: $ema_regime
+  atr:
+    fn: atr
+    length: $atr_len
+  vwap:
+    fn: vwap
+open:
+  long:
+    trigger: close > ema200 and close > vwap.value and low[1] <= ema50[1] and close > ema50 and close > open
+    order:
+      type: market
+  short:
+    trigger: close < ema200 and close < vwap.value and high[1] >= ema50[1] and close < ema50 and close < open
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $atr_mult
+  exit_when:
+    long: close < ema50
+    short: close > ema50
+  time_exit_bars: 48
+evolution:
+  tune:
+    ema_fast:
+      role: entry
+      choices:
+      - 20
+      - 50
+      - 100
+    ema_regime:
+      role: filter
+      choices:
+      - 100
+      - 200
+    atr_mult:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+  constraints: []
+risk:
+  size: default

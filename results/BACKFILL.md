@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-06 03:09 UTC
-cells 1448: done 1448
+# BACKFILL  2026-11-06 03:50 UTC
+cells 1452: done 1452
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -40,6 +40,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | golden_master@v7 | +5.6R 44tr (+0.13R/tr ±0.43) score +0.47 n<100 | +64.2R 142tr (+0.45R/tr ±0.27) score +2.67 | +73.2R 230tr (+0.32R/tr ±0.21) score +2.47 | +44.4R 435tr (+0.10R/tr ±0.14) score +1.17 |
 | golden_master@v8 | -2.2R 44tr (-0.05R/tr ±0.39) score -0.21 n<100 | +59.6R 138tr (+0.43R/tr ±0.30) score +2.31 | +77.4R 226tr (+0.34R/tr ±0.24) score +2.34 | +58.7R 430tr (+0.14R/tr ±0.16) score +1.38 |
 | golden_master@v9 | +1.7R 50tr (+0.03R/tr ±0.29) score +0.19 n<100 | +8.4R 152tr (+0.06R/tr ±0.15) score +0.62 | +6.7R 252tr (+0.03R/tr ±0.10) score +0.41 | -14.8R 471tr (-0.03R/tr ±0.08) score -0.66 |
+| h_bhatti_vwap_regime_xauusd_m15@v1 | -8.4R 852tr (-0.01R/tr ±0.10) score -0.16 | -187.5R 2630tr (-0.07R/tr ±0.06) score -2.01 | -435.1R 4411tr (-0.10R/tr ±0.04) score -3.55 | -1024.4R 8808tr (-0.12R/tr ±0.03) score -5.83 |
 | h_turnaround_tuesday@v1 | +5.8R 28tr (+0.21R/tr ±0.12) score +2.04 n<100 | +5.6R 85tr (+0.07R/tr ±0.10) score +0.89 n<100 | +17.6R 171tr (+0.10R/tr ±0.07) score +1.92 | +23.1R 350tr (+0.07R/tr ±0.05) score +1.81 |
 | index_orb@v1 | +17.8R 172tr (+0.10R/tr ±0.24) score +0.70 | +60.7R 514tr (+0.12R/tr ±0.16) score +1.25 | +125.0R 868tr (+0.14R/tr ±0.12) score +1.94 | +251.7R 1687tr (+0.15R/tr ±0.09) score +2.72 |
 | index_orb@v2 | +19.8R 170tr (+0.12R/tr ±0.25) score +0.78 | +65.9R 508tr (+0.13R/tr ±0.16) score +1.36 | +132.2R 860tr (+0.15R/tr ±0.12) score +2.06 | +259.9R 1676tr (+0.16R/tr ±0.09) score +2.81 |

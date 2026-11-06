@@ -5,11 +5,11 @@ What the Lab produced since the Executor's and the Inventor's last run, then the
 Research queue: empty: the cores are free.
 
 ## Executor: since its last run (2026-11-02 10:10, bfcf0da)
-- backfill: 6 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - usdjpy_h1_donchian_engine@v1 (new): 3Y +0.31R/tr ±0.24 on 197 · 5Y +0.43R/tr ±0.19 on 332 · 10Y +0.29R/tr ±0.14 on 638
   - first_hour_range_continuation@v1 (new): 3Y +0.54R/tr ±0.68 on 27 · 5Y +0.40R/tr ±0.52 on 37 · 10Y +0.61R/tr ±0.44 on 100
   - stagge_dax_turnaround@v1 (new): 3Y +0.14R/tr ±0.24 on 46 · 5Y +0.15R/tr ±0.18 on 89 · 10Y +0.13R/tr ±0.12 on 182
-  - … 3 more
+  - … 4 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - williams_vix_fix_reversal: rejected (moves the other way: excess -0.02 R (q 0.009); the inverse williams_vix_fix_reversal_inver)
   - williams_vix_fix_reversal_inverse: rejected (edge +0.02 R (q 0.009) doesn't pay: -0.24R after costs)
@@ -17,7 +17,7 @@ Research queue: empty: the cores are free.
 - evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 99 archived, 103 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 99 archived, 104 imported, 5 invalid
 - archived: 100 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -29,14 +29,15 @@ Decisions left for the Executor:
 - routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (3.8 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (5.2 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (4.9 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (3.7 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 2 → results/ARCHIVE.md: strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un; strategy xauusd_horizon_coil_breakout: v1: 31 trades over 10Y (under 5
+- archive rule lists 1 strategy family(ies), 0 formation(s) → `tradelab archive suggest`
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
-- backfill: 7 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
+- backfill: 8 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
   - keltner_d1_trend@v8 (new): 3Y +0.81R/tr ±0.48 on 217 · 5Y +0.64R/tr ±0.36 on 338 · 10Y +0.33R/tr ±0.22 on 651
   - usdjpy_h1_donchian_engine@v1 (new): 3Y +0.31R/tr ±0.24 on 197 · 5Y +0.43R/tr ±0.19 on 332 · 10Y +0.29R/tr ±0.14 on 638
   - first_hour_range_continuation@v1 (new): 3Y +0.54R/tr ±0.68 on 27 · 5Y +0.40R/tr ±0.52 on 37 · 10Y +0.61R/tr ±0.44 on 100
-  - … 4 more
+  - … 5 more
 - formation verdicts: 2 new or moved → results/formations/INDEX.md:
   - williams_vix_fix_reversal: rejected (moves the other way: excess -0.02 R (q 0.009); the inverse williams_vix_fix_reversal_inver)
   - williams_vix_fix_reversal_inverse: rejected (edge +0.02 R (q 0.009) doesn't pay: -0.24R after costs)
@@ -44,7 +45,7 @@ Decisions left for the Executor:
 - evolver: 13 search(es) → results/EVOLVER.md: 12 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 99 archived, 103 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 99 archived, 104 imported, 5 invalid
 - archived: 100 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -54,7 +55,7 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
-## Inbox: 58 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 59 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -75,5 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1637: testable 4 (4 strategy), files imported 4
 - explore-20261024-1718: testable 1 (1 strategy), files imported 1
 - explore-20261024-1759: testable 2 (2 strategy), files imported 2
-- explore-20261024-1840: testable 3 (3 strategy), files imported 2
-- … 37 more files: the Executor's task 4 lists them
+- … 39 more files: the Executor's task 4 lists them
