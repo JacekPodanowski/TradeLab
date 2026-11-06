@@ -1,4 +1,4 @@
-# EVOLVER · 2026-11-05
+# EVOLVER · 2026-11-06
 
 Written by the research worker after each evolver step (T-43), from data/evolver/ (docs/EVOLUTION.md). The chains themselves, round by round: results/EVOLUTIONS.md.
 
@@ -76,6 +76,7 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 | london_breakout>GBPUSD | london_breakout@v1>GBPUSD · 2023-04-01 · costs_v2 · ev2 | 2026-10-02T17:51 | refused | 0.10 | 28 | 0 | no finding: best +trend_h1_l: d +0.07R < 0.10 p=0.0471 (45 tried in the family) |
 | london_breakout_au | london_breakout_au@v1 · 2021-04-01 · costs_v2 · ev2 · g5 · cpcv6 | 2026-10-06T17:25 | refused | 0.00 | 58 | 0 | no finding: best +adx_min: d +0.05R < 0.10 p=0.0251 (67 tried in the family) |
 | macd_4h_rhythm | macd_4h_rhythm@v1 · costs_v3 · climb4 | 2026-11-03T05:12 | too_few | 0.04 | 142 | 4 | too few trades to check (each evolution under 100 on check) |
+| nas100_floor_pivot_bounce | nas100_floor_pivot_bounce@v1 · costs_v3 · climb4 | 2026-11-06T00:45 | nothing | 0.07 | 150 | 3 | no evolution: no step better on train, at full and half steps |
 | nas100_macd_session | nas100_macd_session@v4 · costs_v3 · climb4 | 2026-10-18T08:57 | noise | 2.30 | 654 | 2 | the climb finds as much on shuffled prices: gain +2.232R a trade; 2 of 2 shuffled paths at least as good (best +3.316), p ≥ 0.030 > 0.02 |
 | nas100_macd_us_session | nas100_macd_us_session@v1 · costs_v3 · climb4 | 2026-10-15T06:39 | too_few | 0.03 | 191 | 0 | too few trades to check (each evolution under 100 on check) |
 | nas100_midday_long | nas100_midday_long@v1 · costs_v3 · climb4 | 2026-10-15T06:24 | nothing | 0.05 | 194 | 0 | no evolution holds on check: at least the base's score there, on a total above 0 |
@@ -152,8 +153,6 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 
 ## Last 30 events
 
-- 2026-10-28T09:55 REFUSED gold_friday_calendar_long variant=gold_friday_calendar_long@v3 search=C-0329: too few trades to check (each evolution under 100 on check)
-- 2026-10-28T14:00 SEARCH tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: climb (10Y +213.8R on 2340): train 2016-04-01..2023-04-01, check ..2026-04-01, 4 tracks
 - 2026-10-28T14:04 REFUSED tokyo_fix_gotobi_fade variant=tokyo_fix_gotobi_fade@v1 search=C-0330: no evolution: no step better on train, at full and half steps
 - 2026-10-30T03:12 SEARCH pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: climb (3Y +27.8R on 575, 5Y +7.7R on 915): train 2016-04-01..2023-04-01, check ..2026-04-01, 2 tracks
 - 2026-10-30T03:13 REFUSED pdh_failed_breakout_short variant=pdh_failed_breakout_short@v1 search=C-0331: no evolution: no step better on train, at full and half steps
@@ -182,3 +181,5 @@ Written by the research worker after each evolver step (T-43), from data/evolver
 - 2026-11-05T03:19 REFUSED rsi2_us_index_dip variant=rsi2_us_index_dip@v1 search=C-0344: no evolution: nothing left to change
 - 2026-11-05T04:49 SEARCH aroon_bb_dip_scalp variant=aroon_bb_dip_scalp@v1 search=C-0345: climb (10Y +0.3R on 692): train 2016-05-01..2023-05-01, check ..2026-05-01, 4 tracks
 - 2026-11-05T04:55 REFUSED aroon_bb_dip_scalp variant=aroon_bb_dip_scalp@v1 search=C-0345: no evolution holds on check: at least the base's score there, on a total above 0
+- 2026-11-06T00:41 SEARCH nas100_floor_pivot_bounce variant=nas100_floor_pivot_bounce@v1 search=C-0346: climb (3Y +140.6R on 2084, 5Y +122.7R on 3480): train 2016-05-01..2023-05-01, check ..2026-05-01, 3 tracks
+- 2026-11-06T00:45 REFUSED nas100_floor_pivot_bounce variant=nas100_floor_pivot_bounce@v1 search=C-0346: no evolution: no step better on train, at full and half steps

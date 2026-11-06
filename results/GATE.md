@@ -1,4 +1,4 @@
-# GATE  2026-11-06 00:16 UTC
+# GATE  2026-11-06 00:37 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -45,7 +45,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eu_close_selloff_continuation_f@v5 | 2018 36% | 7 of 11 | +49.1R 237tr | +1.6R 9tr | few | keep: 3Y +0.248R/tr on 62, 10Y +59.3R (+0.25R/tr) on 237 |
 | eu_close_selloff_continuation_f@v6 | 2018 41% | 6 of 11 | +48.8R 438tr | +6.7R 19tr | pass | keep: 3Y +0.103R/tr on 108, 10Y +67.9R (+0.15R/tr) on 438 |
 | eurjpy_donchian_breakout_f@v1 | - | 5 of 11 | - | -11.9R 66tr | weak | - |
-| european_open_index_long@v1 | - | 0 of 11 | - | -11.2R 129tr | fail | archive: 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0 |
+| european_open_index_long@v1 | - | 0 of 11 | - | -11.2R 129tr | fail | - |
 | eurusd_h1_bb_band_fade@v1 | - | 1 of 11 | - | -5.3R 172tr | weak | - |
 | fibo_correction@v1 | - | 3 of 11 | - | -14.8R 207tr | weak | - |
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
@@ -143,6 +143,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | monday_antiusd_drift_fx@v1 | - | 5 of 11 | - | -5.4R 25tr | fail | - |
 | mtf_confluence_trend@v1 | 2026 321% | 5 of 11 | - | -0.6R 16tr | weak | - |
 | narrow_body_candle_breakout@v1 | - | 0 of 11 | - | -164.3R 1507tr | fail | - |
+| nas100_floor_pivot_bounce@v1 | - | - | - | -83.2R 406tr | fail | wait: its periods are not finished |
 | nas100_london_breakout_ny@v1 | - | 3 of 11 | - | -54.9R 262tr | fail | - |
 | nas100_macd_session@v1 | - | 4 of 11 | - | -13.3R 57tr | fail | - |
 | nas100_macd_session@v2 | 2024 75% | 8 of 10 | - | -1.5R 37tr | weak | - |

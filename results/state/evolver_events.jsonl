@@ -691,3 +691,5 @@
 {"at":"2026-11-05T03:19:29+00:00","event":"REFUSED","family":"rsi2_us_index_dip","search":"C-0344","why":"no evolution: nothing left to change","variant":"rsi2_us_index_dip@v1"}
 {"at":"2026-11-05T04:49:47+00:00","event":"SEARCH","family":"aroon_bb_dip_scalp","variant":"aroon_bb_dip_scalp@v1","search":"C-0345","why":"climb (10Y +0.3R on 692): train 2016-05-01..2023-05-01, check ..2026-05-01, 4 tracks"}
 {"at":"2026-11-05T04:55:38+00:00","event":"REFUSED","family":"aroon_bb_dip_scalp","search":"C-0345","why":"no evolution holds on check: at least the base's score there, on a total above 0","variant":"aroon_bb_dip_scalp@v1"}
+{"at":"2026-11-06T00:41:41+00:00","event":"SEARCH","family":"nas100_floor_pivot_bounce","variant":"nas100_floor_pivot_bounce@v1","search":"C-0346","why":"climb (3Y +140.6R on 2084, 5Y +122.7R on 3480): train 2016-05-01..2023-05-01, check ..2026-05-01, 3 tracks"}
+{"at":"2026-11-06T00:45:42+00:00","event":"REFUSED","family":"nas100_floor_pivot_bounce","search":"C-0346","why":"no evolution: no step better on train, at full and half steps","variant":"nas100_floor_pivot_bounce@v1"}

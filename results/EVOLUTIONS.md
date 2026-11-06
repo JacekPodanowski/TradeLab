@@ -1,6 +1,15 @@
-# EVOLUTIONS · 2026-11-05
+# EVOLUTIONS · 2026-11-06
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## nas100_floor_pivot_bounce: C-0346 from nas100_floor_pivot_bounce@v1 · 2026-11-06 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +140.6R on 2084, 5Y +122.7R on 3480; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 150 backtests (3 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -852.4R (-0.169R/tr, 5045, score -3.95) | - | 20 (invented: trend_h4 <= -4.149, trend_d1 <= -5.361, range100 <= 0.181; 176 cuts made) | 0 | losers at +1R first 24%, winners' MFE 2.58R, TP 0%, stops back +1R 38% | no |
+| 2 (½ step) | e1 | - | -852.4R (-0.169R/tr, 5045, score -3.95) | - | 2 | 0 | losers at +1R first 24%, winners' MFE 2.58R, TP 0%, stops back +1R 38% | no |
 
 ## aroon_bb_dip_scalp: C-0345 from aroon_bb_dip_scalp@v1 · 2026-11-05 · **nothing**
 

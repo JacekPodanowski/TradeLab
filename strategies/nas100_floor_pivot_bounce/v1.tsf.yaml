@@ -1,0 +1,102 @@
+# Harvested from explore-20261024-1353#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_floor_pivot_bounce
+  version: 1
+  name: NAS100 classic floor-pivot S1/R1 bounce to P
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100 only. Classic floor pivots from the previous day''s high (H), low (L) and close
+    (C): P = (H+L+C)/3, S1 = 2P-H, R1 = 2P-L. Buy when price comes down to S1 and a candle closes back above S1; sell when
+    price comes up to R1 and a candle closes back below R1. Target P, stop 1 ATR(14) beyond the line. The source''s trading
+    day is 17:00-17:00 New York, with new trades from 18:00 to 15:00 New York and any open trade closed at 15:00. TradeLab''s
+    draft uses prev_day for the lines, a 1 ATR(14) entry-relative stop (the engine has no stop anchored to an arbitrary line)
+    and exits on a close through P instead of a resting limit at P. BacktestingMax tested this on 9 markets and 3 intraday
+    timeframes (2020-2025, after costs): only NAS100 made money on all three, and its 1-hour track passed all four checks.
+    Random fake lines did about as well before costs on 8 of the 9 markets, so the pivot levels themselves are not a broad
+    edge. This revisits the failed sr_trend_bounce / intraday_prior_day_level_breakout lines with a specific level construction,
+    a fake-line placebo and a NAS100-only result. Source: https://www.backtestingmax.com/backtests/pivot-points-bounce
+
+    '
+  tags:
+  - mean-reversion
+  - pivot
+  - intraday
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1353#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+  - M15
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '18:00'
+    - '23:59'
+  - - 00:00
+    - '15:00'
+  flatten:
+    before_weekend: false
+  max_hold: 21h
+params:
+  atr_len: 14
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  pd:
+    fn: prev_day
+open:
+  long:
+    trigger: low <= 2 * ((pd.high + pd.low + pd.close) / 3) - pd.high and close > 2 * ((pd.high + pd.low + pd.close) / 3)
+      - pd.high and close[1] > 2 * ((pd.high + pd.low + pd.close) / 3) - pd.high and close < (pd.high + pd.low + pd.close)
+      / 3
+    order:
+      type: market
+  short:
+    trigger: high >= 2 * ((pd.high + pd.low + pd.close) / 3) - pd.low and close < 2 * ((pd.high + pd.low + pd.close) / 3)
+      - pd.low and close[1] < 2 * ((pd.high + pd.low + pd.close) / 3) - pd.low and close > (pd.high + pd.low + pd.close) /
+      3
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close >= (pd.high + pd.low + pd.close) / 3 or time_is("15:00")
+    short: close <= (pd.high + pd.low + pd.close) / 3 or time_is("15:00")
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    atr_len:
+      role: filter
+      choices:
+      - 7
+      - 14
+      - 21
+  constraints: []
+risk:
+  size: default

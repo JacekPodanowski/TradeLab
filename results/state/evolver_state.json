@@ -1700,9 +1700,20 @@
    "backtest_s": 795.1,
    "backtests": 308,
    "from_cells": 8
+  },
+  "nas100_floor_pivot_bounce": {
+   "key": "nas100_floor_pivot_bounce@v1|costs_v3|climb4",
+   "at": "2026-11-06T00:45:42+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0346",
+   "duration_s": 239.4,
+   "backtest_s": 537.3,
+   "backtests": 150,
+   "from_cells": 3
   }
  },
- "seq": 345,
+ "seq": 346,
  "lifecycle_day": "2026-11-06",
  "noise_done": [
   "C-0141"
