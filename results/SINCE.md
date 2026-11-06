@@ -16,7 +16,7 @@ Research queue: empty: the cores are free.
 - evolver: 12 search(es) → results/EVOLVER.md: 11 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 98 archived, 101 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 98 archived, 102 imported, 5 invalid
 - archived: 99 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -42,7 +42,7 @@ Decisions left for the Executor:
 - evolver: 13 search(es) → results/EVOLVER.md: 12 kept, 1 refused, 0 error(s)
   - aroon_bb_dip_scalp: nothing (no evolution holds on check: at least the base's score there, on a total above 0)
   - btc_h1_macd_d1_trend: too_few (too few trades to check (each evolution under 100 on check))
-- drafts from the free agents → research/intake.jsonl: 98 archived, 101 imported, 5 invalid
+- drafts from the free agents → research/intake.jsonl: 98 archived, 102 imported, 5 invalid
 - archived: 99 → strategies/archive/ARCHIVE.md, formations/archive/ARCHIVE.md:
   - 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none ov
   - 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
@@ -52,7 +52,7 @@ Decisions left for the Executor:
 Decisions left for the Inventor:
 - with the Inventor (7 days): rsi2_us_index_dip, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
-## Inbox: 56 file(s) waiting → research/inbox/free/<name>.md
+## Inbox: 57 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2
 - explore-20261017-1835: testable 2 (1 strategy, 1 rule), files imported 1
 - explore-20261017-1937: testable 2 (2 strategy), files imported 2
@@ -76,4 +76,4 @@ Decisions left for the Inventor:
 - explore-20261024-1840: testable 3 (3 strategy), files imported 2
 - explore-20261024-1921: testable 1 (1 strategy), files imported 1
 - explore-20261024-2003: testable 2 (1 strategy, 1 formation), files imported 2
-- … 33 more files: the Executor's task 4 lists them
+- … 34 more files: the Executor's task 4 lists them

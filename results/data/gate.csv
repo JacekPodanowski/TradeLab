@@ -280,6 +280,7 @@ overnight_extreme_fade@v1,11,0,2026,,1.197,,,,,,
 overnight_gap_first30_fade@v1,11,1,2025,,2.069,,,262,-58.48,fail,2026-11-04
 overnight_gap_reversal@v1,11,4,2022,,1.739,,,255,-50.37,fail,2026-11-06
 overnight_intraday_reversal@v1,11,6,2024,1.276,2.473,,,104,-30.91,weak,2026-11-01
+overnight_nasdaq_3down@v1,,,,,,,,0,0.0,few,2026-11-06
 pattern_rotation_vol_filter@v1,11,0,2024,,0.965,,,300,-13.19,weak,2026-11-04
 pdh_failed_breakout_short@v1,11,4,2021,,1.829,,,102,12.47,pass,2026-10-30
 pension_rebalance_month_end@v1,11,5,2016,35.15,0.586,,,,,,

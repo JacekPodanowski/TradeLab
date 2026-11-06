@@ -1,4 +1,4 @@
-# GATE  2026-11-06 02:50 UTC
+# GATE  2026-11-06 03:11 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -165,8 +165,9 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | opex_week_mon_fri_long@v1 | 2019 408% | 4 of 11 | - | -13.4R 18tr | fail | - |
 | option_expiry_week_long@v1 | - | 3 of 11 | - | -12.2R 12tr | fail | - |
 | overnight_gap_first30_fade@v1 | - | 1 of 11 | - | -58.5R 262tr | fail | - |
-| overnight_gap_reversal@v1 | - | 4 of 11 | - | -50.4R 255tr | fail | archive: 6-month check failed: -50.4R on 255 trades |
+| overnight_gap_reversal@v1 | - | 4 of 11 | - | -50.4R 255tr | fail | - |
 | overnight_intraday_reversal@v1 | 2024 128% | 6 of 11 | - | -30.9R 104tr | weak | - |
+| overnight_nasdaq_3down@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | - |
 | pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | - |

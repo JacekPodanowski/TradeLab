@@ -1,5 +1,5 @@
-# BACKFILL  2026-11-06 02:49 UTC
-cells 1456: done 1456
+# BACKFILL  2026-11-06 03:09 UTC
+cells 1448: done 1448
 engine: ready
 read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interval): an edge shows only when the interval stays above 0; ! = data warning (below); 5Y/10Y run first where 3Y is promising or 1Y or 3Y is positive, the other tracks last in the Lab's free time (held = waiting for 3Y, or for its symbol's history to finish downloading); stale = done under an older cost model, running again under costs v3; score = the version's swing score, its total R ÷ (sd of its daily R × √days) over all its tracks: the climb and the switch compare versions by it (CLAUDE.md task F, docs/EVOLUTION.md §4.2)
 
@@ -69,7 +69,7 @@ read: `n<100` = too few trades to conclude anything; (mean R/trade ±90% interva
 | keltner_d1_trend@v6 | +11.0R 42tr (+0.26R/tr ±0.38) score +1.04 n<100 | +32.7R 129tr (+0.25R/tr ±0.20) score +1.89 | +24.7R 203tr (+0.12R/tr ±0.15) score +1.27 | +36.9R 375tr (+0.10R/tr ±0.13) score +1.15 ! |
 | keltner_d1_trend@v7 | +55.6R 63tr (+0.88R/tr ±0.95) score +1.50 n<100 | +121.4R 207tr (+0.59R/tr ±0.41) score +2.23 | +161.0R 319tr (+0.50R/tr ±0.31) score +2.53 | +156.0R 602tr (+0.26R/tr ±0.20) score +2.06 ! |
 | keltner_d1_trend@v8 | +78.5R 70tr (+1.12R/tr ±1.07) score +1.66 n<100 | +176.0R 217tr (+0.81R/tr ±0.48) score +2.59 | +216.6R 338tr (+0.64R/tr ±0.36) score +2.75 | +214.2R 651tr (+0.33R/tr ±0.22) score +2.29 ! |
-| overnight_gap_reversal@v1 | +68.7R 502tr (+0.14R/tr ±0.14) score +1.19 | +95.0R 1474tr (+0.06R/tr ±0.08) score +0.98 | +147.9R 2410tr (+0.06R/tr ±0.06) score +1.22 | -330.7R 4633tr (-0.07R/tr ±0.04) score -2.13 ! |
+| overnight_nasdaq_3down@v1 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 | +0.0R 0tr n<100 |
 | rsi2_us_index_dip@v1 | +2.5R 26tr (+0.10R/tr ±0.05) score +1.98 n<100 | +7.6R 78tr (+0.10R/tr ±0.03) score +3.74 n<100 | +9.2R 114tr (+0.08R/tr ±0.03) score +2.87 | +0.0R 198tr (+0.00R/tr ±0.04) score +0.00 |
 | stagge_dax_turnaround@v1 | +4.4R 18tr (+0.24R/tr ±0.45) score +0.91 n<100 | +6.6R 46tr (+0.14R/tr ±0.24) score +0.97 n<100 | +13.0R 89tr (+0.15R/tr ±0.18) score +1.35 n<100 | +23.7R 182tr (+0.13R/tr ±0.12) score +1.82 |
 | supertrend_ema200_trend@v1 | +26.8R 223tr (+0.12R/tr ±0.12) score +1.63 | +59.2R 639tr (+0.09R/tr ±0.07) score +2.08 | +40.2R 1004tr (+0.04R/tr ±0.05) score +1.20 | +84.3R 1754tr (+0.05R/tr ±0.05) score +1.61 ! |
@@ -209,7 +209,6 @@ Data warnings (months without bars or thin ones):
 - keltner_d1_trend@v7|ETHUSD|H4|10Y: 17 of 120 months without bars (2016-04 .. 2017-08); 2 thin months (2017-09, 2018-10)
 - keltner_d1_trend@v8|BTCUSD|H4|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - keltner_d1_trend@v8|ETHUSD|H4|10Y: 16 of 120 months without bars (2016-05 .. 2017-08); 2 thin months (2017-09, 2018-10)
-- overnight_gap_reversal@v1|BTCUSD|H1|10Y: 13 of 120 months without bars (2016-05 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v1|BTCUSD|H4|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
 - supertrend_ema200_trend@v10|BTCUSD|H1|10Y: 14 of 120 months without bars (2016-04 .. 2017-05); 1 thin months (2017-06)
