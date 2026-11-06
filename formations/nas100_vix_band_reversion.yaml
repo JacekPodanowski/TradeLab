@@ -1,0 +1,42 @@
+# Harvested from explore-20261025-2306#3 by the free research agents (2026-11-06); imported untested (T-64).
+formation: '1'
+id: nas100_vix_band_reversion
+name: VIX-band intraday mean reversion (Nasdaq-100)
+kind: reversal
+source:
+  type: paper
+  ref: Seeck (2026) SSRN 7364204, Volatility as a Signal Switch
+  link: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7364204
+  summary: 'Price beyond +/-VXN/16 from prior close reverts same session; reversion prob significant in all VXN buckets; 30-min
+    exit positive Sharpe only at extremes (VXN<20: 0.38; VXN>=30: 0.64); OOS Sharpe 1.29.
+
+    '
+  harvest: explore-20261025-2306#3
+description: 'When NAS100 moves beyond an implied-volatility band of +/-VIX/16 around the prior session''s close, price reverts
+  toward the prior close within the session. Strongest at VIX extremes.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: UTC
+  windows:
+  - - '14:30'
+    - '21:00'
+params: {}
+indicators:
+  vix:
+    fn: vix
+  prev_day:
+    fn: prev_day
+detect:
+  long: cross_below(close, prev_day.close - prev_day.close * vix / 1600) and (vix >= 30 or vix <= 20)
+  short: cross_above(close, prev_day.close + prev_day.close * vix / 1600) and (vix >= 30 or vix <= 20)
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: untested

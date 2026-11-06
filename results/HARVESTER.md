@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261025-2306` since 2026-11-06T03:49:02Z
+**Agent:** running `explore-20261026-0035` since 2026-11-06T04:09:43Z
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -39,6 +39,9 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
+| 2026-11-06 | `formations/nas100_vix_band_reversion.yaml` | explore-20261025-2306#3 | testing |
+| 2026-11-06 | `nas100_overnight_drift` | explore-20261025-2306#2 | duplicate: knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight,  |
+| 2026-11-06 | `strategies/h_usdjpy_london_open_momentum_2/v1.tsf.yaml` | explore-20261025-2306#1 | testing |
 | 2026-11-06 | `h_bhatti_vwap_regime_xauusd_m15` | explore-20261025-2225#1 | archived: 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0 |
 | 2026-11-06 | `williams_vix_fix_reversal` |  | archived: rejected (its inverse too); 36,913 events; excess -0.02 R |
 | 2026-11-06 | `strategies/overnight_nasdaq_3down/v1.tsf.yaml` | explore-20261025-2104#2 | testing |
@@ -56,6 +59,3 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 | 2026-11-05 | `xauusd_horizon_trend_rider` | explore-20261025-1536#2 | invalid: dry run: never fires: true on 0 of 1546 XAUUSD H4 bars in the last year (a condi |
 | 2026-11-05 | `breakout_follow_trend_xauusd` | explore-20261025-1536#1 | archived: 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0 |
 | 2026-11-05 | `elder_ray_power` | explore-20261025-1455#1 | archived: 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0 |
-| 2026-11-05 | `gold_session_momentum` | explore-20261025-1414#2 | archived: 6-month check failed: -17.5R on 132 trades |
-| 2026-11-05 | `btc_peak_hours_21utc` | explore-20261025-1414#1 | archived: 10Y: only 4 of 7 years positive (under 60%) |
-| 2026-11-05 | `xagusd_intraday_mom_r12` | explore-20261025-1333#3 | archived: 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0 |

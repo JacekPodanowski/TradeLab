@@ -33,6 +33,7 @@ families:
   rsi2_us_index_dip: {enabled: false}   # harvested explore-20261025-0723#1 2026-11-05
   xauusd_horizon_coil_breakout: {enabled: false}   # harvested explore-20261025-1536#3 2026-11-05
   overnight_nasdaq_3down: {enabled: false}   # harvested explore-20261025-2104#2 2026-11-06
+  h_usdjpy_london_open_momentum_2: {enabled: false}   # harvested explore-20261025-2306#1 2026-11-06
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 
