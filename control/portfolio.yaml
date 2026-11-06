@@ -34,6 +34,8 @@ families:
   xauusd_horizon_coil_breakout: {enabled: false}   # harvested explore-20261025-1536#3 2026-11-05
   overnight_nasdaq_3down: {enabled: false}   # harvested explore-20261025-2104#2 2026-11-06
   h_opex_week_long: {enabled: false}   # harvested explore-20261026-0035#1 2026-11-06
+  xauusd_asia_up_europe_long: {enabled: false}   # harvested explore-20261026-0201#1 2026-11-06
+  xauusd_asia_europe_session_long: {enabled: false}   # harvested explore-20261026-0201#2 2026-11-06
 #  london_breakout: {enabled: true, pin: [v3], prune: [v2, v5], note: "v3 best E after costs"}
 #  rsi2_reversion:  {enabled: false, note: "E CI < 0 in all 4 variants"}
 

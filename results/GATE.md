@@ -1,4 +1,4 @@
-# GATE  2026-11-06 04:33 UTC
+# GATE  2026-11-06 04:54 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -226,6 +226,8 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | williams_r_zone_scalper@v1 | - | 1 of 10 | - | -3.5R 17tr | weak | - |
 | williams_vix_fix_panic_buy@v1 | - | 6 of 11 | - | -1.2R 33tr | weak | - |
 | xagusd_intraday_mom_r12@v1 | - | 0 of 11 | - | -16.2R 127tr | fail | - |
+| xauusd_asia_europe_session_long@v1 | - | - | - | -18.4R 260tr | weak | wait: its periods are not finished |
+| xauusd_asia_up_europe_long@v1 | - | - | - | +7.9R 121tr | pass | wait: its periods are not finished |
 | xauusd_bhatti_vwap_ema_m15@v1 | - | 3 of 11 | - | +6.0R 103tr | pass | - |
 | xauusd_brussels_firstbreak@v1 | - | 0 of 11 | - | -22.9R 131tr | fail | - |
 | xauusd_d1_regime_pullback@v1 | 2025 152% | 4 of 10 | +2.0R 526tr | not opened | - | - |
