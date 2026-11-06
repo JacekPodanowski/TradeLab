@@ -3,8 +3,7 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- strategy **xauusd_asia_europe_session_long**: 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on 5154: none overall
-- strategy **xauusd_asia_up_europe_long**: 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall
+- nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-06 · **xauusd_asia_up_europe_long** · 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall
@@ -199,6 +198,8 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-06 · **williams_vix_fix_reversal** (+ its inverse) · rejected (its inverse too); 36,913 events; excess -0.02 R
+- formation: 2026-11-06 · **us_index_930_retest_continuation** · rejected; 3,728 events; excess +0.02 R; as a trade -0.15R after costs on 3,973
+- formation: 2026-11-06 · **us_index_930_midpoint_reversion** · rejected; 8,175 events; excess +0.01 R; as a trade -0.17R after costs on 14,908
 - formation: 2026-11-06 · **nas100_vix_band_reversion** (+ its inverse) · rejected (its inverse too); 1,281 events; excess -0.09 R
 - formation: 2026-11-06 · **crypto_weekend_negative_monday_decline** · rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916
 - formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462

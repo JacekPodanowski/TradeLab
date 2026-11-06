@@ -39,8 +39,8 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `formations/us_index_930_midpoint_reversion.yaml` | explore-20261026-0242#2 | testing |
-| 2026-11-06 | `formations/us_index_930_retest_continuation.yaml` | explore-20261026-0242#1 | testing |
+| 2026-11-06 | `us_index_930_midpoint_reversion` |  | archived: rejected; 8,175 events; excess +0.01 R; as a trade -0.17R after costs on 14,908 |
+| 2026-11-06 | `us_index_930_retest_continuation` |  | archived: rejected; 3,728 events; excess +0.02 R; as a trade -0.15R after costs on 3,973 |
 | 2026-11-06 | `xauusd_asia_europe_session_long` | explore-20261026-0201#2 | archived: 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on |
 | 2026-11-06 | `xauusd_asia_up_europe_long` | explore-20261026-0201#1 | archived: 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on  |
 | 2026-11-06 | `strategies/h_opex_week_long/v1.tsf.yaml` | explore-20261026-0035#1 | testing |
