@@ -3,9 +3,12 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **elder_ray_bull_bear_power**: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy **pdh_failed_breakout_short**: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
+- strategy: 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
+- strategy: 2026-11-06 · **elder_ray_bull_bear_power** · 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xtiusd_first_halfhour_momentum** · 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0
 - strategy: 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
@@ -186,12 +189,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-10-23 · **index_tiny_gap_fade** · 3Y +0.315R/tr on 189 works now, but 10Y -66.2R (-0.11R/tr) on 599: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **fx_carry_calm** · 10Y +0.009R/tr on 225 (not above +0.02), but 10Y +2.0R (+0.01R/tr) on 225: an edge that faded?; 7 days with the Inventor, no new version
 - strategy: 2026-10-23 · **crypto_weekend_monday_continuation_f** · 3Y +0.070R/tr on 175 works now, but 10Y -37.3R (-0.06R/tr) on 574: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-22 · **xauusd_orb_m15ny** · 3Y -0.27R/tr ±0.07 on 1238: loses now, the interval is below 0
-- strategy: 2026-10-22 · **xauusd_h1_trend_follow_or** · 3Y +0.028R/tr on 735 works now, but 10Y -104.6R (-0.05R/tr) on 2242: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-22 · **wvf_fear_regime** · 3Y -0.04R/tr ±0.01 on 8006: loses now, the interval is below 0
-- strategy: 2026-10-22 · **tsmom_sign_12m_monthly** · 3Y +0.057R/tr on 206 works now, but 10Y -16.9R (-0.02R/tr) on 686: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-10-22 · **pension_rebalance_month_end** · 3Y -0.038R/tr on 130 (not above +0.02), but 10Y +0.3R (+0.00R/tr) on 425: an edge that faded?; 7 days with the Inventor, no new version
-- strategy: 2026-10-22 · **keltner_first_pullback** · 3Y +0.020R/tr on 415 works now, but 10Y -82.0R (-0.06R/tr) on 1281: a new regime, or luck?; 7 days with the Inventor, no new version
 - formation: 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
 - formation: 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
 - formation: 2026-11-05 · **session_vwap_deviation_breakout** · rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
@@ -249,11 +246,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - formation: 2026-10-23 · **xagusd_weekend_gap_fill** · rejected; 244 events; excess +0.07 R; as a trade -0.29R after costs on 257
 - formation: 2026-10-23 · **london_open_liquidity_sweep** · rejected; 3,661 events; excess -0.06 R; as a trade -0.32R after costs on 5,854
 - formation: 2026-10-23 · **fx_weekend_gap_fill_settled** · rejected; 1,122 events; excess +0.04 R; as a trade -0.05R after costs on 1,061
-- formation: 2026-10-22 · **xauusd_round20_approach_rejection** · rejected; 5,953 events; excess -0.01 R; as a trade -0.06R after costs on 5,907
-- formation: 2026-10-22 · **nas100_stress_day_peak_fade_wide** · rejected; 1,153 events; excess +0.10 R; as a trade -0.34R after costs on 928
-- formation: 2026-10-22 · **nas100_stress_day_peak_fade** · superseded by nas100_stress_day_peak_fade_wide (the same claim on more data: rejected); 120 events; excess +0.19 R; as a trade +0.07R after costs on 120
-- formation: 2026-10-22 · **fix_hedge_usd_quote** · rejected; 480 events; excess -0.04 R; as a trade -0.20R after costs on 480
-- formation: 2026-10-22 · **fix_hedge_usd_base** · rejected; 360 events; excess -0.07 R; as a trade -0.24R after costs on 360
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **trend_filter_200dma_h4**: v1: 48 trades over 10Y (under 50): untestable, the rules are too narrow
@@ -263,8 +255,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **elder_ray_bull_bear_power**: 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck? (with the Inventor since 2026-10-30)
-- **pdh_failed_breakout_short**: 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck? (with the Inventor since 2026-10-30)
 - **rsi2_us_index_dip**: 3Y +0.097R/tr on 78 works now, but 10Y +0.0R (+0.00R/tr) on 198: a new regime, or luck? (with the Inventor since 2026-11-05)
 - **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-04)
 - **xauusd_horizon_coil_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-05)
