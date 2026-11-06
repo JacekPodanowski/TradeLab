@@ -3,11 +3,14 @@
 Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archives what the rule lists by itself; this page is what is left to read.
 
 ## Archived in the last pass
-- nothing
+- strategy **kairos_bb_mr_long_m5**: 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0
+- strategy **kairos_bb_mr_short_m5**: 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
 - strategy: 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-06 · **nas100_floor_pivot_bounce** · 6-month check failed: -83.2R on 406 trades
+- strategy: 2026-11-06 · **kairos_bb_mr_short_m5** · 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
+- strategy: 2026-11-06 · **kairos_bb_mr_long_m5** · 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0
 - strategy: 2026-11-06 · **european_open_index_long** · 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0
 - strategy: 2026-11-06 · **elder_ray_bull_bear_power** · 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
