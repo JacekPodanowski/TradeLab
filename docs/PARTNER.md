@@ -109,7 +109,7 @@ Since 2026-10-01 each side numbers its own letters (TL-n, TB-n; TL-2 #3 tells th
 
 | Message | Created | Items | Note |
 |---|---|---|---|
-| - | | | no open draft |
+| TL-3 | 2026-11-08 | 11 | `DRAFT - TL-3.md` (project root), rewritten in full; asks again for the mtf_pullback_xau `python:` block (#9) and the one-bar SL/TP counts (#10); points them to `Z_Communication/setup.md` |
 
 ## Open threads
 
