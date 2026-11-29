@@ -1,4 +1,4 @@
-# GATE  2026-11-12 21:12 UTC
+# GATE  2026-11-29 22:15 UTC
 the checks a version passes before the demo trades it (research/gate.py; owner, 2026-10-26): **years** = the best year's share of the 10Y total and the positive years; **3x slip** = the 10Y at three times the model's slippage; **6 months** = the sealed holdout, opened once (pass: 10+ trades and R above 0; fail: its 90% interval wholly below 0; weak: at or below 0 but inside the noise); **6 months result** is that check alone, **the Lab does** is the whole rule (archive.judge: years, 3x slippage, 6 months, the periods).
 
 | version | best year | positive years | 10Y at 3x slip | 6 months | 6 months result | the Lab does |
@@ -38,7 +38,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | compression_expansion@v1 | - | 0 of 11 | - | -98.9R 1648tr | fail | - |
 | concretum_donchian_trend@v1 | 2021 87% | 5 of 10 | +110.6R 41tr | not opened | - | - |
 | cp1_candlestick_pattern_eurjpy_m1@v1 | - | 0 of 11 | - | -1936.4R 2249tr | fail | - |
-| crude_oil_ma_reversion@v1 | - | 5 of 9 | - | -0.8R 8tr | few | inventor: 5Y +0.116R/tr on 70 works now, but 10Y -2.2R (-0.02R/tr) on 119: a new |
+| crude_oil_ma_reversion@v1 | - | 5 of 9 | - | -0.8R 8tr | few | - |
 | crypto_donchian_trend@v1 | 2021 35% | 6 of 10 | +69.5R 119tr | +7.2R 8tr | few | keep: 5Y +0.741R/tr on 69, 10Y +73.7R (+0.62R/tr) on 119 |
 | crypto_donchian_trend@v2 | 2021 32% | 6 of 10 | +63.5R 126tr | +5.0R 8tr | few | keep: 3Y +0.534R/tr on 50, 10Y +67.8R (+0.54R/tr) on 126 |
 | crypto_donchian_trend@v3 | 2021 89% | 5 of 10 | - | +7.7R 10tr | pass | archive: 10Y: only 5 of 10 years positive (under 60%) |
@@ -65,7 +65,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | eurusd_bizday_cycle@v1 | - | 2 of 11 | - | -13.5R 262tr | weak | - |
 | eurusd_h1_bb_band_fade@v1 | - | 1 of 11 | - | -5.3R 172tr | weak | - |
 | fibo_correction@v1 | - | 3 of 11 | - | -14.8R 207tr | weak | - |
-| first_15m_candle_direction@v1 | - | 6 of 11 | - | -6.0R 262tr | weak | inventor: 3Y +0.029R/tr on 1543 works now, but 10Y -79.8R (-0.02R/tr) on 5130: a |
+| first_15m_candle_direction@v1 | - | 6 of 11 | - | -6.0R 262tr | weak | - |
 | first_hour_range_continuation@v1 | 2017 46% | 7 of 11 | +46.1R 100tr | -1.0R 1tr | few | keep: 10Y +0.606R/tr on 100, 10Y +60.6R (+0.61R/tr) on 100 |
 | ftse_event_day_auction_short@v1 | 2018 45% | 8 of 11 | +13.4R 78tr | +0.1R 3tr | few | keep: 10Y +0.283R/tr on 78, 10Y +22.1R (+0.28R/tr) on 78 |
 | fusion_sniper_momentum@v1 | - | 2 of 11 | - | +19.6R 145tr | pass | - |
@@ -73,7 +73,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | fx_invoice_effect_eu@v1 | - | 5 of 11 | - | +7.2R 131tr | pass | - |
 | fx_invoice_effect_us@v1 | - | 1 of 11 | - | -25.4R 131tr | fail | - |
 | gap_and_go_us_index@v1 | - | 2 of 11 | - | -3.8R 46tr | weak | - |
-| gap_down_continuation_ny_open@v1 | - | 2 of 11 | - | -21.3R 74tr | weak | inventor: 3Y +0.057R/tr on 371 works now, but 10Y -149.8R (-0.12R/tr) on 1293: a |
+| gap_down_continuation_ny_open@v1 | - | 2 of 11 | - | -21.3R 74tr | weak | - |
 | gbpjpy_monday_seasonal_long@v1 | 2023 129% | 7 of 11 | - | -0.5R 26tr | weak | - |
 | ger40_four_ema_long@v1 | 2025 94% | 7 of 11 | -0.0R 2910tr | not opened | - | - |
 | ger40_four_ema_long@v2 | 2025 84% | 7 of 11 | +7.6R 2910tr | not opened | - | - |
@@ -92,7 +92,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_friday_calendar_long@v4 | - | 6 of 11 | - | -5.8R 58tr | weak | - |
 | gold_h1_bb_newhigh_breakout@v1 | 2025 471% | 5 of 11 | - | -0.4R 19tr | weak | - |
 | gold_h4_donchian_2r@v1 | 2025 70% | 8 of 11 | +21.9R 405tr | not opened | - | - |
-| gold_london_range_breakout_xauusd@v1 | - | 5 of 11 | - | -3.5R 7tr | few | inventor: 3Y +0.074R/tr on 61 works now, but 10Y -5.2R (-0.03R/tr) on 158: a new |
+| gold_london_range_breakout_xauusd@v1 | - | 5 of 11 | - | -3.5R 7tr | few | - |
 | gold_monday_short@v1 | - | 5 of 11 | - | +7.7R 26tr | pass | - |
 | gold_morning_short_sma@v1 | - | 5 of 11 | - | -10.1R 78tr | fail | - |
 | gold_offcalendar_shock_absorption@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
@@ -100,7 +100,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | gold_overnight_to_ny_momentum@v1 | - | 1 of 11 | - | -32.3R 26tr | weak | - |
 | gold_overnight_z_us_session@v1 | - | 0 of 11 | - | -1.6R 48tr | weak | - |
 | gold_propfirm_nyam_trend@v1 | - | 4 of 11 | - | -1.3R 3tr | few | - |
-| gold_propfirm_pm_mr@v1 | - | 2 of 11 | - | -2.8R 31tr | weak | inventor: 3Y +0.034R/tr on 203 works now, but 10Y -87.5R (-0.13R/tr) on 667: a n |
+| gold_propfirm_pm_mr@v1 | - | 2 of 11 | - | -2.8R 31tr | weak | - |
 | gold_propfirm_session_mr@v1 | - | 2 of 11 | - | +2.3R 33tr | pass | - |
 | gold_propfirm_session_regime@v1 | - | 1 of 11 | - | +13.0R 88tr | pass | - |
 | gold_seasonal_donchian@v1 | 2025 149% | 5 of 11 | - | +3.2R 7tr | few | - |
@@ -232,14 +232,14 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | overnight_nasdaq_3down@v1 | - | - | - | +0.0R 0tr | few | wait: its periods are not finished |
 | pattern_rotation_vol_filter@v1 | - | 0 of 11 | - | -13.2R 300tr | weak | - |
 | pdh_failed_breakout_short@v1 | - | 4 of 11 | - | +12.5R 102tr | pass | - |
-| premarket_move_fade_us_index@v1 | - | 5 of 11 | - | +2.3R 34tr | pass | inventor: 3Y +0.048R/tr on 176 works now, but 10Y -1.7R (-0.00R/tr) on 576: a ne |
+| premarket_move_fade_us_index@v1 | - | 5 of 11 | - | +2.3R 34tr | pass | - |
 | prev_close_range_breakout@v1 | - | 3 of 11 | - | +40.2R 599tr | pass | - |
 | prior_day_breakout_long_gold@v1 | 2025 635% | 6 of 11 | - | -2.3R 43tr | weak | - |
 | pullback_reversion_ma@v1 | - | 4 of 11 | - | -4.5R 188tr | weak | - |
 | range_midpoint_reversion@v1 | - | 0 of 11 | - | -32.8R 1673tr | weak | - |
 | rsi14_200ema_xauusd_m5@v1 | - | 0 of 11 | - | -117.5R 148tr | fail | - |
 | rsi2_us_index_dip@v1 | 2024 18124% | 6 of 10 | - | +0.2R 17tr | pass | - |
-| rsi_breakout_above_70@v1 | - | 6 of 11 | - | -2.9R 163tr | weak | inventor: 3Y +0.041R/tr on 1148 works now, but 10Y -55.3R (-0.01R/tr) on 3774: a |
+| rsi_breakout_above_70@v1 | - | 6 of 11 | - | -2.9R 163tr | weak | - |
 | schaff_tc_cycle@v1 | - | 1 of 11 | - | -466.0R 4345tr | fail | - |
 | silver_lead_gold_h1@v1 | - | 2 of 11 | - | -7.8R 343tr | weak | - |
 | sma200_pullback_xauusd_m15@v1 | - | 1 of 11 | - | -29.4R 379tr | fail | - |
@@ -329,7 +329,7 @@ the checks a version passes before the demo trades it (research/gate.py; owner, 
 | xauusd_rsi14_mr_50ema@v1 | - | 0 of 11 | - | +2.2R 321tr | pass | - |
 | xauusd_stoch_bb_daily_breakout@v1 | - | 3 of 11 | - | -3.5R 13tr | weak | - |
 | xauusd_trend_pullback_m5@v1 | 2024 72% | 6 of 11 | - | +3.5R 10tr | pass | - |
-| xauusd_vol_band_breakout@v1 | - | 4 of 11 | - | +4.5R 116tr | pass | inventor: 3Y +0.029R/tr on 772 works now, but 10Y -32.4R (-0.01R/tr) on 2543: a  |
+| xauusd_vol_band_breakout@v1 | - | 4 of 11 | - | +4.5R 116tr | pass | - |
 | xngusd_thursday_bounce_short@v1 | - | 1 of 10 | - | -2.3R 7tr | few | - |
 | xrp_d1_adx_directional@v1 | 2024 57% | 5 of 10 | +27.0R 59tr | not opened | - | - |
 | xrp_d1_bb_breakout@v1 | 2024 51% | 6 of 10 | +34.5R 60tr | not opened | - | - |
