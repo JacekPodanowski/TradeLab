@@ -1,0 +1,64 @@
+# Harvested from explore-20261016-0742#2 by the free research agents (2026-11-10); imported untested (T-64).
+formation: '1'
+id: large_momentum_bar_continuation
+name: Large momentum bar continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Practitioner claim: a wide-range bar closing near its extreme shows committed participation and tends to be followed
+    by further movement in the same direction.'
+  link: https://www.investopedia.com/terms/m/marubozu.asp
+  summary: 'A bar whose range exceeds 1.5 ATR and closes in the direction of the move (bullish or bearish) is treated as a
+    momentum bar; price is claimed to continue in that direction over the next few bars.
+
+    '
+  harvest: explore-20261016-0742#2
+description: 'A single bar with range greater than 1.5 ATR that closes bullish (close near the high) or bearish (close near
+  the low). The claim is that such a bar reflects committed participation and is followed by continuation rather than reversal.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - BTCUSD
+  timeframes:
+  - M15
+  - H1
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high - low > 1.5 * atr and close > open and close > (high + low) / 2
+  short: high - low > 1.5 * atr and close < open and close < (high + low) / 2
+claim:
+  horizon_bars: 5
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-10'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 112830
+  excess_r: 0.002
+  ci: [-0.003, 0.007]
+  p: 0.41132
+  q: 0.793
+  hit: 0.455
+  baseline_hit: 0.43
+  backtest:
+    trades: 165188
+    e_r: -0.183
+    ci: [-0.187, -0.178]
+    pf: 0.67
+    total_r: -30164.1
+    cost_atr: 0.2
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 165188'
+  report: results/formations/large_momentum_bar_continuation.md

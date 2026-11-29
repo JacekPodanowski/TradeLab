@@ -1,0 +1,91 @@
+# Harvested from explore-20261018-1400#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_overnight_ny_momentum
+  version: 1
+  name: Gold Overnight-to-NY Session Momentum Carry-Over
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Intraday session momentum on spot gold (Gao-Han-Li-Zhou / Baltussen): a >=0.5-sigma
+    overnight move (18:00->08:00 NY) predicts continuation in the New York session (08:00->16:00 NY). Long and short, one
+    trade per session, flat before the 17:00 financing cut. Source: Stratmill hypothesis Spot Gold Overnight-to-New-York (stratmill.com).
+
+    '
+  tags:
+  - momentum
+  - session
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1400#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:59
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  z_entry: 0.5
+  lookback: 20
+  sl_pct: 0.015
+indicators:
+  on_ret:
+    fn: roc
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: zscore(on_ret, $lookback) >= $z_entry
+    order:
+      type: market
+  short:
+    trigger: zscore(on_ret, $lookback) <= -$z_entry
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  time_exit: 8h
+evolution:
+  tune:
+    z_entry:
+      role: entry
+      min: 0.3
+      max: 1.0
+      step: 0.1
+    lookback:
+      role: filter
+      choices:
+      - 10
+      - 20
+      - 40
+    sl_pct:
+      role: stop
+      min: 0.01
+      max: 0.02
+      step: 0.005
+risk:
+  size: default

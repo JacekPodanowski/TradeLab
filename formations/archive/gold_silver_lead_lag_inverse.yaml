@@ -1,0 +1,53 @@
+# Written by the Formationer: the inverse of gold_silver_lead_lag (its event study moved against its claim).
+# Rewritten whenever gold_silver_lead_lag is tested; change gold_silver_lead_lag, not this file.
+formation: '1'
+id: gold_silver_lead_lag_inverse
+name: Gold leads silver (short-horizon cross-metal spillover) (inverse)
+kind: flow
+source: {type: inverted, ref: gold_silver_lead_lag, summary: 'The opposite of gold_silver_lead_lag: its event study
+    moved against its claim (2026-11-11). Written and tested by the Formationer together with it, never on its own.'}
+description: 'A completed gold bar moves more than a threshold in percentage terms; the claim is that silver moves
+  in the same direction over the next few bars (gold is the information anchor, silver the higher-beta satellite).
+  Detect on the bar where the gold move completes; the trade is on XAGUSD. The source proves a 1-minute lead statistically
+  but reports no magnitude; M5 and M15 are included to test whether the spillover survives to a horizon whose target
+  can clear the silver round trip.
+
+  '
+market:
+  symbols: [XAGUSD]
+  timeframes: [M1, M5, M15]
+params: {gold_move_pct: 0.001}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'close@XAUUSD / close@XAUUSD[1] - 1 > $gold_move_pct', short: 'close@XAUUSD / close@XAUUSD[1] - 1
+    < -$gold_move_pct'}
+claim: {horizon_bars: 6, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  inverted_from: gold_silver_lead_lag
+  period: 2016-05 .. 2026-05
+  events: 72262
+  excess_r: 0.011
+  ci: [0.005, 0.017]
+  p: 0.00276
+  q: 0.0157
+  backtest:
+    trades: 86355
+    e_r: -0.57
+    ci: [-0.586, -0.555]
+    pf: 0.22
+    total_r: -49250.1
+    cost_atr: 0.65
+    bracket:
+      stop_atr: 3.25
+      cost_atr: 0.65
+      trades: 73588
+      e_r: -0.265
+      ci: [-0.272, -0.257]
+      pf: 0.2
+      total_r: -19466.2
+      status: rejected
+  why: 'edge +0.01 R (q 0.016) doesn''t pay: -0.57R after costs; with a 3.25-ATR stop -0.26R'
+  report: results/formations/gold_silver_lead_lag_inverse.md

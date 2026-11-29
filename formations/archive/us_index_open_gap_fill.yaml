@@ -1,0 +1,67 @@
+# Harvested from explore-20261027-0511#2 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: us_index_open_gap_fill
+name: US index open-gap fill
+kind: reversal
+source:
+  type: practitioner
+  ref: 'Gap-fill intraday strategy (Alpaca): 0.3-2.0% open gap, 60% fill target, 40% stop'
+  link: https://github.com/Smokey659/intraday-gap-strategy
+  summary: 'After a 0.3-2.0% gap at the US cash open, price tends to fill part of the gap within the session; regime-filtered,
+    VIX<30, two confirmation candles, 60% fill target.
+
+    '
+  harvest: explore-20261027-0511#2
+description: 'A gap between today''s open and yesterday''s close of 0.3-2.0% on a US index; the formation fires on the opening
+  bar and the claim is a partial (60%) fill of that gap.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev_day:
+    fn: prev_day
+detect:
+  long: time_is('09:30') and open < prev_day.close * 0.997 and open > prev_day.close * 0.98
+  short: time_is('09:30') and open > prev_day.close * 1.003 and open < prev_day.close * 1.02
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4985
+  excess_r: 0.0
+  ci: [-0.035, 0.036]
+  p: 0.99823
+  q: 1.0
+  hit: 0.495
+  baseline_hit: 0.496
+  backtest:
+    trades: 4931
+    e_r: -0.226
+    ci: [-0.261, -0.192]
+    pf: 0.62
+    total_r: -1115.9
+    cost_atr: 0.258
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.23R after costs on 4931'
+  report: results/formations/us_index_open_gap_fill.md

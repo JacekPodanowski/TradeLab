@@ -1,0 +1,95 @@
+# Harvested from explore-20261026-2219#2 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: momentum_breakout_vol_expansion
+  version: 1
+  name: Momentum breakout with volatility expansion
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, BTCUSD, XTIUSD. Break of the prior 20-bar extreme, but only on a bar whose
+    range is at least 1.5x the recent average range (a genuine volatility expansion, not a quiet drift through the level).
+    Stop 0.25 ATR beyond the breaking bar''s own extreme; 5-bar cooldown per direction. Source: anirudhatalmale6-alt/xauusd-strategy-backtest
+    F2 (src/families.py), rules as coded.
+
+    '
+  tags:
+  - breakout
+  - momentum
+  - volatility
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-2219#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  channel: 20
+  range_mult: 1.5
+  sl_atr: 0.25
+  cooldown: 5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+filters: []
+open:
+  long:
+    trigger: close > dc.upper[1] and (high - low) >= $range_mult * mean(high - low, $channel) and close > open
+    order:
+      type: market
+  short:
+    trigger: close < dc.lower[1] and (high - low) >= $range_mult * mean(high - low, $channel) and close < open
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 55
+    range_mult:
+      role: filter
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 0.25
+      max: 1.0
+      step: 0.25
+risk:
+  size: default

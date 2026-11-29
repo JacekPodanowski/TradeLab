@@ -1,0 +1,75 @@
+# Harvested from explore-20261027-0634#5 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: large_bar_shock_reversal
+name: Large-bar shock reversal
+kind: reversal
+source:
+  type: lead
+  ref: 'theedgethatwasnt.com experiment #51 (post-shock counter-trend retrace); coarser M5/M15 adaptation'
+  link: https://theedgethatwasnt.com/experiments/51-post-shock-counter-trend-retrace-live.html
+  summary: 'A single bar whose range exceeds 2 ATR marks a velocity shock; price tends to retrace counter-trend within the
+    next few bars. Tested here as a coarse, price-only formation.
+
+    '
+  harvest: explore-20261027-0634#5
+description: 'A bar whose high-low range exceeds k ATR is treated as a shock; the claim is that price reverses (fades) the
+  shock within the next horizon bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  - NAS100
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  k: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < open - $k * atr
+  short: close > open + $k * atr
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 38074
+  excess_r: 0.024
+  ci: [0.014, 0.033]
+  p: 6.0e-05
+  q: 0.0024
+  hit: 0.504
+  baseline_hit: 0.483
+  backtest:
+    trades: 42170
+    e_r: -0.263
+    ci: [-0.272, -0.253]
+    pf: 0.57
+    total_r: -11070.3
+    cost_atr: 0.312
+    bracket:
+      stop_atr: 1.56
+      cost_atr: 0.312
+      trades: 42546
+      e_r: -0.185
+      ci: [-0.192, -0.178]
+      pf: 0.59
+      total_r: -7875.7
+      status: rejected
+  why: 'edge +0.02 R (q 0.002) doesn''t pay: -0.26R after costs; with a 1.56-ATR stop -0.19R'
+  report: results/formations/large_bar_shock_reversal.md

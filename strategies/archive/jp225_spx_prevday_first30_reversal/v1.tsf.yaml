@@ -1,0 +1,78 @@
+# Harvested from explore-20261027-1809#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: jp225_spx_prevday_first30_reversal
+  version: 1
+  name: Nikkei first 30 min reversal after positive prior-day SPX
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: JP225. Iwanaga 2026: when the previous day''s S&P 500 return was positive, the first 30
+    minutes of the Nikkei session tend to reverse (lower return), strongest when the overnight Nikkei move has the same sign.
+    We short the first 30 minutes in that case. Source: https://www.sciencedirect.com/science/article/pii/S3050700626000204
+
+    '
+  tags:
+  - intraday
+  - reversal
+  - intermarket
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1809#2
+market:
+  symbols:
+  - JP225
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - 09:05
+  flatten:
+    before_weekend: false
+  max_hold: 30m
+params:
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  spx_pd:
+    fn: prev_day
+    symbol: US500
+filters:
+- name: spx_up
+  when: spx_pd.close > spx_pd.open
+open:
+  short:
+    trigger: spx_pd.close > spx_pd.open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 30m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default

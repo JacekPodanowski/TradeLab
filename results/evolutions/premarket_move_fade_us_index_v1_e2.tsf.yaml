@@ -1,0 +1,92 @@
+# Evolution e2 of premarket_move_fade_us_index@v1 (C-0349): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/premarket_move_fade_us_index/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: premarket_move_fade_us_index
+  version: 1e2
+  name: Premarket move fade on US indices (Thinridge Morning Move)
+  author: webharvester
+  created: 2026-11-08
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500. Measure the 08:00-09:30 ET move of the US index vs its 08:00
+    open. If it is at least 0.40% down, buy on the next bar''s open; if it is at least 0.40% up, sell short. Exit
+    at 10:15 ET; source has no stop and no target, one trade a day. The draft adds a 10-ATR M1 stop only because
+    the engine requires one. Source: Thinridge, "Morning move" (TR-26-0003), tested on NQ/ES/RTY/YM futures, 2008-2026.
+
+    '
+  tags: [intraday, reversal, premarket, us-index]
+  lineage:
+    parent: premarket_move_fade_us_index@v1
+    origin: evolver
+    created: 2026-11-08T00:54Z
+    changes:
+    - path: evolution.optional_filters.inv_vol_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: vol, op: <=, cut: 1.071, side: short}
+    - path: evolution.optional_filters.inv_weekday_short_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: weekday, op: <=, cut: 1.0, side: short}
+    - {path: params.sl_atr, from: 10.0, to: 9.0}
+    - {path: params.move_pct, from: 0.004, to: 0.0045}
+    - {path: params.hold_bars, from: 44, to: 49}
+    evidence:
+      chain: C-0349
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_vol_short_max [invented: vol <= 1.071 (short)]; +inv_weekday_short_max [invented: weekday <=
+          1 (short)]', sl_atr 10.0→9.0; move_pct 0.004→0.0045; hold_bars 44→49]
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 400, total_r: -10.26, r_per_trade: -0.026, score: -0.459}
+        new: {n: 202, total_r: 41.53, r_per_trade: 0.206, score: 2.327}
+      check: {base: null, new: null}
+      invented: ['+inv_vol_short_max [invented: vol <= 1.071 (short)]', '+inv_weekday_short_max [invented: weekday
+          <= 1 (short)]']
+  source: explore-20261026-1609#1
+market:
+  symbols: [NAS100, US500]
+  timeframes: [M1]
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['09:30', '09:35']
+  flatten: {before_weekend: false}
+  max_hold: 45m
+params: {move_pct: 0.0045, hold_bars: 49, sl_atr: 9.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  sr: {fn: session_range, start: '08:00', end: '09:30'}
+  inv_atr14: {fn: atr, length: 14}
+  inv_atr100: {fn: atr, length: 100}
+filters:
+  short:
+  - {name: inv_vol_short_max, when: (inv_atr14 / inv_atr100) <= 1.071}
+  - {name: inv_weekday_short_max, when: day_of_week() <= 1}
+open:
+  long:
+    trigger: sr.close <= sr.open * (1 - $move_pct)
+    order: {type: market}
+  short:
+    trigger: sr.close >= sr.open * (1 + $move_pct)
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    move_pct: {role: entry, min: 0.003, max: 0.005, step: 0.0005}
+    hold_bars: {role: exit, min: 35, max: 50, step: 5}
+    sl_atr: {role: stop, min: 6.0, max: 15.0, step: 1.0}
+  optional_filters:
+  - {name: inv_vol_short_max, when: (inv_atr14 / inv_atr100) <= 1.071, side: short}
+  - {name: inv_weekday_short_max, when: day_of_week() <= 1, side: short}
+risk: {size: default}

@@ -1,0 +1,89 @@
+# Harvested from explore-20261026-1325#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: tsmom_blend_gold_h4
+  version: 1
+  name: TSMOM blend long-only gold H4
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Goulding/Harvey/Mazzoleni 2023 time-series momentum: static 50/50 blend of slow
+    (60 trading days) and fast (10 trading days) sign signals, long-only, H4. Source: yamiekondowe3/tsmom-blend-strategy Book
+    B gold sleeve.
+
+    '
+  tags:
+  - momentum
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1325#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  slow_bars: 308
+  fast_bars: 51
+  sl_atr: 5.0
+indicators:
+  slow:
+    fn: roc
+    length: $slow_bars
+  fast:
+    fn: roc
+    length: $fast_bars
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: slow > 0 and fast > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: slow <= 0 or fast <= 0
+risk:
+  size: default
+evolution:
+  tune:
+    slow_bars:
+      role: entry
+      choices:
+      - 251
+      - 308
+      - 365
+    fast_bars:
+      role: entry
+      choices:
+      - 42
+      - 51
+      - 60
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0

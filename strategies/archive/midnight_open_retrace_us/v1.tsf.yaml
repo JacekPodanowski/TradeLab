@@ -1,0 +1,103 @@
+# Harvested from explore-20261027-2012#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: midnight_open_retrace_us
+  version: 1
+  name: Midnight-open retrace on US indices
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Mean reversion to the midnight open (00:00 ET price) on US indices. RTH
+    opens away from the midnight level (MO) ~68% of days price retraces to MO during RTH; when overnight direction conflicts
+    with the gap direction (or the gap is flat) the retrace rate reaches 77-82%. Enter at the RTH open on the side toward
+    MO, target the MO level, 1-ATR stop, time-stop at the session close. Source: TradingStats "Midnight Open" study, NQ/ES/YM,
+    9,226 days, Feb 2014-Mar 2026 (tradingstats.net/midnight-open-futures-analysis): 68.0% NQ / 65.7% ES / 65.6% YM retrace;
+    85-87% when RTH opens close to MO, 42-46% when far; non-retrace days close on the opening side 99.6-100%.
+
+    '
+  tags:
+  - intraday
+  - mean-reversion
+  - us-index
+  - midnight-open
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2012#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:45
+  flatten:
+    before_weekend: true
+  max_hold: 390m
+params:
+  min_atr: 0.5
+  sl_atr: 1.0
+  flat_tol_atr: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  mo:
+    fn: price_at
+    time: 00:00
+  pd:
+    fn: prev_day
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: open < mo and abs(open - mo) >= $min_atr * atr and open >= pd.close - $flat_tol_atr * atr
+    order:
+      type: market
+  short:
+    trigger: open > mo and abs(open - mo) >= $min_atr * atr and open <= pd.close + $flat_tol_atr * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    price: mo
+  time_exit_bars: 26
+risk:
+  size: default
+evolution:
+  tune:
+    min_atr:
+      role: filter
+      min: 0.3
+      max: 1.0
+      step: 0.1
+    sl_atr:
+      role: stop
+      min: 0.75
+      max: 1.5
+      step: 0.25
+    flat_tol_atr:
+      role: filter
+      min: 0.1
+      max: 0.5
+      step: 0.1
+  constraints: []

@@ -1,0 +1,91 @@
+# Harvested from explore-20261026-0431#2 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us_index_post_holiday_long
+  version: 1
+  name: US index post-holiday NY day-session long
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Long the NY day session on the first trading day after US market holidays:
+    post-holiday days in North American indices returned about 3x a normal day over 1990-2024. Calendar coded with fixed-date
+    and nth-Monday approximations (Good Friday / Easter not expressible, skipped); about 9 events a year plus a few neighbouring
+    noise days. Long from just after the NY open to the close, stop and target in ATR, time exit into the close. Source: Vidal-Garcia
+    & Vidal (2025), The Holiday Effect, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5073776 (abstract; full text blocked).
+
+    '
+  tags:
+  - calendar
+  - seasonal
+  - holiday
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0431#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:35
+    - 09:45
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  sl_atr: 2.0
+  tp_atr: 4.0
+  time_exit_bars: 78
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: '(month_of_year() == 1 and between(day_of_month(), 2, 3)) or (month_of_year() == 1 and weekday_in(tue, tue) and
+      between(day_of_month(), 16, 22)) or (month_of_year() == 2 and weekday_in(tue, tue) and between(day_of_month(), 16, 22))
+      or (month_of_year() == 5 and weekday_in(tue, tue) and day_of_month() >= 26) or (month_of_year() == 6 and weekday_in(tue,
+      tue) and day_of_month() <= 1) or (month_of_year() == 6 and between(day_of_month(), 20, 22)) or (month_of_year() == 7
+      and between(day_of_month(), 5, 6)) or (month_of_year() == 9 and weekday_in(tue, tue) and between(day_of_month(), 2,
+      8)) or (month_of_year() == 11 and weekday_in(fri, fri) and between(day_of_month(), 23, 29)) or (month_of_year() == 12
+      and between(day_of_month(), 26, 28))
+
+      '
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+    time_exit_bars:
+      role: exit
+      min: 66
+      max: 90
+      step: 6
+risk:
+  size: default

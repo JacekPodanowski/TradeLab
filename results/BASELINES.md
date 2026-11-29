@@ -1,4 +1,4 @@
-# Long-term baselines (2026-11-01 00:02 UTC)
+# Long-term baselines (2026-11-29 00:15 UTC)
 
 What holding a symbol, or a plain long-only trend rule on it, made after costs and swaps: the yardstick for every long-only candidate (PLAN.md direction 9; src/tradelab/research/baselines.py). One unit held, not compounded; D1 bars; the periods end where the 6-month holdout begins.
 

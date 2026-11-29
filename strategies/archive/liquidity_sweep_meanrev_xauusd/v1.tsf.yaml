@@ -1,0 +1,115 @@
+# Harvested from explore-20261026-0717#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: liquidity_sweep_meanrev_xauusd
+  version: 1
+  name: Liquidity sweep mean reversion (XAUUSD/XAGUSD)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. M1-M15. A sweep of the last 20-bar high/low that closes back inside the
+    range, with EMA reclaim and VWAP filter, enters in the reversal direction; stop beyond the sweep wick approximated by
+    ATR, target the opposing liquidity pool approximated by 1.5 ATR. Source: TradingView "Liquidity Sweep Mean Reversion [XAUUSD/XAGUSD]"
+    by Just_Aboy (open source, updated 2026-04-13).
+
+    '
+  tags:
+  - mean_reversion
+  - liquidity_sweep
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0717#1
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - M1
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 4h
+params:
+  lookback: 20
+  ema_fast: 9
+  ema_slow: 13
+  sl_atr: 1.0
+  tp_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ema_f:
+    fn: ema
+    length: $ema_fast
+  ema_s:
+    fn: ema
+    length: $ema_slow
+  vwap:
+    fn: vwap
+  hi:
+    fn: highest
+    length: $lookback
+  lo:
+    fn: lowest
+    length: $lookback
+filters:
+  long:
+  - name: ema_reclaim
+    when: close > ema_f and ema_f > ema_s
+  short:
+  - name: ema_reclaim
+    when: close < ema_f and ema_f < ema_s
+open:
+  long:
+    trigger: low < lo[1] and close > lo[1] and close > vwap.value
+    order:
+      type: market
+  short:
+    trigger: high > hi[1] and close < hi[1] and close < vwap.value
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    lookback:
+      role: entry
+      choices:
+      - 20
+      - 50
+  constraints: []
+risk:
+  size: default

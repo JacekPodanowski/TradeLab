@@ -1,0 +1,79 @@
+# Harvested from explore-20261027-1850#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: first_15m_candle_direction
+  version: 1
+  name: First 15-minute candle direction (US index)
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. At 09:45 ET, if the 09:30-09:45 candle is green go long, if red go short;
+    hold to the close (15:59 ET). Source: CE Market Solutions strategy library (first-15-minute-candle-direction), NQ/ES session
+    timeframe 2024-2026, gross, no costs: NQ 513 trades PF 1.25 net +8,503 pts; ES 507 trades PF 1.19 net +1,434 pts. A single,
+    simple, session-anchored rule; the gross result is large on NQ but the 2-year window and lack of costs mean it must be
+    re-tested on our 10y history.
+
+    '
+  tags:
+  - session
+  - opening
+  - intraday
+  - index
+  - directional
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1850#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:45
+    - 09:46
+  flatten:
+    before_weekend: false
+  max_hold: 7h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > open
+    order:
+      type: market
+  short:
+    trigger: close < open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 375m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+risk:
+  size: default

@@ -1,0 +1,72 @@
+# Harvested from explore-20261027-1002#2 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: us_index_gap_up_continuation
+name: US index gap-up session continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: guanalyser.com Study 006, gap-and-go on 149 large US stocks, 6 months
+  link: https://guanalyser.com/test-bench/gap-and-go/
+  summary: 'On days opening more than +0.44% higher, the average trade after costs was +0.033% (gap-down and flat days were
+    negative); with opening volume above 2x its average the gap-up average rose to +0.163%. Breakout timing added nothing
+    over buying at range end. Exploratory, single 6-month window, no out-of-sample; small effect resting on a few large gaps.
+
+    '
+  harvest: explore-20261027-1002#2
+description: 'A US index session that opens with a gap up above +0.44% (session open more than 0.44% above the previous close)
+  tends to continue higher into the session; gap-down and flat opens do not. Volume amplification is not expressible in the
+  engine vocabulary and is omitted.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:35
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+  pd:
+    fn: prev_day
+detect:
+  long: time_in('09:30','09:35') and sr.open > pd.close * 1.0044
+  short: time_in('09:30','09:35') and sr.open < pd.close * 0.9956
+claim:
+  horizon_bars: 48
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1865
+  excess_r: 0.027
+  ci: [-0.019, 0.072]
+  p: 0.33589
+  q: 0.7427
+  hit: 0.511
+  baseline_hit: 0.498
+  backtest:
+    trades: 1865
+    e_r: -0.183
+    ci: [-0.225, -0.14]
+    pf: 0.66
+    total_r: -340.4
+    cost_atr: 0.223
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.07 < 0.1; as a trade -0.18R after costs on 1865'
+  report: results/formations/us_index_gap_up_continuation.md

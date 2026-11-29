@@ -1,0 +1,56 @@
+# Harvested from explore-20261026-1854#2 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: bos_continuation
+name: Break of structure continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Smart Money Concepts: break of structure (BOS) as trend continuation'
+  link: https://github.com/JamesRPowell/LiquiditySweep
+  summary: 'A close beyond the most recent swing high (bullish BOS) or below the most recent swing low (bearish BOS) is treated
+    as a trend-continuation signal. Tested here as a price-only formation; no cost-adjusted evidence in source.
+
+    '
+  harvest: explore-20261026-1854#2
+description: 'Market structure break: price closes beyond the prior swing high/low, suggesting the prevailing trend is continuing
+  rather than reversing.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - M15
+  - H1
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  st:
+    fn: structure
+detect:
+  long: st.bos == 1
+  short: st.bos == -1
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 52857
+  excess_r: -0.017
+  ci: [-0.024, -0.009]
+  p: 0.00037
+  q: 0.0098
+  hit: 0.467
+  baseline_hit: 0.467
+  why: 'moves the other way: excess -0.02 R (q 0.010); the inverse bos_continuation_inverse: rejected'
+  report: results/formations/bos_continuation.md
+  inverse: {id: bos_continuation_inverse, status: rejected, file: formations/bos_continuation_inverse.yaml}

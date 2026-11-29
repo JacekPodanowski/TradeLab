@@ -1,0 +1,72 @@
+# Evolution e1 of xauusd_friday_drift_long@v1 (C-0351): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/xauusd_friday_drift_long/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: xauusd_friday_drift_long
+  version: 1e1
+  name: XAUUSD Friday intraday drift long
+  author: webharvester
+  created: 2026-11-08
+  scope: {type: general}
+  description: '[GENERAL] Works on: XAUUSD. Long gold from the Friday open to the Friday 22:00 UTC close: evtradelabs
+    measured +0.138% mean daily drift on Friday (5,255 days, 2006-2026, p<0.001, survives Bonferroni), +0.177% (2006-2016)
+    and +0.099% (2016-2026). Revisits the failed gold_friday_calendar_long line with multi-comparison-surviving
+    evidence.
+
+    '
+  tags: [seasonality, calendar, gold]
+  lineage:
+    parent: xauusd_friday_drift_long@v1
+    origin: evolver
+    created: 2026-11-08T03:46Z
+    changes:
+    - path: evolution.optional_filters.inv_range100_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range100, op: '>=', cut: 0.191, side: null}
+    - {path: params.sl_atr, from: 1.0, to: 1.5}
+    evidence:
+      chain: C-0351
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_range100_min [invented: range100 >= 0.191]; sl_atr 1.0→1.5']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 355, total_r: 24.92, r_per_trade: 0.07, score: 0.564}
+        new: {n: 285, total_r: 56.89, r_per_trade: 0.2, score: 1.742}
+      check: {base: null, new: null}
+      invented: ['+inv_range100_min [invented: range100 >= 0.191]']
+  source: explore-20261026-2219#1
+market:
+  symbols: [XAUUSD]
+  timeframes: [H1]
+  context_timeframes: []
+session:
+  timezone: UTC
+  days: [fri]
+  entry_windows:
+  - ['00:00', '00:59']
+  flatten: {before_weekend: true}
+  max_hold: 22h
+params: {sl_atr: 1.5}
+indicators:
+  atr: {fn: atr, length: 14}
+filters:
+- {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.191'}
+open:
+  long:
+    trigger: high >= low
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+evolution:
+  tune:
+    sl_atr: {role: stop, min: 0.5, max: 2.0, step: 0.5}
+  optional_filters:
+  - {name: inv_range100_min, when: '((close - lowest(low, 100)) / (highest(high, 100) - lowest(low, 100))) >= 0.191'}
+risk: {size: default}

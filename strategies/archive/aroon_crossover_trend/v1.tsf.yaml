@@ -1,0 +1,116 @@
+# Harvested from explore-20261016-0943#1 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: aroon_crossover_trend
+  version: 1
+  name: Aroon crossover trend
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Aroon Up/Down crossover trend
+    entry: long when Aroon Up crosses above Aroon Down with Aroon Up above 50 and Aroon Down below 50; short on the opposite,
+    in the direction of the 200-period SMA. Stop 2 ATR, target 3 ATR.
+
+    '
+  tags:
+  - trend
+  - aroon
+  - crossover
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0943#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  aroon_len: 25
+  aroon_cross_level: 50
+  sma_len: 200
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  aroon:
+    fn: aroon
+    length: $aroon_len
+  sma:
+    fn: sma
+    length: $sma_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(aroon.up, aroon.down) and aroon.up > $aroon_cross_level and aroon.down < $aroon_cross_level and close
+      > sma
+    order:
+      type: market
+  short:
+    trigger: cross_below(aroon.up, aroon.down) and aroon.down > $aroon_cross_level and aroon.up < $aroon_cross_level and close
+      < sma
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: 48
+evolution:
+  tune:
+    aroon_len:
+      role: entry
+      choices:
+      - 14
+      - 25
+      - 50
+    aroon_cross_level:
+      role: filter
+      choices:
+      - 30
+      - 50
+      - 70
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 1.5*sl_atr
+risk:
+  size: default

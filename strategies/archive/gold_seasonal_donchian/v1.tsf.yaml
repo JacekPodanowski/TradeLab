@@ -1,0 +1,118 @@
+# Harvested from explore-20261028-0647#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_seasonal_donchian
+  version: 1
+  name: Gold seasonal Donchian breakout (AsliGold months)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long only, H4. Donchian(20) high breakout, but only in January, February, July,
+    August, September, December and only above the 200-bar SMA. Initial stop 1.5 ATR, target 8 ATR, break-even at 1R then
+    3 ATR chandelier trail. Source: goldpriceactiontrading.com, "Gold Trading Strategy TradingView: 3-System XAUUSD Portfolio"
+    (AsliGold XAUUSD D1 Seasonal6 v2), open-source Pine on TradingView.
+
+    '
+  tags:
+  - trend
+  - breakout
+  - seasonal
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0647#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 10d
+params:
+  dc_len: 20
+  sma_len: 200
+  sl_atr: 1.5
+  tp_atr: 8.0
+  trail_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $dc_len
+  sma:
+    fn: sma
+    length: $sma_len
+filters:
+- name: seasonal_month
+  when: month_of_year() == 1 or month_of_year() == 2 or month_of_year() == 7 or month_of_year() == 8 or month_of_year() ==
+    9 or month_of_year() == 12
+- name: above_sma
+  when: close > sma
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  break_even:
+    trigger_r: 1.0
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 1.0
+  time_exit_bars: 60
+evolution:
+  tune:
+    dc_len:
+      role: entry
+      choices:
+      - 10
+      - 20
+      - 40
+    sma_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 4.0
+      max: 10.0
+      step: 1.0
+    trail_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,101 @@
+# Harvested from explore-20261026-1731#2 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_option_expiry_reversal
+  version: 1
+  name: BTCUSD reversal around Deribit 08:00 UTC option expiry
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. Peer-reviewed (Weiss et al. 2026, Finance Research Letters): BTC falls in the
+    hour before the 08:00 UTC Deribit option expiry and reverses over the next 2 hours when at-the-money open interest is
+    in the top decile and net gamma is negative (V-shaped reversal, ~USD 50M/yr wealth transfer). Simplified testable form:
+    if BTC declined over the 4 bars (1 hour on M15) into the 08:00 expiry, go long at the expiry bar and hold 2 hours; if
+    it rose, go short. Costs: BTCUSD round trip ~40. Source: https://doi.org/10.1016/j.frl.2026.110340
+
+    '
+  tags:
+  - crypto
+  - options-expiry
+  - reversal
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1731#2
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 08:00
+    - 08:15
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  lookback_bars: 4
+  sl_atr: 1.5
+  tp_mult: 1.5
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: close < close[$lookback_bars]
+    order:
+      type: market
+  short:
+    trigger: close > close[$lookback_bars]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_mult
+  time_exit_bars: 8
+evolution:
+  tune:
+    lookback_bars:
+      role: entry
+      choices:
+      - 3
+      - 4
+      - 6
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_mult:
+      role: exit
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default

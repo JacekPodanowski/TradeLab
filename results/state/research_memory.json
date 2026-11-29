@@ -1,171 +1,160 @@
 {
 "peaks": {
 "backfill": [
-119,
-123,
-127,
-131,
-86,
-85,
-84,
-84,
-125,
-124,
-128,
-128,
-137,
+92,
+110,
 133,
-134,
-151,
-143,
-142,
-154,
-135
+156,
+145,
+149,
+175,
+198,
+93,
+91,
+133,
+132,
+147,
+148,
+150,
+157,
+86,
+124,
+133,
+138
 ],
 "backfill|*|H1|*": [
-134,
+341,
 169,
-151,
-299,
-86,
-85,
-84,
-84,
-125,
-124,
-128,
-128,
-137,
+158,
+169,
+368,
+196,
+169,
+193,
+87,
+121,
 133,
-134,
-151,
-143,
 142,
-154,
-135
+93,
+91,
+133,
+132,
+147,
+148,
+150,
+157
 ],
 "backfill|*|H1|10Y": [
-203,
-182,
-153,
-157,
-198,
-182,
-193,
-189,
-188,
-198,
-197,
-183,
+343,
+148,
 149,
-299,
+159,
+163,
+152,
+159,
+168,
+145,
+150,
+141,
 151,
-299,
-151,
-143,
+341,
+169,
+196,
+169,
+193,
 142,
-154
+150,
+157
 ],
 "backfill|*|H1|1Y": [
-118,
+343,
+88,
 86,
-84,
-107,
-107,
-136,
-119,
-131,
+88,
+343,
+98,
+117,
 122,
-129,
-137,
-131,
+88,
+89,
 87,
+86,
+108,
+110,
+125,
+132,
+133,
 87,
 93,
-87,
-86,
-85,
-84,
-84
+91
 ],
 "backfill|*|H1|3Y": [
-149,
-136,
-133,
-138,
-140,
-163,
-140,
-161,
-142,
-156,
-176,
-137,
-129,
-126,
-125,
-135,
-125,
 124,
-128,
-128
+125,
+123,
+136,
+343,
+136,
+141,
+142,
+125,
+131,
+123,
+129,
+135,
+140,
+135,
+166,
+134,
+121,
+133,
+132
 ],
 "backfill|*|H1|5Y": [
-191,
-182,
-166,
-181,
-193,
-152,
-193,
-182,
-188,
-171,
-195,
-188,
-143,
+134,
 135,
+140,
+150,
+343,
+149,
+150,
+162,
+135,
+139,
 134,
+167,
+336,
+141,
+158,
 169,
-137,
+368,
 133,
-134,
-135
+147,
+148
 ],
 "backfill|*|H4|*": [
-160,
-168,
-160,
-182,
-91,
-118,
-126,
-130,
-89,
-118,
-121,
-130,
+99,
+117,
+133,
+128,
 85,
-85,
-120,
-116,
+107,
 119,
+128,
+135,
+142,
+140,
+147,
+90,
+110,
+116,
 123,
-127,
-131
+124,
+124,
+157,
+166
 ],
 "backfill|*|H4|10Y": [
-165,
-183,
-168,
-182,
-158,
-149,
-157,
-150,
-159,
-149,
-180,
 188,
 160,
 168,
@@ -174,20 +163,20 @@
 130,
 130,
 127,
-131
+131,
+142,
+142,
+189,
+139,
+143,
+137,
+128,
+140,
+147,
+123,
+166
 ],
 "backfill|*|H4|1Y": [
-141,
-145,
-152,
-140,
-102,
-89,
-87,
-122,
-114,
-125,
-182,
 182,
 85,
 86,
@@ -196,20 +185,20 @@
 91,
 89,
 85,
-85
+85,
+90,
+91,
+160,
+230,
+90,
+92,
+99,
+85,
+107,
+90,
+124
 ],
 "backfill|*|H4|3Y": [
-165,
-162,
-180,
-163,
-140,
-127,
-122,
-140,
-129,
-124,
-191,
 191,
 122,
 127,
@@ -218,20 +207,20 @@
 118,
 118,
 120,
-116
+116,
+132,
+130,
+160,
+122,
+123,
+257,
+117,
+119,
+128,
+110,
+124
 ],
 "backfill|*|H4|5Y": [
-161,
-189,
-183,
-209,
-150,
-128,
-130,
-149,
-150,
-158,
-199,
 222,
 157,
 160,
@@ -240,146 +229,152 @@
 126,
 121,
 119,
-123
+123,
+132,
+138,
+184,
+129,
+132,
+261,
+133,
+135,
+142,
+116,
+157
 ],
 "backfill|*|M15|*": [
-190,
-172,
-183,
-172,
-197,
-183,
-172,
-198,
+97,
+125,
+138,
+146,
+86,
 88,
-129,
-135,
-144,
-91,
+121,
 128,
+136,
+146,
 140,
-150,
-88,
+149,
+91,
 127,
-134,
-145
+139,
+145,
+86,
+124,
+133,
+138
 ],
 "backfill|*|M15|10Y": [
-153,
-153,
-161,
-153,
-145,
+156,
+154,
+151,
+162,
+169,
+156,
+368,
+158,
+188,
+188,
+143,
 147,
-179,
-189,
-182,
-197,
-172,
-183,
-172,
-197,
-183,
-172,
-198,
-144,
-150,
-145
+143,
+140,
+134,
+146,
+146,
+149,
+145,
+138
 ],
 "backfill|*|M15|1Y": [
-119,
-107,
-116,
-91,
-88,
-90,
+87,
+99,
+97,
+123,
 86,
-85,
+88,
 110,
-107,
-134,
-118,
-129,
 121,
-131,
-135,
-126,
+136,
+124,
+87,
+151,
+86,
+87,
+82,
+97,
+86,
 88,
 91,
-88
+86
 ],
 "backfill|*|M15|3Y": [
-150,
-143,
-273,
-130,
-126,
-129,
-125,
-133,
 136,
-143,
-174,
-143,
-168,
-143,
-166,
-179,
-162,
-129,
-128,
-127
-],
-"backfill|*|M15|5Y": [
-150,
-298,
-157,
-144,
-137,
-140,
-181,
-145,
-153,
-178,
-157,
-193,
-160,
-196,
-193,
-193,
-190,
 135,
 140,
-134
+145,
+136,
+327,
+137,
+330,
+164,
+330,
+128,
+127,
+176,
+124,
+114,
+125,
+121,
+128,
+127,
+124
+],
+"backfill|*|M15|5Y": [
+146,
+147,
+148,
+163,
+164,
+154,
+341,
+153,
+192,
+169,
+136,
+138,
+172,
+136,
+126,
+138,
+136,
+140,
+139,
+133
 ],
 "backfill|*|M1|*": [
-155,
-155,
-166,
-170,
-544,
-575,
-513,
-569,
-454,
-521,
-175,
-169,
-107,
-145,
-155,
+110,
+110,
+153,
+152,
 160,
-103,
-141,
-148,
-158
+162,
+167,
+170,
+107,
+108,
+143,
+146,
+155,
+154,
+161,
+160,
+110,
+156,
+175,
+198
 ],
 "backfill|*|M1|10Y": [
-169,
-168,
-400,
-163,
-165,
 169,
 169,
 182,
@@ -394,14 +389,14 @@
 175,
 169,
 160,
-158
+158,
+167,
+170,
+161,
+160,
+198
 ],
 "backfill|*|M1|1Y": [
-128,
-163,
-163,
-316,
-112,
 112,
 109,
 107,
@@ -416,14 +411,14 @@
 544,
 575,
 107,
-103
+103,
+110,
+110,
+107,
+108,
+110
 ],
 "backfill|*|M1|3Y": [
-154,
-161,
-160,
-161,
-156,
 156,
 151,
 152,
@@ -438,14 +433,14 @@
 513,
 569,
 145,
-141
+141,
+153,
+152,
+143,
+146,
+156
 ],
 "backfill|*|M1|5Y": [
-161,
-164,
-163,
-164,
-163,
 163,
 164,
 163,
@@ -460,17 +455,14 @@
 454,
 521,
 155,
-148
+148,
+160,
+162,
+155,
+154,
+175
 ],
 "backfill|*|M30|*": [
-141,
-151,
-151,
-158,
-84,
-86,
-84,
-125,
 126,
 123,
 132,
@@ -482,11 +474,17 @@
 85,
 124,
 131,
-145
+145,
+83,
+118,
+130,
+143,
+84,
+128,
+137,
+159
 ],
 "backfill|*|M30|10Y": [
-168,
-184,
 173,
 173,
 173,
@@ -504,11 +502,11 @@
 144,
 143,
 144,
-145
+145,
+143,
+159
 ],
 "backfill|*|M30|1Y": [
-232,
-190,
 86,
 369,
 133,
@@ -526,11 +524,11 @@
 84,
 86,
 84,
-85
+85,
+83,
+84
 ],
 "backfill|*|M30|3Y": [
-143,
-143,
 139,
 136,
 134,
@@ -548,11 +546,11 @@
 125,
 126,
 123,
-124
+124,
+118,
+128
 ],
 "backfill|*|M30|5Y": [
-178,
-178,
 167,
 168,
 180,
@@ -570,117 +568,167 @@
 132,
 136,
 134,
-131
+131,
+130,
+137
 ],
 "backfill|*|M5|*": [
-138,
-137,
-148,
-148,
-137,
 141,
-153,
-299,
-93,
-131,
-140,
-149,
-91,
-90,
-129,
-127,
-139,
-146,
 143,
+142,
+138,
+152,
+149,
+154,
+152,
+88,
+126,
+136,
+147,
+94,
+129,
+143,
+152,
+92,
+133,
+145,
 149
 ],
 "backfill|*|M5|10Y": [
-152,
-157,
-152,
 145,
-156,
-159,
-155,
+148,
+151,
+201,
 153,
-160,
-143,
-144,
-179,
-150,
-149,
-148,
-148,
-299,
-149,
+153,
+156,
 146,
+149,
+208,
+147,
+145,
+139,
+152,
+149,
+154,
+152,
+147,
+152,
 149
 ],
 "backfill|*|M5|1Y": [
-89,
-89,
-90,
-91,
-112,
-119,
-125,
-144,
-144,
-130,
-89,
 88,
-89,
+198,
+109,
 90,
-89,
-89,
-137,
-93,
+109,
+90,
+92,
+165,
+88,
 91,
-90
+91,
+90,
+84,
+90,
+98,
+96,
+90,
+88,
+94,
+92
 ],
 "backfill|*|M5|3Y": [
 130,
-128,
-154,
-142,
-149,
-149,
-154,
-178,
-173,
+202,
+134,
 132,
-128,
-129,
 131,
-130,
-133,
+131,
+131,
+164,
 127,
-141,
 131,
+131,
+134,
+119,
 129,
-127
+132,
+131,
+132,
+126,
+129,
+133
 ],
 "backfill|*|M5|5Y": [
-152,
+141,
+138,
+198,
+142,
 140,
-137,
-173,
-183,
-167,
-170,
-178,
-204,
-204,
-163,
-137,
-140,
+138,
+145,
+142,
+203,
+134,
 137,
 138,
-137,
-153,
-140,
+131,
+141,
+143,
+142,
+138,
+136,
+143,
+145
+],
+"backfill|adx_di_trend|H1|10Y": [
+222
+],
+"backfill|adx_di_trend|H1|1Y": [
+94,
+95,
+117,
+117,
+129,
+143,
+129
+],
+"backfill|adx_di_trend|H1|3Y": [
+159,
+273,
+142,
+273,
+150,
+288,
+150
+],
+"backfill|adx_di_trend|H1|5Y": [
+154
+],
+"backfill|adx_di_trend|M15|10Y": [
+174
+],
+"backfill|adx_di_trend|M15|1Y": [
+90,
+90,
+118,
+119,
+128,
 139,
+121
+],
+"backfill|adx_di_trend|M15|3Y": [
+150,
+144,
+150,
+146,
+143,
+185,
 143
+],
+"backfill|adx_di_trend|M15|5Y": [
+222
 ],
 "backfill|adx_trend_initiation|H1|10Y": [
 169,
@@ -859,6 +907,62 @@
 199,
 222
 ],
+"backfill|aroon_crossover_trend|H1|10Y": [
+159,
+206,
+222,
+169,
+174
+],
+"backfill|aroon_crossover_trend|H1|1Y": [
+143,
+139,
+139,
+127,
+133,
+142,
+133
+],
+"backfill|aroon_crossover_trend|H1|3Y": [
+185,
+140,
+221,
+147,
+221,
+178,
+221
+],
+"backfill|aroon_crossover_trend|H1|5Y": [
+195,
+191,
+155,
+171,
+222
+],
+"backfill|aroon_crossover_trend|M15|10Y": [
+205
+],
+"backfill|aroon_crossover_trend|M15|1Y": [
+139,
+122,
+129,
+143,
+131,
+145,
+131
+],
+"backfill|aroon_crossover_trend|M15|3Y": [
+287,
+150,
+185,
+151,
+146,
+173,
+146
+],
+"backfill|aroon_crossover_trend|M15|5Y": [
+191
+],
 "backfill|aroon_crossover|H1|10Y": [
 183,
 200,
@@ -1031,6 +1135,18 @@
 152,
 151
 ],
+"backfill|asian_range_sweep_reversal_xauusd_m5|M5|10Y": [
+144
+],
+"backfill|asian_range_sweep_reversal_xauusd_m5|M5|1Y": [
+89
+],
+"backfill|asian_range_sweep_reversal_xauusd_m5|M5|3Y": [
+126
+],
+"backfill|asian_range_sweep_reversal_xauusd_m5|M5|5Y": [
+137
+],
 "backfill|asian_session_fakeout|H1|10Y": [
 150,
 155,
@@ -1179,6 +1295,30 @@
 124,
 128
 ],
+"backfill|bb_rsi_reversal_long_eurusd_m5|M5|10Y": [
+153
+],
+"backfill|bb_rsi_reversal_long_eurusd_m5|M5|1Y": [
+92
+],
+"backfill|bb_rsi_reversal_long_eurusd_m5|M5|3Y": [
+131
+],
+"backfill|bb_rsi_reversal_long_eurusd_m5|M5|5Y": [
+143
+],
+"backfill|bb_rsi_reversal_short_eurusd_m5|M5|10Y": [
+151
+],
+"backfill|bb_rsi_reversal_short_eurusd_m5|M5|1Y": [
+92
+],
+"backfill|bb_rsi_reversal_short_eurusd_m5|M5|3Y": [
+132
+],
+"backfill|bb_rsi_reversal_short_eurusd_m5|M5|5Y": [
+143
+],
 "backfill|bb_squeeze_breakout_6m_low_f|H4|10Y": [
 308,
 227,
@@ -1202,6 +1342,18 @@
 226,
 308,
 227
+],
+"backfill|bbands_rsi_meanrev_eurusd_m5|M5|10Y": [
+149
+],
+"backfill|bbands_rsi_meanrev_eurusd_m5|M5|1Y": [
+92
+],
+"backfill|bbands_rsi_meanrev_eurusd_m5|M5|3Y": [
+133
+],
+"backfill|bbands_rsi_meanrev_eurusd_m5|M5|5Y": [
+145
 ],
 "backfill|beanbag_xauusd_m5_trend|M5|10Y": [
 153
@@ -1268,6 +1420,34 @@
 "backfill|bearish_comeback_eth_m15|M15|5Y": [
 151
 ],
+"backfill|bernstein_inside_day_breakout|M15|10Y": [
+143,
+147
+],
+"backfill|bernstein_inside_day_breakout|M15|1Y": [
+87,
+86
+],
+"backfill|bernstein_inside_day_breakout|M15|3Y": [
+128,
+127
+],
+"backfill|bernstein_inside_day_breakout|M15|5Y": [
+136,
+138
+],
+"backfill|bernstein_sma18_reversal_m30|M30|10Y": [
+159
+],
+"backfill|bernstein_sma18_reversal_m30|M30|1Y": [
+84
+],
+"backfill|bernstein_sma18_reversal_m30|M30|3Y": [
+128
+],
+"backfill|bernstein_sma18_reversal_m30|M30|5Y": [
+137
+],
 "backfill|bhatti_vwap_regime_xauusd_m15|M15|10Y": [
 152
 ],
@@ -1279,6 +1459,46 @@
 ],
 "backfill|bhatti_vwap_regime_xauusd_m15|M15|5Y": [
 142
+],
+"backfill|bhatti_vwap_regime_xauusd|M15|10Y": [
+208
+],
+"backfill|bhatti_vwap_regime_xauusd|M15|1Y": [
+388
+],
+"backfill|bhatti_vwap_regime_xauusd|M15|3Y": [
+416
+],
+"backfill|bhatti_vwap_regime_xauusd|M15|5Y": [
+264
+],
+"backfill|bollinger_adx_fade|H1|10Y": [
+343,
+148,
+149,
+159,
+163
+],
+"backfill|bollinger_adx_fade|H1|1Y": [
+343,
+88,
+86,
+88,
+343
+],
+"backfill|bollinger_adx_fade|H1|3Y": [
+124,
+125,
+123,
+136,
+343
+],
+"backfill|bollinger_adx_fade|H1|5Y": [
+134,
+135,
+140,
+150,
+343
 ],
 "backfill|bollinger_state_breakout_4h|H4|10Y": [
 316,
@@ -1408,6 +1628,18 @@
 "backfill|btc_monday_hour_drift|M5|5Y": [
 143
 ],
+"backfill|btc_option_expiry_reversal|M15|10Y": [
+152
+],
+"backfill|btc_option_expiry_reversal|M15|1Y": [
+93
+],
+"backfill|btc_option_expiry_reversal|M15|3Y": [
+131
+],
+"backfill|btc_option_expiry_reversal|M15|5Y": [
+145
+],
 "backfill|btc_peak_hours_21utc|H1|10Y": [
 159
 ],
@@ -1475,6 +1707,63 @@
 "backfill|chandelier_exit_trend|H4|5Y": [
 170,
 173
+],
+"backfill|chop_macd_trend|H1|10Y": [
+168,
+205,
+197,
+221
+],
+"backfill|chop_macd_trend|H1|1Y": [
+142,
+131,
+142,
+132,
+142,
+153,
+141
+],
+"backfill|chop_macd_trend|H1|3Y": [
+178,
+221,
+167,
+221,
+167,
+223,
+167
+],
+"backfill|chop_macd_trend|H1|5Y": [
+171,
+191,
+158,
+196,
+222
+],
+"backfill|chop_macd_trend|M15|10Y": [
+222,
+174
+],
+"backfill|chop_macd_trend|M15|1Y": [
+145,
+126,
+145,
+130,
+144,
+153,
+144
+],
+"backfill|chop_macd_trend|M15|3Y": [
+172,
+146,
+145,
+153,
+148,
+179,
+148
+],
+"backfill|chop_macd_trend|M15|5Y": [
+155,
+222
 ],
 "backfill|compression_expansion|H1|10Y": [
 159,
@@ -1589,6 +1878,18 @@
 210,
 212
 ],
+"backfill|cp1_candlestick_pattern_eurjpy_m1|M1|10Y": [
+198
+],
+"backfill|cp1_candlestick_pattern_eurjpy_m1|M1|1Y": [
+110
+],
+"backfill|cp1_candlestick_pattern_eurjpy_m1|M1|3Y": [
+156
+],
+"backfill|cp1_candlestick_pattern_eurjpy_m1|M1|5Y": [
+175
+],
 "backfill|crt_sweep_entry|H1|1Y": [
 270,
 446,
@@ -1608,6 +1909,18 @@
 272,
 272,
 272
+],
+"backfill|crude_oil_ma_reversion|H4|10Y": [
+128
+],
+"backfill|crude_oil_ma_reversion|H4|1Y": [
+99
+],
+"backfill|crude_oil_ma_reversion|H4|3Y": [
+117
+],
+"backfill|crude_oil_ma_reversion|H4|5Y": [
+133
 ],
 "backfill|crypto_coin_rotation|H4|10Y": [
 175,
@@ -1697,6 +2010,22 @@
 "backfill|crypto_multi_lookback_trend|H4|5Y": [
 269,
 158
+],
+"backfill|crypto_tea_time_peak_long|H1|10Y": [
+150,
+157
+],
+"backfill|crypto_tea_time_peak_long|H1|1Y": [
+93,
+91
+],
+"backfill|crypto_tea_time_peak_long|H1|3Y": [
+133,
+132
+],
+"backfill|crypto_tea_time_peak_long|H1|5Y": [
+147,
+148
 ],
 "backfill|crypto_weekend_monday_continuation_f|H4|10Y": [
 156,
@@ -2280,6 +2609,30 @@
 "backfill|european_open_index_long|M1|5Y": [
 148
 ],
+"backfill|eurusd_bb_rsi_mr_m5|M5|10Y": [
+149
+],
+"backfill|eurusd_bb_rsi_mr_m5|M5|1Y": [
+92
+],
+"backfill|eurusd_bb_rsi_mr_m5|M5|3Y": [
+131
+],
+"backfill|eurusd_bb_rsi_mr_m5|M5|5Y": [
+142
+],
+"backfill|eurusd_bizday_cycle|H1|10Y": [
+146
+],
+"backfill|eurusd_bizday_cycle|H1|1Y": [
+88
+],
+"backfill|eurusd_bizday_cycle|H1|3Y": [
+125
+],
+"backfill|eurusd_bizday_cycle|H1|5Y": [
+136
+],
 "backfill|eurusd_dom16_long|H1|10Y": [
 146
 ],
@@ -2474,6 +2827,22 @@
 139,
 146
 ],
+"backfill|first_15m_candle_direction|M15|10Y": [
+142,
+143
+],
+"backfill|first_15m_candle_direction|M15|1Y": [
+86,
+86
+],
+"backfill|first_15m_candle_direction|M15|3Y": [
+125,
+124
+],
+"backfill|first_15m_candle_direction|M15|5Y": [
+134,
+136
+],
 "backfill|first_hour_range_continuation|M5|10Y": [
 159,
 155
@@ -2646,6 +3015,30 @@
 137,
 140
 ],
+"backfill|fx_invoice_effect_eu|H1|10Y": [
+145
+],
+"backfill|fx_invoice_effect_eu|H1|1Y": [
+89
+],
+"backfill|fx_invoice_effect_eu|H1|3Y": [
+125
+],
+"backfill|fx_invoice_effect_eu|H1|5Y": [
+135
+],
+"backfill|fx_invoice_effect_us|H1|10Y": [
+150
+],
+"backfill|fx_invoice_effect_us|H1|1Y": [
+88
+],
+"backfill|fx_invoice_effect_us|H1|3Y": [
+131
+],
+"backfill|fx_invoice_effect_us|H1|5Y": [
+139
+],
 "backfill|fx_tsmom_d1|H4|10Y": [
 277
 ],
@@ -2660,6 +3053,42 @@
 "backfill|fx_tsmom_d1|H4|5Y": [
 265,
 251
+],
+"backfill|gap_and_go_us_index|M5|10Y": [
+152,
+149
+],
+"backfill|gap_and_go_us_index|M5|1Y": [
+90,
+90
+],
+"backfill|gap_and_go_us_index|M5|3Y": [
+129,
+131
+],
+"backfill|gap_and_go_us_index|M5|5Y": [
+141,
+138
+],
+"backfill|gap_down_continuation_ny_open|M5|10Y": [
+145,
+148,
+151
+],
+"backfill|gap_down_continuation_ny_open|M5|1Y": [
+89,
+87,
+88
+],
+"backfill|gap_down_continuation_ny_open|M5|3Y": [
+132,
+128,
+130
+],
+"backfill|gap_down_continuation_ny_open|M5|5Y": [
+136,
+141,
+138
 ],
 "backfill|gap_up_tuesday_pdh|M15|10Y": [
 147,
@@ -2688,6 +3117,18 @@
 ],
 "backfill|gaussian_macd_rsi|H4|5Y": [
 128
+],
+"backfill|gbpjpy_monday_seasonal_long|M15|10Y": [
+156
+],
+"backfill|gbpjpy_monday_seasonal_long|M15|1Y": [
+87
+],
+"backfill|gbpjpy_monday_seasonal_long|M15|3Y": [
+136
+],
+"backfill|gbpjpy_monday_seasonal_long|M15|5Y": [
+146
 ],
 "backfill|ger40_daily_sma_adx_long|M1|10Y": [
 159
@@ -2881,6 +3322,18 @@
 "backfill|gold_h4_donchian_2r|H4|5Y": [
 236
 ],
+"backfill|gold_london_range_breakout_xauusd|M15|10Y": [
+194
+],
+"backfill|gold_london_range_breakout_xauusd|M15|1Y": [
+208
+],
+"backfill|gold_london_range_breakout_xauusd|M15|3Y": [
+195
+],
+"backfill|gold_london_range_breakout_xauusd|M15|5Y": [
+207
+],
 "backfill|gold_monday_short|H1|10Y": [
 140
 ],
@@ -2917,6 +3370,18 @@
 "backfill|gold_offcalendar_shock_absorption|H1|5Y": [
 132
 ],
+"backfill|gold_overnight_ny_momentum|H1|10Y": [
+145
+],
+"backfill|gold_overnight_ny_momentum|H1|1Y": [
+86
+],
+"backfill|gold_overnight_ny_momentum|H1|3Y": [
+125
+],
+"backfill|gold_overnight_ny_momentum|H1|5Y": [
+136
+],
 "backfill|gold_overnight_to_ny_momentum|H1|10Y": [
 145
 ],
@@ -2928,6 +3393,70 @@
 ],
 "backfill|gold_overnight_to_ny_momentum|H1|5Y": [
 135
+],
+"backfill|gold_overnight_z_us_session|H1|10Y": [
+154,
+148
+],
+"backfill|gold_overnight_z_us_session|H1|1Y": [
+86,
+108
+],
+"backfill|gold_overnight_z_us_session|H1|3Y": [
+127,
+131
+],
+"backfill|gold_overnight_z_us_session|H1|5Y": [
+143,
+147
+],
+"backfill|gold_propfirm_nyam_trend|M15|10Y": [
+150
+],
+"backfill|gold_propfirm_nyam_trend|M15|1Y": [
+90
+],
+"backfill|gold_propfirm_nyam_trend|M15|3Y": [
+129
+],
+"backfill|gold_propfirm_nyam_trend|M15|5Y": [
+137
+],
+"backfill|gold_propfirm_nyam_trend|M5|10Y": [
+152
+],
+"backfill|gold_propfirm_nyam_trend|M5|1Y": [
+92
+],
+"backfill|gold_propfirm_nyam_trend|M5|3Y": [
+132
+],
+"backfill|gold_propfirm_nyam_trend|M5|5Y": [
+139
+],
+"backfill|gold_propfirm_pm_mr|M15|10Y": [
+144
+],
+"backfill|gold_propfirm_pm_mr|M15|1Y": [
+86
+],
+"backfill|gold_propfirm_pm_mr|M15|3Y": [
+126
+],
+"backfill|gold_propfirm_pm_mr|M15|5Y": [
+135
+],
+"backfill|gold_propfirm_pm_mr|M5|10Y": [
+146
+],
+"backfill|gold_propfirm_pm_mr|M5|1Y": [
+92
+],
+"backfill|gold_propfirm_pm_mr|M5|3Y": [
+131
+],
+"backfill|gold_propfirm_pm_mr|M5|5Y": [
+140
 ],
 "backfill|gold_propfirm_session_mr|M15|10Y": [
 143
@@ -2953,6 +3482,30 @@
 "backfill|gold_propfirm_session_mr|M5|5Y": [
 151
 ],
+"backfill|gold_propfirm_session_regime|M15|10Y": [
+145
+],
+"backfill|gold_propfirm_session_regime|M15|1Y": [
+91
+],
+"backfill|gold_propfirm_session_regime|M15|3Y": [
+127
+],
+"backfill|gold_propfirm_session_regime|M15|5Y": [
+139
+],
+"backfill|gold_propfirm_session_regime|M5|10Y": [
+152
+],
+"backfill|gold_propfirm_session_regime|M5|1Y": [
+94
+],
+"backfill|gold_propfirm_session_regime|M5|3Y": [
+129
+],
+"backfill|gold_propfirm_session_regime|M5|5Y": [
+143
+],
 "backfill|gold_pullback_window|M5|10Y": [
 148
 ],
@@ -2970,6 +3523,18 @@
 ],
 "backfill|gold_reversion_m1_costgate|M1|3Y": [
 233
+],
+"backfill|gold_seasonal_donchian|H4|10Y": [
+166
+],
+"backfill|gold_seasonal_donchian|H4|1Y": [
+124
+],
+"backfill|gold_seasonal_donchian|H4|3Y": [
+124
+],
+"backfill|gold_seasonal_donchian|H4|5Y": [
+157
 ],
 "backfill|gold_session_momentum|H1|10Y": [
 160,
@@ -3081,6 +3646,34 @@
 145,
 480
 ],
+"backfill|h4_zone_rejection_gold|M15|10Y": [
+206
+],
+"backfill|h4_zone_rejection_gold|M15|1Y": [
+163
+],
+"backfill|h4_zone_rejection_gold|M15|3Y": [
+163
+],
+"backfill|h4_zone_rejection_gold|M15|5Y": [
+199
+],
+"backfill|h_asia_expansion_reversal|M5|10Y": [
+147,
+147
+],
+"backfill|h_asia_expansion_reversal|M5|1Y": [
+88,
+88
+],
+"backfill|h_asia_expansion_reversal|M5|3Y": [
+126,
+127
+],
+"backfill|h_asia_expansion_reversal|M5|5Y": [
+137,
+139
+],
 "backfill|h_bhatti_vwap_regime_xauusd_m15|M15|10Y": [
 150
 ],
@@ -3176,6 +3769,58 @@
 168,
 186,
 282
+],
+"backfill|h_intraday_overextension_fade|M15|10Y": [
+148,
+154
+],
+"backfill|h_intraday_overextension_fade|M15|1Y": [
+86,
+86
+],
+"backfill|h_intraday_overextension_fade|M15|3Y": [
+126,
+130
+],
+"backfill|h_intraday_overextension_fade|M15|5Y": [
+135,
+138
+],
+"backfill|h_intraday_overextension_fade|M5|10Y": [
+154,
+149
+],
+"backfill|h_intraday_overextension_fade|M5|1Y": [
+88,
+88
+],
+"backfill|h_intraday_overextension_fade|M5|3Y": [
+132,
+129
+],
+"backfill|h_intraday_overextension_fade|M5|5Y": [
+139,
+140
+],
+"backfill|h_macd_4h_rhythm|H4|10Y": [
+139,
+143,
+137
+],
+"backfill|h_macd_4h_rhythm|H4|1Y": [
+230,
+90,
+92
+],
+"backfill|h_macd_4h_rhythm|H4|3Y": [
+122,
+123,
+257
+],
+"backfill|h_macd_4h_rhythm|H4|5Y": [
+129,
+132,
+261
 ],
 "backfill|h_opex_week_long|H4|10Y": [
 127,
@@ -3876,6 +4521,18 @@
 151,
 151
 ],
+"backfill|jp225_msci_review_close_short|M5|10Y": [
+145
+],
+"backfill|jp225_msci_review_close_short|M5|1Y": [
+88
+],
+"backfill|jp225_msci_review_close_short|M5|3Y": [
+127
+],
+"backfill|jp225_msci_review_close_short|M5|5Y": [
+134
+],
 "backfill|jp225_orb|M5|10Y": [
 187
 ],
@@ -3887,6 +4544,39 @@
 ],
 "backfill|jp225_orb|M5|5Y": [
 174
+],
+"backfill|jp225_pre_holiday_long|M5|1Y": [
+90
+],
+"backfill|jp225_pre_holiday_long|M5|3Y": [
+131
+],
+"backfill|jp225_pre_holiday_long|M5|5Y": [
+138
+],
+"backfill|jp225_spx_prevday_first30_reversal|M5|10Y": [
+153
+],
+"backfill|jp225_spx_prevday_first30_reversal|M5|1Y": [
+109
+],
+"backfill|jp225_spx_prevday_first30_reversal|M5|3Y": [
+134
+],
+"backfill|jp225_spx_prevday_first30_reversal|M5|5Y": [
+142
+],
+"backfill|jp225_spx_prevday_last30_momentum|M5|10Y": [
+153
+],
+"backfill|jp225_spx_prevday_last30_momentum|M5|1Y": [
+109
+],
+"backfill|jp225_spx_prevday_last30_momentum|M5|3Y": [
+132
+],
+"backfill|jp225_spx_prevday_last30_momentum|M5|5Y": [
+140
 ],
 "backfill|jpn225_quiet_drift_long|M15|10Y": [
 139
@@ -3987,6 +4677,49 @@
 150,
 140,
 144
+],
+"backfill|kama_er_trend|H1|1Y": [
+153,
+141,
+153,
+141,
+144,
+152,
+144
+],
+"backfill|kama_er_trend|H1|3Y": [
+148,
+147,
+149,
+167,
+149,
+184,
+386
+],
+"backfill|kama_er_trend|H1|5Y": [
+157,
+205
+],
+"backfill|kama_er_trend|M15|1Y": [
+153,
+144,
+153,
+144,
+153,
+144,
+152
+],
+"backfill|kama_er_trend|M15|3Y": [
+179,
+167,
+391,
+152,
+386,
+186,
+149
+],
+"backfill|kama_er_trend|M15|5Y": [
+191
 ],
 "backfill|keltner_breakout|H1|10Y": [
 432,
@@ -4324,6 +5057,38 @@
 231,
 264
 ],
+"backfill|keltner_mean_reversion|H1|10Y": [
+151,
+147
+],
+"backfill|keltner_mean_reversion|H1|1Y": [
+82,
+85
+],
+"backfill|keltner_mean_reversion|H1|3Y": [
+119,
+123
+],
+"backfill|keltner_mean_reversion|H1|5Y": [
+137,
+146
+],
+"backfill|keltner_mean_reversion|M15|10Y": [
+140,
+151
+],
+"backfill|keltner_mean_reversion|M15|1Y": [
+84,
+86
+],
+"backfill|keltner_mean_reversion|M15|3Y": [
+122,
+126
+],
+"backfill|keltner_mean_reversion|M15|5Y": [
+134,
+141
+],
 "backfill|large_candle_body_continuation|M1|10Y": [
 169
 ],
@@ -4380,6 +5145,74 @@
 178,
 204,
 204
+],
+"backfill|larry_oops_gap_reversal|M15|10Y": [
+140,
+146,
+145
+],
+"backfill|larry_oops_gap_reversal|M15|1Y": [
+88,
+86,
+87
+],
+"backfill|larry_oops_gap_reversal|M15|3Y": [
+130,
+125,
+126
+],
+"backfill|larry_oops_gap_reversal|M15|5Y": [
+135,
+138,
+138
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M15|10Y": [
+150,
+155
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M15|1Y": [
+87,
+119
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M15|3Y": [
+134,
+137
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M15|5Y": [
+143,
+146
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M1|10Y": [
+167,
+170
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M1|1Y": [
+110,
+110
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M1|3Y": [
+153,
+152
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M1|5Y": [
+160,
+162
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M5|10Y": [
+152,
+159
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M5|1Y": [
+91,
+110
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M5|3Y": [
+137,
+133
+],
+"backfill|liquidity_sweep_meanrev_xauusd|M5|5Y": [
+153,
+154
 ],
 "backfill|liquidity_sweep_mtf_xauusd|M1|10Y": [
 445
@@ -4737,6 +5570,58 @@
 135,
 140
 ],
+"backfill|midnight_open_retrace_us|M15|10Y": [
+144,
+143
+],
+"backfill|midnight_open_retrace_us|M15|1Y": [
+86,
+86
+],
+"backfill|midnight_open_retrace_us|M15|3Y": [
+124,
+123
+],
+"backfill|midnight_open_retrace_us|M15|5Y": [
+134,
+134
+],
+"backfill|midweek_nas100_overnight_drift|M15|10Y": [
+146
+],
+"backfill|midweek_nas100_overnight_drift|M15|1Y": [
+97
+],
+"backfill|midweek_nas100_overnight_drift|M15|3Y": [
+125
+],
+"backfill|midweek_nas100_overnight_drift|M15|5Y": [
+138
+],
+"backfill|momentum_breakout_vol_expansion|H1|10Y": [
+149,
+150,
+187,
+149
+],
+"backfill|momentum_breakout_vol_expansion|H1|1Y": [
+88,
+87,
+93,
+84
+],
+"backfill|momentum_breakout_vol_expansion|H1|3Y": [
+126,
+131,
+122,
+146
+],
+"backfill|momentum_breakout_vol_expansion|H1|5Y": [
+136,
+137,
+187,
+138
+],
 "backfill|monday_antiusd_drift_fx|M15|10Y": [
 217,
 214
@@ -4841,6 +5726,30 @@
 "backfill|nas100_floor_pivot_bounce|M5|5Y": [
 140
 ],
+"backfill|nas100_friday_orb_followthrough|M5|10Y": [
+201
+],
+"backfill|nas100_friday_orb_followthrough|M5|1Y": [
+198
+],
+"backfill|nas100_friday_orb_followthrough|M5|3Y": [
+202
+],
+"backfill|nas100_friday_orb_followthrough|M5|5Y": [
+198
+],
+"backfill|nas100_ib_retest_fade|M15|10Y": [
+140
+],
+"backfill|nas100_ib_retest_fade|M15|1Y": [
+87
+],
+"backfill|nas100_ib_retest_fade|M15|3Y": [
+124
+],
+"backfill|nas100_ib_retest_fade|M15|5Y": [
+136
+],
 "backfill|nas100_london_breakout_ny|M5|10Y": [
 154
 ],
@@ -4944,6 +5853,18 @@
 147,
 151
 ],
+"backfill|nas100_witching_day_short|H1|10Y": [
+142
+],
+"backfill|nas100_witching_day_short|H1|1Y": [
+87
+],
+"backfill|nas100_witching_day_short|H1|3Y": [
+121
+],
+"backfill|nas100_witching_day_short|H1|5Y": [
+133
+],
 "backfill|nasdaq100_peak_hours|H1|10Y": [
 150
 ],
@@ -4983,6 +5904,78 @@
 "backfill|nextday_intraday_asymmetry|M15|5Y": [
 158,
 159
+],
+"backfill|ng_eia_announcement_short|M15|10Y": [
+134
+],
+"backfill|ng_eia_announcement_short|M15|1Y": [
+82
+],
+"backfill|ng_eia_announcement_short|M15|3Y": [
+114
+],
+"backfill|ng_eia_announcement_short|M15|5Y": [
+126
+],
+"backfill|ng_eia_announcement_short|M5|10Y": [
+139
+],
+"backfill|ng_eia_announcement_short|M5|1Y": [
+84
+],
+"backfill|ng_eia_announcement_short|M5|3Y": [
+119
+],
+"backfill|ng_eia_announcement_short|M5|5Y": [
+131
+],
+"backfill|ng_short_rsi_mr|H4|10Y": [
+123
+],
+"backfill|ng_short_rsi_mr|H4|1Y": [
+90
+],
+"backfill|ng_short_rsi_mr|H4|3Y": [
+110
+],
+"backfill|ng_short_rsi_mr|H4|5Y": [
+116
+],
+"backfill|nikkei_quiet_volume_long|M15|10Y": [
+141
+],
+"backfill|nikkei_quiet_volume_long|M15|1Y": [
+88
+],
+"backfill|nikkei_quiet_volume_long|M15|3Y": [
+120
+],
+"backfill|nikkei_quiet_volume_long|M15|5Y": [
+132
+],
+"backfill|noise_area_breakout_long_nas100|M5|1Y": [
+89,
+88
+],
+"backfill|noise_area_breakout_long_nas100|M5|3Y": [
+130,
+126
+],
+"backfill|noise_area_breakout_short_nas100|M5|10Y": [
+146,
+147
+],
+"backfill|noise_area_breakout_short_nas100|M5|1Y": [
+89,
+88
+],
+"backfill|noise_area_breakout_short_nas100|M5|3Y": [
+130,
+129
+],
+"backfill|noise_area_breakout_short_nas100|M5|5Y": [
+138,
+135
 ],
 "backfill|nq_intraday_breakout_fill_audit|M5|1Y": [
 90
@@ -5085,6 +6078,42 @@
 "backfill|oil_first30_last30|M30|5Y": [
 135
 ],
+"backfill|oil_first_half_hour_momentum|M5|10Y": [
+155
+],
+"backfill|oil_first_half_hour_momentum|M5|1Y": [
+104
+],
+"backfill|oil_first_half_hour_momentum|M5|3Y": [
+130
+],
+"backfill|oil_first_half_hour_momentum|M5|5Y": [
+144
+],
+"backfill|oil_intraday_momentum|M30|10Y": [
+143
+],
+"backfill|oil_intraday_momentum|M30|1Y": [
+83
+],
+"backfill|oil_intraday_momentum|M30|3Y": [
+118
+],
+"backfill|oil_intraday_momentum|M30|5Y": [
+130
+],
+"backfill|oil_thursday_drift|M15|10Y": [
+145
+],
+"backfill|oil_thursday_drift|M15|1Y": [
+94
+],
+"backfill|oil_thursday_drift|M15|3Y": [
+124
+],
+"backfill|oil_thursday_drift|M15|5Y": [
+134
+],
 "backfill|open_drive_displacement|M1|10Y": [
 173
 ],
@@ -5152,6 +6181,22 @@
 "backfill|opex_third_friday_reversal|M1|5Y": [
 155,
 155
+],
+"backfill|opex_week_drift|H4|10Y": [
+140,
+147
+],
+"backfill|opex_week_drift|H4|1Y": [
+85,
+107
+],
+"backfill|opex_week_drift|H4|3Y": [
+119,
+128
+],
+"backfill|opex_week_drift|H4|5Y": [
+135,
+142
 ],
 "backfill|opex_week_mon_fri_long|H1|10Y": [
 144,
@@ -5247,6 +6292,18 @@
 185,
 197
 ],
+"backfill|overnight_dip_buy_nas100|M15|10Y": [
+143
+],
+"backfill|overnight_dip_buy_nas100|M15|1Y": [
+86
+],
+"backfill|overnight_dip_buy_nas100|M15|3Y": [
+123
+],
+"backfill|overnight_dip_buy_nas100|M15|5Y": [
+134
+],
 "backfill|overnight_extreme_fade|M5|10Y": [
 154,
 148
@@ -5298,6 +6355,22 @@
 135,
 134,
 169
+],
+"backfill|overnight_index_drift_long|M5|10Y": [
+154,
+152
+],
+"backfill|overnight_index_drift_long|M5|1Y": [
+98,
+96
+],
+"backfill|overnight_index_drift_long|M5|3Y": [
+132,
+132
+],
+"backfill|overnight_index_drift_long|M5|5Y": [
+143,
+142
 ],
 "backfill|overnight_intraday_reversal|M15|10Y": [
 147,
@@ -5462,6 +6535,98 @@
 "backfill|pivot_boundary_breakout|H1|5Y": [
 187,
 208
+],
+"backfill|premarket_move_fade_us_index|M1|10Y": [
+161,
+160
+],
+"backfill|premarket_move_fade_us_index|M1|1Y": [
+107,
+108
+],
+"backfill|premarket_move_fade_us_index|M1|3Y": [
+143,
+146
+],
+"backfill|premarket_move_fade_us_index|M1|5Y": [
+155,
+154
+],
+"backfill|prev_close_range_breakout|H1|10Y": [
+151,
+341,
+169,
+196,
+169,
+193
+],
+"backfill|prev_close_range_breakout|H1|1Y": [
+86,
+108,
+110,
+125,
+132,
+133
+],
+"backfill|prev_close_range_breakout|H1|3Y": [
+129,
+135,
+140,
+135,
+166,
+134
+],
+"backfill|prev_close_range_breakout|H1|5Y": [
+167,
+336,
+141,
+158,
+169,
+368
+],
+"backfill|prev_close_range_breakout|M15|10Y": [
+169,
+156,
+368,
+158,
+188,
+188
+],
+"backfill|prev_close_range_breakout|M15|1Y": [
+86,
+88,
+110,
+121,
+136,
+124
+],
+"backfill|prev_close_range_breakout|M15|3Y": [
+136,
+327,
+137,
+330,
+164,
+330
+],
+"backfill|prev_close_range_breakout|M15|5Y": [
+164,
+154,
+341,
+153,
+192,
+169
+],
+"backfill|prior_day_breakout_long_gold|H1|10Y": [
+141
+],
+"backfill|prior_day_breakout_long_gold|H1|1Y": [
+86
+],
+"backfill|prior_day_breakout_long_gold|H1|3Y": [
+120
+],
+"backfill|prior_day_breakout_long_gold|H1|5Y": [
+137
 ],
 "backfill|pullback_reversion_ma|H1|10Y": [
 147,
@@ -5667,6 +6832,18 @@
 151,
 220
 ],
+"backfill|rsi14_200ema_xauusd_m5|M5|10Y": [
+150
+],
+"backfill|rsi14_200ema_xauusd_m5|M5|1Y": [
+91
+],
+"backfill|rsi14_200ema_xauusd_m5|M5|3Y": [
+131
+],
+"backfill|rsi14_200ema_xauusd_m5|M5|5Y": [
+140
+],
 "backfill|rsi2_index_cfd_dip|H4|10Y": [
 162,
 197
@@ -5698,6 +6875,22 @@
 "backfill|rsi2_us_index_dip|M1|5Y": [
 454,
 521
+],
+"backfill|rsi_breakout_above_70|M15|10Y": [
+141,
+148
+],
+"backfill|rsi_breakout_above_70|M15|1Y": [
+86,
+85
+],
+"backfill|rsi_breakout_above_70|M15|3Y": [
+126,
+126
+],
+"backfill|rsi_breakout_above_70|M15|5Y": [
+136,
+134
 ],
 "backfill|rsi_divergence_reversal_h4|H4|10Y": [
 394,
@@ -6113,6 +7306,18 @@
 ],
 "backfill|stoch_pullback_continuation_xauusd_m15_short|M15|5Y": [
 150
+],
+"backfill|stoch_pullback_xauusd|M15|10Y": [
+142
+],
+"backfill|stoch_pullback_xauusd|M15|1Y": [
+87
+],
+"backfill|stoch_pullback_xauusd|M15|3Y": [
+125
+],
+"backfill|stoch_pullback_xauusd|M15|5Y": [
+138
 ],
 "backfill|structure_break_continuation|H1|10Y": [
 223,
@@ -6751,6 +7956,18 @@
 "backfill|trend_safety_switch|H4|5Y": [
 123
 ],
+"backfill|tsmom_blend_gold_h4|H4|10Y": [
+189
+],
+"backfill|tsmom_blend_gold_h4|H4|1Y": [
+160
+],
+"backfill|tsmom_blend_gold_h4|H4|3Y": [
+160
+],
+"backfill|tsmom_blend_gold_h4|H4|5Y": [
+184
+],
 "backfill|tsmom_sign_12m_monthly|H4|10Y": [
 229,
 161,
@@ -6790,6 +8007,62 @@
 146,
 226,
 204
+],
+"backfill|turnaround_tuesday_atr_filter|H1|10Y": [
+152,
+159,
+168
+],
+"backfill|turnaround_tuesday_atr_filter|H1|1Y": [
+98,
+117,
+122
+],
+"backfill|turnaround_tuesday_atr_filter|H1|3Y": [
+136,
+141,
+142
+],
+"backfill|turnaround_tuesday_atr_filter|H1|5Y": [
+149,
+150,
+162
+],
+"backfill|turnaround_tuesday_atr_filter|M15|10Y": [
+154,
+151,
+162
+],
+"backfill|turnaround_tuesday_atr_filter|M15|1Y": [
+99,
+97,
+123
+],
+"backfill|turnaround_tuesday_atr_filter|M15|3Y": [
+135,
+140,
+145
+],
+"backfill|turnaround_tuesday_atr_filter|M15|5Y": [
+147,
+148,
+163
+],
+"backfill|turnaround_tuesday_us500|H4|10Y": [
+142,
+142
+],
+"backfill|turnaround_tuesday_us500|H4|1Y": [
+90,
+91
+],
+"backfill|turnaround_tuesday_us500|H4|3Y": [
+132,
+130
+],
+"backfill|turnaround_tuesday_us500|H4|5Y": [
+132,
+138
 ],
 "backfill|turtle_fixed_bracket|H4|10Y": [
 190,
@@ -6870,6 +8143,64 @@
 "backfill|us_close_trend_long|H1|5Y": [
 223,
 198
+],
+"backfill|us_index_930_color_continuation_breakout|M15|10Y": [
+146,
+146
+],
+"backfill|us_index_930_color_continuation_breakout|M15|1Y": [
+103,
+100
+],
+"backfill|us_index_930_color_continuation_breakout|M15|3Y": [
+124,
+124
+],
+"backfill|us_index_930_color_continuation_breakout|M15|5Y": [
+137,
+138
+],
+"backfill|us_index_overnight_gap_reversal|M5|10Y": [
+156,
+146
+],
+"backfill|us_index_overnight_gap_reversal|M5|1Y": [
+90,
+90
+],
+"backfill|us_index_overnight_gap_reversal|M5|3Y": [
+131,
+131
+],
+"backfill|us_index_overnight_gap_reversal|M5|5Y": [
+138,
+145
+],
+"backfill|us_index_post_holiday_long|M5|10Y": [
+147
+],
+"backfill|us_index_post_holiday_long|M5|1Y": [
+91,
+91
+],
+"backfill|us_index_post_holiday_long|M5|3Y": [
+131,
+134
+],
+"backfill|us_index_post_holiday_long|M5|5Y": [
+137
+],
+"backfill|us_index_preopen_high_opening_drive|M15|10Y": [
+138
+],
+"backfill|us_index_preopen_high_opening_drive|M15|1Y": [
+86
+],
+"backfill|us_index_preopen_high_opening_drive|M15|3Y": [
+124
+],
+"backfill|us_index_preopen_high_opening_drive|M15|5Y": [
+133
 ],
 "backfill|usd_month_end_hedge_flow|M15|10Y": [
 341,
@@ -7291,6 +8622,22 @@
 154,
 150
 ],
+"backfill|vwap_deviation_mr|M15|10Y": [
+146,
+149
+],
+"backfill|vwap_deviation_mr|M15|1Y": [
+86,
+88
+],
+"backfill|vwap_deviation_mr|M15|3Y": [
+121,
+128
+],
+"backfill|vwap_deviation_mr|M15|5Y": [
+136,
+140
+],
 "backfill|vwap_mean_reversion|M15|10Y": [
 162,
 166,
@@ -7434,6 +8781,46 @@
 "backfill|vwap_zscore_mr_us_indices|M5|5Y": [
 145,
 149
+],
+"backfill|wednesday_jpy_drift|M15|10Y": [
+148
+],
+"backfill|wednesday_jpy_drift|M15|1Y": [
+98
+],
+"backfill|wednesday_jpy_drift|M15|3Y": [
+131
+],
+"backfill|wednesday_jpy_drift|M15|5Y": [
+140
+],
+"backfill|williams_r_reversion|H1|1Y": [
+131,
+150,
+252,
+149,
+273
+],
+"backfill|williams_r_reversion|H1|3Y": [
+184,
+386,
+167,
+150,
+189
+],
+"backfill|williams_r_reversion|M15|1Y": [
+149,
+145,
+136,
+146,
+154
+],
+"backfill|williams_r_reversion|M15|3Y": [
+187,
+150,
+150,
+222,
+193
 ],
 "backfill|williams_r_trend_pullback|H4|10Y": [
 262,
@@ -7654,6 +9041,18 @@
 "backfill|xauusd_d1_regime_pullback|H4|5Y": [
 472
 ],
+"backfill|xauusd_daily_swing_breakout_managed|M15|10Y": [
+154
+],
+"backfill|xauusd_daily_swing_breakout_managed|M15|1Y": [
+109
+],
+"backfill|xauusd_daily_swing_breakout_managed|M15|3Y": [
+125
+],
+"backfill|xauusd_daily_swing_breakout_managed|M15|5Y": [
+146
+],
 "backfill|xauusd_ema_scalping|M1|10Y": [
 168
 ],
@@ -7677,6 +9076,18 @@
 ],
 "backfill|xauusd_forecast_to_fill|H4|5Y": [
 188
+],
+"backfill|xauusd_friday_drift_long|H1|10Y": [
+146
+],
+"backfill|xauusd_friday_drift_long|H1|1Y": [
+105
+],
+"backfill|xauusd_friday_drift_long|H1|3Y": [
+130
+],
+"backfill|xauusd_friday_drift_long|H1|5Y": [
+138
 ],
 "backfill|xauusd_friday_long|H4|10Y": [
 144
@@ -7889,6 +9300,18 @@
 "backfill|xauusd_quiet_donchian|H4|5Y": [
 463
 ],
+"backfill|xauusd_rsi14_mr_50ema|M5|10Y": [
+208
+],
+"backfill|xauusd_rsi14_mr_50ema|M5|1Y": [
+165
+],
+"backfill|xauusd_rsi14_mr_50ema|M5|3Y": [
+164
+],
+"backfill|xauusd_rsi14_mr_50ema|M5|5Y": [
+203
+],
 "backfill|xauusd_rsi_momentum_f|H1|10Y": [
 221
 ],
@@ -7936,6 +9359,30 @@
 ],
 "backfill|xauusd_stoch_bb_daily_breakout|H1|5Y": [
 136
+],
+"backfill|xauusd_trend_pullback_m5|M5|10Y": [
+153
+],
+"backfill|xauusd_trend_pullback_m5|M5|1Y": [
+117
+],
+"backfill|xauusd_trend_pullback_m5|M5|3Y": [
+138
+],
+"backfill|xauusd_trend_pullback_m5|M5|5Y": [
+143
+],
+"backfill|xauusd_vol_band_breakout|H1|10Y": [
+141
+],
+"backfill|xauusd_vol_band_breakout|H1|1Y": [
+87
+],
+"backfill|xauusd_vol_band_breakout|H1|3Y": [
+123
+],
+"backfill|xauusd_vol_band_breakout|H1|5Y": [
+134
 ],
 "backfill|xauusd_vwap_ema_pullback|M15|10Y": [
 155
@@ -7990,6 +9437,18 @@
 ],
 "backfill|xngusd_intraday_dual_tod|M5|3Y": [
 227
+],
+"backfill|xngusd_thursday_bounce_short|M15|10Y": [
+143
+],
+"backfill|xngusd_thursday_bounce_short|M15|1Y": [
+151
+],
+"backfill|xngusd_thursday_bounce_short|M15|3Y": [
+176
+],
+"backfill|xngusd_thursday_bounce_short|M15|5Y": [
+172
 ],
 "backfill|xngusd_weekday_seasonality|H1|10Y": [
 137
@@ -8157,6 +9616,18 @@
 "backfill|xtiusd_intraday_momentum|M1|3Y": [
 219
 ],
+"backfill|xtiusd_last30_overnight_gap|M5|10Y": [
+147
+],
+"backfill|xtiusd_last30_overnight_gap|M5|1Y": [
+88
+],
+"backfill|xtiusd_last30_overnight_gap|M5|3Y": [
+126
+],
+"backfill|xtiusd_last30_overnight_gap|M5|5Y": [
+136
+],
 "backfill|xtiusd_monday_short|H4|10Y": [
 167
 ],
@@ -8198,23 +9669,81 @@
 "backfill|zscore_h4_reversion|H4|5Y": [
 150
 ],
+"backfill|zscore_mean_reversion|H1|10Y": [
+154,
+168
+],
+"backfill|zscore_mean_reversion|H1|1Y": [
+108,
+121
+],
+"backfill|zscore_mean_reversion|H1|3Y": [
+134,
+143
+],
+"backfill|zscore_mean_reversion|H1|5Y": [
+142,
+148
+],
+"backfill|zscore_mean_reversion|M15|10Y": [
+158,
+164
+],
+"backfill|zscore_mean_reversion|M15|1Y": [
+102,
+109
+],
+"backfill|zscore_mean_reversion|M15|3Y": [
+130,
+142
+],
+"backfill|zscore_mean_reversion|M15|5Y": [
+151,
+153
+],
+"backfill|zscore_meanrev_asian_fx|H1|10Y": [
+290,
+142
+],
+"backfill|zscore_meanrev_asian_fx|H1|1Y": [
+290,
+92
+],
+"backfill|zscore_meanrev_asian_fx|H1|3Y": [
+259,
+125
+],
+"backfill|zscore_meanrev_asian_fx|H1|5Y": [
+264,
+138
+],
 "baselines": [
 178,
 187,
 177,
-181
+181,
+175,
+174,
+175,
+175
 ],
 "calibrate": [
 224,
 96,
 98,
-101
+101,
+105,
+105,
+105
 ],
 "datacheck": [
 236,
 85,
 97,
-94
+94,
+77,
+84,
+91
 ],
 "discover": [
 575,
@@ -8239,51 +9768,50 @@
 160
 ],
 "evolver": [
-197,
-177,
-177,
-166,
-174,
-171,
-182,
-198,
-182,
-171,
-174,
-171,
-182,
-206,
-171,
-206,
-206,
-171,
-182,
-174
+178,
+186,
+149,
+178,
+188,
+149,
+208,
+178,
+188,
+208,
+178,
+149,
+208,
+159,
+188,
+149,
+162,
+149,
+208,
+188
 ],
 "evolver|*|H1|*": [
-192,
-176,
-192,
-176,
-192,
-180,
-185,
-185,
-176,
-185,
-176,
-185,
-197,
-197,
-197,
+158,
+172,
+168,
+170,
+172,
 177,
+167,
+175,
+178,
+172,
+178,
 171,
-182,
-171,
-206
+159,
+175,
+178,
+162,
+175,
+161,
+153,
+186
 ],
 "evolver|*|H1|3Y": [
-610,
 642,
 642,
 646,
@@ -8302,51 +9830,52 @@
 208,
 208,
 230,
-230
+230,
+179
 ],
 "evolver|*|H1|7Y": [
-192,
-176,
-192,
-176,
-192,
-180,
-185,
-185,
-176,
-185,
-176,
-185,
-197,
-197,
-197,
+158,
+172,
+168,
+170,
+172,
 177,
+167,
+175,
+178,
+172,
+178,
 171,
-182,
-171,
-206
+159,
+175,
+178,
+162,
+175,
+161,
+153,
+186
 ],
 "evolver|*|H4|*": [
-230,
-221,
-230,
-230,
-230,
-221,
-230,
-230,
-230,
-221,
-214,
-221,
-230,
-221,
-214,
-221,
-230,
-235,
-247,
-171
+186,
+183,
+176,
+194,
+186,
+194,
+183,
+186,
+181,
+194,
+181,
+186,
+194,
+186,
+194,
+198,
+186,
+189,
+195,
+198
 ],
 "evolver|*|H4|3Y": [
 226,
@@ -8371,54 +9900,50 @@
 247
 ],
 "evolver|*|H4|7Y": [
-214,
-230,
-230,
-221,
-230,
-230,
-230,
-221,
-230,
-230,
-230,
-221,
-214,
-221,
-230,
-221,
-214,
-221,
-230,
-171
+186,
+183,
+176,
+194,
+186,
+194,
+183,
+186,
+181,
+194,
+181,
+186,
+194,
+186,
+194,
+198,
+186,
+189,
+195,
+198
 ],
 "evolver|*|M15|*": [
-192,
-176,
-192,
-176,
-193,
-185,
-176,
-176,
-185,
-176,
-185,
-176,
-200,
-210,
-177,
-166,
-182,
-171,
-206,
-171
+149,
+188,
+178,
+186,
+149,
+178,
+188,
+149,
+208,
+178,
+188,
+149,
+208,
+159,
+188,
+149,
+162,
+149,
+208,
+188
 ],
 "evolver|*|M15|3Y": [
-197,
-546,
-505,
-313,
 197,
 546,
 505,
@@ -8434,95 +9959,105 @@
 183,
 346,
 218,
-214
+214,
+162,
+149,
+208,
+188
 ],
 "evolver|*|M15|7Y": [
-192,
-176,
-192,
-176,
-193,
-185,
-176,
-176,
-185,
-176,
-185,
-176,
-200,
-210,
-177,
-166,
-182,
-171,
-206,
-171
+173,
+149,
+149,
+186,
+149,
+188,
+178,
+186,
+149,
+178,
+188,
+149,
+208,
+178,
+188,
+149,
+208,
+159,
+188,
+149
 ],
 "evolver|*|M1|*": [
-179,
-194,
-188,
-194,
-181,
-194,
-190,
-200,
-200,
-193,
-199,
+185,
+195,
+185,
+176,
+208,
+185,
+195,
+176,
+208,
+185,
+195,
 184,
-184,
-221,
-200,
-200,
-184,
-200,
-221,
-206
+162,
+175,
+182,
+194,
+176,
+218,
+191,
+201
+],
+"evolver|*|M1|3Y": [
+176,
+208,
+185,
+195
 ],
 "evolver|*|M1|7Y": [
-179,
-194,
-188,
-194,
-181,
-194,
-190,
-200,
-200,
-193,
-199,
+175,
+195,
+209,
+175,
+185,
+195,
+185,
+176,
+208,
+185,
+195,
 184,
-184,
-221,
-200,
-200,
-184,
-200,
-221,
-206
+162,
+175,
+182,
+194,
+176,
+218,
+191,
+201
 ],
 "evolver|*|M30|*": [
-184,
-170,
-175,
-155,
-155,
-208,
-158,
-176,
-153,
-173,
-173,
-178,
-168,
-162,
-171,
-198,
-230,
-230,
-214,
-182
+165,
+164,
+161,
+164,
+165,
+180,
+161,
+164,
+165,
+165,
+166,
+154,
+166,
+181,
+165,
+156,
+159,
+167,
+186,
+178
 ],
 "evolver|*|M30|3Y": [
 203,
@@ -8537,48 +10072,48 @@
 220
 ],
 "evolver|*|M30|7Y": [
-184,
-170,
-175,
-155,
-155,
-208,
-158,
-176,
-153,
-173,
-173,
-178,
-168,
-162,
-171,
-198,
-230,
-230,
-214,
-182
+165,
+164,
+161,
+164,
+165,
+180,
+161,
+164,
+165,
+165,
+166,
+154,
+166,
+181,
+165,
+156,
+159,
+167,
+186,
+178
 ],
 "evolver|*|M5|*": [
-176,
-172,
-176,
-172,
-176,
-172,
-193,
-172,
-194,
-172,
-194,
-174,
-210,
-174,
-200,
-174,
+190,
+202,
+184,
+202,
+188,
+199,
+188,
 198,
-174,
+167,
+166,
 182,
-174
+154,
+182,
+180,
+167,
+173,
+175,
+164,
+202,
+208
 ],
 "evolver|*|M5|3Y": [
 480,
@@ -8586,29 +10121,35 @@
 215,
 201,
 480,
-205
+205,
+184,
+202,
+188,
+199,
+188,
+198
 ],
 "evolver|*|M5|7Y": [
-176,
-172,
-176,
-172,
-176,
-172,
-193,
-172,
 194,
-172,
-194,
-174,
-210,
-174,
+184,
+202,
+190,
 200,
-174,
-198,
-174,
+184,
+190,
+202,
+167,
+166,
 182,
-174
+154,
+182,
+180,
+167,
+173,
+175,
+164,
+202,
+208
 ],
 "evolver|apex_180d_breakout_wide|H1|7Y": [
 240,
@@ -8802,6 +10343,34 @@
 576,
 565,
 436
+],
+"evolver|bernstein_sma18_reversal_m30|H1|7Y": [
+153
+],
+"evolver|bernstein_sma18_reversal_m30|M15|7Y": [
+181
+],
+"evolver|bernstein_sma18_reversal_m30|M30|7Y": [
+162,
+165,
+164,
+158,
+162,
+165,
+164,
+161,
+164,
+165,
+180,
+161,
+164,
+165,
+165,
+166,
+154,
+166,
+181,
+165
 ],
 "evolver|btc_asia_drift_us_open|H1|3Y": [
 204
@@ -9346,6 +10915,36 @@
 190,
 202
 ],
+"evolver|first_15m_candle_direction|M15|7Y": [
+175,
+170,
+165,
+183,
+187,
+170,
+165,
+187,
+183,
+170,
+187,
+174,
+183,
+169,
+174,
+187,
+187,
+162,
+154,
+161
+],
+"evolver|first_15m_candle_direction|M30|7Y": [
+161,
+187
+],
+"evolver|first_15m_candle_direction|M5|7Y": [
+182,
+154
+],
 "evolver|fx_carry_calm|H1|7Y": [
 210,
 166,
@@ -9427,6 +11026,58 @@
 237,
 255,
 237
+],
+"evolver|gap_down_continuation_ny_open|M15|7Y": [
+167,
+167,
+184,
+169,
+169,
+169,
+188,
+188,
+194
+],
+"evolver|gap_down_continuation_ny_open|M1|7Y": [
+184,
+162,
+175,
+182,
+194,
+176,
+218,
+191,
+201
+],
+"evolver|gap_down_continuation_ny_open|M5|3Y": [
+184,
+202,
+188,
+199,
+188,
+198
+],
+"evolver|gap_down_continuation_ny_open|M5|7Y": [
+187,
+189,
+202,
+196,
+187,
+183,
+194,
+191,
+194,
+183,
+190,
+202,
+194,
+184,
+202,
+190,
+200,
+184,
+190,
+202
 ],
 "evolver|ger40_four_ema_long|M15|7Y": [
 169,
@@ -9758,6 +11409,31 @@
 205,
 231
 ],
+"evolver|gold_seasonal_donchian|H1|7Y": [
+186
+],
+"evolver|gold_seasonal_donchian|H4|7Y": [
+186,
+183,
+176,
+194,
+186,
+194,
+183,
+186,
+181,
+194,
+181,
+186,
+194,
+186,
+194,
+198,
+186,
+189,
+195,
+198
+],
 "evolver|gold_turn_of_month|H1|7Y": [
 177,
 168,
@@ -9946,6 +11622,33 @@
 564,
 548,
 531
+],
+"evolver|h_macd_4h_rhythm|H1|7Y": [
+165,
+160,
+166
+],
+"evolver|h_macd_4h_rhythm|H4|7Y": [
+162,
+165,
+166,
+154,
+162,
+166,
+165,
+154,
+162,
+165,
+176,
+166,
+171,
+165,
+176,
+161,
+171,
+165,
+163,
+176
 ],
 "evolver|h_turnaround_tuesday|H1|7Y": [
 152,
@@ -10827,6 +12530,36 @@
 545,
 505
 ],
+"evolver|noise_area_breakout_short_nas100|M15|7Y": [
+160,
+156
+],
+"evolver|noise_area_breakout_short_nas100|M1|7Y": [
+170,
+168
+],
+"evolver|noise_area_breakout_short_nas100|M5|7Y": [
+163,
+164,
+160,
+158,
+163,
+164,
+160,
+155,
+163,
+163,
+173,
+154,
+163,
+161,
+143,
+172,
+163,
+160,
+168,
+157
+],
 "evolver|opening_range_breakout|M15|7Y": [
 160,
 206
@@ -11110,6 +12843,42 @@
 575,
 398
 ],
+"evolver|premarket_move_fade_us_index|M1|3Y": [
+176,
+208,
+185,
+195
+],
+"evolver|premarket_move_fade_us_index|M1|7Y": [
+167,
+195,
+208,
+195,
+171,
+184,
+184,
+195,
+208,
+175,
+195,
+209,
+175,
+185,
+195,
+185,
+176,
+208,
+185,
+195
+],
+"evolver|premarket_move_fade_us_index|M5|7Y": [
+184,
+165,
+205,
+205,
+208,
+208
+],
 "evolver|rsi2_index_cfd_dip|H1|7Y": [
 216,
 183
@@ -11161,6 +12930,36 @@
 "evolver|rsi2_us_index_dip|M5|7Y": [
 200,
 200
+],
+"evolver|rsi_breakout_above_70|M15|7Y": [
+177,
+166,
+169,
+165,
+177,
+166,
+148,
+177,
+161,
+164,
+177,
+150,
+161,
+164,
+177,
+151,
+164,
+177,
+161,
+157
+],
+"evolver|rsi_breakout_above_70|M30|7Y": [
+164,
+177
+],
+"evolver|rsi_breakout_above_70|M5|7Y": [
+167,
+166
 ],
 "evolver|rsi_trend_pullback|H1|3Y": [
 212,
@@ -11502,6 +13301,65 @@
 191,
 232
 ],
+"evolver|turnaround_tuesday_atr_filter|H1|7Y": [
+179,
+178,
+179,
+179,
+179,
+178,
+179,
+164,
+187,
+179,
+179,
+181,
+179,
+179,
+179,
+180,
+182,
+181,
+193,
+180
+],
+"evolver|turnaround_tuesday_atr_filter|H4|7Y": [
+179,
+167,
+182
+],
+"evolver|turnaround_tuesday_atr_filter|M15|7Y": [
+176,
+178,
+179,
+178,
+179,
+178,
+179,
+178,
+179,
+181,
+187,
+179,
+162,
+181,
+162,
+181,
+170,
+180,
+186,
+186
+],
+"evolver|turnaround_tuesday_atr_filter|M30|7Y": [
+179,
+182,
+180
+],
+"evolver|turnaround_tuesday_atr_filter|M5|7Y": [
+182,
+180,
+167
+],
 "evolver|turtle_fixed_bracket|H1|7Y": [
 209,
 210,
@@ -11529,6 +13387,48 @@
 200,
 245,
 200
+],
+"evolver|us_index_preopen_high_opening_drive|M15|3Y": [
+162,
+149,
+208,
+188
+],
+"evolver|us_index_preopen_high_opening_drive|M15|7Y": [
+173,
+149,
+149,
+186,
+149,
+188,
+178,
+186,
+149,
+178,
+188,
+149,
+208,
+178,
+188,
+149,
+208,
+159,
+188,
+149
+],
+"evolver|us_index_preopen_high_opening_drive|M30|7Y": [
+156,
+159,
+167,
+186,
+178
+],
+"evolver|us_index_preopen_high_opening_drive|M5|7Y": [
+173,
+175,
+164,
+202,
+208
 ],
 "evolver|usd_month_end_hedge_flow|M15|3Y": [
 313,
@@ -11826,6 +13726,26 @@
 521,
 553
 ],
+"evolver|wednesday_jpy_drift|M15|7Y": [
+149,
+165,
+148,
+148,
+140,
+165,
+149,
+156,
+162,
+165,
+162,
+163,
+160,
+166,
+159,
+163,
+166,
+161
+],
 "evolver|williams_r_trend_pullback|H1|7Y": [
 505,
 204,
@@ -11970,6 +13890,59 @@
 484,
 312
 ],
+"evolver|xauusd_friday_drift_long|H1|3Y": [
+179
+],
+"evolver|xauusd_friday_drift_long|H1|7Y": [
+225,
+378,
+611,
+428,
+281,
+319,
+443,
+403,
+516,
+373,
+464,
+503,
+485,
+428,
+647,
+431,
+508,
+504,
+212,
+459
+],
+"evolver|xauusd_friday_drift_long|H4|7Y": [
+161,
+169,
+502,
+397,
+339,
+435,
+397,
+482,
+370,
+345,
+564,
+509
+],
+"evolver|xauusd_friday_drift_long|M30|7Y": [
+172,
+165,
+485,
+523,
+378,
+519,
+304,
+556,
+490,
+336,
+388,
+204
+],
 "evolver|xauusd_h4_breakout_ema|H1|7Y": [
 489,
 213,
@@ -12073,6 +14046,34 @@
 240,
 184
 ],
+"evolver|xauusd_vol_band_breakout|H1|7Y": [
+162,
+166,
+158,
+172,
+168,
+170,
+172,
+177,
+167,
+175,
+178,
+172,
+178,
+171,
+159,
+175,
+178,
+162,
+175,
+161
+],
+"evolver|xauusd_vol_band_breakout|H4|7Y": [
+175
+],
+"evolver|xauusd_vol_band_breakout|M30|7Y": [
+158
+],
 "evolver|xrp_d1_adx_directional_wide|H1|7Y": [
 234,
 217,
@@ -12145,92 +14146,92 @@
 221
 ],
 "formations": [
-782,
-826,
-727,
-624,
-728,
-710,
-714,
-661,
-657,
-650,
+659,
+765,
+775,
+867,
 632,
-791,
-633,
-776,
-624,
-625,
-709,
-625,
-625,
-625
+936,
+804,
+680,
+655,
+613,
+699,
+632,
+668,
+748,
+666,
+1417,
+659,
+809,
+703,
+858
 ],
 "jobs": [
-163,
-619,
-232,
+157,
+161,
+442,
 165,
-620,
-232,
-620,
-625,
-290,
-232,
-621,
-232,
-165,
-267,
-138,
-140,
-147,
-145,
-225,
-224
+436,
+168,
+452,
+170,
+444,
+170,
+444,
+444,
+170,
+164,
+443,
+170,
+443,
+170,
+167,
+170
 ],
 "jobs|*|H1|*": [
-155,
-240,
-613,
-241,
-614,
-701,
-163,
-619,
-232,
-165,
-620,
-232,
-620,
-625,
-290,
-232,
-621,
-232,
-165,
-267
+310,
+148,
+538,
+375,
+602,
+864,
+734,
+304,
+429,
+610,
+520,
+500,
+541,
+610,
+479,
+609,
+874,
+480,
+458,
+304
 ],
 "jobs|*|H1|10Y": [
-197,
-161,
-143,
-145,
-150,
-234,
-236,
-237,
-240,
-240,
-240,
-241,
-163,
-232,
 165,
-232,
-290,
-232,
-165,
-267
+267,
+375,
+377,
+377,
+377,
+374,
+155,
+155,
+155,
+148,
+375,
+304,
+429,
+520,
+500,
+541,
+479,
+480,
+458
 ],
 "jobs|*|H1|1Y": [
 126,
@@ -12285,26 +14286,26 @@
 166
 ],
 "jobs|*|H1|5Y": [
-161,
-454,
-145,
-150,
-227,
-152,
-153,
-153,
-153,
-155,
-155,
-613,
-614,
-701,
-619,
-620,
-620,
-625,
 621,
-232
+232,
+196,
+195,
+496,
+475,
+476,
+357,
+310,
+310,
+310,
+538,
+602,
+864,
+734,
+610,
+610,
+609,
+874,
+304
 ],
 "jobs|*|H4|*": [
 229,
@@ -12426,48 +14427,48 @@
 196
 ],
 "jobs|*|M15|*": [
-236,
-136,
-145,
-141,
-236,
-144,
-151,
-150,
-236,
-148,
-151,
-151,
-236,
-148,
-153,
-153,
-236,
-148,
-154,
-154
+157,
+161,
+442,
+165,
+436,
+168,
+452,
+170,
+444,
+170,
+444,
+444,
+170,
+164,
+443,
+170,
+443,
+170,
+167,
+170
 ],
 "jobs|*|M15|10Y": [
-204,
-169,
-204,
-306,
-204,
-170,
-306,
-170,
-245,
-306,
-145,
-141,
-151,
-150,
-151,
-151,
-153,
-153,
 154,
-154
+154,
+159,
+157,
+159,
+159,
+159,
+159,
+159,
+161,
+161,
+165,
+168,
+170,
+170,
+170,
+164,
+170,
+170,
+170
 ],
 "jobs|*|M15|3Y": [
 165,
@@ -12483,26 +14484,26 @@
 153
 ],
 "jobs|*|M15|5Y": [
-454,
-306,
-454,
-306,
-456,
-246,
-454,
-246,
-169,
-170,
-236,
-136,
-236,
-144,
 236,
 148,
-236,
-148,
-236,
-148
+159,
+159,
+159,
+157,
+157,
+157,
+157,
+157,
+157,
+442,
+436,
+452,
+444,
+444,
+444,
+443,
+443,
+167
 ],
 "jobs|*|M1|*": [
 801,
@@ -14738,6 +16739,46 @@
 560,
 211
 ],
+"jobs|us_index_preopen_high_opening_drive|M15|10Y": [
+159,
+157,
+159,
+159,
+159,
+159,
+159,
+161,
+161,
+165,
+168,
+170,
+170,
+170,
+164,
+170,
+170,
+170
+],
+"jobs|us_index_preopen_high_opening_drive|M15|5Y": [
+159,
+159,
+159,
+157,
+157,
+157,
+157,
+157,
+157,
+442,
+436,
+452,
+444,
+444,
+444,
+443,
+443,
+167
+],
 "jobs|usdjpy_h1_donchian_engine|H1|10Y": [
 143,
 145,
@@ -15060,6 +17101,46 @@
 531,
 533,
 230
+],
+"jobs|xauusd_friday_drift_long|H1|10Y": [
+375,
+377,
+377,
+377,
+374,
+155,
+155,
+155,
+148,
+375,
+304,
+429,
+520,
+500,
+541,
+479,
+480,
+458
+],
+"jobs|xauusd_friday_drift_long|H1|5Y": [
+196,
+195,
+496,
+475,
+476,
+357,
+310,
+310,
+310,
+538,
+602,
+864,
+734,
+610,
+610,
+609,
+874,
+304
 ],
 "jobs|xauusd_h1_trend_follow_or|H1|10Y": [
 229,

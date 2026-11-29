@@ -10,28 +10,29 @@
 |supertrend_ema200_trend@v10|✕|5|0|-0.69|-1.04..-0.34|0.0|-3.4|-|n<100|
 |supertrend_ema200_trend@v11|✕|2|0|-0.21|-0.44..+0.01|0.0|-0.4|-|n<100|
 |supertrend_ema200_trend@v12|✕|3|33|-0.36|-3.06..+2.34|0.1|-1.2|-|n<100|
-|supertrend_ema200_trend@v13|★|4|25|-0.55|-3.70..+2.59|0.0|-2.3|-|n<100|
+|supertrend_ema200_trend@v13|★|7|29|+0.07|-1.37..+1.52|1.2|-2.3|-|n<100|
 |supertrend_ema200_trend@v14|◆|1|0|-1.04|-|0.0|-1.0|-|n<100|
+|supertrend_ema200_trend@v15|◆|2|50|+1.35|-8.76..+11.46|11.6|-0.3|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
+|supertrend_ema200_trend@v15|BTCUSD@H1|1|+2.95|-|n<100|
+|supertrend_ema200_trend@v13|BTCUSD@H1|3|+0.67|-2.85..+4.19|n<100|
 |supertrend_ema200_trend@v12|BTCUSD@H1|1|+0.11|-|n<100|
 |supertrend_ema200_trend@v9|BTCUSD@H1|3|+0.04|-2.59..+2.67|n<100|
+|supertrend_ema200_trend@v13|XAUUSD@H4|1|0.00|-|n<100|
 |supertrend_ema200_trend@v12|BTCUSD@H4|1|-0.18|-|n<100|
 |supertrend_ema200_trend@v11|BTCUSD@H1|2|-0.21|-0.44..+0.01|n<100|
+|supertrend_ema200_trend@v15|BTCUSD@H4|1|-0.25|-|n<100|
 |supertrend_ema200_trend@v10|BTCUSD@H4|1|-0.33|-|n<100|
-|supertrend_ema200_trend@v13|BTCUSD@H1|2|-0.49|-4.06..+3.07|n<100|
-|supertrend_ema200_trend@v13|BTCUSD@H4|2|-0.61|-3.34..+2.11|n<100|
+|supertrend_ema200_trend@v13|BTCUSD@H4|3|-0.49|-1.30..+0.31|n<100|
 |supertrend_ema200_trend@v8|BTCUSD@H1|4|-0.66|-1.33..+0.01|n<100|
 |supertrend_ema200_trend@v8|BTCUSD@H4|1|-0.71|-|n<100|
 |supertrend_ema200_trend@v7|BTCUSD@H1|2|-0.76|-2.45..+0.94|n<100|
 |supertrend_ema200_trend@v10|BTCUSD@H1|4|-0.78|-1.29..-0.27|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1|-0.99|-|n<100|
 |supertrend_ema200_trend@v8|XAUUSD@H4|1|-0.99|-|n<100|
-|supertrend_ema200_trend@v12|XAUUSD@H1|1|-1.00|-|n<100|
-|supertrend_ema200_trend@v4|BTCUSD@H1|1|-1.00|-|n<100|
-|supertrend_ema200_trend@v7|XAUUSD@H1|1|-1.01|-|n<100|
-(+1 more → data/trades.csv)
+(+4 more → data/trades.csv)
 
 ## EXITS (live)
 |variant|exit|N|avg R|
@@ -40,14 +41,14 @@
 |supertrend_ema200_trend@v11|SIGNAL|2|-0.21|
 |supertrend_ema200_trend@v12|SIGNAL|2|-0.04|
 |supertrend_ema200_trend@v12|SL|1|-1.00|
-|supertrend_ema200_trend@v13|SIGNAL|2|-0.05|
+|supertrend_ema200_trend@v13|SIGNAL|5|+0.52|
 |supertrend_ema200_trend@v13|SL|2|-1.05|
 |supertrend_ema200_trend@v14|SL|1|-1.04|
+|supertrend_ema200_trend@v15|SIGNAL|2|+1.35|
 |supertrend_ema200_trend@v4|SL|1|-1.00|
 |supertrend_ema200_trend@v7|SIGNAL|1|-0.49|
 |supertrend_ema200_trend@v7|SL|3|-1.01|
-|supertrend_ema200_trend@v8|SIGNAL|4|-0.58|
-(+2 more → data/trades.csv)
+(+3 more → data/trades.csv)
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 - (no shadow outcomes yet: the Lab's M1 cache must cover the trades)
@@ -76,5 +77,4 @@
 |supertrend_ema200_trend@v15|XAUUSD@H1|3Y|72|+0.56|+0.28..+0.85|2.8|n<100|
 |supertrend_ema200_trend@v1|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 |supertrend_ema200_trend@v2|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
-|supertrend_ema200_trend@v3|XAUUSD@H4|1Y|20|+0.55|+0.01..+1.10|4.0|n<100|
 (cut at 80 lines → data/)

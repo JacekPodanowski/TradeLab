@@ -1,0 +1,70 @@
+# Harvested from explore-20261025-0336#2 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: oil_thursday_drift
+  version: 1
+  name: Oil Thursday drift (Wednesday close to Thursday close)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Day-of-week calendar drift: buy at the first M15 close at/after the Wednesday
+    19:30 UTC session close and hold ~24h (to the Thursday session close). Long only, one trade per week. The source tested
+    this close-to-close with no stop; we add a wide 3 x daily ATR(14) catastrophe stop so the risk engine can size it. Source:
+    https://github.com/vrd07/Quant_Trading (scripts/research_oil_thursday.py; DoW scan of WTI/Brent, post-EIA hypothesis)
+
+    '
+  tags:
+  - calendar
+  - drift
+  - oil
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0336#2
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - wed
+  entry_windows:
+  - - '19:30'
+    - '19:45'
+  flatten:
+    before_weekend: false
+  max_hold: 25h
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 1440m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

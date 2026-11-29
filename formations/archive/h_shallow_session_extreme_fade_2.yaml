@@ -1,0 +1,73 @@
+# Harvested from explore-20261026-1242#1 by the free research agents (2026-11-07); imported untested (T-64).
+formation: '1'
+id: h_shallow_session_extreme_fade_2
+name: Shallow session extreme fade
+kind: reversal
+source:
+  type: practitioner
+  ref: tradingstats.net, How Often Does the High of the Day Hold? 7-Year Study (2026-07-12)
+  link: https://tradingstats.net/high-of-the-day-hold/
+  summary: 'On NQ/ES/YM/RTY, shallow new session extremes (under ~0.3 ATR from the session open) fade ~85% of the time, while
+    deep extremes (>1 ATR) fade only ~20%. A walk-forward (train on prior years, test on the held-out year) keeps the A+/A
+    vs D/F separation stable out of sample.
+
+    '
+  harvest: explore-20261026-1242#1
+description: 'A new running high or low of the session that is shallow (less than about 0.3 ATR from the session open) and
+  forms early tends to revert: price retraces at least half the excursion back toward the open before the session ends. Deep
+  or late extremes are trend legs and are not faded.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: cross_below(close, sr.low[1]) and (sr.open - close) < 0.3 * atr
+  short: cross_above(close, sr.high[1]) and (close - sr.open) < 0.3 * atr
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-11-07'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 272
+  excess_r: 0.032
+  ci: [-0.047, 0.11]
+  p: 0.50572
+  q: 0.8853
+  hit: 0.684
+  baseline_hit: 0.664
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 272
+    e_r: -0.145
+    ci: [-0.22, -0.069]
+    pf: 0.61
+    total_r: -39.4
+    cost_atr: 0.213
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.03 R (q 0.885), but as a trade -0.14R after costs, 90% CI top -0.07 < 0 on 272'
+  report: results/formations/h_shallow_session_extreme_fade_2.md

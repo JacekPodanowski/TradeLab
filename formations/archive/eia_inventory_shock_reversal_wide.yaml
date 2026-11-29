@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): eia_inventory_shock_reversal on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: eia_inventory_shock_reversal_wide
+name: EIA crude inventory shock reversal (widened)
+kind: reversal
+source: {type: widened, ref: eia_inventory_shock_reversal, summary: 'eia_inventory_shock_reversal on more data:
+    + AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500,
+    USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD (its own test was inconclusive on the full 10
+    years: 78 events < 100). Written by the Formationer 2026-11-08, tested like any formation.'}
+description: 'On Wednesdays, the first 5-minute bar after the 10:30 ET EIA release that moves more than 2 ATR is
+  faded; price tends to revert toward the pre-release level within 25 minutes.
+
+  '
+market:
+  symbols: [XTIUSD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD]
+  timeframes: [M5]
+session:
+  timezone: America/New_York
+  windows:
+  - ['10:30', '10:35']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'weekday_in(wed) and time_in(''10:30'',''10:35'') and close > open + 2 * atr', short: 'weekday_in(wed)
+    and time_in(''10:30'',''10:35'') and close < open - 2 * atr'}
+claim: {horizon: 25m, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 260
+  excess_r: 0.033
+  ci: [-0.088, 0.155]
+  p: 0.64955
+  q: 0.9533
+  hit: 0.496
+  baseline_hit: 0.443
+  backtest:
+    trades: 251
+    e_r: -0.339
+    ci: [-0.447, -0.23]
+    pf: 0.46
+    total_r: -85.0
+    cost_atr: 0.371
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.03 R (q 0.953), but as a trade -0.34R after costs, 90% CI top -0.23 < 0 on 251'
+  report: results/formations/eia_inventory_shock_reversal_wide.md

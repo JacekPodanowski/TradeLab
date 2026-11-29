@@ -1,0 +1,74 @@
+# Harvested from explore-20261026-1854#1 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: liquidity_sweep_reversal
+name: Liquidity sweep reversal (SMC sweep of recent swing extreme)
+kind: reversal
+source:
+  type: practitioner
+  ref: 'SMC Gold: Liquidity Sweep and Order Block EA (MQL5); JamesRPowell/LiquiditySweep'
+  link: https://www.mql5.com/en/forum/516847
+  summary: 'Price sweeps a recent swing high/low (takes out the prior N-bar extreme) but closes back inside the range; the
+    sweep is treated as a liquidity grab and price is expected to reverse. Tested on XAUUSD M15 over 2025-2026 by the EA author
+    (no cost detail).
+
+    '
+  harvest: explore-20261026-1854#1
+description: 'A bar whose low breaks below the lowest low of the prior 20 bars (or high above the highest high) but closes
+  back inside that range - a sweep of resting liquidity at the recent extreme. Claim: price reverses away from the swept extreme
+  within ~15 bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M5
+  - M15
+  - H1
+params:
+  lookback: 20
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: low < lowest(low, $lookback)[1] and close > lowest(low, $lookback)[1]
+  short: high > highest(high, $lookback)[1] and close < highest(high, $lookback)[1]
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 228378
+  excess_r: 0.011
+  ci: [0.007, 0.014]
+  p: 1.0e-05
+  q: 0.0005
+  hit: 0.496
+  baseline_hit: 0.489
+  backtest:
+    trades: 425608
+    e_r: -0.296
+    ci: [-0.3, -0.292]
+    pf: 0.53
+    total_r: -126164.1
+    cost_atr: 0.329
+    bracket:
+      stop_atr: 1.65
+      cost_atr: 0.329
+      trades: 363331
+      e_r: -0.192
+      ci: [-0.195, -0.189]
+      pf: 0.57
+      total_r: -69825.3
+      status: rejected
+  why: 'edge +0.01 R (q 0.000) doesn''t pay: -0.30R after costs; with a 1.65-ATR stop -0.19R'
+  report: results/formations/liquidity_sweep_reversal.md

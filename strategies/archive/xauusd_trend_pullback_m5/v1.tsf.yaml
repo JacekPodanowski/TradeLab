@@ -1,0 +1,156 @@
+# Harvested from explore-20261026-1120#2 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_trend_pullback_m5
+  version: 1
+  name: XAUUSD M5 trend pullback (EMA/RSI/MACD with HTF confluence)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Trend-pullback on XAUUSD M5: long in an uptrend (price above EMA100 on M5 and
+    M15/H1) when RSI(14) dipped near oversold within the last 6 bars then crossed back above 50, MACD histogram rising, price
+    above EMA50, with trend-strength, ATR-expansion and session (London/NY) filters. SL 1.8 ATR, TP 3.0 ATR, trailing 1.0
+    ATR. Source: dothaihung92/FOREX gold_bot (config + strategy.py) on 5y real XAUUSD M5 data; ADX-rising filter note.
+
+    '
+  tags:
+  - trend
+  - pullback
+  - gold
+  - multi-timeframe
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1120#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:59
+  - - '10:00'
+    - '10:59'
+  - - '12:30'
+    - '15:59'
+  flatten:
+    before_weekend: true
+  max_hold: 8h
+params:
+  ema_fast: 50
+  ema_slow: 100
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_pullback: 50
+  atr_period: 14
+  sl_atr: 1.8
+  tp_atr: 3.0
+  trail_atr: 1.0
+  min_trend_strength_pct: 0.0256
+  htf_ema: 100
+indicators:
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+  rsi:
+    fn: rsi
+    length: $rsi_period
+  atr:
+    fn: atr
+    length: $atr_period
+  macd:
+    fn: macd
+    fast: 12
+    slow: 26
+    signal: 9
+  ema_htf:
+    fn: ema
+    length: $htf_ema
+    tf: M15
+  ema_h1:
+    fn: ema
+    length: $htf_ema
+    tf: H1
+filters:
+  long:
+  - name: htf_up
+    when: ema_htf > ema_htf[1]
+  - name: h1_up
+    when: ema_h1 > ema_h1[1]
+  - name: trend_established
+    when: abs(ema_fast - ema_slow) / close * 100 > $min_trend_strength_pct
+  - name: hour_ok
+    when: hour_of_day() != 7 and hour_of_day() != 9
+  short:
+  - name: htf_down
+    when: ema_htf < ema_htf[1]
+  - name: h1_down
+    when: ema_h1 < ema_h1[1]
+  - name: trend_established
+    when: abs(ema_fast - ema_slow) / close * 100 > $min_trend_strength_pct
+  - name: hour_ok
+    when: hour_of_day() != 7 and hour_of_day() != 9
+open:
+  long:
+    trigger: close > ema_slow and lowest(rsi, 6)[1] <= $rsi_oversold + 5 and cross_above(rsi, $rsi_pullback) and macd.hist
+      > macd.hist[1] and close > ema_fast
+    order:
+      type: market
+  short:
+    trigger: close < ema_slow and highest(rsi, 6)[1] >= 65 and cross_below(rsi, 50) and macd.hist < macd.hist[1] and close
+      < ema_fast
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 2.5
+      step: 0.3
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 0.5
+      max: 1.5
+      step: 0.5
+    min_trend_strength_pct:
+      role: filter
+      min: 0.0
+      max: 0.05
+      step: 0.01
+  constraints: []
+risk:
+  size: default

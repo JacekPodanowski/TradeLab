@@ -1,0 +1,70 @@
+# Harvested from explore-20261027-2053#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gbpjpy_monday_seasonal_long
+  version: 1
+  name: GBPJPY Monday Seasonal Long
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: GBPJPY. Buy GBPJPY at 11:00 server time (CET/CEST) on Monday, hold to 23:00 same day.
+    No indicators; pure seasonal timing. Source: MQL5 Code Base "Buy GBPJPY Every Monday" (tomekforszpania), 2022-2026 backtest
+    +52.9%, PF 1.86, 59.1% win, 242 trades, robust to entry 09:00-13:00.
+
+    '
+  tags:
+  - seasonal
+  - calendar
+  - gbpjpy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2053#1
+market:
+  symbols:
+  - GBPJPY
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: Europe/Warsaw
+  days:
+  - mon
+  entry_windows:
+  - - '11:00'
+    - '11:15'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  short:
+    trigger: close < 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+risk:
+  size: default

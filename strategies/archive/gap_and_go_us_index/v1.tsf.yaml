@@ -1,0 +1,90 @@
+# Harvested from explore-20261028-0055#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gap_and_go_us_index
+  version: 1
+  name: Gap-and-go opening gap continuation
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Trade with a large opening gap when the first 5-minute bar confirms it:
+    buy a gap up whose first bar closes up, sell a gap down whose first bar closes down. Stop at the first bar''s other extreme,
+    target 2R. Source: QuantReplay gap-and-go, MNQ 5m 2016-2026, PF 1.12 OOS, +0.08R.
+
+    '
+  tags:
+  - gap
+  - momentum
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0055#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:35
+    - 09:40
+  flatten:
+    before_weekend: true
+  max_hold: 390m
+params:
+  min_gap_pct: 0.3
+  target_r: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: time_in('09:35','09:40') and (open[1] - pd.close)/pd.close*100 >= $min_gap_pct and close[1] > open[1]
+    order:
+      type: market
+  short:
+    trigger: time_in('09:35','09:40') and (pd.close - open[1])/pd.close*100 >= $min_gap_pct and close[1] < open[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: low[1]
+  take_profit:
+    price: close[1] + $target_r*(close[1] - low[1])
+  time_exit_bars: 75
+evolution:
+  tune:
+    min_gap_pct:
+      role: filter
+      min: 0.2
+      max: 0.5
+      step: 0.1
+    target_r:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,118 @@
+# Harvested from explore-20261026-0635#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_daily_swing_breakout_managed
+  version: 1
+  name: Gold daily swing-level breakout with protective management (Notus)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Gold daily-level breakout. A fresh 24-day high/low (source fractal: higher than
+    24 bars to the left, no lower than 3 to the right) is approached and a stop order 275 pips inside the high / 160 pips
+    inside the low is filled. Source management: stop 3.05% of price, target 0.725%, break-even at +0.93% (stop to +0.12%),
+    trailing from +1.8%, 35h pending expiry. The vendor''s 2021-2026 real-tick defaults report PF 2.36, and a 100-run coin-flip-direction
+    test with the same management stayed profitable, so most of the edge is entry timing plus management rather than directional
+    forecasting. We approximate the 24-left/3-right fractal with a 24-bar D1 channel, convert the inside offsets to percentages
+    (275/160 pips at the usual 0.1 pip = 1.375%/0.8% of price) and enter on a close through the offset level. We omit the
+    pulled-target, fill-candle reversal cut, swing-trailing and jobs-report blackout because the vocabulary cannot express
+    them; the published trailing never fires (activation 1.8% is above the 0.725% target) and the remaining break-even is
+    also dead (0.93% > 0.725%). The remaining test is the core "fresh daily extreme + fixed % risk" claim; a failure here
+    is not a refutation of the vendor''s full managed version. Single position, 5 entries/day and a 72h safety cap are our
+    risk choices, not the vendor''s. Source: https://moonthetrain.com/lab/breakout-timing-direction-management-experiment
+
+    '
+  tags:
+  - breakout
+  - gold
+  - daily
+  - trade-management
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0635#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  channel: 24
+  inside_l: 0.01375
+  inside_s: 0.008
+  sl_pct: 3.05
+  tp_pct: 0.725
+  be_pct: 0.93
+indicators:
+  dc:
+    fn: donchian
+    length: $channel
+    tf: D1
+open:
+  long:
+    trigger: cross_above(close, dc.upper[1] * (1 - $inside_l))
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, dc.lower[1] * (1 + $inside_s))
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    pct: $tp_pct
+  break_even:
+    pct: $be_pct
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 20
+      - 24
+      - 30
+    inside_l:
+      role: entry
+      min: 0.01
+      max: 0.018
+      step: 0.00125
+    inside_s:
+      role: entry
+      min: 0.005
+      max: 0.012
+      step: 0.001
+    sl_pct:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.25
+    tp_pct:
+      role: exit
+      min: 0.5
+      max: 1.0
+      step: 0.125
+    be_pct:
+      role: exit
+      min: 0.8
+      max: 1.2
+      step: 0.05

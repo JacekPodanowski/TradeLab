@@ -1,0 +1,67 @@
+# Harvested from explore-20261027-1931#2 by the free research agents (2026-11-10); imported untested (T-64).
+formation: '1'
+id: us_index_first30_reversal
+name: Large first-30-minute move -> late-session reversal (US index)
+kind: reversal
+source:
+  type: paper
+  ref: 'Mesfin (2026) VVG classifier, arXiv 2605.11423: classifier-positive days peak 14:00-15:30 then reverse 77.6% of the
+    time'
+  link: https://arxiv.org/abs/2605.11423
+  summary: 'Descriptive study: days with an elevated first-30-minute move (plus gap and volume) tend to peak mid-afternoon
+    and reverse into the close. Here tested as a price-only formation on the first-30-minute move alone; volume and gap filters
+    are omitted (not expressible in our engine) and may be required for the edge.
+
+    '
+  harvest: explore-20261027-1931#2
+description: 'On a US index, if the first 30 minutes after the cash open produce an unusually large move, price tends to peak
+  around mid-afternoon and reverse into the close.
+
+  '
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  move_thr: 0.005
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_in('10:00','10:15') and (close / close[2] - 1) > $move_thr
+  short: time_in('10:00','10:15') and (close / close[2] - 1) < -$move_thr
+claim:
+  horizon_bars: 20
+  direction: against
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-10'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1114
+  excess_r: -0.06
+  ci: [-0.117, -0.003]
+  p: 0.08114
+  q: 0.3803
+  hit: 0.469
+  baseline_hit: 0.499
+  backtest:
+    trades: 1298
+    e_r: -0.134
+    ci: [-0.185, -0.083]
+    pf: 0.76
+    total_r: -173.9
+    cost_atr: 0.089
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.00 < 0.1; as a trade -0.13R after costs on 1298'
+  report: results/formations/us_index_first30_reversal.md

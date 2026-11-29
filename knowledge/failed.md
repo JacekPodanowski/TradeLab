@@ -339,6 +339,8 @@ adds a line whenever a test fails (knowledge/README.md). The full files are in `
 - **EURJPY H4 Donchian channel breakout (carry-cross trend) (widened)** · formation eurjpy_donchian_breakout_wide → archived: rejected; 11,799 events; excess +0.04 R; as a trade -0.11R after costs on 28,370 (2026-10-28)
 - **The drift into the last US trading day before a market closure (closes 16:00 New York) (widened)** · formation event_pre_holiday_pre_wide → archived: rejected; 1,866 events; excess +0.01 R; as a trade -0.22R after costs on 1,867 (2026-10-28)
 - **USD/CAD catch-up after a WTI channel break (widened)** · formation usdcad_oil_break_catchup_wide → archived: rejected; 4,159 events; excess -0.00 R; as a trade -0.14R after costs on 7,816 (2026-10-30)
+- **EIA crude inventory shock reversal (widened)** · formation eia_inventory_shock_reversal_wide → archived: rejected; 260 events; excess +0.03 R; as a trade -0.34R after costs on 251 (2026-11-08)
+- **Two-day drop reversal in an uptrend (widened)** · formation two_day_drop_reversal_wide → archived: rejected; 2,402 events; excess -0.02 R; as a trade -0.29R after costs on 3,298 (2026-11-11)
 ## Strategies
 - **donchian_trend** · strategy → 3Y -0.05R/tr ±0.04 on 4683 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)
 - **ema_pullback** · strategy → 3Y -0.10R/tr ±0.02 on 9612 trades: the 90% interval is below 0 (results/BACKFILL.md, 2026-10-02) (archived 2026-10-03)

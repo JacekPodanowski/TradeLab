@@ -1711,10 +1711,153 @@
    "backtest_s": 537.3,
    "backtests": 150,
    "from_cells": 3
+  },
+  "wednesday_jpy_drift": {
+   "key": "wednesday_jpy_drift@v1|costs_v3|climb4",
+   "at": "2026-11-07T00:26:07+00:00",
+   "outcome": "gone",
+   "why": "strategies/wednesday_jpy_drift/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0347",
+   "duration_s": 147.0,
+   "backtest_s": 81.3,
+   "backtests": 33,
+   "from_cells": 1
+  },
+  "noise_area_breakout_short_nas100": {
+   "key": "noise_area_breakout_short_nas100@v1|costs_v3|climb4",
+   "at": "2026-11-07T03:37:00+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0348",
+   "duration_s": 77.6,
+   "backtest_s": 175.7,
+   "backtests": 68,
+   "from_cells": 2
+  },
+  "premarket_move_fade_us_index": {
+   "key": "premarket_move_fade_us_index@v1|costs_v3|climb4",
+   "at": "2026-11-08T01:00:29+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0349",
+   "duration_s": 987.3,
+   "backtest_s": 2556.3,
+   "backtests": 220,
+   "from_cells": 4
+  },
+  "h_macd_4h_rhythm": {
+   "key": "h_macd_4h_rhythm@v1|costs_v3|climb4",
+   "at": "2026-11-08T01:48:57+00:00",
+   "outcome": "gone",
+   "why": "strategies/h_macd_4h_rhythm/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0350",
+   "duration_s": 205.7,
+   "backtest_s": 172.0,
+   "backtests": 163,
+   "from_cells": 3
+  },
+  "xauusd_friday_drift_long": {
+   "key": "xauusd_friday_drift_long@v1|costs_v3|climb4",
+   "at": "2026-11-08T04:13:04+00:00",
+   "outcome": "noise",
+   "why": "the climb finds as much on shuffled prices: gain +1.178R a trade; 2 of 7 shuffled paths at least as good (best +1.720), p \u2265 0.030 > 0.02",
+   "search": "C-0351",
+   "duration_s": 1665.2,
+   "backtest_s": 2098.2,
+   "backtests": 557,
+   "from_cells": 2
+  },
+  "gap_down_continuation_ny_open": {
+   "key": "gap_down_continuation_ny_open@v1|costs_v3|climb4",
+   "at": "2026-11-09T02:59:59+00:00",
+   "outcome": "too_few",
+   "why": "too few trades to check (each evolution under 100 on check)",
+   "search": "C-0352",
+   "duration_s": 608.5,
+   "backtest_s": 1288.3,
+   "backtests": 288,
+   "from_cells": 6
+  },
+  "rsi_breakout_above_70": {
+   "key": "rsi_breakout_above_70@v1|costs_v3|climb4",
+   "at": "2026-11-10T03:05:32+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0353",
+   "duration_s": 281.0,
+   "backtest_s": 328.1,
+   "backtests": 80,
+   "from_cells": 2
+  },
+  "first_15m_candle_direction": {
+   "key": "first_15m_candle_direction@v1|costs_v3|climb4",
+   "at": "2026-11-10T03:07:31+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0354",
+   "duration_s": 115.4,
+   "backtest_s": 246.0,
+   "backtests": 68,
+   "from_cells": 2
+  },
+  "turnaround_tuesday_atr_filter": {
+   "key": "turnaround_tuesday_atr_filter@v1|costs_v3|climb4",
+   "at": "2026-11-10T04:03:09+00:00",
+   "outcome": "gone",
+   "why": "strategies/turnaround_tuesday_atr_filter/v1.tsf.yaml is gone (archived or removed)",
+   "search": "C-0355",
+   "duration_s": 255.1,
+   "backtest_s": 311.6,
+   "backtests": 201,
+   "from_cells": 6
+  },
+  "xauusd_vol_band_breakout": {
+   "key": "xauusd_vol_band_breakout@v1|costs_v3|climb4",
+   "at": "2026-11-10T04:21:58+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0356",
+   "duration_s": 70.0,
+   "backtest_s": 124.1,
+   "backtests": 53,
+   "from_cells": 1
+  },
+  "bernstein_sma18_reversal_m30": {
+   "key": "bernstein_sma18_reversal_m30@v1|costs_v3|climb4",
+   "at": "2026-11-11T00:36:15+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0357",
+   "duration_s": 94.8,
+   "backtest_s": 171.5,
+   "backtests": 54,
+   "from_cells": 1
+  },
+  "gold_seasonal_donchian": {
+   "key": "gold_seasonal_donchian@v1|costs_v3|climb4",
+   "at": "2026-11-11T04:42:01+00:00",
+   "outcome": "nothing",
+   "why": "no evolution: no step better on train, at full and half steps",
+   "search": "C-0358",
+   "duration_s": 86.3,
+   "backtest_s": 156.7,
+   "backtests": 56,
+   "from_cells": 1
+  },
+  "us_index_preopen_high_opening_drive": {
+   "key": "us_index_preopen_high_opening_drive@v1|costs_v3|climb4",
+   "at": "2026-11-12T21:09:15+00:00",
+   "outcome": "nothing",
+   "why": "no evolution holds on check: at least the base's score there, on a total above 0",
+   "search": "C-0359",
+   "duration_s": 1204.9,
+   "backtest_s": 1194.9,
+   "backtests": 261,
+   "from_cells": 2
   }
  },
- "seq": 346,
- "lifecycle_day": "2026-11-06",
+ "seq": 359,
+ "lifecycle_day": "2026-11-29",
  "noise_done": [
   "C-0141"
  ]

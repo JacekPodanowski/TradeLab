@@ -1,0 +1,80 @@
+# Harvested from explore-20261027-1809#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us_index_overnight_gap_reversal
+  version: 1
+  name: US index first-half-hour reversal after overnight gap
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Intraday reversal (Iwanaga & Sakemoto 2026): a high (low) overnight return
+    negatively predicts the first 30 minutes of the US cash session, so we take the opposite side at the open and hold 30
+    minutes. Long when the overnight gap is down, short when it is up. Source: https://www.sciencedirect.com/science/article/pii/S1062940826001294
+
+    '
+  tags:
+  - intraday
+  - reversal
+  - intermarket
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1809#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:35
+  flatten:
+    before_weekend: true
+  max_hold: 30m
+params:
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: open < pd.close
+    order:
+      type: market
+  short:
+    trigger: open > pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 30m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,66 @@
+# Harvested from explore-20261027-0324#1 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: btc_12h_session_reversal
+name: Bitcoin 12-hour same-session reversal
+kind: reversal
+source:
+  type: paper
+  ref: Wu & Pinsky (2026), JRFM 19(9):692; replication code and tables
+  link: https://github.com/wzf01195010-png/Crypto-day-night-effects
+  summary: 'Split BTC into 08:00-20:00 UTC day and 20:00-08:00 UTC night. A reversal rule takes the opposite sign of the previous
+    same-session return. The full-sample Reversal/Reversal combination had the highest terminal wealth; the paper reports
+    the training-selected rule underperforms buy-and-hold out of sample.
+
+    '
+  harvest: explore-20261027-0324#1
+description: 'At each BTC 12-hour session boundary (08:00 and 20:00 UTC), measure the previous same-session return from close[13]
+  to close[1]. If it was negative, the next session tends to rise; if positive, the next session tends to fall.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 08:00
+    - 08:01
+  - - '20:00'
+    - '20:01'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (time_in('08:00','08:01') or time_in('20:00','20:01')) and close[1] < close[13]
+  short: (time_in('08:00','08:01') or time_in('20:00','20:01')) and close[1] > close[13]
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 3009
+  excess_r: -0.037
+  ci: [-0.073, -0.0]
+  p: 0.09676
+  q: 0.4118
+  hit: 0.469
+  baseline_hit: 0.479
+  backtest:
+    trades: 4527
+    e_r: -0.279
+    ci: [-0.306, -0.251]
+    pf: 0.56
+    total_r: -1262.3
+    cost_atr: 0.231
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top -0.00 < 0.1; as a trade -0.28R after costs on 4527'
+  report: results/formations/btc_12h_session_reversal.md

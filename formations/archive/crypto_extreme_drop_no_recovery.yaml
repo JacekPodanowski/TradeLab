@@ -1,0 +1,74 @@
+# Harvested from explore-20261027-2216#2 by the free research agents (2026-11-10); imported untested (T-64).
+formation: '1'
+id: crypto_extreme_drop_no_recovery
+name: Crypto extreme bar no-recovery continuation
+kind: continuation
+source:
+  type: paper
+  ref: Adelopo & Luo (2025), Anomaly detection in European cryptocurrency ETPs, arXiv:2608.09576
+  link: https://arxiv.org/abs/2608.09576
+  summary: 'No-recovery anomaly: an extreme price drop followed by little or no recovery over the next ten active bars; tests
+    whether such bars continue rather than bounce.
+
+    '
+  harvest: explore-20261027-2216#2
+description: 'A bar whose close is more than 2 ATR from its open in one direction; the claim is that the move is not recovered
+  within the horizon (continuation), the opposite of a bounce.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - SOLUSD
+  - XRPUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close > open + 2 * atr
+  short: close < open - 2 * atr
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-10'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 8786
+  excess_r: 0.118
+  ci: [0.095, 0.141]
+  p: 0.0
+  q: 0.0
+  hit: 0.548
+  baseline_hit: 0.473
+  backtest:
+    trades: 8785
+    e_r: -0.361
+    ci: [-0.382, -0.339]
+    pf: 0.44
+    total_r: -3168.3
+    cost_atr: 0.504
+    bracket:
+      stop_atr: 2.52
+      cost_atr: 0.504
+      trades: 9565
+      e_r: -0.234
+      ci: [-0.248, -0.219]
+      pf: 0.39
+      total_r: -2236.6
+      status: rejected
+  why: 'edge +0.12 R (q 0.000) doesn''t pay: -0.36R after costs; with a 2.52-ATR stop -0.23R'
+  report: results/formations/crypto_extreme_drop_no_recovery.md

@@ -1,0 +1,102 @@
+# Harvested from explore-20261026-2015#1 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: us_index_930_color_continuation_breakout
+  version: 1
+  name: US index 09:30 color continuation breakout (NQ tuned)
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Intraday continuation on US indices on M15. The 09:30-09:45 bar''s color
+    (green/red) sets the direction; a pending stop order sits at that bar''s high (green) / low (red) and is filled if price
+    breaks that extreme within the next two 15m bars. Stop at the 09:30 bar''s opposite extreme; target 0.33 x the 09:30 range
+    past the trigger. Skip days where the 09:30 range is below 0.20 or above 0.50 x prior-day ATR(20). EOD flat ~15:45. Source:
+    biagDev/nq-edge-system (NQ 15m, ~11 months): PF 2.757, 67.7% win, 93 trades, max DD 0.69%. This codes the entry evaluated
+    on the 10:00 bar (offset [2] to the 09:30 bar), approximating the 2-bar pending-stop window; the 9:45-only break is captured
+    via high[1]/low[1].
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - trend
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-2015#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '10:15'
+  flatten:
+    before_weekend: true
+  max_hold: 390m
+params:
+  tgt_mult: 0.33
+  lo_frac: 0.2
+  hi_frac: 0.5
+indicators:
+  atr_d:
+    fn: atr
+    length: 20
+    tf: D1
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: close[2] > open[2] and (high[2]-low[2]) >= $lo_frac*atr_d and (high[2]-low[2]) <= $hi_frac*atr_d and (high[1]
+      >= high[2] or high >= high[2])
+    order:
+      type: market
+  short:
+    trigger: close[2] < open[2] and (high[2]-low[2]) >= $lo_frac*atr_d and (high[2]-low[2]) <= $hi_frac*atr_d and (low[1]
+      <= low[2] or low <= low[2])
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: low[2]
+  take_profit:
+    price: high[2] + $tgt_mult*(high[2]-low[2])
+  exit_when: time_in('15:45','16:00')
+evolution:
+  tune:
+    tgt_mult:
+      role: exit
+      min: 0.25
+      max: 0.5
+      step: 0.08
+    lo_frac:
+      role: filter
+      min: 0.15
+      max: 0.25
+      step: 0.05
+    hi_frac:
+      role: filter
+      min: 0.4
+      max: 0.6
+      step: 0.05
+  constraints: []
+risk:
+  size: default

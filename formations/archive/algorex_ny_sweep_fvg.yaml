@@ -1,0 +1,93 @@
+# Harvested from explore-20261027-1647#1 by the free research agents (2026-11-10); imported untested (T-64).
+formation: '1'
+id: algorex_ny_sweep_fvg
+name: New York liquidity raid then fair-value gap
+kind: continuation
+source:
+  type: practitioner
+  ref: Algorex, The NY Liquidity Model v3.2; No edge without the gap
+  link: https://algorex.ch/system.html
+  summary: 'Nasdaq-100 future, New York morning. After a raid on the Asia, London or previous-day high/low, the first 5-minute
+    fair-value gap in the day''s direction continues. The vendor''s v3.2 test year (5 Nov 2025 to 5 Nov 2026, MNQ 5-minute):
+    profit factor 2.14, drawdown $573, one tick slippage and $1.20 round trip. Opening range breakouts (120 variants) and
+    opening retracements (78 variants) had no edge above PF 1.1 on the same data.
+
+    '
+  harvest: explore-20261027-1647#1
+description: 'Direction must agree between the 07:00-09:30 pre-market move and the 09:30-10:00 candle colour. In the 18 bars
+  ending at the fair-value gap''s middle bar, price must have traded through at least one of six levels: the Asia high/low
+  (20:00-00:00), the London high/low (02:00-05:00), or the previous-day high/low. The Asia window is coded 20:00-23:55 because
+  the engine does not support ranges across midnight. A bullish gap is high[2] < low; a bearish gap is low[2] > high. The
+  source enters the gap close between 10:00 and 12:00, stops beyond the sweep or three-candle extreme plus four ticks (1 NQ
+  point), targets the nearest untouched level if it offers 1.5R, otherwise 2R, moves the stop to break-even at +1R, exits
+  after 60 minutes if still below entry, allows at most three trades a day, and stops after two winners or a $300 daily loss.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - '10:00'
+    - '12:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  asia:
+    fn: session_range
+    start: '20:00'
+    end: '23:55'
+  london:
+    fn: session_range
+    start: 02:00
+    end: 05:00
+  pre:
+    fn: session_range
+    start: 07:00
+    end: 09:30
+  orb:
+    fn: session_range
+    start: 09:30
+    end: '10:00'
+  pd:
+    fn: prev_day
+  dc:
+    fn: donchian
+    length: 18
+detect:
+  long: pre.close > pre.open and orb.close > orb.open and (dc.lower[1] < asia.low or dc.lower[1] < london.low or dc.lower[1]
+    < pd.low or dc.upper[1] > asia.high or dc.upper[1] > london.high or dc.upper[1] > pd.high) and high[2] < low
+  short: pre.close < pre.open and orb.close < orb.open and (dc.lower[1] < asia.low or dc.lower[1] < london.low or dc.lower[1]
+    < pd.low or dc.upper[1] > asia.high or dc.upper[1] > london.high or dc.upper[1] > pd.high) and low[2] > high
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-10'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1705
+  excess_r: 0.047
+  ci: [0.009, 0.085]
+  p: 0.04147
+  q: 0.2696
+  hit: 0.517
+  baseline_hit: 0.493
+  backtest:
+    trades: 3045
+    e_r: -0.108
+    ci: [-0.136, -0.08]
+    pf: 0.79
+    total_r: -328.2
+    cost_atr: 0.157
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.05 R, 90% CI top +0.09 < 0.1; as a trade -0.11R after costs on 3045'
+  report: results/formations/algorex_ny_sweep_fvg.md

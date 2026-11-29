@@ -1,0 +1,149 @@
+# Harvested from explore-20261026-0553#2 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h4_zone_rejection_gold
+  version: 1
+  name: Gold H4 zone rejection with daily/H4 trend agreement
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Trend > zone > trigger. Daily: close above EMA50 and structure up (mirror below
+    for shorts). H4: close above EMA50 (mirror below). H4 support/resistance zone from repeated pivot touches. On M15, price
+    wicks into the zone and closes back out with a confirming candle in the top (bottom) third of its range. Enter next bar''s
+    open, target 2R, abandon after 288 M15 bars (3 days); entries only in London 08:00-16:30 or New York 08:00-17:00 local
+    time. Source: anirudhatalmale6-alt, "XAU/USD backtest - strategy 001A vs 001B", Dukascopy M1 bid/ask 2021-2026. Revisits
+    the failed sr_trend_bounce and sr_levels lines with a different, pre-registered multi-timeframe zone-rejection shape and
+    a held-out 2025-2026 test. The source stops beyond the 8-bar swing extreme and the zone edge plus 0.5 ATR; the engine
+    cannot take a different structural stop per side, so this draft uses a 3.35-ATR stop, the median stop distance of the
+    source''s 285 signals. That is the main approximation.
+
+    '
+  tags:
+  - reversal
+  - zone
+  - multi-timeframe
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0553#2
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H4
+  - D1
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - '16:30'
+  - - '13:00'
+    - '22:00'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  r_target: 2.0
+  sl_atr: 3.35
+  confirm_fraction: 0.3333
+  zone_pad_atr: 0.25
+  min_zone_touches: 2
+  max_zone_age: 120
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_h4:
+    fn: atr
+    length: 14
+    tf: H4
+  ema_d:
+    fn: ema
+    length: 50
+    tf: D1
+  ema_h4:
+    fn: ema
+    length: 50
+    tf: H4
+  st_d:
+    fn: structure
+    tf: D1
+  sr_h4:
+    fn: sr_levels
+    tf: H4
+filters:
+  long:
+  - name: daily_up
+    when: close > ema_d and st_d.dir == 1
+  - name: h4_up
+    when: close > ema_h4
+  - name: zone_major
+    when: sr_h4.support_touches >= $min_zone_touches and sr_h4.support_age <= $max_zone_age
+  short:
+  - name: daily_down
+    when: close < ema_d and st_d.dir == -1
+  - name: h4_down
+    when: close < ema_h4
+  - name: zone_major
+    when: sr_h4.resistance_touches >= $min_zone_touches and sr_h4.resistance_age <= $max_zone_age
+open:
+  long:
+    trigger: low <= sr_h4.support + $zone_pad_atr*atr_h4 and low >= sr_h4.support - $zone_pad_atr*atr_h4 and close > sr_h4.support
+      + $zone_pad_atr*atr_h4 and (close-low) >= (1-$confirm_fraction)*(high-low) and close > open
+    order:
+      type: market
+  short:
+    trigger: high >= sr_h4.resistance - $zone_pad_atr*atr_h4 and high <= sr_h4.resistance + $zone_pad_atr*atr_h4 and close
+      < sr_h4.resistance - $zone_pad_atr*atr_h4 and (high-close) >= (1-$confirm_fraction)*(high-low) and close < open
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $r_target
+  time_exit_bars: 288
+evolution:
+  tune:
+    r_target:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.25
+    confirm_fraction:
+      role: entry
+      min: 0.2
+      max: 0.5
+      step: 0.1
+    zone_pad_atr:
+      role: filter
+      min: 0.1
+      max: 0.4
+      step: 0.1
+    min_zone_touches:
+      role: filter
+      choices:
+      - 2
+      - 3
+  constraints: []
+risk:
+  size: default

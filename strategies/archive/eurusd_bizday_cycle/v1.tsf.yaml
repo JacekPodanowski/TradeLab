@@ -1,0 +1,82 @@
+# Harvested from explore-20261026-0757#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_bizday_cycle
+  version: 1
+  name: EURUSD Business-Day Cycle (European vs US hours)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. Time-of-day reversal based on the Breedon-Ranaldo business-day cycle: the euro
+    tends to depreciate during European business hours (businesses buying USD) and appreciate during US business hours (US
+    funds buying EUR). Short EURUSD 03:00-11:00 New York time, then long 11:00-16:00 New York time, flat overnight. Source:
+    QuantRocket blog "Exploiting Business Day Patterns in FX Markets" (Brian Stanley, 2019), SSRN Breedon & Ranaldo 2012.
+    Reported CAGR 6.2%, Sharpe 0.70 over 2005+ (IB costs modelled). Revisits the failed FX session-drift family but with a
+    specific, cost-inclusive published backtest and a business-flow explanation.
+
+    '
+  tags:
+  - fx
+  - intraday
+  - time-of-day
+  - session
+  - reversal
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0757#1
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 03:00
+    - '16:00'
+  flatten:
+    before_weekend: true
+  max_hold: 13h
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: time_in('03:00','03:59')
+    order:
+      type: market
+  long:
+    trigger: time_in('11:00','11:59')
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    short: time_in('11:00','11:59')
+    long: time_in('16:00','16:59')
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

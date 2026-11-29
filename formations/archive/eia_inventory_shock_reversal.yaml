@@ -1,0 +1,55 @@
+# Harvested from explore-20261026-1935#3 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: eia_inventory_shock_reversal
+name: EIA crude inventory shock reversal
+kind: reversal
+source:
+  type: paper
+  ref: Geman & Li (2018), An analysis of intraday market response to crude oil inventory shocks, Journal of Energy Markets;
+    Ye & Karali (2016)
+  link: https://www.risk.net/journal-of-energy-markets/5728636/an-analysis-of-intraday-market-response-to-crude-oil-inventory-shocks
+  summary: 'A large inventory surprise at the 10:30 ET EIA release causes an immediate price move that reverts within about
+    25 minutes; the initial move''s direction is the wrong side.
+
+    '
+  harvest: explore-20261026-1935#3
+description: 'On Wednesdays, the first 5-minute bar after the 10:30 ET EIA release that moves more than 2 ATR is faded; price
+  tends to revert toward the pre-release level within 25 minutes.
+
+  '
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - '10:30'
+    - '10:35'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: weekday_in(wed) and time_in('10:30','10:35') and close > open + 2 * atr
+  short: weekday_in(wed) and time_in('10:30','10:35') and close < open - 2 * atr
+claim:
+  horizon_bars: 5
+  direction: against
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 78
+  excess_r: 0.16
+  ci: [-0.027, 0.348]
+  p: 0.15819
+  q: null
+  hit: 0.564
+  baseline_hit: 0.449
+  why: 78 events < 100
+  report: results/formations/eia_inventory_shock_reversal.md

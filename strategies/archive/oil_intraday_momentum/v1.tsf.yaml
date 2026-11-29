@@ -1,0 +1,81 @@
+# Harvested from explore-20261027-0839#1 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: oil_intraday_momentum
+  version: 1
+  name: Crude oil intraday momentum (first half-hour -> last half-hour)
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Wen et al. (2021): the first half-hour return (prev close to 10:00 ET) of USO/crude
+    predicts the last half-hour return (15:30-16:00 ET); go long/short at 15:30 in the sign of the first half-hour return,
+    close at 16:00. Source: Wen, Gong, Ma, Xu (2021), Economic Modelling; quantifiedstrategies.com writeup.
+
+    '
+  tags:
+  - momentum
+  - intraday
+  - oil
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-0839#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M30
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:30'
+    - '15:59'
+  flatten:
+    before_weekend: false
+  max_hold: 1h
+params:
+  sl_atr: 1.0
+indicators:
+  pa:
+    fn: price_at
+    time: '10:00'
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: pa > pd.close
+    order:
+      type: market
+  short:
+    trigger: pa < pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 1
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default

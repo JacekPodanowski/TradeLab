@@ -1,0 +1,77 @@
+# Harvested from explore-20261027-0203#2 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crypto_tea_time_peak_long
+  version: 1
+  name: Crypto tea-time peak long
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Hourly crypto returns peak in the 15:00-16:00 UTC hour, when the US and
+    European stock markets are simultaneously open (U.K. tea time). Buy at 15:00 UTC, exit at 16:00 UTC, stop 1 ATR. The paper''s
+    below-average 01:00-05:00 UTC window is not shorted here; its positive last three hours (21:00-24:00 UTC) is the known
+    failed btc_night_drift window and is not retried. Source: Brauneis, Mestel, Theissen, "The crypto world trades at tea
+    time: intraday evidence from centralized exchanges across the globe", Review of Quantitative Finance and Accounting 64
+    (2025), 275-304.
+
+    '
+  tags:
+  - intraday
+  - seasonality
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-0203#2
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - '15:00'
+    - '15:00'
+  flatten:
+    before_weekend: false
+  max_hold: 1h
+params:
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: time_is('15:00')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 1
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

@@ -1,0 +1,91 @@
+# Harvested from explore-20261026-0431#3 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: jp225_msci_review_close_short
+  version: 1
+  name: JP225 short into the Tokyo close on MSCI review days
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: JP225. Short into the Tokyo close on the last trading day of February, May, August and
+    November, the days MSCI index reviews take effect as of the close and index funds trade the changes in the closing auction.
+    Deleted stocks are sold into the print; in Asia-Pacific that last-minute deletion impact is -0.37% and half the volume
+    surge lands in the final minute. Mirror of our confirmed FTSE event-day auction short. Only ~4 event days a year. Entry
+    in the last cash hour, exit after the close print. Source: Chang, Luo, Peng, Qian, Tan (2025), Index-Tracking Rigidity
+    and Arbitrage Opportunities in MSCI Index Reconstitutions, https://www.ntu.edu.sg/business/research/nbs-knowledge-lab/nbs-research-blog/index-tracking-rigidity-and-arbitrage-opportunities-in-msci-index-reconstitutions
+    (SSRN 4476422); MSCI Global Investable Market Indexes Methodology (reviews effective as of the close of the last business
+    day of Feb/May/Aug/Nov); https://kruegeralgorithms.com/en/research/index-rebalancing-closing-auction (FTSE 100 version,
+    +8.3 to +11.5 bps net per event day, held out of sample).
+
+    '
+  tags:
+  - calendar
+  - event-day
+  - forced-flow
+  - auction
+  - japan
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0431#3
+market:
+  symbols:
+  - JP225
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '14:00'
+    - '14:15'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  sl_atr: 2.0
+  tp_atr: 2.0
+  time_exit_bars: 20
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: '(month_of_year() == 2 or month_of_year() == 5 or month_of_year() == 8 or month_of_year() == 11) and trading_days_to_month_end()
+      == 0
+
+      '
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+    time_exit_bars:
+      role: exit
+      min: 12
+      max: 30
+      step: 6
+risk:
+  size: default

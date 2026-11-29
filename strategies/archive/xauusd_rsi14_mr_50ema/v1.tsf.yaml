@@ -1,0 +1,111 @@
+# Harvested from explore-20261027-2302#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_rsi14_mr_50ema
+  version: 1
+  name: XAUUSD RSI(14) mean reversion with daily-EMA50 bias (olivertwigg)
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. 5-min RSI(14) crossing 63 (short) / 37 (long); SL $10 fixed; TP when RSI reaches
+    opposite level (63/37) at bar close. Filters: blocked UTC hours {1-5,21-23}; entry windows 06:00-20:00 UTC; daily EMA50
+    trend bias (longs only when daily close > EMA50, shorts when below). Source: https://github.com/olivertwigg/XAU-RSI-Reversal-50-EMA-Bot
+    (strategy.py, backtest.py). Omitted (not in engine vocabulary / price-only): red-folder news buffer, FOMC blackout, 40-min
+    cooldown after loss, max 2 losses/day.
+
+    '
+  tags:
+  - mean-reversion
+  - rsi
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2302#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 06:00
+    - '20:00'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  rsi_len: 14
+  rsi_short_level: 63
+  rsi_long_level: 37
+  sl_pips: 1000
+  daily_ema_len: 50
+indicators:
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  ema_daily:
+    fn: ema
+    length: $daily_ema_len
+    tf: D1
+filters:
+  long:
+  - name: daily_bias_long
+    when: close > ema_daily
+  short:
+  - name: daily_bias_short
+    when: close < ema_daily
+open:
+  long:
+    trigger: cross_below(rsi, $rsi_long_level)
+    order:
+      type: market
+  short:
+    trigger: cross_above(rsi, $rsi_short_level)
+    order:
+      type: market
+  max_per_day: 8
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  exit_when:
+    long: rsi >= $rsi_short_level
+    short: rsi <= $rsi_long_level
+  time_exit_bars: 24
+evolution:
+  tune:
+    rsi_short_level:
+      role: entry
+      min: 60
+      max: 70
+      step: 1
+    rsi_long_level:
+      role: entry
+      min: 30
+      max: 40
+      step: 1
+    sl_pips:
+      role: stop
+      min: 800
+      max: 1200
+      step: 100
+    daily_ema_len:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+risk:
+  size: default

@@ -1,79 +1,92 @@
-# COSTS 2026-11-05T22:15Z (measured on the demo against config/costs.yaml)
+# COSTS 2026-11-28T22:15Z (measured on the demo against config/costs.yaml)
 
 Every fill the Trader made: price units, the median and its 90% interval (order statistics); slippage + = worse for us. The model's figure is backtest/fills.py's for the same order type and hour. A proposal needs ≥ 30 fills and an interval that excludes the model; **changing config/costs.yaml is the Executor's reviewed step** (it moves every backtest; say why in its comment). analyzer/costs.py; docs/REPORTS.md → COSTS.
 
 ## Proposals
-- BTCUSD spread: spread 5 (measured 5 on 52, 0.25x the model) · **cheaper than the model: it lowers every backtest's costs**
-- GER40 spread: spread 0.3333 (measured 0.5 on 39, 0.28x the model) · **cheaper than the model: it lowers every backtest's costs**
-- NAS100 spread: spread 0.9 (measured 0.9 on 40, 0.90x the model) · **cheaper than the model: it lowers every backtest's costs**
-- NAS100 market entry: slippage -0.1 (measured -0.1 on 40, -0.20x the model) · **cheaper than the model: it lowers every backtest's costs**
+- BTCUSD spread: spread 5 (measured 5 on 61, 0.25x the model) · **cheaper than the model: it lowers every backtest's costs**
+- GER40 spread: spread 0.3333 (measured 0.5 on 58, 0.28x the model) · **cheaper than the model: it lowers every backtest's costs**
+- GER40 market entry: slippage 0 (measured 0 on 58, 0.00x the model)
+- NAS100 spread: spread 0.9 (measured 0.9 on 60, 0.90x the model) · **cheaper than the model: it lowers every backtest's costs**
+- NAS100 market entry: slippage 0 (measured 0 on 60, 0.00x the model)
+- NAS100 stop exit: slippage 2.1 (measured 2.1 on 33, 4.20x the model)
+- USDJPY spread: spread 0.002 (measured 0.002 on 33, 0.67x the model) · **cheaper than the model: it lowers every backtest's costs**
+- XAUUSD spread: spread 0.08 (measured 0.09 on 31, 0.53x the model) · **cheaper than the model: it lowers every backtest's costs**
+- XAUUSD market entry: slippage -0.06 (measured -0.03 on 31, -0.60x the model) · **cheaper than the model: it lowers every backtest's costs**
 
 ## Slippage by order type (a market entry against the bar close's quote: the Trader's slippage + its delay's drift, A-25)
 |symbol|type|N|median|90% CI|model|x model|proposal|
-|BTCUSD|market entry|52|0.225|[-3.68, 6.01]|5|0.04x|the model holds|
-|BTCUSD|stop exit|26|8.58|[5.2, 15.69]|10|0.86x|descriptive (n < 30)|
-|EURJPY|market entry|13|0.003|[-0, 0.005]|0.002|1.50x|descriptive (n < 30)|
-|EURJPY|stop exit|2|0.0025|-|0.004|0.62x|descriptive (n < 30)|
+|BTCUSD|market entry|61|0.11|[-4.68, 6.01]|5|0.02x|the model holds|
+|BTCUSD|stop exit|27|8.72|[5.2, 23.32]|10|0.87x|descriptive (n < 30)|
+|EURJPY|market entry|26|0.0025|[-0, 0.005]|0.002|1.25x|descriptive (n < 30)|
+|EURJPY|stop exit|3|0.004|-|0.004|1.00x|descriptive (n < 30)|
 |EURUSD|market entry|13|1e-05|[-1e-05, 7e-05]|1e-05|1.00x|descriptive (n < 30)|
 |EURUSD|stop exit|2|6.5e-05|-|2e-05|3.25x|descriptive (n < 30)|
 |EURUSD|take-profit|2|-1.5e-05|-|0|-|descriptive (n < 30)|
-|GBPJPY|market entry|13|0.002|[-0, 0.007]|0.004|0.50x|descriptive (n < 30)|
-|GBPJPY|stop exit|1|0.001|-|0.008|0.13x|descriptive (n < 30)|
+|GBPJPY|market entry|26|0.002|[0, 0.007]|0.004|0.50x|descriptive (n < 30)|
+|GBPJPY|stop exit|2|0.011|-|0.008|1.37x|descriptive (n < 30)|
 |GBPUSD|market entry|9|-0|[-1e-05, 2e-05]|1.5e-05|-0.00x|descriptive (n < 30)|
 |GBPUSD|stop exit|3|2e-05|-|3e-05|0.67x|descriptive (n < 30)|
-|GER40|market entry|39|0|[0, 1]|0.6|0.00x|the model holds|
-|GER40|stop exit|27|0.5|[0.2, 0.7]|0.6|0.83x|descriptive (n < 30)|
-|GER40|take-profit|3|-1.3|-|0|-|descriptive (n < 30)|
-|NAS100|market entry|40|-0.1|[-0.8, 0.2]|0.5|-0.20x|**slippage -0.1**|
-|NAS100|stop exit|22|1.6|[0.4, 3.4]|0.5|3.20x|descriptive (n < 30)|
+|GER40|market entry|58|0|[-0.5, 0.5]|0.6|0.00x|**slippage 0**|
+|GER40|stop exit|36|0.6|[0.3, 0.8]|0.6|1.00x|the model holds|
+|GER40|take-profit|5|-1.3|[-1.8, -0.1]|0|-|descriptive (n < 30)|
+|NAS100|market entry|60|0|[-0.5, 0.2]|0.5|0.00x|**slippage 0**|
+|NAS100|stop exit|33|2.1|[0.9, 3.3]|0.5|4.20x|**slippage 2.1**|
 |NAS100|take-profit|4|-0.5|-|0|-|descriptive (n < 30)|
-|USDJPY|market entry|20|0.001|[0, 0.003]|0.0015|0.67x|descriptive (n < 30)|
+|USDJPY|market entry|33|0.001|[-0, 0.002]|0.0015|0.67x|the model holds|
 |USDJPY|stop exit|4|0.0045|-|0.003|1.50x|descriptive (n < 30)|
-|XAUUSD|market entry|22|-0.015|[-0.6, 0.08]|0.05|-0.30x|descriptive (n < 30)|
-|XAUUSD|stop exit|12|0.07|[0.02, 0.19]|0.1|0.70x|descriptive (n < 30)|
+|XAUUSD|market entry|31|-0.03|[-0.4, 0.02]|0.05|-0.60x|**slippage -0.06**|
+|XAUUSD|stop exit|16|0.105|[0.05, 0.19]|0.1|1.05x|descriptive (n < 30)|
 |XAUUSD|take-profit|2|-0.18|-|0|-|descriptive (n < 30)|
-|XTIUSD|market entry|24|0|[-0.01, 0.01]|0.01|0.00x|descriptive (n < 30)|
+|XTIUSD|market entry|29|0|[-0.005, 0.01]|0.01|0.00x|descriptive (n < 30)|
 |XTIUSD|stop exit|12|0.001|[0, 0.007]|0.02|0.05x|descriptive (n < 30)|
 |XTIUSD|take-profit|1|-0|-|0|-|descriptive (n < 30)|
 
 ## The Trader's delay (market entries: the drift from the bar close's quote to the one it ordered on; in the slippage above, never a proposal)
 |symbol|N|median|90% CI|share of the slippage|
-|BTCUSD|40|0|[-1.89, 0.08]|0%|
-|EURJPY|13|-0|[-0, 0.004]|-0%|
-|GBPJPY|13|-0|[-0, 0.007]|-0%|
-|GER40|39|0|[0, 1]|-|
-|NAS100|27|-0|[0, 0]|-|
-|USDJPY|13|-0|[-0, 0.003]|-0%|
-|XAUUSD|12|-0|[-0.66, 0.57]|-|
-|XTIUSD|11|0|[-0.01, 0.03]|-|
+|BTCUSD|49|-0|[-5.52, 0]|-0%|
+|EURJPY|26|0.001|[-0, 0.003]|40%|
+|GBPJPY|26|-0|[-0, 0.003]|-0%|
+|GER40|58|0|[0, 0]|-|
+|NAS100|47|-0|[0, -0]|-|
+|USDJPY|26|-0|[-0, 0.001]|-0%|
+|XAUUSD|21|-0|[-0.08, -0]|-|
+|XTIUSD|16|0|[0, 0.01]|-|
 
 ## Spread (at the signal bar's close; x model = measured / the model at each fill's hour)
 |symbol|N|median|90% CI|model|x model|x 90% CI|proposal|
-|BTCUSD|52|5|[5, 5]|20|0.25x|[0.25, 0.25]|**spread 5**|
-|EURJPY|13|0.012|[0.01, 0.012]|0.006|2.00x|[1.67, 2.00]|descriptive (n < 30)|
+|BTCUSD|61|5|[5, 5]|20|0.25x|[0.25, 0.25]|**spread 5**|
+|EURJPY|26|0.012|[0.012, 0.012]|0.006|2.00x|[2.00, 2.00]|descriptive (n < 30)|
 |EURUSD|13|1e-05|[1e-05, 1e-05]|2e-05|0.50x|[0.50, 0.50]|descriptive (n < 30)|
-|GBPJPY|13|0.009|[0.009, 0.009]|0.012|0.75x|[0.75, 0.75]|descriptive (n < 30)|
+|GBPJPY|26|0.009|[0.008, 0.009]|0.012|0.75x|[0.67, 0.75]|descriptive (n < 30)|
 |GBPUSD|9|2e-05|[1e-05, 2e-05]|4e-05|0.50x|[0.25, 0.50]|descriptive (n < 30)|
-|GER40|39|0.5|[0.5, 0.5]|1.8|0.28x|[0.28, 0.28]|**spread 0.3333**|
-|NAS100|40|0.9|[0.9, 0.9]|1|0.90x|[0.90, 0.90]|**spread 0.9**|
-|USDJPY|20|0.002|[0.002, 0.002]|0.003|0.67x|[0.67, 0.67]|descriptive (n < 30)|
-|XAUUSD|22|0.09|[0.06, 0.1]|0.15|0.60x|[0.40, 0.67]|descriptive (n < 30)|
-|XTIUSD|24|0.02|[0.02, 0.02]|0.03|0.67x|[0.67, 0.67]|descriptive (n < 30)|
+|GER40|58|0.5|[0.5, 0.5]|1.8|0.28x|[0.28, 0.28]|**spread 0.3333**|
+|NAS100|60|0.9|[0.9, 0.9]|1|0.90x|[0.90, 0.90]|**spread 0.9**|
+|USDJPY|33|0.002|[0.002, 0.002]|0.003|0.67x|[0.67, 0.67]|**spread 0.002**|
+|XAUUSD|31|0.09|[0.07, 0.1]|0.15|0.53x|[0.47, 0.67]|**spread 0.08**|
+|XTIUSD|29|0.02|[0.02, 0.02]|0.03|0.67x|[0.67, 0.67]|descriptive (n < 30)|
 
 ## Swaps (each trade held over a rollover: the swap charged per unit and night, price units, negative = paid, as config/costs.yaml; A-02)
 - none recorded yet
 
 ## Spread by local hour (the hours of config/costs.yaml's spread_by_hour; N ≥ 5)
 |symbol|hour|N|median|model|x model|
-|BTCUSD|11|10|5|20|0.25x|
-|BTCUSD|12|11|5|20|0.25x|
-|BTCUSD|13|8|5|20|0.25x|
+|BTCUSD|11|13|5|20|0.25x|
+|BTCUSD|12|12|5|20|0.25x|
+|BTCUSD|13|10|5|20|0.25x|
+|EURJPY|20|17|0.012|0.006|2.00x|
 |EURJPY|21|9|0.012|0.006|2.00x|
 |EURUSD|09|5|1e-05|2e-05|0.50x|
+|GBPJPY|20|17|0.009|0.012|0.75x|
 |GBPJPY|21|9|0.009|0.012|0.75x|
 |GER40|12|8|0.5|1.2|0.42x|
-|GER40|18|26|0.5|1.8|0.28x|
-|NAS100|09|23|0.9|1|0.90x|
+|GER40|16|5|0.5|1.2|0.42x|
+|GER40|18|36|0.5|1.8|0.28x|
+|NAS100|09|37|0.9|1|0.90x|
+|NAS100|13|6|0.9|1|0.90x|
+|USDJPY|20|17|0.002|0.003|0.67x|
 |USDJPY|21|9|0.002|0.003|0.67x|
+|XAUUSD|05|5|0.1|0.15|0.67x|
+|XAUUSD|09|5|0.07|0.15|0.47x|
+|XTIUSD|11|6|0.02|0.03|0.67x|
 |XTIUSD|13|5|0.02|0.03|0.67x|
 |XTIUSD|23|6|0.02|0.03|0.67x|

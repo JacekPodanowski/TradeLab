@@ -1,0 +1,73 @@
+# Harvested from explore-20261027-1042#1 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: pivot_pullback
+name: Daily-pivot pullback (London-open bias)
+kind: reversal
+source:
+  type: practitioner
+  ref: 'PipLedger: XAUUSD Intraday Pivot strategy (M. A. Horaira, 2026-10-18)'
+  link: https://pipledgerfx.com/xauusd-intraday-strategy
+  summary: 'Daily classic pivot P = (prev high+low+close)/3 from the previous day. Bias set at the London open: long-only
+    if London opens above P, short-only if below. Entry on the first 15-minute candle whose extreme returns to P (within 0.1
+    ATR) and that closes back on the bias side of P (bullish candle for longs). Stand aside if a candle closes more than 0.5
+    ATR through P against the bias.
+
+    '
+  harvest: explore-20261027-1042#1
+description: 'Price pulls back to the previous day''s central pivot P and rejects back in the direction of the London-open
+  bias; claim is a move toward R1 (longs) or S1 (shorts) within ~20 bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: Europe/London
+  windows:
+  - - 08:00
+    - '16:00'
+params: {}
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+  lo:
+    fn: session_range
+    start: 08:00
+    end: 08:15
+detect:
+  long: lo.open > (pd.high+pd.low+pd.close)/3 and low <= (pd.high+pd.low+pd.close)/3 + 0.1*atr and low >= (pd.high+pd.low+pd.close)/3
+    - 0.1*atr and close > (pd.high+pd.low+pd.close)/3 and close > open
+  short: lo.open < (pd.high+pd.low+pd.close)/3 and high >= (pd.high+pd.low+pd.close)/3 - 0.1*atr and high <= (pd.high+pd.low+pd.close)/3
+    + 0.1*atr and close < (pd.high+pd.low+pd.close)/3 and close < open
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 590
+  excess_r: 0.041
+  ci: [-0.027, 0.108]
+  p: 0.322
+  q: 0.7285
+  hit: 0.52
+  baseline_hit: 0.499
+  backtest:
+    trades: 717
+    e_r: -0.113
+    ci: [-0.171, -0.054]
+    pf: 0.79
+    total_r: -80.7
+    cost_atr: 0.2
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.04 R (q 0.729), but as a trade -0.11R after costs, 90% CI top -0.05 < 0 on 717'
+  report: results/formations/pivot_pullback.md

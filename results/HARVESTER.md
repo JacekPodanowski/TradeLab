@@ -2,7 +2,7 @@
 
 The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEARCH.md). Results land in research/inbox/free/ for the Executor to review.
 
-**Agent:** running `explore-20261018-1400` since 2026-11-06T22:06:55Z
+**Agent:** idle
 
 **Converter, no draft** (tried twice or nothing codable): explore-20261007-1203, explore-20261007-1453, general-economic-laws
 
@@ -25,10 +25,14 @@ The Lab runs one free agent at a time over research/topics.yaml (docs/FREE_RESEA
 | ↳ 2026-11-02T23:29 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | `index-200dma-regime-gate-h4-evidence` | result in research/inbox/free/index-200dma-regime-gate-h4-evidence.md (2026-11-03) · 7 searches of about 10 |
 | ↳ 2026-11-03T01:47 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
-| `explore-20261028-0728` | queued |
-| `explore-20261028-0808` | queued |
-| `explore-20261028-0849` | queued |
-| `explore-20261028-0943` | queued |
+| `explore-20261028-0728` | result in research/inbox/free/explore-20261028-0728.md (2026-11-11) · 4 searches of about 15 |
+| ↳ 2026-11-11T04:32 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| `explore-20261028-0808` | result in research/inbox/free/explore-20261028-0808.md (2026-11-12) · 22 searches of about 15 |
+| `explore-20261028-0849` | result in research/inbox/free/explore-20261028-0849.md (2026-11-12) · 16 searches of about 15 |
+| `explore-20261028-0943` | result in research/inbox/free/explore-20261028-0943.md (2026-11-11) · 8 searches of about 15 |
+| ↳ 2026-11-11T10:07 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
+| ↳ 2026-11-11T10:22 | stalled on `opencode/beam-free`, 15 min, exit None, 0 searches:  / > build · beam-free /  |
+| ↳ 2026-11-11T10:37 | stalled on `opencode/deepseek-v4.1-flash-free`, 15 min, exit None, 0 searches:  / > build · deepseek-v4.1-flash-free /  |
 | `explore-20261028-1025` | result in research/inbox/free/explore-20261028-1025.md (2026-10-28) · 8 searches of about 15 |
 | ↳ 2026-10-28T10:25 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
 | ↳ 2026-10-28T10:40 | stalled on `opencode/big-pickle`, 15 min, exit None, 0 searches:  / > build · big-pickle /  |
@@ -39,23 +43,23 @@ The agents' drafts the Lab took into the library (research/intake.py, research/i
 
 | date | file | from | state |
 |---|---|---|---|
-| 2026-11-06 | `us_index_930_midpoint_reversion` |  | archived: rejected; 8,175 events; excess +0.01 R; as a trade -0.17R after costs on 14,908 |
-| 2026-11-06 | `us_index_930_retest_continuation` |  | archived: rejected; 3,728 events; excess +0.02 R; as a trade -0.15R after costs on 3,973 |
-| 2026-11-06 | `xauusd_asia_europe_session_long` | explore-20261026-0201#2 | archived: 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on |
-| 2026-11-06 | `xauusd_asia_up_europe_long` | explore-20261026-0201#1 | archived: 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on  |
-| 2026-11-06 | `strategies/h_opex_week_long/v1.tsf.yaml` | explore-20261026-0035#1 | testing |
-| 2026-11-06 | `nas100_vix_band_reversion` |  | archived: rejected (its inverse too); 1,281 events; excess -0.09 R |
-| 2026-11-06 | `nas100_overnight_drift` | explore-20261025-2306#2 | duplicate: knowledge/failed.md names it: - **K-indices-001 · Trend profits come overnight,  |
-| 2026-11-06 | `h_usdjpy_london_open_momentum_2` | explore-20261025-2306#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
-| 2026-11-06 | `h_bhatti_vwap_regime_xauusd_m15` | explore-20261025-2225#1 | archived: 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0 |
-| 2026-11-06 | `williams_vix_fix_reversal` |  | archived: rejected (its inverse too); 36,913 events; excess -0.02 R |
-| 2026-11-06 | `strategies/overnight_nasdaq_3down/v1.tsf.yaml` | explore-20261025-2104#2 | testing |
-| 2026-11-06 | `crypto_weekend_negative_monday_decline` |  | archived: rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916 |
-| 2026-11-06 | `overnight_gap_reversal` | explore-20261025-2022#1 | archived: 6-month check failed: -50.4R on 255 trades |
-| 2026-11-06 | `kairos_bb_mr_short_m5` | explore-20261025-1941#1 | archived: 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0 |
-| 2026-11-06 | `kairos_bb_mr_long_m5` | explore-20261025-1941#1 | archived: 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0 |
-| 2026-11-06 | `nas100_floor_pivot_bounce` | explore-20261024-1353#1 | archived: 6-month check failed: -83.2R on 406 trades |
-| 2026-11-06 | `european_open_index_long` | explore-20261025-1819#1 | archived: 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0 |
-| 2026-11-05 | `vortex_emergence_chop` | explore-20261025-1658#2 | archived: 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on  |
-| 2026-11-05 | `h_td_sequential_reversal` | explore-20261025-1658#1 | archived: 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0 |
-| 2026-11-05 | `fx_fix_pre_ecb_short` | explore-20261025-1617#2 | archived: 6-month check failed: -83.3R on 262 trades |
+| 2026-11-13 | `inventory_retracement_resumption` |  | archived: rejected; 131,168 events; excess +0.01 R; as a trade -0.18R after costs on 214,7 |
+| 2026-11-13 | `level_age_breakout_continuation` |  | archived: rejected; 2,067 events; excess +0.04 R; as a trade -0.06R after costs on 2,067 |
+| 2026-11-12 | `afs_plus_failed_sweep_continuation` |  | archived: rejected; 14,499 events; excess -0.01 R; as a trade -0.16R after costs on 31,965 |
+| 2026-11-12 | `gap_shakeout_continuation` |  | archived: rejected; 13,324 events; excess +0.00 R; as a trade -0.21R after costs on 16,352 |
+| 2026-11-12 | `strategies/us_index_preopen_high_opening_drive/v1.tsf.yaml` | explore-20261026-1447#1 | testing |
+| 2026-11-11 | `crypto_tea_time_peak_long` | explore-20261027-0203#2 | archived: 3Y -0.09R/tr ±0.03 on 1988: loses now, the interval is below 0 |
+| 2026-11-11 | `gold_night_first30_momentum` | explore-20261027-0203#1 | invalid: dry run: never fires: true on 0 of 205 XAUUSD M30 bars in the last year (a condi |
+| 2026-11-11 | `gold_silver_lead_lag` |  | archived: rejected (its inverse too); 72,262 events; excess -0.01 R |
+| 2026-11-11 | `cp1_candlestick_pattern_eurjpy_m1` | explore-20261028-0728#2 | archived: 3Y -0.71R/tr ±0.01 on 16213: loses now, the interval is below 0 |
+| 2026-11-11 | `bbands_rsi_meanrev_eurusd_m5` | explore-20261028-0728#1 | archived: 3Y -0.15R/tr ±0.04 on 1703: loses now, the interval is below 0 |
+| 2026-11-11 | `manipulation_candle_sweep_reclaim` |  | archived: rejected; 49,813 events; excess -0.00 R; as a trade -0.14R after costs on 81,394 |
+| 2026-11-11 | `gold_seasonal_donchian` | explore-20261028-0647#1 | archived: 10Y: only 5 of 11 years positive (under 60%) |
+| 2026-11-11 | `strategies/nas100_witching_day_short/v1.tsf.yaml` | explore-20261028-0606#1 | testing |
+| 2026-11-11 | `nas100_three_day_laggard_reversal` |  | archived: rejected; 303 events; excess -0.04 R; as a trade -0.04R after costs on 449 |
+| 2026-11-11 | `two_day_drop_reversal` |  | archived: superseded by two_day_drop_reversal_wide (the same claim on more data: rejected) |
+| 2026-11-11 | `ib_retest_reversal` | explore-20261028-0444#2 | invalid: dry run: never fires: true on 0 of 3354 NAS100 M5 bars in the last year (a condi |
+| 2026-11-11 | `ib_breakout_continuation` | explore-20261028-0444#1 | invalid: dry run: never fires: true on 0 of 3354 NAS100 M5 bars in the last year (a condi |
+| 2026-11-11 | `gold_propfirm_session_regime` | explore-20261028-0343#1 | archived: 3Y -0.08R/tr ±0.07 on 641: loses now, the interval is below 0 |
+| 2026-11-11 | `vwap_deviation_mr` | explore-20261028-0301#2 | archived: 3Y -0.11R/tr ±0.02 on 6138: loses now, the interval is below 0 |
+| 2026-11-11 | `xtiusd_last30_overnight_gap` | explore-20261028-0301#1 | archived: 3Y -0.52R/tr ±0.05 on 748: loses now, the interval is below 0 |

@@ -1,0 +1,73 @@
+# Harvested from explore-20261026-1935#1 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: td13_rsi_exhaustion_reversal
+name: TD Sequential 13 exhaustion reversal (RSI-filtered)
+kind: reversal
+source:
+  type: paper
+  ref: 'Kaabar (2025), Quantifying Exhaustion: A Regime-Dependent Analysis of TD Sequential and RSI Filters'
+  link: https://www.quant-atlas.com/research/pdfs/Quantifying%20Exhaustion%20A%20Regime-Dependent%20Analysis%20of%20TD%20Sequential%20and%20RSI%20Filters.pdf
+  summary: 'TD Countdown 13 (Tom DeMark) marks trend exhaustion; a reversal is more reliable when RSI confirms an extreme
+    (below 40 for a buy, above 60 for a sell). Tested on H1 FX.
+
+    '
+  harvest: explore-20261026-1935#1
+description: 'A completed TD Countdown 13 on the H1 signals trend exhaustion; with RSI in the lower (buy) or upper (sell)
+  quantile, price tends to reverse over the following 50 bars.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - USDCHF
+  - AUDUSD
+  - USDCAD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  td:
+    fn: td
+  rsi:
+    fn: rsi
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: td.buy_countdown == 13 and rsi < 40
+  short: td.sell_countdown == 13 and rsi > 60
+claim:
+  horizon_bars: 50
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1594
+  excess_r: 0.022
+  ci: [-0.02, 0.065]
+  p: 0.39001
+  q: 0.7757
+  hit: 0.511
+  baseline_hit: 0.501
+  backtest:
+    trades: 1740
+    e_r: -0.1
+    ci: [-0.14, -0.059]
+    pf: 0.82
+    total_r: -173.8
+    cost_atr: 0.112
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.02 R, 90% CI top +0.06 < 0.1; as a trade -0.10R after costs on 1740'
+  report: results/formations/td13_rsi_exhaustion_reversal.md

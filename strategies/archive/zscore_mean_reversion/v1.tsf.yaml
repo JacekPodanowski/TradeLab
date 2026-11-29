@@ -1,0 +1,102 @@
+# Harvested from explore-20261027-0715#3 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: zscore_mean_reversion
+  version: 1
+  name: Z-score mean reversion
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, EURUSD. Enter long when price is 2 standard deviations below its moving average,
+    short when 2 above; exit when the z-score returns to 0.5; stop at 3 standard deviations. Source: PineScriptForge Z-Score
+    Mean Reversion.
+
+    '
+  tags:
+  - mean_reversion
+  - zscore
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-0715#3
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  z_len: 20
+  z_entry: 2.0
+  z_exit: 0.5
+  sl_atr: 1.0
+indicators:
+  sma:
+    fn: sma
+    length: $z_len
+  stdev:
+    fn: stdev
+    length: $z_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: (close - sma) / stdev < -$z_entry
+    order:
+      type: market
+  short:
+    trigger: (close - sma) / stdev > $z_entry
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: abs((close - sma) / stdev) <= $z_exit
+  time_exit_bars: 20
+evolution:
+  tune:
+    z_len:
+      role: entry
+      choices:
+      - 14
+      - 20
+      - 30
+    z_entry:
+      role: entry
+      min: 1.5
+      max: 2.5
+      step: 0.5
+    z_exit:
+      role: exit
+      min: 0.25
+      max: 1.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.5
+risk:
+  size: default

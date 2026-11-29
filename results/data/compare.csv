@@ -566,6 +566,12 @@ tokyo_fix_gotobi_fade@v1,trading,False,USDJPY,M5,10Y,2016-04-01,585,4.4376,-20.9
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,3Y,2023-04-01,354,,,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,5Y,2021-04-01,582,,,,,,,,
 tokyo_fix_gotobi_fade@v1,trading,False,ALL,ALL,10Y,2016-04-01,1170,,,,,,,,
+us_index_preopen_high_opening_drive@v1,drift,False,NAS100,M15,3Y,2023-05-01,281,2.2085,-12.2,1.516,-21.9,sma200,1.484,0.692,
+us_index_preopen_high_opening_drive@v1,drift,False,NAS100,M15,5Y,2021-05-01,473,2.2928,-12.4,0.86,-31.4,sma200,1.42,1.433,
+us_index_preopen_high_opening_drive@v1,drift,False,NAS100,M15,10Y,2016-05-01,1032,1.8478,-39.2,1.101,-39.5,sma200,1.459,0.747,
+us_index_preopen_high_opening_drive@v1,drift,False,ALL,ALL,3Y,2023-05-01,281,2.2085,-12.2,,,,,,
+us_index_preopen_high_opening_drive@v1,drift,False,ALL,ALL,5Y,2021-05-01,473,2.2928,-12.4,,,,,,
+us_index_preopen_high_opening_drive@v1,drift,False,ALL,ALL,10Y,2016-05-01,1032,1.8478,-39.2,,,,,,
 usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,3Y,2023-05-01,197,2.1506,-15.8,0.761,-23.4,sma200,0.391,1.39,
 usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,5Y,2021-05-01,332,3.6408,-14.6,1.489,-25.3,mom12,1.084,2.152,
 usdjpy_h1_donchian_engine@v1,drift,False,USDJPY,H1,10Y,2016-05-01,638,3.493,-24.1,1.335,-30.2,mom12v,0.961,2.158,
@@ -578,6 +584,12 @@ usdjpy_spx_selloff_rebound@v1,drift,False,USDJPY,H1,10Y,2016-04-01,593,1.3646,-4
 usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,3Y,2023-04-01,179,1.2705,-15.6,,,,,,
 usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,5Y,2021-04-01,311,0.8731,-35.9,,,,,,
 usdjpy_spx_selloff_rebound@v1,drift,False,ALL,ALL,10Y,2016-04-01,593,1.3646,-46.5,,,,,,
+xauusd_friday_drift_long@v1,drift,False,XAUUSD,H1,3Y,2023-05-01,152,1.1432,-18.5,1.585,-22.4,mom12v,1.634,-0.442,
+xauusd_friday_drift_long@v1,drift,False,XAUUSD,H1,5Y,2021-05-01,253,1.3522,-27.9,1.448,-27.9,mom12v,1.6,-0.096,
+xauusd_friday_drift_long@v1,drift,False,XAUUSD,H1,10Y,2016-05-01,507,1.1168,-45.7,1.136,-37.4,mom12v,1.385,-0.019,
+xauusd_friday_drift_long@v1,drift,False,ALL,ALL,3Y,2023-05-01,152,1.1432,-18.5,,,,,,
+xauusd_friday_drift_long@v1,drift,False,ALL,ALL,5Y,2021-05-01,253,1.3522,-27.9,,,,,,
+xauusd_friday_drift_long@v1,drift,False,ALL,ALL,10Y,2016-05-01,507,1.1168,-45.7,,,,,,
 xauusd_h4_breakout_ema@v4,drift,False,XAUUSD,H4,3Y,2023-04-01,129,3.9725,-7.8,,,,,,baseline from 2023-05-01: not this period
 xauusd_h4_breakout_ema@v4,drift,False,XAUUSD,H4,5Y,2021-04-01,134,3.9979,-11.2,,,,,,baseline from 2021-05-01: not this period
 xauusd_h4_breakout_ema@v4,drift,False,XAUUSD,H4,10Y,2016-04-01,212,3.3744,-32.4,,,,,,baseline from 2016-05-01: not this period

@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-06 00:06 UTC)
+# Strategies against their yardsticks (2026-11-13 00:07 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -7,10 +7,10 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | version | kind | demo | against holding (long-only tracks) | random entries: real vs anytime R, p (5Y · 10Y) | against random entries | against luck |
 |---|---|---|---|---|---|---|
 | index_orb@v5 | trading | yes | – | +0.174 vs +0.077, p 0.018 · +0.206 vs +0.090, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| supertrend_ema200_trend@v13 | trading | yes | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
+| supertrend_ema200_trend@v13 | trading | yes | – | +0.273 vs -0.012, p 0.001 · +0.271 vs -0.038, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_donchian@v8 | drift | yes | no yardstick | +0.505 vs +0.122, p 0.001 · +0.342 vs +0.097, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | ger40_h1_dual_ma_long_trend@v6 | drift | yes | no yardstick | +0.192 vs +0.037, p 0.003 · +0.126 vs +0.012, p 0.002 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| keltner_breakout@v13 | drift | yes | not judged | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | 5Y luck can explain it · 10Y mixed |
+| keltner_breakout@v13 | drift | yes | not judged | +0.195 vs +0.017, p 0.001 · +0.185 vs -0.009, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | tokyo_fix_gotobi@v5 | trading | yes | – | +0.116 vs +0.116, p 1.000 · +0.059 vs +0.059, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | eu_close_selloff_continuation_f@v2 | trading |  | – | +0.044 vs -0.097, p 0.004 · +0.061 vs -0.172, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | eu_close_selloff_continuation_f@v4 | trading |  | – | +0.061 vs -0.076, p 0.020 · +0.143 vs -0.139, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -43,8 +43,10 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi_fade@v1 | trading |  | – | +0.168 vs -0.041, p 0.001 · +0.091 vs -0.056, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
+| us_index_preopen_high_opening_drive@v1 | drift |  | beats holding: 1 (tracks) | +0.174 vs +0.073, p 0.049 · +0.077 vs +0.024, p 0.049 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | usdjpy_h1_donchian_engine@v1 | drift |  | beats holding: 1 (tracks) | +0.433 vs +0.093, p 0.001 · +0.294 vs +0.022, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | no yardstick | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
+| xauusd_friday_drift_long@v1 | drift |  | holding is better: 1 (tracks) | +0.213 vs +0.213, p 1.000 · +0.119 vs +0.119, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | no yardstick | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v1 | drift |  | under 50 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v2 | drift |  | under 50 trades | +0.789 vs -0.074, p 0.001 · +0.679 vs -0.089, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -269,6 +271,13 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 | XAUUSD H4 | 30 · 44 · 81 | 1.13 / 1.58 · dd -11 / -22 · trend 1.63 | 1.27 / 1.45 · dd -13 / -28 · trend 1.60 | 1.33 / 1.14 · dd -21 / -37 · trend 1.39 | under 50 trades |
 | whole version | 217 · 338 · 651 | 2.59 · dd -8 | 2.75 · dd -9 | 2.29 · dd -39 | no single yardstick |
 
+### us_index_preopen_high_opening_drive@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| NAS100 M15 | 281 · 473 · 1032 | 2.21 / 1.52 · dd -12 / -22 · trend 1.48 | 2.29 / 0.86 · dd -12 / -31 · trend 1.42 | 1.85 / 1.10 · dd -39 / -40 · trend 1.46 | beats holding |
+| whole version | 281 · 473 · 1032 | 2.21 · dd -12 | 2.29 · dd -12 | 1.85 · dd -39 | no single yardstick |
+
 ### usdjpy_h1_donchian_engine@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
@@ -282,6 +291,13 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 |---|---|---|---|---|---|
 | USDJPY H1 | 179 · 311 · 593 | 1.27 · baseline from 2023-05-01: not this period | 0.87 · baseline from 2021-05-01: not this period | 1.36 · baseline from 2016-05-01: not this period | no yardstick |
 | whole version | 179 · 311 · 593 | 1.27 · dd -16 | 0.87 · dd -36 | 1.36 · dd -46 | no single yardstick |
+
+### xauusd_friday_drift_long@v1
+
+| track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
+|---|---|---|---|---|---|
+| XAUUSD H1 | 152 · 253 · 507 | 1.14 / 1.58 · dd -18 / -22 · trend 1.63 | 1.35 / 1.45 · dd -28 / -28 · trend 1.60 | 1.12 / 1.14 · dd -46 / -37 · trend 1.39 | holding is better |
+| whole version | 152 · 253 · 507 | 1.14 · dd -18 | 1.35 · dd -28 | 1.12 · dd -46 | no single yardstick |
 
 ### xauusd_h4_breakout_ema@v4
 
@@ -319,89 +335,93 @@ Of everything we ever backfilled, would the best unskilled tries reach this? (re
 
 | version | period | trades | Sharpe/trade | DSR: families · every try (N) | p: library · family (versions) | verdict |
 |---|---|---|---|---|---|---|
-| index_orb@v5 | 5Y | 628 | +0.088 | 0.21 · 0.02 (331 · 18498) | 0.932 · 0.048 (832 · 33) | luck can explain it |
-| index_orb@v5 | 10Y | 1116 | +0.096 | 0.63 · 0.19 (325 · 18492) | 0.388 · 0.007 (806 · 31) | luck can explain it |
-| supertrend_ema200_trend@v13 | 5Y | 512 | +0.172 | 0.89 · 0.43 (331 · 18498) | 0.181 · 0.030 (832 · 62) | luck can explain it |
-| supertrend_ema200_trend@v13 | 10Y | 815 | +0.148 | 0.95 · 0.61 (325 · 18492) | 0.113 · 0.012 (806 · 58) | mixed |
-| xauusd_h4_donchian@v8 | 5Y | 117 | +0.421 | 0.93 · 0.68 (331 · 18498) | 0.081 · 0.013 (832 · 23) | luck can explain it |
-| xauusd_h4_donchian@v8 | 10Y | 189 | +0.281 | 0.81 · 0.44 (325 · 18492) | 0.161 · 0.025 (806 · 21) | luck can explain it |
-| ger40_h1_dual_ma_long_trend@v6 | 5Y | 477 | +0.135 | 0.50 · 0.13 (331 · 18498) | 0.502 · 0.050 (832 · 29) | luck can explain it |
-| ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.50 · 0.13 (325 · 18492) | 0.480 · 0.032 (806 · 27) | luck can explain it |
-| keltner_breakout@v13 | 5Y | 937 | +0.116 | 0.76 · 0.29 (331 · 18498) | 0.387 · 0.073 (832 · 58) | luck can explain it |
-| keltner_breakout@v13 | 10Y | 1721 | +0.106 | 0.96 · 0.68 (325 · 18492) | 0.128 · 0.008 (806 · 54) | mixed |
-| tokyo_fix_gotobi@v5 | 5Y | 813 | +0.278 | 1.00 · 1.00 (331 · 18498) | 0.051 · 0.012 (832 · 35) | mixed |
-| tokyo_fix_gotobi@v5 | 10Y | 1629 | +0.156 | 1.00 · 0.99 (325 · 18492) | 0.147 · 0.022 (806 · 35) | mixed |
-| eu_close_selloff_continuation_f@v2 | 5Y | 516 | +0.038 | 0.02 · 0.00 (331 · 18498) | 1.000 · 0.801 (832 · 26) | luck can explain it |
-| eu_close_selloff_continuation_f@v2 | 10Y | 881 | +0.051 | 0.07 · 0.01 (325 · 18492) | 1.000 · 0.462 (806 · 26) | luck can explain it |
-| eu_close_selloff_continuation_f@v4 | 5Y | 329 | +0.055 | 0.03 · 0.00 (331 · 18498) | 1.000 · 0.724 (832 · 26) | luck can explain it |
-| eu_close_selloff_continuation_f@v4 | 10Y | 575 | +0.125 | 0.53 · 0.15 (325 · 18492) | 0.789 · 0.123 (806 · 26) | luck can explain it |
-| eu_close_selloff_continuation_f@v6 | 5Y | 258 | +0.089 | 0.06 · 0.00 (331 · 18498) | 1.000 · 0.408 (832 · 26) | luck can explain it |
-| eu_close_selloff_continuation_f@v6 | 10Y | 438 | +0.136 | 0.46 · 0.11 (325 · 18492) | 0.832 · 0.126 (806 · 26) | luck can explain it |
-| ger40_h1_dual_ma_long_trend@v7 | 5Y | 300 | +0.190 | 0.65 · 0.21 (331 · 18498) | 0.319 · 0.027 (832 · 29) | luck can explain it |
-| ger40_h1_dual_ma_long_trend@v7 | 10Y | 642 | +0.110 | 0.44 · 0.10 (325 · 18492) | 0.580 · 0.044 (806 · 27) | luck can explain it |
-| gold_friday_calendar_long@v1 | 5Y | 254 | +0.084 | 0.05 · 0.00 (331 · 18498) | 1.000 · 0.340 (832 · 20) | luck can explain it |
-| gold_friday_calendar_long@v1 | 10Y | 507 | +0.084 | 0.14 · 0.01 (325 · 18492) | 0.983 · 0.144 (806 · 20) | luck can explain it |
-| gold_friday_calendar_long@v2 | 5Y | 138 | +0.115 | 0.05 · 0.00 (331 · 18498) | 1.000 · 0.338 (832 · 20) | luck can explain it |
-| gold_friday_calendar_long@v2 | 10Y | 234 | +0.084 | 0.05 · 0.00 (325 · 18492) | 1.000 · 0.328 (806 · 20) | luck can explain it |
-| gold_friday_calendar_long@v3 | 5Y | 184 | +0.143 | 0.15 · 0.02 (331 · 18498) | 0.990 · 0.131 (832 · 20) | luck can explain it |
-| gold_friday_calendar_long@v3 | 10Y | 358 | +0.121 | 0.26 · 0.04 (325 · 18492) | 0.887 · 0.078 (806 · 20) | luck can explain it |
-| golden_master@v1 | 5Y | 228 | +0.125 | 0.14 · 0.01 (331 · 18498) | 0.994 · 0.150 (832 · 22) | luck can explain it |
-| golden_master@v1 | 10Y | 429 | +0.038 | 0.01 · 0.00 (325 · 18492) | 1.000 · 0.631 (806 · 22) | luck can explain it |
-| golden_master@v10 | 5Y | 183 | +0.190 | 0.35 · 0.06 (331 · 18498) | 0.811 · 0.043 (832 · 22) | luck can explain it |
-| golden_master@v10 | 10Y | 311 | +0.097 | 0.10 · 0.01 (325 · 18492) | 0.999 · 0.258 (806 · 22) | luck can explain it |
-| golden_master@v4 | 5Y | 231 | +0.134 | 0.17 · 0.02 (331 · 18498) | 0.981 · 0.111 (832 · 22) | luck can explain it |
-| golden_master@v4 | 10Y | 436 | +0.039 | 0.02 · 0.00 (325 · 18492) | 1.000 · 0.622 (806 · 22) | luck can explain it |
-| golden_master@v7 | 5Y | 230 | +0.167 | 0.33 · 0.05 (331 · 18498) | 0.830 · 0.047 (832 · 22) | luck can explain it |
-| golden_master@v7 | 10Y | 435 | +0.057 | 0.04 · 0.00 (325 · 18492) | 1.000 · 0.457 (806 · 22) | luck can explain it |
-| index_orb@v4 | 5Y | 860 | +0.070 | 0.17 · 0.02 (331 · 18498) | 0.974 · 0.065 (832 · 33) | luck can explain it |
-| index_orb@v4 | 10Y | 1676 | +0.069 | 0.46 · 0.10 (325 · 18492) | 0.589 · 0.019 (806 · 31) | luck can explain it |
-| index_orb@v6 | 5Y | 400 | +0.143 | 0.47 · 0.10 (331 · 18498) | 0.588 · 0.014 (832 · 33) | luck can explain it |
-| index_orb@v6 | 10Y | 706 | +0.138 | 0.80 · 0.34 (325 · 18492) | 0.202 · 0.003 (806 · 31) | luck can explain it |
-| index_orb@v7 | 5Y | 261 | +0.241 | 0.88 · 0.44 (331 · 18498) | 0.159 · 0.002 (832 · 33) | luck can explain it |
-| index_orb@v7 | 10Y | 464 | +0.184 | 0.89 · 0.47 (325 · 18492) | 0.120 · 0.002 (806 · 31) | luck can explain it |
-| keltner_breakout@v10 | 5Y | 1728 | +0.056 | 0.25 · 0.03 (331 · 18498) | 0.980 · 0.333 (832 · 58) | luck can explain it |
-| keltner_breakout@v10 | 10Y | 3139 | +0.045 | 0.34 · 0.06 (325 · 18492) | 0.915 · 0.194 (806 · 54) | luck can explain it |
-| keltner_breakout@v12 | 5Y | 877 | +0.120 | 0.76 · 0.29 (331 · 18498) | 0.361 · 0.069 (832 · 58) | luck can explain it |
-| keltner_breakout@v12 | 10Y | 1620 | +0.092 | 0.81 · 0.37 (325 · 18492) | 0.321 · 0.024 (806 · 54) | luck can explain it |
-| keltner_breakout@v9 | 5Y | 1212 | +0.087 | 0.54 · 0.13 (331 · 18498) | 0.696 · 0.141 (832 · 58) | luck can explain it |
-| keltner_breakout@v9 | 10Y | 2205 | +0.073 | 0.70 · 0.26 (325 · 18492) | 0.504 · 0.046 (806 · 54) | luck can explain it |
-| keltner_d1_trend@v1 | 5Y | 197 | +0.167 | 0.23 · 0.02 (331 · 18498) | 0.913 · 0.180 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v1 | 10Y | 377 | +0.075 | 0.05 · 0.00 (325 · 18492) | 1.000 · 0.488 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v2 | 5Y | 280 | +0.142 | 0.23 · 0.01 (331 · 18498) | 0.928 · 0.194 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v2 | 10Y | 539 | +0.068 | 0.06 · 0.00 (325 · 18492) | 1.000 · 0.466 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v3 | 5Y | 152 | +0.167 | 0.13 · 0.01 (331 · 18498) | 0.977 · 0.242 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v3 | 10Y | 288 | +0.087 | 0.05 · 0.00 (325 · 18492) | 1.000 · 0.471 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v4 | 5Y | 206 | +0.109 | 0.05 · 0.00 (331 · 18498) | 1.000 · 0.396 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v4 | 10Y | 400 | +0.037 | 0.01 · 0.00 (325 · 18492) | 1.000 · 0.647 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v5 | 5Y | 170 | +0.151 | 0.09 · 0.00 (331 · 18498) | 0.992 · 0.283 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v5 | 10Y | 299 | +0.097 | 0.06 · 0.00 (325 · 18492) | 1.000 · 0.428 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v6 | 5Y | 203 | +0.094 | 0.04 · 0.00 (331 · 18498) | 1.000 · 0.482 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v6 | 10Y | 375 | +0.062 | 0.03 · 0.00 (325 · 18492) | 1.000 · 0.545 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v7 | 5Y | 319 | +0.152 | 0.38 · 0.03 (331 · 18498) | 0.796 · 0.120 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v7 | 10Y | 602 | +0.089 | 0.18 · 0.01 (325 · 18492) | 0.959 · 0.276 (806 · 55) | luck can explain it |
-| keltner_d1_trend@v8 | 5Y | 338 | +0.160 | 0.51 · 0.06 (331 · 18498) | 0.640 · 0.082 (832 · 57) | luck can explain it |
-| keltner_d1_trend@v8 | 10Y | 651 | +0.095 | 0.27 · 0.02 (325 · 18492) | 0.881 · 0.196 (806 · 55) | luck can explain it |
-| supertrend_ema200_trend@v14 | 5Y | 438 | +0.172 | 0.81 · 0.30 (331 · 18498) | 0.245 · 0.035 (832 · 62) | luck can explain it |
-| supertrend_ema200_trend@v14 | 10Y | 717 | +0.146 | 0.90 · 0.45 (325 · 18492) | 0.172 · 0.022 (806 · 58) | luck can explain it |
-| supertrend_ema200_trend@v15 | 5Y | 297 | +0.246 | 0.96 · 0.62 (331 · 18498) | 0.111 · 0.011 (832 · 62) | mixed |
-| supertrend_ema200_trend@v15 | 10Y | 440 | +0.219 | 0.99 · 0.80 (325 · 18492) | 0.057 · 0.008 (806 · 58) | mixed |
-| tokyo_fix_gotobi@v2 | 5Y | 1071 | +0.216 | 1.00 · 1.00 (331 · 18498) | 0.089 · 0.017 (832 · 35) | mixed |
-| tokyo_fix_gotobi@v2 | 10Y | 2139 | +0.047 | 0.00 · 0.00 (325 · 18492) | 0.997 · 0.261 (806 · 35) | luck can explain it |
-| tokyo_fix_gotobi@v3 | 5Y | 873 | +0.252 | 1.00 · 1.00 (331 · 18498) | 0.067 · 0.014 (832 · 35) | mixed |
-| tokyo_fix_gotobi@v3 | 10Y | 1755 | +0.136 | 1.00 · 0.96 (325 · 18492) | 0.266 · 0.038 (806 · 35) | mixed |
-| tokyo_fix_gotobi@v4 | 5Y | 813 | +0.175 | 0.98 · 0.85 (331 · 18498) | 0.489 · 0.062 (832 · 35) | mixed |
-| tokyo_fix_gotobi@v4 | 10Y | 1629 | +0.099 | 0.86 · 0.49 (325 · 18492) | 0.810 · 0.092 (806 · 35) | luck can explain it |
-| tokyo_fix_gotobi_fade@v1 | 5Y | 1164 | +0.263 | 1.00 · 1.00 (331 · 18498) | 0.058 · 0.012 (832 · 7) | mixed |
-| tokyo_fix_gotobi_fade@v1 | 10Y | 2340 | +0.162 | 1.00 · 1.00 (325 · 18492) | 0.095 · 0.012 (806 · 7) | mixed |
-| usdjpy_h1_donchian_engine@v1 | 5Y | 332 | +0.201 | 0.80 · 0.34 (331 · 18498) | 0.199 · 0.002 (832 · 7) | luck can explain it |
-| usdjpy_h1_donchian_engine@v1 | 10Y | 638 | +0.138 | 0.74 · 0.27 (325 · 18492) | 0.255 · 0.005 (806 · 7) | luck can explain it |
-| usdjpy_spx_selloff_rebound@v1 | 5Y | 311 | +0.050 | 0.02 · 0.00 (331 · 18498) | 1.000 · 0.305 (832 · 5) | luck can explain it |
-| usdjpy_spx_selloff_rebound@v1 | 10Y | 593 | +0.056 | 0.05 · 0.00 (325 · 18492) | 1.000 · 0.190 (806 · 5) | luck can explain it |
-| xauusd_h4_breakout_ema@v4 | 5Y | 134 | +0.359 | 0.87 · 0.55 (331 · 18498) | 0.126 · 0.014 (832 · 24) | luck can explain it |
-| xauusd_h4_breakout_ema@v4 | 10Y | 212 | +0.235 | 0.69 · 0.28 (325 · 18492) | 0.295 · 0.035 (806 · 22) | luck can explain it |
-| xrp_d1_bb_breakout_wide@v1 | 5Y | 154 | +0.131 | 0.00 · 0.00 (331 · 18498) | 0.999 · 0.300 (832 · 19) | luck can explain it |
-| xrp_d1_bb_breakout_wide@v1 | 10Y | 235 | +0.132 | 0.06 · 0.00 (325 · 18492) | 0.977 · 0.177 (806 · 19) | luck can explain it |
-| xrp_d1_bb_breakout_wide@v2 | 5Y | 160 | +0.120 | 0.00 · 0.00 (331 · 18498) | 1.000 · 0.329 (832 · 19) | luck can explain it |
-| xrp_d1_bb_breakout_wide@v2 | 10Y | 249 | +0.119 | 0.03 · 0.00 (325 · 18492) | 0.994 · 0.177 (806 · 19) | luck can explain it |
+| index_orb@v5 | 5Y | 628 | +0.088 | 0.19 · 0.02 (424 · 20665) | 0.938 · 0.048 (933 · 33) | luck can explain it |
+| index_orb@v5 | 10Y | 1116 | +0.096 | 0.59 · 0.18 (416 · 20657) | 0.403 · 0.007 (905 · 31) | luck can explain it |
+| supertrend_ema200_trend@v13 | 5Y | 512 | +0.172 | 0.87 · 0.42 (424 · 20665) | 0.190 · 0.030 (933 · 62) | luck can explain it |
+| supertrend_ema200_trend@v13 | 10Y | 815 | +0.148 | 0.94 · 0.59 (416 · 20657) | 0.117 · 0.012 (905 · 58) | luck can explain it |
+| xauusd_h4_donchian@v8 | 5Y | 117 | +0.421 | 0.92 · 0.67 (424 · 20665) | 0.086 · 0.013 (933 · 23) | luck can explain it |
+| xauusd_h4_donchian@v8 | 10Y | 189 | +0.281 | 0.79 · 0.43 (416 · 20657) | 0.167 · 0.025 (905 · 21) | luck can explain it |
+| ger40_h1_dual_ma_long_trend@v6 | 5Y | 477 | +0.135 | 0.47 · 0.12 (424 · 20665) | 0.519 · 0.050 (933 · 29) | luck can explain it |
+| ger40_h1_dual_ma_long_trend@v6 | 10Y | 950 | +0.095 | 0.47 · 0.12 (416 · 20657) | 0.498 · 0.032 (905 · 27) | luck can explain it |
+| keltner_breakout@v13 | 5Y | 937 | +0.116 | 0.74 · 0.28 (424 · 20665) | 0.399 · 0.073 (933 · 58) | luck can explain it |
+| keltner_breakout@v13 | 10Y | 1721 | +0.106 | 0.95 · 0.67 (416 · 20657) | 0.133 · 0.008 (905 · 54) | luck can explain it |
+| tokyo_fix_gotobi@v5 | 5Y | 813 | +0.278 | 1.00 · 1.00 (424 · 20665) | 0.052 · 0.012 (933 · 35) | mixed |
+| tokyo_fix_gotobi@v5 | 10Y | 1629 | +0.156 | 1.00 · 0.99 (416 · 20657) | 0.152 · 0.022 (905 · 35) | mixed |
+| eu_close_selloff_continuation_f@v2 | 5Y | 516 | +0.038 | 0.01 · 0.00 (424 · 20665) | 1.000 · 0.801 (933 · 26) | luck can explain it |
+| eu_close_selloff_continuation_f@v2 | 10Y | 881 | +0.051 | 0.06 · 0.01 (416 · 20657) | 1.000 · 0.462 (905 · 26) | luck can explain it |
+| eu_close_selloff_continuation_f@v4 | 5Y | 329 | +0.055 | 0.02 · 0.00 (424 · 20665) | 1.000 · 0.724 (933 · 26) | luck can explain it |
+| eu_close_selloff_continuation_f@v4 | 10Y | 575 | +0.125 | 0.50 · 0.14 (416 · 20657) | 0.808 · 0.123 (905 · 26) | luck can explain it |
+| eu_close_selloff_continuation_f@v6 | 5Y | 258 | +0.089 | 0.05 · 0.00 (424 · 20665) | 1.000 · 0.408 (933 · 26) | luck can explain it |
+| eu_close_selloff_continuation_f@v6 | 10Y | 438 | +0.136 | 0.43 · 0.11 (416 · 20657) | 0.849 · 0.126 (905 · 26) | luck can explain it |
+| ger40_h1_dual_ma_long_trend@v7 | 5Y | 300 | +0.190 | 0.62 · 0.20 (424 · 20665) | 0.327 · 0.027 (933 · 29) | luck can explain it |
+| ger40_h1_dual_ma_long_trend@v7 | 10Y | 642 | +0.110 | 0.41 · 0.09 (416 · 20657) | 0.605 · 0.044 (905 · 27) | luck can explain it |
+| gold_friday_calendar_long@v1 | 5Y | 254 | +0.084 | 0.04 · 0.00 (424 · 20665) | 1.000 · 0.340 (933 · 20) | luck can explain it |
+| gold_friday_calendar_long@v1 | 10Y | 507 | +0.084 | 0.13 · 0.01 (416 · 20657) | 0.988 · 0.144 (905 · 20) | luck can explain it |
+| gold_friday_calendar_long@v2 | 5Y | 138 | +0.115 | 0.04 · 0.00 (424 · 20665) | 1.000 · 0.338 (933 · 20) | luck can explain it |
+| gold_friday_calendar_long@v2 | 10Y | 234 | +0.084 | 0.04 · 0.00 (416 · 20657) | 1.000 · 0.328 (905 · 20) | luck can explain it |
+| gold_friday_calendar_long@v3 | 5Y | 184 | +0.143 | 0.13 · 0.01 (424 · 20665) | 0.992 · 0.131 (933 · 20) | luck can explain it |
+| gold_friday_calendar_long@v3 | 10Y | 358 | +0.121 | 0.23 · 0.04 (416 · 20657) | 0.895 · 0.078 (905 · 20) | luck can explain it |
+| golden_master@v1 | 5Y | 228 | +0.125 | 0.12 · 0.01 (424 · 20665) | 0.996 · 0.150 (933 · 22) | luck can explain it |
+| golden_master@v1 | 10Y | 429 | +0.038 | 0.01 · 0.00 (416 · 20657) | 1.000 · 0.631 (905 · 22) | luck can explain it |
+| golden_master@v10 | 5Y | 183 | +0.190 | 0.32 · 0.05 (424 · 20665) | 0.829 · 0.043 (933 · 22) | luck can explain it |
+| golden_master@v10 | 10Y | 311 | +0.097 | 0.09 · 0.01 (416 · 20657) | 0.999 · 0.258 (905 · 22) | luck can explain it |
+| golden_master@v4 | 5Y | 231 | +0.134 | 0.15 · 0.02 (424 · 20665) | 0.985 · 0.111 (933 · 22) | luck can explain it |
+| golden_master@v4 | 10Y | 436 | +0.039 | 0.01 · 0.00 (416 · 20657) | 1.000 · 0.622 (905 · 22) | luck can explain it |
+| golden_master@v7 | 5Y | 230 | +0.167 | 0.30 · 0.05 (424 · 20665) | 0.845 · 0.047 (933 · 22) | luck can explain it |
+| golden_master@v7 | 10Y | 435 | +0.057 | 0.03 · 0.00 (416 · 20657) | 1.000 · 0.457 (905 · 22) | luck can explain it |
+| index_orb@v4 | 5Y | 860 | +0.070 | 0.15 · 0.02 (424 · 20665) | 0.979 · 0.065 (933 · 33) | luck can explain it |
+| index_orb@v4 | 10Y | 1676 | +0.069 | 0.42 · 0.09 (416 · 20657) | 0.616 · 0.019 (905 · 31) | luck can explain it |
+| index_orb@v6 | 5Y | 400 | +0.143 | 0.43 · 0.09 (424 · 20665) | 0.602 · 0.014 (933 · 33) | luck can explain it |
+| index_orb@v6 | 10Y | 706 | +0.138 | 0.77 · 0.33 (416 · 20657) | 0.212 · 0.003 (905 · 31) | luck can explain it |
+| index_orb@v7 | 5Y | 261 | +0.241 | 0.86 · 0.43 (424 · 20665) | 0.165 · 0.002 (933 · 33) | luck can explain it |
+| index_orb@v7 | 10Y | 464 | +0.184 | 0.87 · 0.46 (416 · 20657) | 0.124 · 0.002 (905 · 31) | luck can explain it |
+| keltner_breakout@v10 | 5Y | 1728 | +0.056 | 0.23 · 0.03 (424 · 20665) | 0.984 · 0.333 (933 · 58) | luck can explain it |
+| keltner_breakout@v10 | 10Y | 3139 | +0.045 | 0.31 · 0.06 (416 · 20657) | 0.921 · 0.194 (905 · 54) | luck can explain it |
+| keltner_breakout@v12 | 5Y | 877 | +0.120 | 0.73 · 0.28 (424 · 20665) | 0.369 · 0.069 (933 · 58) | luck can explain it |
+| keltner_breakout@v12 | 10Y | 1620 | +0.092 | 0.78 · 0.36 (416 · 20657) | 0.337 · 0.024 (905 · 54) | luck can explain it |
+| keltner_breakout@v9 | 5Y | 1212 | +0.087 | 0.51 · 0.13 (424 · 20665) | 0.716 · 0.141 (933 · 58) | luck can explain it |
+| keltner_breakout@v9 | 10Y | 2205 | +0.073 | 0.67 · 0.25 (416 · 20657) | 0.522 · 0.046 (905 · 54) | luck can explain it |
+| keltner_d1_trend@v1 | 5Y | 197 | +0.167 | 0.20 · 0.02 (424 · 20665) | 0.925 · 0.180 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v1 | 10Y | 377 | +0.075 | 0.04 · 0.00 (416 · 20657) | 1.000 · 0.488 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v2 | 5Y | 280 | +0.142 | 0.20 · 0.01 (424 · 20665) | 0.936 · 0.194 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v2 | 10Y | 539 | +0.068 | 0.05 · 0.00 (416 · 20657) | 1.000 · 0.466 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v3 | 5Y | 152 | +0.167 | 0.11 · 0.01 (424 · 20665) | 0.981 · 0.242 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v3 | 10Y | 288 | +0.087 | 0.04 · 0.00 (416 · 20657) | 1.000 · 0.471 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v4 | 5Y | 206 | +0.109 | 0.04 · 0.00 (424 · 20665) | 1.000 · 0.396 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v4 | 10Y | 400 | +0.037 | 0.01 · 0.00 (416 · 20657) | 1.000 · 0.647 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v5 | 5Y | 170 | +0.151 | 0.07 · 0.00 (424 · 20665) | 0.994 · 0.283 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v5 | 10Y | 299 | +0.097 | 0.05 · 0.00 (416 · 20657) | 1.000 · 0.428 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v6 | 5Y | 203 | +0.094 | 0.04 · 0.00 (424 · 20665) | 1.000 · 0.482 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v6 | 10Y | 375 | +0.062 | 0.02 · 0.00 (416 · 20657) | 1.000 · 0.545 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v7 | 5Y | 319 | +0.152 | 0.34 · 0.03 (424 · 20665) | 0.813 · 0.120 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v7 | 10Y | 602 | +0.089 | 0.16 · 0.01 (416 · 20657) | 0.965 · 0.276 (905 · 55) | luck can explain it |
+| keltner_d1_trend@v8 | 5Y | 338 | +0.160 | 0.47 · 0.06 (424 · 20665) | 0.658 · 0.082 (933 · 57) | luck can explain it |
+| keltner_d1_trend@v8 | 10Y | 651 | +0.095 | 0.24 · 0.02 (416 · 20657) | 0.890 · 0.196 (905 · 55) | luck can explain it |
+| supertrend_ema200_trend@v14 | 5Y | 438 | +0.172 | 0.78 · 0.29 (424 · 20665) | 0.253 · 0.035 (933 · 62) | luck can explain it |
+| supertrend_ema200_trend@v14 | 10Y | 717 | +0.146 | 0.88 · 0.44 (416 · 20657) | 0.179 · 0.022 (905 · 58) | luck can explain it |
+| supertrend_ema200_trend@v15 | 5Y | 297 | +0.246 | 0.96 · 0.61 (424 · 20665) | 0.115 · 0.011 (933 · 62) | mixed |
+| supertrend_ema200_trend@v15 | 10Y | 440 | +0.219 | 0.99 · 0.78 (416 · 20657) | 0.059 · 0.008 (905 · 58) | mixed |
+| tokyo_fix_gotobi@v2 | 5Y | 1071 | +0.216 | 1.00 · 1.00 (424 · 20665) | 0.094 · 0.017 (933 · 35) | mixed |
+| tokyo_fix_gotobi@v2 | 10Y | 2139 | +0.047 | 0.00 · 0.00 (416 · 20657) | 0.998 · 0.261 (905 · 35) | luck can explain it |
+| tokyo_fix_gotobi@v3 | 5Y | 873 | +0.252 | 1.00 · 1.00 (424 · 20665) | 0.070 · 0.014 (933 · 35) | mixed |
+| tokyo_fix_gotobi@v3 | 10Y | 1755 | +0.136 | 1.00 · 0.96 (416 · 20657) | 0.279 · 0.038 (905 · 35) | mixed |
+| tokyo_fix_gotobi@v4 | 5Y | 813 | +0.175 | 0.98 · 0.84 (424 · 20665) | 0.505 · 0.062 (933 · 35) | mixed |
+| tokyo_fix_gotobi@v4 | 10Y | 1629 | +0.099 | 0.85 · 0.48 (416 · 20657) | 0.829 · 0.092 (905 · 35) | luck can explain it |
+| tokyo_fix_gotobi_fade@v1 | 5Y | 1164 | +0.263 | 1.00 · 1.00 (424 · 20665) | 0.059 · 0.012 (933 · 7) | mixed |
+| tokyo_fix_gotobi_fade@v1 | 10Y | 2340 | +0.162 | 1.00 · 1.00 (416 · 20657) | 0.098 · 0.012 (905 · 7) | mixed |
+| us_index_preopen_high_opening_drive@v1 | 5Y | 473 | +0.106 | 0.23 · 0.03 (424 · 20665) | 0.914 · 0.015 (933 · 7) | luck can explain it |
+| us_index_preopen_high_opening_drive@v1 | 10Y | 1032 | +0.058 | 0.12 · 0.01 (416 · 20657) | 0.992 · 0.050 (905 · 7) | luck can explain it |
+| usdjpy_h1_donchian_engine@v1 | 5Y | 332 | +0.201 | 0.78 · 0.33 (424 · 20665) | 0.208 · 0.002 (933 · 7) | luck can explain it |
+| usdjpy_h1_donchian_engine@v1 | 10Y | 638 | +0.138 | 0.71 · 0.26 (416 · 20657) | 0.267 · 0.005 (905 · 7) | luck can explain it |
+| usdjpy_spx_selloff_rebound@v1 | 5Y | 311 | +0.050 | 0.01 · 0.00 (424 · 20665) | 1.000 · 0.305 (933 · 5) | luck can explain it |
+| usdjpy_spx_selloff_rebound@v1 | 10Y | 593 | +0.056 | 0.05 · 0.00 (416 · 20657) | 1.000 · 0.190 (905 · 5) | luck can explain it |
+| xauusd_friday_drift_long@v1 | 5Y | 253 | +0.085 | 0.03 · 0.00 (424 · 20665) | 1.000 · 0.231 (933 · 7) | luck can explain it |
+| xauusd_friday_drift_long@v1 | 10Y | 507 | +0.050 | 0.02 · 0.00 (416 · 20657) | 1.000 · 0.389 (905 · 7) | luck can explain it |
+| xauusd_h4_breakout_ema@v4 | 5Y | 134 | +0.359 | 0.86 · 0.54 (424 · 20665) | 0.130 · 0.014 (933 · 24) | luck can explain it |
+| xauusd_h4_breakout_ema@v4 | 10Y | 212 | +0.235 | 0.66 · 0.27 (416 · 20657) | 0.310 · 0.035 (905 · 22) | luck can explain it |
+| xrp_d1_bb_breakout_wide@v1 | 5Y | 154 | +0.131 | 0.00 · 0.00 (424 · 20665) | 0.999 · 0.300 (933 · 19) | luck can explain it |
+| xrp_d1_bb_breakout_wide@v1 | 10Y | 235 | +0.132 | 0.05 · 0.00 (416 · 20657) | 0.980 · 0.177 (905 · 19) | luck can explain it |
+| xrp_d1_bb_breakout_wide@v2 | 5Y | 160 | +0.120 | 0.00 · 0.00 (424 · 20665) | 1.000 · 0.329 (933 · 19) | luck can explain it |
+| xrp_d1_bb_breakout_wide@v2 | 10Y | 249 | +0.119 | 0.02 · 0.00 (416 · 20657) | 0.995 · 0.177 (905 · 19) | luck can explain it |
 
 Numbers: results/data/compare.csv (one row per version × track × period). How a drift book and a day-trading book are scored together is the owner's (I-023; direction 9 part 4).

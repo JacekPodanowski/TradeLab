@@ -1,0 +1,68 @@
+# Harvested from explore-20261027-0756#2 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: small_gap_fill_ny_open
+name: Small opening gap fill (NY session)
+kind: reversal
+source:
+  type: practitioner
+  ref: 'TradingStats, Gap Fill Strategy: 2,791 Days of NQ Data (2015-2025)'
+  link: https://tradingstats.net/gap-fill-strategy/
+  summary: 'On 2,791 NQ days, tiny gaps (<0.3x ATR) fill completely by the close 77.8% of the time; with a first-15-min candle
+    or ORB moving toward the fill, 89-93%. Large gaps (>1x ATR) fill only 8.2%.
+
+    '
+  harvest: explore-20261027-0756#2
+description: 'A small opening gap (less than 0.3 ATR) relative to the previous session close tends to fill back to that close
+  within the session. Gap up -> expect down to previous close; gap down -> expect up.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '10:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: time_in("09:30", "09:45") and close < pd.close and (pd.close - open) > 0 and (pd.close - open) < 0.3 * atr
+  short: time_in("09:30", "09:45") and close > pd.close and (open - pd.close) > 0 and (open - pd.close) < 0.3 * atr
+claim:
+  horizon_bars: 26
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 273
+  excess_r: 0.039
+  ci: [-0.032, 0.11]
+  p: 0.36855
+  q: 0.754
+  hit: 0.689
+  baseline_hit: 0.663
+  warnings: ['random bars reach the 0.5-ATR target first 66% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 297
+    e_r: -0.182
+    ci: [-0.25, -0.114]
+    pf: 0.54
+    total_r: -54.0
+    cost_atr: 0.242
+    bracket: not needed
+    screen: true
+  why: 'doesn''t pay: excess +0.04 R (q 0.754), but as a trade -0.18R after costs, 90% CI top -0.11 < 0 on 297'
+  report: results/formations/small_gap_fill_ny_open.md

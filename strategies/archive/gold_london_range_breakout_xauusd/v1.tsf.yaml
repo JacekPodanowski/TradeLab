@@ -1,0 +1,104 @@
+# Harvested from explore-20261026-1650#1 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_london_range_breakout_xauusd
+  version: 1
+  name: Gold London open breakout of the Asian range
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. London-open breakout of the Asian session range on gold, with OCO stops, a range-size
+    filter and a 2.5R target. Revisits the failed london_open_orb / asian_range_sweep lines with a different exit (2.5R fixed,
+    BE at 1.5R) and a range filter. Source: MQL5 blog "London Breakout on Gold: 3.7 Years of Backtests" (Pinjori, 2026-10-13):
+    real-tick MT5 test Jan 2023-Sep 2026, 715 trades, PF 1.38, max DD 17.3%, ~49% winners; OOS 2026 (157 trades) PF 1.61.
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - london
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1650#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:15
+  flatten:
+    before_weekend: true
+  max_hold: 780m
+params:
+  range_min_pct: 0.003
+  range_max_pct: 0.016
+  stop_cap_pct: 0.006
+  rr: 2.5
+  be_r: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  asr:
+    fn: session_range
+    start: 03:00
+    end: 08:00
+filters:
+  long:
+  - asr.size / close >= $range_min_pct
+  - asr.size / close <= $range_max_pct
+  short:
+  - asr.size / close >= $range_min_pct
+  - asr.size / close <= $range_max_pct
+open:
+  long:
+    trigger: close > asr.high
+    order:
+      type: market
+  short:
+    trigger: close < asr.low
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: asr.low
+  take_profit:
+    price: asr.high + $rr * (asr.high - asr.low)
+  time_exit_bars: 52
+evolution:
+  tune:
+    range_min_pct:
+      role: filter
+      min: 0.002
+      max: 0.005
+      step: 0.001
+    range_max_pct:
+      role: filter
+      min: 0.012
+      max: 0.02
+      step: 0.002
+    rr:
+      role: exit
+      min: 2.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,109 @@
+# Harvested from explore-20261026-2138#3 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi14_200ema_xauusd_m5
+  version: 1
+  name: XAUUSD M5 RSI(14) extreme with 200 EMA trend filter
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Mean-reversion scalper: enter counter-trend when RSI(14) reaches an extreme (below
+    30 for longs, above 70 for shorts), but only in the direction of the 200 EMA trend filter (longs only above the 200 EMA,
+    shorts only below it). Fixed 5-pip stop / 10-pip target (1:2 R:R). Source: uzair2join, "XAUUSD 1-Minute Scalping Strategy
+    - Advanced Strategy for Exits" (TradingView, open source), adapted to M5.
+
+    '
+  tags:
+  - mean-reversion
+  - scalping
+  - rsi
+  - ema-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-2138#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  rsi_len: 14
+  ema_len: 200
+  rsi_low: 30
+  rsi_high: 70
+  sl_pips: 5
+  tp_pips: 10
+indicators:
+  rsi_ind:
+    fn: rsi
+    length: $rsi_len
+  ema:
+    fn: ema
+    length: $ema_len
+filters: []
+open:
+  long:
+    trigger: rsi_ind < $rsi_low and close > ema
+    order:
+      type: market
+  short:
+    trigger: rsi_ind > $rsi_high and close < ema
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    rsi_low:
+      role: entry
+      min: 25
+      max: 35
+      step: 5
+    rsi_high:
+      role: entry
+      min: 65
+      max: 75
+      step: 5
+    ema_len:
+      role: filter
+      choices:
+      - 100
+      - 200
+      - 300
+    sl_pips:
+      role: stop
+      min: 3
+      max: 8
+      step: 1
+    tp_pips:
+      role: exit
+      min: 6
+      max: 15
+      step: 1
+  constraints:
+  - tp_pips >= 2 * sl_pips
+risk:
+  size: default
