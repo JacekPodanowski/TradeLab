@@ -1,19 +1,19 @@
-# SUMMARY 2026-11-29 W48 | DEMO | eq 1,000,109 (-0.14% 7d, +109 since start; base 1,000,000 demo) | open risk 0.07% | up 99.1%
+# SUMMARY 2026-11-30 W49 | DEMO | eq 1,001,389 (+0.01% 7d, +1,389 since start; base 1,000,000 demo) | open risk 0.03% | up 99.1%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
 |variant|st|N|WR|E|CI|PF|DD|E30|cost R|v|
-|ger40_h1_dual_ma_long_trend@v6|★|14|36|+0.59|-0.50..+1.69|1.8|-6.3|-|0.01|n<100|
+|ger40_h1_dual_ma_long_trend@v6|★|15|40|+0.67|-0.35..+1.69|2.0|-6.3|-|0.01|n<100|
 |index_orb@v4|◆|21|33|+0.59|-0.49..+1.67|1.9|-8.3|-|0.01|n<100|
-|ger40_h1_dual_ma_long_trend@v7|◆|13|31|+0.34|-0.84..+1.52|1.4|-6.3|-|0.01|n<100|
-|tokyo_fix_gotobi@v3|◆|18|56|+0.15|-0.14..+0.45|2.6|-0.9|-|0.09|n<100|
-|tokyo_fix_gotobi@v5|★|18|56|+0.09|-0.13..+0.30|2.2|-0.6|-|0.06|n<100|
-|tokyo_fix_gotobi@v2|◆|21|67|+0.08|-0.31..+0.47|1.4|-2.9|-|0.09|n<100|
+|ger40_h1_dual_ma_long_trend@v7|◆|14|36|+0.44|-0.66..+1.53|1.6|-6.3|-|0.01|n<100|
+|tokyo_fix_gotobi@v3|◆|21|62|+0.24|-0.05..+0.52|3.9|-0.9|-|0.09|n<100|
+|tokyo_fix_gotobi@v2|◆|24|71|+0.16|-0.20..+0.53|2.0|-2.9|-|0.10|n<100|
+|tokyo_fix_gotobi@v5|★|21|62|+0.15|-0.07..+0.38|3.6|-0.6|-|0.06|n<100|
+|tokyo_fix_gotobi@v4|◆|21|43|+0.07|-0.28..+0.41|1.5|-1.6|-|0.09|n<100|
 |ema_pullback@v1|✕|15|40|-0.01|-0.59..+0.58|1.0|-5.2|-|0.05|n<100|
 |rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
 |keltner_breakout@v10|◆|39|28|-0.02|-0.85..+0.81|1.0|-14.9|+0.21|0.01|n<100|
-|tokyo_fix_gotobi@v4|◆|18|33|-0.09|-0.29..+0.11|0.5|-1.6|-|0.09|n<100|
 |supertrend_adx@v1|✕|12|33|-0.24|-1.13..+0.66|0.4|-4.9|-|0.01|n<100|
 |keltner_breakout@v9|◆|25|16|-0.60|-0.96..-0.24|0.2|-15.0|-|0.01|n<100|
 |donchian_trend@v1|✕|10|10|-0.71|-1.31..-0.12|0.1|-7.1|-|0.02|n<100|
@@ -22,32 +22,32 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 ## FLAGS
 |code|item|detail|
 |W-COST|EURJPY|spread 0.012 median vs 0.006 in config/costs.yaml (2.0x)|
-|W-LOWN|index_orb@v1|3 trades in 61 days|
-|W-LOWN|index_orb@v2|4 trades in 53 days|
-|W-LOWN|index_orb@v3|0 trades in 49 days|
-|W-LOWN|index_orb@v5|4 trades in 42 days|
-|W-LOWN|index_orb@v6|2 trades in 34 days|
-|W-LOWN|index_orb@v7|2 trades in 33 days|
-|W-LOWN|intraday_momentum@v1|4 trades in 61 days|
-|W-LOWN|keltner_breakout@v11|3 trades in 43 days|
-|W-LOWN|keltner_breakout@v12|9 trades in 43 days|
-|W-LOWN|keltner_breakout@v13|6 trades in 42 days|
-|W-LOWN|keltner_breakout@v14|4 trades in 34 days|
-|W-LOWN|keltner_breakout@v6|1 trades in 43 days|
-|W-LOWN|london_breakout@v1|0 trades in 61 days|
-|W-LOWN|london_breakout_au@v1|0 trades in 61 days|
+|W-LOWN|index_orb@v1|3 trades in 62 days|
+|W-LOWN|index_orb@v2|4 trades in 54 days|
+|W-LOWN|index_orb@v3|0 trades in 50 days|
+|W-LOWN|index_orb@v5|4 trades in 43 days|
+|W-LOWN|index_orb@v6|2 trades in 35 days|
+|W-LOWN|index_orb@v7|2 trades in 34 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 62 days|
+|W-LOWN|keltner_breakout@v11|3 trades in 44 days|
+|W-LOWN|keltner_breakout@v12|9 trades in 44 days|
+|W-LOWN|keltner_breakout@v13|6 trades in 43 days|
+|W-LOWN|keltner_breakout@v14|4 trades in 35 days|
+|W-LOWN|keltner_breakout@v6|1 trades in 44 days|
+|W-LOWN|london_breakout@v1|0 trades in 62 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 62 days|
 (+21 more → BRIEF.md FLAGS)
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|58|5|20|0.2x|5.4567|10|0.01|
-|EURJPY|26|0.012|0.006|2.0x|0.00066667|0.004|0.10|
+|BTCUSD|60|5|20|0.2x|3.2982|10|0.01|
+|EURJPY|30|0.012|0.006|2.0x|0.00013636|0.004|0.10|
 |EURUSD|13|1e-05|2e-05|0.5x|-|2e-05|0.05|
-|GBPJPY|26|0.009|0.012|0.8x|0.00094118|0.008|0.10|
+|GBPJPY|30|0.009|0.012|0.8x|0.00047619|0.008|0.10|
 |GBPUSD|9|2e-05|4e-05|0.5x|-|3e-05|0.05|
-|GER40|56|0.5|1.2|0.4x|-0.18966|0.6|0.01|
+|GER40|58|0.5|1.2|0.4x|-0.20968|0.6|0.01|
 |NAS100|60|0.9|1|0.9x|0.34583|0.5|0.02|
-|USDJPY|33|0.002|0.003|0.7x|0.00016667|0.003|0.05|
+|USDJPY|37|0.002|0.003|0.7x|0.00036364|0.003|0.05|
 (+2 more → data/trades.csv)
 
 ## BACKTESTS (backfill before the holdout; 6289 cells; best 8 / worst 4 by E, N≥30; iid CI)
