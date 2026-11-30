@@ -11,8 +11,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - strategy: 2026-11-17 · **first_15m_candle_direction** · 3Y +0.029R/tr on 1543 works now, but 10Y -79.8R (-0.02R/tr) on 5130: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-16 · **gap_down_continuation_ny_open** · 3Y +0.057R/tr on 371 works now, but 10Y -149.8R (-0.12R/tr) on 1293: a new regime, or luck?; 7 days with the Inventor, no new version
 - strategy: 2026-11-16 · **crude_oil_ma_reversion** · 5Y +0.116R/tr on 70 works now, but 10Y -2.2R (-0.02R/tr) on 119: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-11-15 · **premarket_move_fade_us_index** · 3Y +0.048R/tr on 176 works now, but 10Y -1.7R (-0.00R/tr) on 576: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-11-15 · **gold_london_range_breakout_xauusd** · 3Y +0.074R/tr on 61 works now, but 10Y -5.2R (-0.03R/tr) on 158: a new regime, or luck?; 7 days with the Inventor, no new version
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **jp225_msci_review_close_short**: v1: 39 trades over 10Y (under 50): untestable, the rules are too narrow
