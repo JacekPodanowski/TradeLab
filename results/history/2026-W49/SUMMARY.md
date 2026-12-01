@@ -1,4 +1,4 @@
-# SUMMARY 2026-11-30 W49 | DEMO | eq 1,001,389 (+0.01% 7d, +1,389 since start; base 1,000,000 demo) | open risk 0.03% | up 99.1%
+# SUMMARY 2026-12-01 W49 | DEMO | eq 1,001,286 (0.00% 7d, +1,286 since start; base 1,000,000 demo) | open risk 0.13% | up 99.1%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
@@ -22,25 +22,25 @@ LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=p
 ## FLAGS
 |code|item|detail|
 |W-COST|EURJPY|spread 0.012 median vs 0.006 in config/costs.yaml (2.0x)|
-|W-LOWN|index_orb@v1|3 trades in 62 days|
-|W-LOWN|index_orb@v2|4 trades in 54 days|
-|W-LOWN|index_orb@v3|0 trades in 50 days|
-|W-LOWN|index_orb@v5|4 trades in 43 days|
-|W-LOWN|index_orb@v6|2 trades in 35 days|
-|W-LOWN|index_orb@v7|2 trades in 34 days|
-|W-LOWN|intraday_momentum@v1|4 trades in 62 days|
-|W-LOWN|keltner_breakout@v11|3 trades in 44 days|
-|W-LOWN|keltner_breakout@v12|9 trades in 44 days|
-|W-LOWN|keltner_breakout@v13|6 trades in 43 days|
-|W-LOWN|keltner_breakout@v14|4 trades in 35 days|
-|W-LOWN|keltner_breakout@v6|1 trades in 44 days|
-|W-LOWN|london_breakout@v1|0 trades in 62 days|
-|W-LOWN|london_breakout_au@v1|0 trades in 62 days|
+|W-LOWN|index_orb@v1|3 trades in 63 days|
+|W-LOWN|index_orb@v2|4 trades in 55 days|
+|W-LOWN|index_orb@v3|0 trades in 51 days|
+|W-LOWN|index_orb@v5|4 trades in 44 days|
+|W-LOWN|index_orb@v6|2 trades in 36 days|
+|W-LOWN|index_orb@v7|2 trades in 35 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 63 days|
+|W-LOWN|keltner_breakout@v11|3 trades in 45 days|
+|W-LOWN|keltner_breakout@v12|9 trades in 45 days|
+|W-LOWN|keltner_breakout@v13|6 trades in 44 days|
+|W-LOWN|keltner_breakout@v14|4 trades in 36 days|
+|W-LOWN|keltner_breakout@v6|1 trades in 45 days|
+|W-LOWN|london_breakout@v1|0 trades in 63 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 63 days|
 (+21 more → BRIEF.md FLAGS)
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|60|5|20|0.2x|3.2982|10|0.01|
+|BTCUSD|61|5|20|0.2x|2.9292|10|0.01|
 |EURJPY|30|0.012|0.006|2.0x|0.00013636|0.004|0.10|
 |EURUSD|13|1e-05|2e-05|0.5x|-|2e-05|0.05|
 |GBPJPY|30|0.009|0.012|0.8x|0.00047619|0.008|0.10|
