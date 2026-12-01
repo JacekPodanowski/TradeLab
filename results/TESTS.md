@@ -1,6 +1,6 @@
 # TESTS · the nightly full test run
 
-Written 2026-11-30 03:00 UTC · commit `9b205ece` · ran 10 min · `pytest -q -n 2` on the Lab's checkout of main
+Written 2026-12-01 03:02 UTC · commit `d083b0c8` · ran 10 min · `pytest -q -n 2` on the Lab's checkout of main
 
 **Status:** red (6 red)
 **Counts:** 2471 passed, 6 failed, 0 errors, 30 skipped
