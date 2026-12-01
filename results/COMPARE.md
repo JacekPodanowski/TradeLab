@@ -1,4 +1,4 @@
-# Strategies against their yardsticks (2026-11-13 00:07 UTC)
+# Strategies against their yardsticks (2026-12-01 00:04 UTC)
 
 PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading version and each candidate against what it must beat. A **long-only** version (`drift`) against holding its symbol (results/BASELINES.md); **every** version against its random entries (the timing placebo: the same filters, stop and exits, entering at any moment). Scores are swing scores (total ÷ (daily sd × √days)): at equal swing a higher score earns more, so a strategy's R and a symbol's points compare. A verdict needs ≥ 50 trades in each period; the periods end where the 6-month holdout begins.
 
@@ -43,10 +43,10 @@ PLAN.md direction 9 part 2 (src/tradelab/research/compare.py): each trading vers
 | tokyo_fix_gotobi@v3 | trading |  | – | +0.159 vs +0.159, p 1.000 · +0.077 vs +0.077, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y mixed |
 | tokyo_fix_gotobi@v4 | trading |  | – | +0.127 vs +0.127, p 1.000 · +0.066 vs +0.066, p 1.000 | not measurable: a fixed-time entry | 5Y mixed · 10Y luck can explain it |
 | tokyo_fix_gotobi_fade@v1 | trading |  | – | +0.168 vs -0.041, p 0.001 · +0.091 vs -0.056, p 0.001 | beats random entries | 5Y mixed · 10Y mixed |
-| us_index_preopen_high_opening_drive@v1 | drift |  | beats holding: 1 (tracks) | +0.174 vs +0.073, p 0.049 · +0.077 vs +0.024, p 0.049 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
-| usdjpy_h1_donchian_engine@v1 | drift |  | beats holding: 1 (tracks) | +0.433 vs +0.093, p 0.001 · +0.294 vs +0.022, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| us_index_preopen_high_opening_drive@v1 | drift |  | no yardstick | +0.174 vs +0.073, p 0.049 · +0.077 vs +0.024, p 0.049 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
+| usdjpy_h1_donchian_engine@v1 | drift |  | no yardstick | +0.433 vs +0.093, p 0.001 · +0.294 vs +0.022, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | usdjpy_spx_selloff_rebound@v1 | drift |  | no yardstick | +0.062 vs +0.048, p 0.414 · +0.072 vs -0.005, p 0.047 | mixed | 5Y luck can explain it · 10Y luck can explain it |
-| xauusd_friday_drift_long@v1 | drift |  | holding is better: 1 (tracks) | +0.213 vs +0.213, p 1.000 · +0.119 vs +0.119, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
+| xauusd_friday_drift_long@v1 | drift |  | no yardstick | +0.213 vs +0.213, p 1.000 · +0.119 vs +0.119, p 1.000 | not measurable: a fixed-time entry | 5Y luck can explain it · 10Y luck can explain it |
 | xauusd_h4_breakout_ema@v4 | drift |  | no yardstick | +0.429 vs +0.138, p 0.001 · +0.283 vs +0.113, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v1 | drift |  | under 50 trades | +0.254 vs -0.017, p 0.001 · +0.245 vs -0.023, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
 | xrp_d1_bb_breakout_wide@v2 | drift |  | under 50 trades | +0.789 vs -0.074, p 0.001 · +0.679 vs -0.089, p 0.001 | beats random entries | 5Y luck can explain it · 10Y luck can explain it |
@@ -59,273 +59,273 @@ Each cell: **the version's score / holding's score · worst drawdown in days of 
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 112 · 117 · 189 | 4.25 · baseline from 2023-05-01: not this period | 4.26 · baseline from 2021-05-01: not this period | 3.74 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H4 | 112 · 117 · 189 | 4.25 · baseline from 2023-06-01: not this period | 4.26 · baseline from 2021-06-01: not this period | 3.74 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 112 · 117 · 189 | 4.25 · dd -10 | 4.26 · dd -12 | 3.74 · dd -30 | no single yardstick |
 
 ### ger40_h1_dual_ma_long_trend@v6
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 H1 | 283 · 477 · 950 | 3.57 · baseline from 2023-05-01: not this period | 3.03 · baseline from 2021-05-01: not this period | 3.01 · baseline from 2016-05-01: not this period | no yardstick |
+| GER40 H1 | 283 · 477 · 950 | 3.57 · baseline from 2023-06-01: not this period | 3.03 · baseline from 2021-06-01: not this period | 3.01 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 283 · 477 · 950 | 3.57 · dd -12 | 3.03 · dd -21 | 3.01 · dd -27 | no single yardstick |
 
 ### keltner_breakout@v13
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 131 · 131 · 232 | 1.66 · baseline from 2023-05-01: not this period | 1.66 · baseline from 2021-05-01: not this period | 2.44 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 43 · 44 · 92 | 2.03 · n<100; baseline from 2023-05-01: not this period | 1.96 · n<100; baseline from 2021-05-01: not this period | 2.40 · n<100; history from 2017-06-19 | under 50 trades |
-| GER40 H1 | 143 · 146 · 256 | 1.29 · baseline from 2023-05-01: not this period | 1.32 · baseline from 2021-05-01: not this period | 1.96 · baseline from 2016-05-01: not this period | no yardstick |
-| GER40 H4 | 56 · 57 · 91 | 0.59 · n<100; baseline from 2023-05-01: not this period | 0.58 · n<100; baseline from 2021-05-01: not this period | 1.06 · n<100; baseline from 2016-05-01: not this period | no yardstick |
-| NAS100 H1 | 154 · 204 · 380 | 0.75 · baseline from 2023-05-01: not this period | 1.35 · baseline from 2021-05-01: not this period | 1.58 · baseline from 2016-05-01: not this period | no yardstick |
-| NAS100 H4 | 55 · 71 · 129 | 0.65 · n<100; baseline from 2023-05-01: not this period | 0.90 · n<100; baseline from 2021-05-01: not this period | 0.79 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H1 | 174 · 183 · 282 | 1.83 · baseline from 2023-05-01: not this period | 1.56 · baseline from 2021-05-01: not this period | 2.25 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H4 | 76 · 79 · 113 | 1.37 · n<100; baseline from 2023-05-01: not this period | 1.10 · n<100; baseline from 2021-05-01: not this period | 1.58 · baseline from 2016-05-01: not this period | no yardstick |
-| XTIUSD H1 | 3 · 18 · 110 | -0.69 · n<100; baseline from 2023-05-01: not this period | -1.72 · n<100; baseline from 2021-05-01: not this period | -2.15 · history from 2017-07-16 | under 50 trades |
-| XTIUSD H4 | 2 · 4 · 36 | -1.41 · n<100; baseline from 2023-05-01: not this period | -1.81 · n<100; baseline from 2021-05-01: not this period | -2.67 · n<100; history from 2017-07-16 | under 50 trades |
+| BTCUSD H1 | 131 · 131 · 232 | 1.66 · baseline from 2023-06-01: not this period | 1.66 · baseline from 2021-06-01: not this period | 2.44 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 43 · 44 · 92 | 2.03 · n<100; baseline from 2023-06-01: not this period | 1.96 · n<100; baseline from 2021-06-01: not this period | 2.40 · n<100; history from 2017-06-19 | under 50 trades |
+| GER40 H1 | 143 · 146 · 256 | 1.29 · baseline from 2023-06-01: not this period | 1.32 · baseline from 2021-06-01: not this period | 1.96 · baseline from 2016-06-01: not this period | no yardstick |
+| GER40 H4 | 56 · 57 · 91 | 0.59 · n<100; baseline from 2023-06-01: not this period | 0.58 · n<100; baseline from 2021-06-01: not this period | 1.06 · n<100; baseline from 2016-06-01: not this period | no yardstick |
+| NAS100 H1 | 154 · 204 · 380 | 0.75 · baseline from 2023-06-01: not this period | 1.35 · baseline from 2021-06-01: not this period | 1.58 · baseline from 2016-06-01: not this period | no yardstick |
+| NAS100 H4 | 55 · 71 · 129 | 0.65 · n<100; baseline from 2023-06-01: not this period | 0.90 · n<100; baseline from 2021-06-01: not this period | 0.79 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H1 | 174 · 183 · 282 | 1.83 · baseline from 2023-06-01: not this period | 1.56 · baseline from 2021-06-01: not this period | 2.25 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H4 | 76 · 79 · 113 | 1.37 · n<100; baseline from 2023-06-01: not this period | 1.10 · n<100; baseline from 2021-06-01: not this period | 1.58 · baseline from 2016-06-01: not this period | no yardstick |
+| XTIUSD H1 | 3 · 18 · 110 | -0.69 · n<100; baseline from 2023-06-01: not this period | -1.72 · n<100; baseline from 2021-06-01: not this period | -2.15 · history from 2017-07-16 | under 50 trades |
+| XTIUSD H4 | 2 · 4 · 36 | -1.41 · n<100; baseline from 2023-06-01: not this period | -1.81 · n<100; baseline from 2021-06-01: not this period | -2.67 · n<100; history from 2017-07-16 | under 50 trades |
 | whole version | 821 · 921 · 1694 | – · dd – | – · dd – | – · dd – | no single yardstick |
 
 ### ger40_h1_dual_ma_long_trend@v7
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| GER40 H1 | 283 · 300 · 642 | 3.57 · baseline from 2023-05-01: not this period | 3.35 · baseline from 2021-05-01: not this period | 2.84 · baseline from 2016-05-01: not this period | no yardstick |
+| GER40 H1 | 283 · 300 · 642 | 3.57 · baseline from 2023-06-01: not this period | 3.35 · baseline from 2021-06-01: not this period | 2.84 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 283 · 300 · 642 | 3.57 · dd -12 | 3.35 · dd -15 | 2.84 · dd -25 | no single yardstick |
 
 ### gold_friday_calendar_long@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 151 · 254 · 507 | 1.42 · baseline from 2023-05-01: not this period | 1.34 · baseline from 2021-05-01: not this period | 1.88 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 151 · 254 · 507 | 1.42 · baseline from 2023-06-01: not this period | 1.34 · baseline from 2021-06-01: not this period | 1.88 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 151 · 254 · 507 | 1.42 · dd -18 | 1.34 · dd -26 | 1.88 · dd -28 | no single yardstick |
 
 ### gold_friday_calendar_long@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 130 · 138 · 234 | 1.45 · baseline from 2023-05-01: not this period | 1.35 · baseline from 2021-05-01: not this period | 1.29 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 130 · 138 · 234 | 1.45 · baseline from 2023-06-01: not this period | 1.35 · baseline from 2021-06-01: not this period | 1.29 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 130 · 138 · 234 | 1.45 · dd -18 | 1.35 · dd -23 | 1.29 · dd -27 | no single yardstick |
 
 ### gold_friday_calendar_long@v3
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 108 · 184 · 358 | 2.11 · baseline from 2023-05-01: not this period | 1.92 · baseline from 2021-05-01: not this period | 2.28 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 108 · 184 · 358 | 2.11 · baseline from 2023-06-01: not this period | 1.92 · baseline from 2021-06-01: not this period | 2.28 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 108 · 184 · 358 | 2.11 · dd -15 | 1.92 · dd -23 | 2.28 · dd -26 | no single yardstick |
 
 ### golden_master@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 141 · 228 · 429 | 2.10 · baseline from 2023-05-01: not this period | 1.86 · baseline from 2021-05-01: not this period | 0.78 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 141 · 228 · 429 | 2.10 · baseline from 2023-06-01: not this period | 1.86 · baseline from 2021-06-01: not this period | 0.78 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 141 · 228 · 429 | 2.10 · dd -16 | 1.86 · dd -17 | 0.78 · dd -72 | no single yardstick |
 
 ### golden_master@v10
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 141 · 183 · 311 | 2.54 · baseline from 2023-05-01: not this period | 2.50 · baseline from 2021-05-01: not this period | 1.68 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 141 · 183 · 311 | 2.54 · baseline from 2023-06-01: not this period | 2.50 · baseline from 2021-06-01: not this period | 1.68 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 141 · 183 · 311 | 2.54 · dd -10 | 2.50 · dd -12 | 1.68 · dd -61 | no single yardstick |
 
 ### golden_master@v4
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 142 · 231 · 436 | 2.42 · baseline from 2023-05-01: not this period | 2.01 · baseline from 2021-05-01: not this period | 0.80 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 142 · 231 · 436 | 2.42 · baseline from 2023-06-01: not this period | 2.01 · baseline from 2021-06-01: not this period | 0.80 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 142 · 231 · 436 | 2.42 · dd -14 | 2.01 · dd -17 | 0.80 · dd -74 | no single yardstick |
 
 ### golden_master@v7
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 142 · 230 · 435 | 2.67 · baseline from 2023-05-01: not this period | 2.47 · baseline from 2021-05-01: not this period | 1.17 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H1 | 142 · 230 · 435 | 2.67 · baseline from 2023-06-01: not this period | 2.47 · baseline from 2021-06-01: not this period | 1.17 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 142 · 230 · 435 | 2.67 · dd -10 | 2.47 · dd -16 | 1.17 · dd -76 | no single yardstick |
 
 ### keltner_breakout@v12
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 96 · 100 · 174 | 1.54 · n<100; baseline from 2023-05-01: not this period | 1.43 · baseline from 2021-05-01: not this period | 2.02 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 35 · 36 · 80 | 2.50 · n<100; baseline from 2023-05-01: not this period | 2.47 · n<100; baseline from 2021-05-01: not this period | 2.84 · n<100; history from 2017-06-19 | under 50 trades |
-| GER40 H1 | 108 · 114 · 227 | 1.13 · baseline from 2023-05-01: not this period | 1.18 · baseline from 2021-05-01: not this period | 1.07 · baseline from 2016-05-01: not this period | no yardstick |
-| GER40 H4 | 46 · 48 · 85 | 0.76 · n<100; baseline from 2023-05-01: not this period | 0.85 · n<100; baseline from 2021-05-01: not this period | 1.02 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H1 | 132 · 178 · 358 | 0.90 · baseline from 2023-05-01: not this period | 1.06 · baseline from 2021-05-01: not this period | 1.27 · baseline from 2016-05-01: not this period | no yardstick |
-| NAS100 H4 | 55 · 71 · 135 | 0.93 · n<100; baseline from 2023-05-01: not this period | 1.11 · n<100; baseline from 2021-05-01: not this period | 1.15 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H1 | 134 · 177 · 261 | 2.06 · baseline from 2023-05-01: not this period | 0.93 · baseline from 2021-05-01: not this period | 1.21 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H4 | 71 · 85 · 118 | 0.88 · n<100; baseline from 2023-05-01: not this period | 0.44 · n<100; baseline from 2021-05-01: not this period | 1.11 · baseline from 2016-05-01: not this period | no yardstick |
-| XTIUSD H1 | 25 · 50 · 131 | -0.20 · n<100; baseline from 2023-05-01: not this period | 0.77 · n<100; baseline from 2021-05-01: not this period | -0.92 · history from 2017-07-16 | under 50 trades |
-| XTIUSD H4 | 9 · 18 · 51 | 1.36 · n<100; baseline from 2023-05-01: not this period | 0.84 · n<100; baseline from 2021-05-01: not this period | -0.19 · n<100; history from 2017-07-16 | under 50 trades |
+| BTCUSD H1 | 96 · 100 · 174 | 1.54 · n<100; baseline from 2023-06-01: not this period | 1.43 · baseline from 2021-06-01: not this period | 2.02 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 35 · 36 · 80 | 2.50 · n<100; baseline from 2023-06-01: not this period | 2.47 · n<100; baseline from 2021-06-01: not this period | 2.84 · n<100; history from 2017-06-19 | under 50 trades |
+| GER40 H1 | 108 · 114 · 227 | 1.13 · baseline from 2023-06-01: not this period | 1.18 · baseline from 2021-06-01: not this period | 1.07 · baseline from 2016-06-01: not this period | no yardstick |
+| GER40 H4 | 46 · 48 · 85 | 0.76 · n<100; baseline from 2023-06-01: not this period | 0.85 · n<100; baseline from 2021-06-01: not this period | 1.02 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H1 | 132 · 178 · 358 | 0.90 · baseline from 2023-06-01: not this period | 1.06 · baseline from 2021-06-01: not this period | 1.27 · baseline from 2016-06-01: not this period | no yardstick |
+| NAS100 H4 | 55 · 71 · 135 | 0.93 · n<100; baseline from 2023-06-01: not this period | 1.11 · n<100; baseline from 2021-06-01: not this period | 1.15 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H1 | 134 · 177 · 261 | 2.06 · baseline from 2023-06-01: not this period | 0.93 · baseline from 2021-06-01: not this period | 1.21 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H4 | 71 · 85 · 118 | 0.88 · n<100; baseline from 2023-06-01: not this period | 0.44 · n<100; baseline from 2021-06-01: not this period | 1.11 · baseline from 2016-06-01: not this period | no yardstick |
+| XTIUSD H1 | 25 · 50 · 131 | -0.20 · n<100; baseline from 2023-06-01: not this period | 0.77 · n<100; baseline from 2021-06-01: not this period | -0.92 · history from 2017-07-16 | under 50 trades |
+| XTIUSD H4 | 9 · 18 · 51 | 1.36 · n<100; baseline from 2023-06-01: not this period | 0.84 · n<100; baseline from 2021-06-01: not this period | -0.19 · n<100; history from 2017-07-16 | under 50 trades |
 | whole version | 692 · 858 · 1590 | – · dd – | – · dd – | – · dd – | no single yardstick |
 
 ### keltner_breakout@v9
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H1 | 164 · 172 · 287 | 1.29 · baseline from 2023-05-01: not this period | 1.14 · baseline from 2021-05-01: not this period | 1.71 · history from 2017-06-19 | no yardstick |
-| BTCUSD H4 | 49 · 50 · 104 | 1.97 · n<100; baseline from 2023-05-01: not this period | 1.94 · n<100; baseline from 2021-05-01: not this period | 2.36 · history from 2017-06-19 | under 50 trades |
-| GER40 H1 | 155 · 162 · 320 | 1.45 · baseline from 2023-05-01: not this period | 1.54 · baseline from 2021-05-01: not this period | 1.73 · baseline from 2016-05-01: not this period | no yardstick |
-| GER40 H4 | 57 · 59 · 107 | 0.95 · n<100; baseline from 2023-05-01: not this period | 1.04 · n<100; baseline from 2021-05-01: not this period | 1.16 · baseline from 2016-05-01: not this period | no yardstick |
-| NAS100 H1 | 178 · 241 · 469 | 0.95 · baseline from 2023-05-01: not this period | 1.66 · baseline from 2021-05-01: not this period | 1.25 · baseline from 2016-05-01: not this period | no yardstick |
-| NAS100 H4 | 64 · 84 · 154 | 0.57 · n<100; baseline from 2023-05-01: not this period | 0.86 · n<100; baseline from 2021-05-01: not this period | 0.60 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H1 | 193 · 245 · 382 | 1.42 · baseline from 2023-05-01: not this period | 0.28 · baseline from 2021-05-01: not this period | 1.08 · baseline from 2016-05-01: not this period | no yardstick |
-| XAUUSD H4 | 79 · 93 · 137 | 1.09 · n<100; baseline from 2023-05-01: not this period | 0.69 · n<100; baseline from 2021-05-01: not this period | 1.41 · baseline from 2016-05-01: not this period | no yardstick |
-| XTIUSD H1 | 31 · 86 · 187 | 0.10 · n<100; baseline from 2023-05-01: not this period | -0.98 · n<100; baseline from 2021-05-01: not this period | -1.57 · history from 2017-07-16 | under 50 trades |
-| XTIUSD H4 | 11 · 20 · 58 | 1.27 · n<100; baseline from 2023-05-01: not this period | 0.76 · n<100; baseline from 2021-05-01: not this period | -0.08 · n<100; history from 2017-07-16 | under 50 trades |
+| BTCUSD H1 | 164 · 172 · 287 | 1.29 · baseline from 2023-06-01: not this period | 1.14 · baseline from 2021-06-01: not this period | 1.71 · history from 2017-06-19 | no yardstick |
+| BTCUSD H4 | 49 · 50 · 104 | 1.97 · n<100; baseline from 2023-06-01: not this period | 1.94 · n<100; baseline from 2021-06-01: not this period | 2.36 · history from 2017-06-19 | under 50 trades |
+| GER40 H1 | 155 · 162 · 320 | 1.45 · baseline from 2023-06-01: not this period | 1.54 · baseline from 2021-06-01: not this period | 1.73 · baseline from 2016-06-01: not this period | no yardstick |
+| GER40 H4 | 57 · 59 · 107 | 0.95 · n<100; baseline from 2023-06-01: not this period | 1.04 · n<100; baseline from 2021-06-01: not this period | 1.16 · baseline from 2016-06-01: not this period | no yardstick |
+| NAS100 H1 | 178 · 241 · 469 | 0.95 · baseline from 2023-06-01: not this period | 1.66 · baseline from 2021-06-01: not this period | 1.25 · baseline from 2016-06-01: not this period | no yardstick |
+| NAS100 H4 | 64 · 84 · 154 | 0.57 · n<100; baseline from 2023-06-01: not this period | 0.86 · n<100; baseline from 2021-06-01: not this period | 0.60 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H1 | 193 · 245 · 382 | 1.42 · baseline from 2023-06-01: not this period | 0.28 · baseline from 2021-06-01: not this period | 1.08 · baseline from 2016-06-01: not this period | no yardstick |
+| XAUUSD H4 | 79 · 93 · 137 | 1.09 · n<100; baseline from 2023-06-01: not this period | 0.69 · n<100; baseline from 2021-06-01: not this period | 1.41 · baseline from 2016-06-01: not this period | no yardstick |
+| XTIUSD H1 | 31 · 86 · 187 | 0.10 · n<100; baseline from 2023-06-01: not this period | -0.98 · n<100; baseline from 2021-06-01: not this period | -1.57 · history from 2017-07-16 | under 50 trades |
+| XTIUSD H4 | 11 · 20 · 58 | 1.27 · n<100; baseline from 2023-06-01: not this period | 0.76 · n<100; baseline from 2021-06-01: not this period | -0.08 · n<100; history from 2017-07-16 | under 50 trades |
 | whole version | 963 · 1194 · 2174 | – · dd – | – · dd – | – · dd – | no single yardstick |
 
 ### keltner_d1_trend@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 16 · 24 · 45 | 1.24 · n<100; baseline from 2023-05-01: not this period | 1.51 · n<100; baseline from 2021-05-01: not this period | 1.99 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 17 · 28 · 49 | 0.79 · n<100; baseline from 2023-05-01: not this period | 1.17 · n<100; baseline from 2021-05-01: not this period | 0.89 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 15 · 20 · 45 | 0.30 · n<100; baseline from 2023-05-01: not this period | 0.37 · n<100; baseline from 2021-05-01: not this period | -0.82 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 15 · 24 · 51 | 0.65 · n<100; baseline from 2023-05-01: not this period | 0.39 · n<100; baseline from 2021-05-01: not this period | -0.96 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 13 · 21 · 47 | 0.95 · n<100; baseline from 2023-05-01: not this period | 0.49 · n<100; baseline from 2021-05-01: not this period | -0.78 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 19 · 30 · 44 | -1.39 · n<100; baseline from 2023-05-01: not this period | 0.45 · n<100; baseline from 2021-05-01: not this period | 0.54 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 15 · 24 · 47 | 1.21 · n<100; baseline from 2023-05-01: not this period | 0.85 · n<100; baseline from 2021-05-01: not this period | 0.51 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 21 · 26 · 49 | 0.56 · n<100; baseline from 2023-05-01: not this period | 1.07 · n<100; baseline from 2021-05-01: not this period | 0.90 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 16 · 24 · 45 | 1.24 · n<100; baseline from 2023-06-01: not this period | 1.51 · n<100; baseline from 2021-06-01: not this period | 1.99 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 17 · 28 · 49 | 0.79 · n<100; baseline from 2023-06-01: not this period | 1.17 · n<100; baseline from 2021-06-01: not this period | 0.89 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 15 · 20 · 45 | 0.30 · n<100; baseline from 2023-06-01: not this period | 0.37 · n<100; baseline from 2021-06-01: not this period | -0.82 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 15 · 24 · 51 | 0.65 · n<100; baseline from 2023-06-01: not this period | 0.39 · n<100; baseline from 2021-06-01: not this period | -0.96 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 13 · 21 · 47 | 0.95 · n<100; baseline from 2023-06-01: not this period | 0.49 · n<100; baseline from 2021-06-01: not this period | -0.78 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 19 · 30 · 44 | -1.39 · n<100; baseline from 2023-06-01: not this period | 0.45 · n<100; baseline from 2021-06-01: not this period | 0.54 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 15 · 24 · 47 | 1.21 · n<100; baseline from 2023-06-01: not this period | 0.85 · n<100; baseline from 2021-06-01: not this period | 0.51 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 21 · 26 · 49 | 0.56 · n<100; baseline from 2023-06-01: not this period | 1.07 · n<100; baseline from 2021-06-01: not this period | 0.90 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 131 · 197 · 377 | 1.91 · dd -12 | 2.26 · dd -13 | 1.42 · dd -51 | no single yardstick |
 
 ### keltner_d1_trend@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 25 · 38 · 63 | 0.84 · n<100; baseline from 2023-05-01: not this period | 0.97 · n<100; baseline from 2021-05-01: not this period | 1.60 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 25 · 38 · 63 | 0.84 · n<100; baseline from 2023-05-01: not this period | 1.48 · n<100; baseline from 2021-05-01: not this period | 1.28 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 21 · 31 · 69 | 0.24 · n<100; baseline from 2023-05-01: not this period | 0.09 · n<100; baseline from 2021-05-01: not this period | -1.36 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 22 · 33 · 75 | 0.65 · n<100; baseline from 2023-05-01: not this period | 0.88 · n<100; baseline from 2021-05-01: not this period | -0.36 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 21 · 34 · 73 | 0.54 · n<100; baseline from 2023-05-01: not this period | 0.10 · n<100; baseline from 2021-05-01: not this period | -0.92 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 24 · 38 · 65 | -0.02 · n<100; baseline from 2023-05-01: not this period | 0.99 · n<100; baseline from 2021-05-01: not this period | 0.98 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 18 · 29 · 61 | 1.24 · n<100; baseline from 2023-05-01: not this period | 1.16 · n<100; baseline from 2021-05-01: not this period | 0.92 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 28 · 39 · 70 | 0.46 · n<100; baseline from 2023-05-01: not this period | 0.52 · n<100; baseline from 2021-05-01: not this period | 0.43 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 25 · 38 · 63 | 0.84 · n<100; baseline from 2023-06-01: not this period | 0.97 · n<100; baseline from 2021-06-01: not this period | 1.60 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 25 · 38 · 63 | 0.84 · n<100; baseline from 2023-06-01: not this period | 1.48 · n<100; baseline from 2021-06-01: not this period | 1.28 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 21 · 31 · 69 | 0.24 · n<100; baseline from 2023-06-01: not this period | 0.09 · n<100; baseline from 2021-06-01: not this period | -1.36 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 22 · 33 · 75 | 0.65 · n<100; baseline from 2023-06-01: not this period | 0.88 · n<100; baseline from 2021-06-01: not this period | -0.36 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 21 · 34 · 73 | 0.54 · n<100; baseline from 2023-06-01: not this period | 0.10 · n<100; baseline from 2021-06-01: not this period | -0.92 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 24 · 38 · 65 | -0.02 · n<100; baseline from 2023-06-01: not this period | 0.99 · n<100; baseline from 2021-06-01: not this period | 0.98 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 18 · 29 · 61 | 1.24 · n<100; baseline from 2023-06-01: not this period | 1.16 · n<100; baseline from 2021-06-01: not this period | 0.92 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 28 · 39 · 70 | 0.46 · n<100; baseline from 2023-06-01: not this period | 0.52 · n<100; baseline from 2021-06-01: not this period | 0.43 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 184 · 280 · 539 | 1.82 · dd -11 | 2.22 · dd -12 | 1.48 · dd -53 | no single yardstick |
 
 ### keltner_d1_trend@v3
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 15 · 16 · 33 | 1.32 · n<100; baseline from 2023-05-01: not this period | 1.26 · n<100; baseline from 2021-05-01: not this period | 1.58 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 10 · 17 · 34 | 0.62 · n<100; baseline from 2023-05-01: not this period | 0.23 · n<100; baseline from 2021-05-01: not this period | 0.66 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 15 · 16 · 34 | 0.30 · n<100; baseline from 2023-05-01: not this period | 0.22 · n<100; baseline from 2021-05-01: not this period | -0.74 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 14 · 20 · 43 | 0.79 · n<100; baseline from 2023-05-01: not this period | 0.53 · n<100; baseline from 2021-05-01: not this period | -0.79 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 13 · 14 · 41 | 0.95 · n<100; baseline from 2023-05-01: not this period | 0.78 · n<100; baseline from 2021-05-01: not this period | -0.55 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 16 · 27 · 34 | -1.06 · n<100; baseline from 2023-05-01: not this period | 0.60 · n<100; baseline from 2021-05-01: not this period | 0.55 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 11 · 16 · 31 | 1.20 · n<100; baseline from 2023-05-01: not this period | 1.11 · n<100; baseline from 2021-05-01: not this period | 0.96 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 21 · 26 · 38 | 0.56 · n<100; baseline from 2023-05-01: not this period | 0.79 · n<100; baseline from 2021-05-01: not this period | 1.04 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 15 · 16 · 33 | 1.32 · n<100; baseline from 2023-06-01: not this period | 1.26 · n<100; baseline from 2021-06-01: not this period | 1.58 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 10 · 17 · 34 | 0.62 · n<100; baseline from 2023-06-01: not this period | 0.23 · n<100; baseline from 2021-06-01: not this period | 0.66 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 15 · 16 · 34 | 0.30 · n<100; baseline from 2023-06-01: not this period | 0.22 · n<100; baseline from 2021-06-01: not this period | -0.74 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 14 · 20 · 43 | 0.79 · n<100; baseline from 2023-06-01: not this period | 0.53 · n<100; baseline from 2021-06-01: not this period | -0.79 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 13 · 14 · 41 | 0.95 · n<100; baseline from 2023-06-01: not this period | 0.78 · n<100; baseline from 2021-06-01: not this period | -0.55 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 16 · 27 · 34 | -1.06 · n<100; baseline from 2023-06-01: not this period | 0.60 · n<100; baseline from 2021-06-01: not this period | 0.55 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 11 · 16 · 31 | 1.20 · n<100; baseline from 2023-06-01: not this period | 1.11 · n<100; baseline from 2021-06-01: not this period | 0.96 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 21 · 26 · 38 | 0.56 · n<100; baseline from 2023-06-01: not this period | 0.79 · n<100; baseline from 2021-06-01: not this period | 1.04 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 115 · 152 · 288 | 2.02 · dd -15 | 2.03 · dd -16 | 1.46 · dd -46 | no single yardstick |
 
 ### keltner_d1_trend@v5
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 22 · 25 · 39 | 0.97 · n<100; baseline from 2023-05-01: not this period | 1.14 · n<100; baseline from 2021-05-01: not this period | 1.42 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 14 · 14 · 30 | 0.03 · n<100; baseline from 2023-05-01: not this period | 0.03 · n<100; baseline from 2021-05-01: not this period | 0.95 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 21 · 26 · 39 | -0.30 · n<100; baseline from 2023-05-01: not this period | -0.74 · n<100; baseline from 2021-05-01: not this period | -1.17 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 19 · 25 · 55 | 0.12 · n<100; baseline from 2023-05-01: not this period | 0.46 · n<100; baseline from 2021-05-01: not this period | -0.53 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 17 · 17 · 48 | 0.76 · n<100; baseline from 2023-05-01: not this period | 0.76 · n<100; baseline from 2021-05-01: not this period | -0.17 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 9 · 20 · 23 | 0.11 · n<100; baseline from 2023-05-01: not this period | 1.28 · n<100; baseline from 2021-05-01: not this period | 1.32 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 13 · 14 · 23 | 1.15 · n<100; baseline from 2023-05-01: not this period | 1.17 · n<100; baseline from 2021-05-01: not this period | 0.92 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 26 · 29 · 42 | 0.60 · n<100; baseline from 2023-05-01: not this period | 0.40 · n<100; baseline from 2021-05-01: not this period | 0.53 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 22 · 25 · 39 | 0.97 · n<100; baseline from 2023-06-01: not this period | 1.14 · n<100; baseline from 2021-06-01: not this period | 1.42 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 14 · 14 · 30 | 0.03 · n<100; baseline from 2023-06-01: not this period | 0.03 · n<100; baseline from 2021-06-01: not this period | 0.95 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 21 · 26 · 39 | -0.30 · n<100; baseline from 2023-06-01: not this period | -0.74 · n<100; baseline from 2021-06-01: not this period | -1.17 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 19 · 25 · 55 | 0.12 · n<100; baseline from 2023-06-01: not this period | 0.46 · n<100; baseline from 2021-06-01: not this period | -0.53 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 17 · 17 · 48 | 0.76 · n<100; baseline from 2023-06-01: not this period | 0.76 · n<100; baseline from 2021-06-01: not this period | -0.17 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 9 · 20 · 23 | 0.11 · n<100; baseline from 2023-06-01: not this period | 1.28 · n<100; baseline from 2021-06-01: not this period | 1.32 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 13 · 14 · 23 | 1.15 · n<100; baseline from 2023-06-01: not this period | 1.17 · n<100; baseline from 2021-06-01: not this period | 0.92 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 26 · 29 · 42 | 0.60 · n<100; baseline from 2023-06-01: not this period | 0.40 · n<100; baseline from 2021-06-01: not this period | 0.53 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 141 · 170 · 299 | 1.54 · dd -11 | 1.90 · dd -13 | 1.62 · dd -36 | no single yardstick |
 
 ### keltner_d1_trend@v6
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 18 · 28 · 45 | 0.43 · n<100; baseline from 2023-05-01: not this period | -0.02 · n<100; baseline from 2021-05-01: not this period | 1.03 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 19 · 27 · 40 | 0.29 · n<100; baseline from 2023-05-01: not this period | 0.56 · n<100; baseline from 2021-05-01: not this period | 0.92 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 15 · 24 · 47 | 0.39 · n<100; baseline from 2023-05-01: not this period | -0.30 · n<100; baseline from 2021-05-01: not this period | -0.85 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 18 · 27 · 55 | 0.40 · n<100; baseline from 2023-05-01: not this period | 0.04 · n<100; baseline from 2021-05-01: not this period | -0.80 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 16 · 25 · 52 | 0.68 · n<100; baseline from 2023-05-01: not this period | -0.17 · n<100; baseline from 2021-05-01: not this period | -1.01 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 13 · 24 · 47 | 1.78 · n<100; baseline from 2023-05-01: not this period | 1.80 · n<100; baseline from 2021-05-01: not this period | 0.76 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 13 · 21 · 41 | 1.29 · n<100; baseline from 2023-05-01: not this period | 0.91 · n<100; baseline from 2021-05-01: not this period | 0.94 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 17 · 27 · 48 | 0.90 · n<100; baseline from 2023-05-01: not this period | 0.56 · n<100; baseline from 2021-05-01: not this period | 0.48 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 18 · 28 · 45 | 0.43 · n<100; baseline from 2023-06-01: not this period | -0.02 · n<100; baseline from 2021-06-01: not this period | 1.03 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 19 · 27 · 40 | 0.29 · n<100; baseline from 2023-06-01: not this period | 0.56 · n<100; baseline from 2021-06-01: not this period | 0.92 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 15 · 24 · 47 | 0.39 · n<100; baseline from 2023-06-01: not this period | -0.30 · n<100; baseline from 2021-06-01: not this period | -0.85 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 18 · 27 · 55 | 0.40 · n<100; baseline from 2023-06-01: not this period | 0.04 · n<100; baseline from 2021-06-01: not this period | -0.80 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 16 · 25 · 52 | 0.68 · n<100; baseline from 2023-06-01: not this period | -0.17 · n<100; baseline from 2021-06-01: not this period | -1.01 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 13 · 24 · 47 | 1.78 · n<100; baseline from 2023-06-01: not this period | 1.80 · n<100; baseline from 2021-06-01: not this period | 0.76 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 13 · 21 · 41 | 1.29 · n<100; baseline from 2023-06-01: not this period | 0.91 · n<100; baseline from 2021-06-01: not this period | 0.94 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 17 · 27 · 48 | 0.90 · n<100; baseline from 2023-06-01: not this period | 0.56 · n<100; baseline from 2021-06-01: not this period | 0.48 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 129 · 203 · 375 | 1.89 · dd -17 | 1.27 · dd -32 | 1.15 · dd -46 | no single yardstick |
 
 ### keltner_d1_trend@v7
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 30 · 43 · 70 | 1.07 · n<100; baseline from 2023-05-01: not this period | 1.40 · n<100; baseline from 2021-05-01: not this period | 2.01 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 29 · 44 · 73 | 0.98 · n<100; baseline from 2023-05-01: not this period | 1.55 · n<100; baseline from 2021-05-01: not this period | 1.30 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 22 · 33 · 72 | 0.60 · n<100; baseline from 2023-05-01: not this period | 0.46 · n<100; baseline from 2021-05-01: not this period | -0.55 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| NAS100 H4 | 24 · 38 · 82 | 0.74 · n<100; baseline from 2023-05-01: not this period | 0.71 · n<100; baseline from 2021-05-01: not this period | -0.39 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| US500 H4 | 21 · 35 · 79 | 1.02 · n<100; baseline from 2023-05-01: not this period | 0.57 · n<100; baseline from 2021-05-01: not this period | -0.79 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| USDJPY H4 | 26 · 43 · 70 | 0.03 · n<100; baseline from 2023-05-01: not this period | 1.02 · n<100; baseline from 2021-05-01: not this period | 1.15 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAGUSD H4 | 25 · 39 · 78 | 1.05 · n<100; baseline from 2023-05-01: not this period | 0.83 · n<100; baseline from 2021-05-01: not this period | 0.63 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
-| XAUUSD H4 | 30 · 44 · 78 | 0.99 · n<100; baseline from 2023-05-01: not this period | 1.01 · n<100; baseline from 2021-05-01: not this period | 1.09 · n<100; baseline from 2016-05-01: not this period | under 50 trades |
+| BTCUSD H4 | 30 · 43 · 70 | 1.07 · n<100; baseline from 2023-06-01: not this period | 1.40 · n<100; baseline from 2021-06-01: not this period | 2.01 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 29 · 44 · 73 | 0.98 · n<100; baseline from 2023-06-01: not this period | 1.55 · n<100; baseline from 2021-06-01: not this period | 1.30 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 22 · 33 · 72 | 0.60 · n<100; baseline from 2023-06-01: not this period | 0.46 · n<100; baseline from 2021-06-01: not this period | -0.55 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 24 · 38 · 82 | 0.74 · n<100; baseline from 2023-06-01: not this period | 0.71 · n<100; baseline from 2021-06-01: not this period | -0.39 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 21 · 35 · 79 | 1.02 · n<100; baseline from 2023-06-01: not this period | 0.57 · n<100; baseline from 2021-06-01: not this period | -0.79 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 26 · 43 · 70 | 0.03 · n<100; baseline from 2023-06-01: not this period | 1.02 · n<100; baseline from 2021-06-01: not this period | 1.15 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 25 · 39 · 78 | 1.05 · n<100; baseline from 2023-06-01: not this period | 0.83 · n<100; baseline from 2021-06-01: not this period | 0.63 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 30 · 44 · 78 | 0.99 · n<100; baseline from 2023-06-01: not this period | 1.01 · n<100; baseline from 2021-06-01: not this period | 1.09 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 207 · 319 · 602 | 2.23 · dd -9 | 2.53 · dd -10 | 2.06 · dd -42 | no single yardstick |
 
 ### keltner_d1_trend@v8
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 30 · 45 · 74 | 1.29 / 0.24 · dd -7 / -36 · trend 0.66 | 1.61 / -0.51 · dd -11 / -39 · trend 0.47 | 2.18 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 31 · 48 · 82 | 1.00 / -0.39 · dd -13 / -33 · trend 0.05 | 1.21 / -0.75 · dd -14 / -48 · trend -0.12 | 1.21 · n<100; history from 2017-09-25 | under 50 trades |
-| GER40 H4 | 25 · 37 · 80 | 0.46 / 0.86 · dd -12 / -18 · trend 0.78 | 0.37 / 0.52 · dd -19 / -27 · trend 0.40 | -0.59 / 0.37 · dd -78 / -45 · trend 0.22 | under 50 trades |
-| NAS100 H4 | 25 · 40 · 90 | 1.25 / 1.52 · dd -10 / -22 · trend 1.48 | 1.10 / 0.86 · dd -14 / -31 · trend 1.42 | -0.20 / 1.10 · dd -75 / -40 · trend 1.46 | under 50 trades |
-| US500 H4 | 21 · 35 · 82 | 1.50 / 1.31 · dd -8 / -24 · trend 1.27 | 1.00 / 0.64 · dd -20 / -29 · trend 0.75 | -0.22 / 0.68 · dd -75 / -34 · trend 0.44 | under 50 trades |
-| USDJPY H4 | 28 · 45 · 77 | 0.12 / 0.76 · dd -24 / -23 · trend 0.39 | 1.11 / 1.49 · dd -10 / -25 · trend 1.08 | 1.09 / 1.33 · dd -28 / -30 · trend 0.96 | under 50 trades |
-| XAGUSD H4 | 27 · 44 · 85 | 1.06 / 0.72 · dd -9 / -25 · trend 0.69 | 0.77 / 0.59 · dd -21 / -32 · trend 0.53 | 0.60 / 0.46 · dd -39 / -44 · trend 0.51 | under 50 trades |
-| XAUUSD H4 | 30 · 44 · 81 | 1.13 / 1.58 · dd -11 / -22 · trend 1.63 | 1.27 / 1.45 · dd -13 / -28 · trend 1.60 | 1.33 / 1.14 · dd -21 / -37 · trend 1.39 | under 50 trades |
+| BTCUSD H4 | 30 · 45 · 74 | 1.29 · n<100; baseline from 2023-06-01: not this period | 1.61 · n<100; baseline from 2021-06-01: not this period | 2.18 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 31 · 48 · 82 | 1.00 · n<100; baseline from 2023-06-01: not this period | 1.21 · n<100; baseline from 2021-06-01: not this period | 1.21 · n<100; history from 2017-09-25 | under 50 trades |
+| GER40 H4 | 25 · 37 · 80 | 0.46 · n<100; baseline from 2023-06-01: not this period | 0.37 · n<100; baseline from 2021-06-01: not this period | -0.59 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| NAS100 H4 | 25 · 40 · 90 | 1.25 · n<100; baseline from 2023-06-01: not this period | 1.10 · n<100; baseline from 2021-06-01: not this period | -0.20 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| US500 H4 | 21 · 35 · 82 | 1.50 · n<100; baseline from 2023-06-01: not this period | 1.00 · n<100; baseline from 2021-06-01: not this period | -0.22 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| USDJPY H4 | 28 · 45 · 77 | 0.12 · n<100; baseline from 2023-06-01: not this period | 1.11 · n<100; baseline from 2021-06-01: not this period | 1.09 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAGUSD H4 | 27 · 44 · 85 | 1.06 · n<100; baseline from 2023-06-01: not this period | 0.77 · n<100; baseline from 2021-06-01: not this period | 0.60 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
+| XAUUSD H4 | 30 · 44 · 81 | 1.13 · n<100; baseline from 2023-06-01: not this period | 1.27 · n<100; baseline from 2021-06-01: not this period | 1.33 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 217 · 338 · 651 | 2.59 · dd -8 | 2.75 · dd -9 | 2.29 · dd -39 | no single yardstick |
 
 ### us_index_preopen_high_opening_drive@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| NAS100 M15 | 281 · 473 · 1032 | 2.21 / 1.52 · dd -12 / -22 · trend 1.48 | 2.29 / 0.86 · dd -12 / -31 · trend 1.42 | 1.85 / 1.10 · dd -39 / -40 · trend 1.46 | beats holding |
+| NAS100 M15 | 281 · 473 · 1032 | 2.21 · baseline from 2023-06-01: not this period | 2.29 · baseline from 2021-06-01: not this period | 1.85 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 281 · 473 · 1032 | 2.21 · dd -12 | 2.29 · dd -12 | 1.85 · dd -39 | no single yardstick |
 
 ### usdjpy_h1_donchian_engine@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| USDJPY H1 | 197 · 332 · 638 | 2.15 / 0.76 · dd -16 / -23 · trend 0.39 | 3.64 / 1.49 · dd -15 / -25 · trend 1.08 | 3.49 / 1.33 · dd -24 / -30 · trend 0.96 | beats holding |
+| USDJPY H1 | 197 · 332 · 638 | 2.15 · baseline from 2023-06-01: not this period | 3.64 · baseline from 2021-06-01: not this period | 3.49 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 197 · 332 · 638 | 2.15 · dd -16 | 3.64 · dd -15 | 3.49 · dd -24 | no single yardstick |
 
 ### usdjpy_spx_selloff_rebound@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| USDJPY H1 | 179 · 311 · 593 | 1.27 · baseline from 2023-05-01: not this period | 0.87 · baseline from 2021-05-01: not this period | 1.36 · baseline from 2016-05-01: not this period | no yardstick |
+| USDJPY H1 | 179 · 311 · 593 | 1.27 · baseline from 2023-06-01: not this period | 0.87 · baseline from 2021-06-01: not this period | 1.36 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 179 · 311 · 593 | 1.27 · dd -16 | 0.87 · dd -36 | 1.36 · dd -46 | no single yardstick |
 
 ### xauusd_friday_drift_long@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H1 | 152 · 253 · 507 | 1.14 / 1.58 · dd -18 / -22 · trend 1.63 | 1.35 / 1.45 · dd -28 / -28 · trend 1.60 | 1.12 / 1.14 · dd -46 / -37 · trend 1.39 | holding is better |
+| XAUUSD H1 | 152 · 253 · 507 | 1.14 · baseline from 2023-06-01: not this period | 1.35 · baseline from 2021-06-01: not this period | 1.12 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 152 · 253 · 507 | 1.14 · dd -18 | 1.35 · dd -28 | 1.12 · dd -46 | no single yardstick |
 
 ### xauusd_h4_breakout_ema@v4
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| XAUUSD H4 | 129 · 134 · 212 | 3.97 · baseline from 2023-05-01: not this period | 4.00 · baseline from 2021-05-01: not this period | 3.37 · baseline from 2016-05-01: not this period | no yardstick |
+| XAUUSD H4 | 129 · 134 · 212 | 3.97 · baseline from 2023-06-01: not this period | 4.00 · baseline from 2021-06-01: not this period | 3.37 · baseline from 2016-06-01: not this period | no yardstick |
 | whole version | 129 · 134 · 212 | 3.97 · dd -8 | 4.00 · dd -11 | 3.37 · dd -32 | no single yardstick |
 
 ### xrp_d1_bb_breakout_wide@v1
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 29 · 41 · 68 | 0.37 · n<100; baseline from 2023-05-01: not this period | 0.78 · n<100; baseline from 2021-05-01: not this period | 1.32 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 28 · 40 · 70 | 0.29 · n<100; baseline from 2023-05-01: not this period | 0.44 · n<100; baseline from 2021-05-01: not this period | 0.29 · n<100; history from 2017-09-25 | under 50 trades |
-| SOLUSD H4 | 22 · 27 · 27 | 1.49 · n<100; baseline from 2023-05-01: not this period | 1.07 · n<100; history from 2022-03-14 | 1.07 · n<100; history from 2022-03-14 | under 50 trades |
+| BTCUSD H4 | 29 · 41 · 68 | 0.37 · n<100; baseline from 2023-06-01: not this period | 0.78 · n<100; baseline from 2021-06-01: not this period | 1.32 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 28 · 40 · 70 | 0.29 · n<100; baseline from 2023-06-01: not this period | 0.44 · n<100; baseline from 2021-06-01: not this period | 0.29 · n<100; history from 2017-09-25 | under 50 trades |
+| SOLUSD H4 | 22 · 27 · 27 | 1.49 · n<100; baseline from 2023-06-01: not this period | 1.07 · n<100; history from 2022-03-14 | 1.07 · n<100; history from 2022-03-14 | under 50 trades |
 | XMRUSD H4 | 10 · 10 · 10 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | 0.10 · n<100; history from 2024-12-09 | under 50 trades |
-| XRPUSD H4 | 22 · 36 · 60 | 0.99 · n<100; baseline from 2023-05-01: not this period | 1.20 · n<100; baseline from 2021-05-01: not this period | 1.51 · n<100; history from 2016-05-16 | under 50 trades |
+| XRPUSD H4 | 22 · 36 · 60 | 0.99 · n<100; baseline from 2023-06-01: not this period | 1.20 · n<100; baseline from 2021-06-01: not this period | 1.51 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 111 · 154 · 235 | 1.39 · dd -8 | 1.62 · dd -13 | 1.97 · dd -28 | no single yardstick |
 
 ### xrp_d1_bb_breakout_wide@v2
 
 | track | trades 3Y · 5Y · 10Y | 3Y | 5Y | 10Y | verdict |
 |---|---|---|---|---|---|
-| BTCUSD H4 | 29 · 41 · 70 | 1.17 / 0.24 · dd -10 / -36 · trend 0.66 | 1.45 / -0.51 · dd -15 / -39 · trend 0.47 | 1.67 · n<100; history from 2017-06-19 | under 50 trades |
-| ETHUSD H4 | 28 · 40 · 72 | 0.75 / -0.39 · dd -11 / -33 · trend 0.05 | 0.79 / -0.75 · dd -16 / -48 · trend -0.12 | 0.87 · n<100; history from 2017-09-25 | under 50 trades |
-| SOLUSD H4 | 22 · 28 · 28 | 1.11 / -0.11 · dd -13 / -35 · trend 0.82 | 0.72 · n<100; history from 2022-03-14 | 0.72 · n<100; history from 2022-03-14 | under 50 trades |
+| BTCUSD H4 | 29 · 41 · 70 | 1.17 · n<100; baseline from 2023-06-01: not this period | 1.45 · n<100; baseline from 2021-06-01: not this period | 1.67 · n<100; history from 2017-06-19 | under 50 trades |
+| ETHUSD H4 | 28 · 40 · 72 | 0.75 · n<100; baseline from 2023-06-01: not this period | 0.79 · n<100; baseline from 2021-06-01: not this period | 0.87 · n<100; history from 2017-09-25 | under 50 trades |
+| SOLUSD H4 | 22 · 28 · 28 | 1.11 · n<100; baseline from 2023-06-01: not this period | 0.72 · n<100; history from 2022-03-14 | 0.72 · n<100; history from 2022-03-14 | under 50 trades |
 | XMRUSD H4 | 11 · 11 · 11 | 0.18 · n<100; history from 2024-12-09 | 0.18 · n<100; history from 2024-12-09 | 0.18 · n<100; history from 2024-12-09 | under 50 trades |
-| XRPUSD H4 | 25 · 40 · 68 | 0.90 / -0.22 · dd -3 / -35 · trend 0.66 | 0.90 / -0.96 · dd -8 / -44 · trend 0.30 | 1.11 · n<100; history from 2016-05-16 | under 50 trades |
+| XRPUSD H4 | 25 · 40 · 68 | 0.90 · n<100; baseline from 2023-06-01: not this period | 0.90 · n<100; baseline from 2021-06-01: not this period | 1.11 · n<100; baseline from 2016-06-01: not this period | under 50 trades |
 | whole version | 115 · 160 · 249 | 1.44 · dd -5 | 1.51 · dd -14 | 1.83 · dd -23 | no single yardstick |
 
 

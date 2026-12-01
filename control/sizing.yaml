@@ -14,7 +14,7 @@ weights:
   ger40_h1_dual_ma_long_trend: 0.946
   keltner_breakout: 1.0
   tokyo_fix_gotobi: 1.281
-updated: '2026-11-01'
+updated: '2026-12-01'
 from:
   index_orb:
     version: v5
