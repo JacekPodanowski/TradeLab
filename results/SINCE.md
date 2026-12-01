@@ -1,4 +1,4 @@
-# SINCE · 2026-11-30
+# SINCE · 2026-12-01
 
 What the Lab produced since the Executor's and the Inventor's last run, then the decisions left for each. Read this first, open a report only for a line that needs it (EXECUTOR.md 0, INVENTOR.md 0). Written by lab-sync; numbers are the analyzer's.
 
