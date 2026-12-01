@@ -1,4 +1,4 @@
-# SPREADS · IC Markets and Pepperstone EU, measured · 2026-12-01 01:47 UTC
+# SPREADS · IC Markets and Pepperstone EU, measured · 2026-12-01 02:50 UTC
 read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.py), one sample a minute from each broker's live prices, a quote older than 5 min (a closed market) left out. Spreads in price units, like config/costs.yaml; `good` = the median outside 17:00-18:59 New York (the rollover, what costs.yaml's `spread` means), `p90` its 90th percentile, `all` = every hour, `days` = UTC days with samples, `×costs` = good ÷ costs.yaml. Commission is not in a quote: compare it on the deals. Every hour: results/brokers/spreads.csv.
 
 ## Brokers
@@ -11,16 +11,16 @@ read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.
 | AUDUSD | 2e-05 | 1e-05 | 1e-05 | 1e-05 | 3 | 0.50 | 1e-05 | 2e-05 | 1e-05 | 3 | 0.50 |
 | BTCUSD | 20 | 5 | 5 | 5 | 3 | 0.25 | 8 | 15.3 | 8 | 3 | 0.40 |
 | ETHUSD | 1.5 | 2.96 | 2.96 | 2.96 | 3 | 1.97 | 2 | 2 | 2 | 3 | 1.33 |
-| EURJPY | 0.006 | 0.005 | 0.011 | 0.006 | 3 | 0.83 | 0.007 | 0.009 | 0.007 | 3 | 1.17 |
+| EURJPY | 0.006 | 0.005 | 0.011 | 0.005 | 3 | 0.83 | 0.007 | 0.009 | 0.007 | 3 | 1.17 |
 | EURUSD | 2e-05 | 1e-05 | 1e-05 | 1e-05 | 3 | 0.50 | 0 | 1e-05 | 0 | 3 | 0.00 |
-| GBPJPY | 0.012 | 0.007 | 0.009 | 0.007 | 3 | 0.58 | 0.008 | 0.011 | 0.009 | 3 | 0.67 |
+| GBPJPY | 0.012 | 0.007 | 0.009 | 0.007 | 3 | 0.58 | 0.009 | 0.011 | 0.009 | 3 | 0.75 |
 | GBPUSD | 4e-05 | 2e-05 | 3e-05 | 2e-05 | 3 | 0.50 | 2e-05 | 4e-05 | 2e-05 | 3 | 0.50 |
 | GER40 | 1.2 | 0.8 | 4 | 2 | 3 | 0.67 | 0.9 | 2 | 1.1 | 3 | 0.75 |
 | JP225 | 8 | 4 | 4 | 4 | 3 | 0.50 | - | - | - | - | - |
 | NAS100 | 1 | 1 | 1 | 1 | 3 | 1.00 | 1.1 | 1.1 | 1.1 | 3 | 1.10 |
 | NZDUSD | 3e-05 | 1e-05 | 5e-05 | 1e-05 | 3 | 0.33 | 2e-05 | 2e-05 | 2e-05 | 3 | 0.67 |
-| SOLUSD | 0.5 | 0.112 | 0.112 | 0.112 | 3 | 0.22 | 0.4 | 0.4 | 0.4 | 3 | 0.80 |
-| UK100 | 1 | 1 | 5 | 1 | 3 | 1.00 | 1.9 | 6.1 | 1.9 | 3 | 1.90 |
+| SOLUSD | 0.5 | 0.112 | 0.122 | 0.112 | 3 | 0.22 | 0.4 | 0.4 | 0.4 | 3 | 0.80 |
+| UK100 | 1 | 1 | 5 | 2 | 3 | 1.00 | 1.9 | 6.1 | 1.9 | 3 | 1.90 |
 | US500 | 0.5 | 0.5 | 0.5 | 0.5 | 3 | 1.00 | 0.4 | 0.4 | 0.4 | 3 | 0.80 |
 | USDCAD | 3e-05 | 2e-05 | 3e-05 | 2e-05 | 3 | 0.67 | 2e-05 | 3e-05 | 2e-05 | 3 | 0.67 |
 | USDCHF | 3e-05 | 1e-05 | 1e-05 | 1e-05 | 3 | 0.33 | 2e-05 | 3e-05 | 2e-05 | 3 | 0.67 |
