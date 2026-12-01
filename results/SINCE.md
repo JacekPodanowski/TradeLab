@@ -29,7 +29,7 @@ Research queue: empty: the cores are free.
 
 Decisions left for the Executor:
 - survivors to check: eu_close_selloff_continuation_f@v2 (both tests answered); eu_close_selloff_continuation_f@v4 (both tests answered); eu_close_selloff_continuation_f@v6 (both tests answered) … (79 in all) → results/BACKFILL.md, results/jobs/
-- routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (29.3 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (30.7 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (30.4 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (29.2 days old, limit 25 h)
+- routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (29.3 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (30.8 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (30.4 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (29.2 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 5 → results/ARCHIVE.md: strategy jp225_msci_review_close_short: v1: 39 trades over 10Y (under ; strategy nas100_witching_day_short: v1: 40 trades over 10Y (under 50):; strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un …
 - archive rule lists 0 strategy family(ies), 2 formation(s) → `tradelab archive suggest`
