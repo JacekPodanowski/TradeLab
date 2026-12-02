@@ -10,7 +10,7 @@
 |supertrend_ema200_trend@v10|✕|5|0|-0.69|-1.04..-0.34|0.0|-3.4|-|n<100|
 |supertrend_ema200_trend@v11|✕|2|0|-0.21|-0.44..+0.01|0.0|-0.4|-|n<100|
 |supertrend_ema200_trend@v12|✕|3|33|-0.36|-3.06..+2.34|0.1|-1.2|-|n<100|
-|supertrend_ema200_trend@v13|★|9|22|-0.10|-1.02..+0.82|0.8|-2.3|-|n<100|
+|supertrend_ema200_trend@v13|★|10|20|-0.12|-0.91..+0.67|0.7|-2.3|-|n<100|
 |supertrend_ema200_trend@v14|◆|1|0|-1.04|-|0.0|-1.0|-|n<100|
 |supertrend_ema200_trend@v15|◆|3|33|+0.77|-2.40..+3.95|4.7|-0.6|-|n<100|
 
@@ -24,6 +24,7 @@
 |supertrend_ema200_trend@v12|BTCUSD@H4|1|-0.18|-|n<100|
 |supertrend_ema200_trend@v11|BTCUSD@H1|2|-0.21|-0.44..+0.01|n<100|
 |supertrend_ema200_trend@v15|BTCUSD@H4|2|-0.31|-0.70..+0.07|n<100|
+|supertrend_ema200_trend@v13|XAUUSD@H1|1|-0.32|-|n<100|
 |supertrend_ema200_trend@v10|BTCUSD@H4|1|-0.33|-|n<100|
 |supertrend_ema200_trend@v13|BTCUSD@H4|5|-0.57|-0.97..-0.18|n<100|
 |supertrend_ema200_trend@v8|BTCUSD@H1|4|-0.66|-1.33..+0.01|n<100|
@@ -31,8 +32,7 @@
 |supertrend_ema200_trend@v7|BTCUSD@H1|2|-0.76|-2.45..+0.94|n<100|
 |supertrend_ema200_trend@v10|BTCUSD@H1|4|-0.78|-1.29..-0.27|n<100|
 |supertrend_ema200_trend@v7|XAUUSD@H4|1|-0.99|-|n<100|
-|supertrend_ema200_trend@v8|XAUUSD@H4|1|-0.99|-|n<100|
-(+4 more → data/trades.csv)
+(+5 more → data/trades.csv)
 
 ## EXITS (live)
 |variant|exit|N|avg R|
@@ -41,7 +41,7 @@
 |supertrend_ema200_trend@v11|SIGNAL|2|-0.21|
 |supertrend_ema200_trend@v12|SIGNAL|2|-0.04|
 |supertrend_ema200_trend@v12|SL|1|-1.00|
-|supertrend_ema200_trend@v13|SIGNAL|6|+0.37|
+|supertrend_ema200_trend@v13|SIGNAL|7|+0.27|
 |supertrend_ema200_trend@v13|SL|3|-1.03|
 |supertrend_ema200_trend@v14|SL|1|-1.04|
 |supertrend_ema200_trend@v15|SIGNAL|3|+0.77|
