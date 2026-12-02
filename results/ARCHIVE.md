@@ -6,9 +6,7 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## Archived in the last 14 days (the ARCHIVE.md files in strategies/archive and formations/archive)
-- strategy: 2026-11-17 · **xauusd_vol_band_breakout** · 3Y +0.029R/tr on 772 works now, but 10Y -32.4R (-0.01R/tr) on 2543: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-11-17 · **rsi_breakout_above_70** · 3Y +0.041R/tr on 1148 works now, but 10Y -55.3R (-0.01R/tr) on 3774: a new regime, or luck?; 7 days with the Inventor, no new version
-- strategy: 2026-11-17 · **first_15m_candle_direction** · 3Y +0.029R/tr on 1543 works now, but 10Y -79.8R (-0.02R/tr) on 5130: a new regime, or luck?; 7 days with the Inventor, no new version
+- nothing
 
 ## Looks broken, not failed (never archived: a fix, or the Inventor)
 - strategy **jp225_msci_review_close_short**: v1: 39 trades over 10Y (under 50): untestable, the rules are too narrow
@@ -21,9 +19,9 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - nothing
 
 ## With the Inventor (works now or overall, not both; archived after 7 days without a new version)
-- **jp225_msci_review_close_short**: 10Y done with 39 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-25)
-- **nas100_witching_day_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-25)
-- **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-25)
+- **jp225_msci_review_close_short**: 10Y done with 39 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
+- **nas100_witching_day_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
+- **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
 - **xauusd_horizon_coil_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-26)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
