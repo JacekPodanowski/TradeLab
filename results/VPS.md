@@ -1,44 +1,44 @@
-# VPS · 2026-12-03 01:46 UTC
+# VPS · 2026-12-03 01:57 UTC
 One look at the VPS, written by `scripts/lab_ops.py` every ~10 minutes and published with results/ (src/tradelab/vpsinfo.py). `tradelab doctor` reads the JSON block at the end. A closer look: `tradelab ops ask <kind> --wait` (CLAUDE.md → Managing the VPS).
 
 ## Containers
 - **analyzer** running · up 3d 3h · restarts 0 · CPU 0.0% · mem 247 MiB of 3072 MiB (8%)
-- **autoheal** running (healthy) · up 45d 9h · restarts 0 · CPU 4.7% · mem 7 MiB of 64 MiB (11%)
-- **dashboard** running (healthy) · up 31d 9h · restarts 53 · CPU 0.2% · mem 26 MiB of 320 MiB (8%)
+- **autoheal** running (healthy) · up 45d 9h · restarts 0 · CPU 0.0% · mem 7 MiB of 64 MiB (11%)
+- **dashboard** running (healthy) · up 31d 9h · restarts 53 · CPU 1.9% · mem 26 MiB of 320 MiB (8%)
 - **db** running (healthy) · up 45d 9h · restarts 0 · CPU 0.0% · mem 47 MiB of 128 MiB (36%)
 - **harvester** running · up 22d 7h · restarts 30 · CPU 0.0% · mem 7 MiB of 1344 MiB (1%)
-- **lab-api** running (healthy) · up 3d 3h · restarts 0 · CPU 0.4% · mem 47 MiB of 192 MiB (24%)
-- **lab-sync** running · up 3d 3h · restarts 0 · CPU 0.0% · mem 225 MiB of 576 MiB (39%)
-- **research** running · up 3d 3h · restarts 0 · CPU 0.0% · mem 970 MiB of 4096 MiB (24%)
-- **trader** running (healthy) · up 3d 3h · restarts 0 · CPU 4.1% · mem 196 MiB of 512 MiB (38%)
+- **lab-api** running (healthy) · up 3d 3h · restarts 0 · CPU 1.8% · mem 47 MiB of 192 MiB (24%)
+- **lab-sync** running · up 3d 3h · restarts 0 · CPU 0.1% · mem 225 MiB of 576 MiB (39%)
+- **research** running · up 3d 3h · restarts 0 · CPU 0.0% · mem 973 MiB of 4096 MiB (24%)
+- **trader** running (healthy) · up 3d 3h · restarts 0 · CPU 2.9% · mem 196 MiB of 512 MiB (38%)
 
 ## Disk
 - data/: 6.99 GB of LAB_DISK_GB 70 (measured hourly by research)
 - disk: 55.4 of 95.8 GB used
 
 ## Checkout
-- main @ b15783d (code 5dc714a) · behind main 0 (as of the last fetch) · 3 changed tracked file(s)
-- last fetch 12-03 01:46 UTC (-1m ago) · HEAD last moved 12-03 01:36 UTC (9m ago)
+- main @ 476dccc (code 5dc714a) · behind main 0 (as of the last fetch) · 1 changed tracked file(s)
+- last fetch 12-03 01:56 UTC (0m ago) · HEAD last moved 12-03 01:52 UTC (4m ago)
 - lock files: none
 
 ## Code each service runs
 - analyzer 5dc714a · dashboard 5dc714a · lab-api 5dc714a · lab-sync 5dc714a · research 5dc714a · trader efc9857 · main's code 5dc714a
 
 ## Cron
-- lab_ops: last 12-03 01:45 UTC (1m ago), exit 0, 0.1 s
-- lab_watchdog: last 12-03 01:45 UTC (1m ago), exit 0, 1.8 s
-- trader_autodeploy: last 12-03 01:07 UTC (39m ago), exit 0, 0.0 s
+- lab_ops: last 12-03 01:56 UTC (1m ago), exit 0, 0.1 s
+- lab_watchdog: last 12-03 01:55 UTC (2m ago), exit 0, 1.2 s
+- trader_autodeploy: last 12-03 01:07 UTC (50m ago), exit 0, 0.0 s
 
 ## Trader
-- primary: <hidden> · online (lab-sync saw it 12-03 01:46 UTC (0m ago)) · broker connected · 10 position(s), 0 order(s)
+- primary: <hidden> · online (lab-sync saw it 12-03 01:56 UTC (0m ago)) · broker connected · 10 position(s), 0 order(s)
 - bundle: Trader 2f262603e415 · Lab 2f262603e415 · the same
 
 ## Research
-- ON (default: default on) · queue 0 task(s) · status 12-03 01:45 UTC (0m ago)
+- ON (default: default on) · queue 0 task(s) · status 12-03 01:56 UTC (0m ago)
 
 ## Newest error per service (results/ERRORS.md)
 - none in 24h
 
 ```json vps-facts
-{"at":"2026-12-03T01:46:03+00:00","checkout":{"behind":0,"branch":"main","changed":3,"code_commit":"5dc714a","commit":"b15783d","head_moved":"2026-12-03T01:36:32+00:00","last_fetch":"2026-12-03T01:46:04+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"5dc714a","dashboard":"5dc714a","lab-api":"5dc714a","lab-sync":"5dc714a","research":"5dc714a","trader":"efc9857"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":3072,"mem_mib":246.8,"restarts":0,"service":"analyzer","state":"running","uptime_s":271840},{"commit":null,"cpu_pct":4.69,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":7.3,"restarts":0,"service":"autoheal","state":"running","uptime_s":3921640},{"commit":null,"cpu_pct":0.24,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":26.3,"restarts":53,"service":"dashboard","state":"running","uptime_s":2711115},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":128,"mem_mib":46.6,"restarts":0,"service":"db","state":"running","uptime_s":3921640},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":1344,"mem_mib":7.3,"restarts":30,"service":"harvester","state":"running","uptime_s":1927699},{"commit":null,"cpu_pct":0.44,"exit_code":0,"health":"healthy","limit_mib":192,"mem_mib":47.0,"restarts":0,"service":"lab-api","state":"running","uptime_s":271840},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":576,"mem_mib":225.2,"restarts":0,"service":"lab-sync","state":"running","uptime_s":271840},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":4096,"mem_mib":969.8,"restarts":0,"service":"research","state":"running","uptime_s":271840},{"commit":"efc9857b8379","cpu_pct":4.11,"exit_code":0,"health":"healthy","limit_mib":512,"mem_mib":195.6,"restarts":0,"service":"trader","state":"running","uptime_s":271840}],"cron":{"lab_ops":{"at":"2026-12-03T01:45:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-12-03T01:45:03+00:00","exit":0,"seconds":1.8},"trader_autodeploy":{"at":"2026-12-03T01:07:01+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":6.99,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":55.4},"errors":{},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-12-03T01:45:39+00:00"},"trader":{"broker_connected":true,"bundle_applied":"2f262603e415","bundle_pending":null,"lab_bundle":"2f262603e415","last_ok":"2026-12-03T01:46:01+00:00","mode":"<hidden>","online":true,"orders":0,"positions":10,"role":"primary"}}
+{"at":"2026-12-03T01:57:03+00:00","checkout":{"behind":0,"branch":"main","changed":1,"code_commit":"5dc714a","commit":"476dccc","head_moved":"2026-12-03T01:52:26+00:00","last_fetch":"2026-12-03T01:56:37+00:00","locks":[],"stale_locks":[]},"code":{"analyzer":"5dc714a","dashboard":"5dc714a","lab-api":"5dc714a","lab-sync":"5dc714a","research":"5dc714a","trader":"efc9857"},"containers":[{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":3072,"mem_mib":246.8,"restarts":0,"service":"analyzer","state":"running","uptime_s":272501},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":64,"mem_mib":7.3,"restarts":0,"service":"autoheal","state":"running","uptime_s":3922300},{"commit":null,"cpu_pct":1.89,"exit_code":0,"health":"healthy","limit_mib":320,"mem_mib":26.3,"restarts":53,"service":"dashboard","state":"running","uptime_s":2711776},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":"healthy","limit_mib":128,"mem_mib":46.6,"restarts":0,"service":"db","state":"running","uptime_s":3922300},{"commit":null,"cpu_pct":0.0,"exit_code":0,"health":null,"limit_mib":1344,"mem_mib":7.3,"restarts":30,"service":"harvester","state":"running","uptime_s":1928360},{"commit":null,"cpu_pct":1.82,"exit_code":0,"health":"healthy","limit_mib":192,"mem_mib":47.0,"restarts":0,"service":"lab-api","state":"running","uptime_s":272501},{"commit":null,"cpu_pct":0.07,"exit_code":0,"health":null,"limit_mib":576,"mem_mib":225.4,"restarts":0,"service":"lab-sync","state":"running","uptime_s":272501},{"commit":null,"cpu_pct":0.02,"exit_code":0,"health":null,"limit_mib":4096,"mem_mib":972.6,"restarts":0,"service":"research","state":"running","uptime_s":272501},{"commit":"efc9857b8379","cpu_pct":2.91,"exit_code":0,"health":"healthy","limit_mib":512,"mem_mib":195.6,"restarts":0,"service":"trader","state":"running","uptime_s":272501}],"cron":{"lab_ops":{"at":"2026-12-03T01:56:01+00:00","exit":0,"seconds":0.1},"lab_watchdog":{"at":"2026-12-03T01:55:03+00:00","exit":0,"seconds":1.2},"trader_autodeploy":{"at":"2026-12-03T01:07:01+00:00","exit":0,"seconds":0.0}},"disk":{"data_gb":6.99,"data_limit_gb":70,"disk_total_gb":95.8,"disk_used_gb":55.4},"errors":{},"research":{"cores_in_use":0,"next_change":null,"queue_eta_h":null,"queue_tasks":0,"reason":"default on","source":"default","state":"on","updated_at":"2026-12-03T01:56:47+00:00"},"trader":{"broker_connected":true,"bundle_applied":"2f262603e415","bundle_pending":null,"lab_bundle":"2f262603e415","last_ok":"2026-12-03T01:56:35+00:00","mode":"<hidden>","online":true,"orders":0,"positions":10,"role":"primary"}}
 ```
