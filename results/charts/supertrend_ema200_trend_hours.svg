@@ -38,7 +38,7 @@
 <text x='36' y='81' font-size='10' fill='#948A87' text-anchor='end'>Tue</text>
 <rect x='45' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 00h UTC: no trades</title></rect>
 <rect x='67' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 01h UTC: E -1.04R, N 1</title></rect>
-<rect x='89' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 02h UTC: no trades</title></rect>
+<rect x='89' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 02h UTC: E -0.99R, N 2</title></rect>
 <rect x='111' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 03h UTC: no trades</title></rect>
 <rect x='133' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 04h UTC: no trades</title></rect>
 <rect x='155' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 05h UTC: E -1.01R, N 1</title></rect>

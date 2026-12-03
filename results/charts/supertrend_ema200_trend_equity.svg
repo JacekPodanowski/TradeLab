@@ -6,35 +6,35 @@
 <text x='38' y='121.7' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
 <text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+3</text>
 <text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-4</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 10</text>
-<polyline points='44.0,117.7 92.6,130.5 141.2,157.2 189.8,183.2 238.4,210.3' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v7: -3.5R over 4 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,144.1' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v4: -1.0R over 1 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,143.8 141.2,145.2 189.8,163.4 238.4,185.9 287.0,213.4 335.6,232.0' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v8: -4.3R over 6 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,100.2 141.2,108.3 189.8,114.6' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v9: +0.1R over 3 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,128.0 141.2,146.5 189.8,173.4 238.4,182.0 287.0,208.5' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v10: -3.4R over 5 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,124.3 141.2,129.0' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v11: -0.4R over 2 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,114.8 141.2,119.6 189.8,145.9' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v12: -1.1R over 3 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,115.8 141.2,120.6 189.8,148.4 238.4,176.0 287.0,97.2 335.6,97.2 384.2,104.0 432.8,114.2 481.4,140.6 530.0,149.0' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v13: -1.2R over 10 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,145.2' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v14: -1.0R over 1 trades</title></polyline>
-<polyline points='44.0,117.7 92.6,40.0 141.2,46.7 189.8,56.6' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v15: +2.3R over 3 trades</title></polyline>
-<circle cx='189.8' cy='56.6' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='60.6' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v15 +2.3R</text>
-<circle cx='189.8' cy='114.6' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 11</text>
+<polyline points='44.0,117.7 88.2,130.5 132.4,157.2 176.5,183.2 220.7,210.3' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v7: -3.5R over 4 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,144.1' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v4: -1.0R over 1 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,143.8 132.4,145.2 176.5,163.4 220.7,185.9 264.9,213.4 309.1,232.0' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v8: -4.3R over 6 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,100.2 132.4,108.3 176.5,114.6' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v9: +0.1R over 3 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,128.0 132.4,146.5 176.5,173.4 220.7,182.0 264.9,208.5' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v10: -3.4R over 5 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,124.3 132.4,129.0' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v11: -0.4R over 2 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,114.8 132.4,119.6 176.5,145.9' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v12: -1.1R over 3 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,115.8 132.4,120.6 176.5,148.4 220.7,176.0 264.9,97.2 309.1,97.2 353.3,104.0 397.5,114.2 441.6,140.6 485.8,149.0 530.0,175.2' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v13: -2.2R over 11 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,145.2' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v14: -1.0R over 1 trades</title></polyline>
+<polyline points='44.0,117.7 88.2,40.0 132.4,46.7 176.5,56.6 220.7,82.8' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>supertrend_ema200_trend@v15: +1.3R over 4 trades</title></polyline>
+<circle cx='220.7' cy='82.8' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='86.8' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v15 +1.3R</text>
+<circle cx='176.5' cy='114.6' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='118.6' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v9 +0.1R</text>
-<circle cx='141.2' cy='129.0' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='132.4' cy='129.0' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='133.0' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v11 -0.4R</text>
-<circle cx='92.6' cy='144.1' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='88.2' cy='144.1' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='148.1' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v4 -1.0R</text>
-<circle cx='92.6' cy='145.2' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='88.2' cy='145.2' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='161.1' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v14 -1.0R</text>
-<circle cx='189.8' cy='145.9' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='176.5' cy='145.9' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='174.1' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v12 -1.1R</text>
-<circle cx='530.0' cy='149.0' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='187.1' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v13 -1.2R</text>
-<circle cx='287.0' cy='208.5' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='530.0' cy='175.2' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='187.1' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v13 -2.2R</text>
+<circle cx='264.9' cy='208.5' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='212.5' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v10 -3.4R</text>
-<circle cx='238.4' cy='210.3' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='220.7' cy='210.3' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='225.5' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v7 -3.5R</text>
-<circle cx='335.6' cy='232.0' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<circle cx='309.1' cy='232.0' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
 <text x='538' y='238.5' font-size='11' fill='#BDB3AF'>supertrend_ema200_trend@v8 -4.3R</text>
 </svg>

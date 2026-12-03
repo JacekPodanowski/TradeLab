@@ -1,7 +1,8 @@
 variant,family,kind,dim,value,n,e,n_rest,e_rest,effect,se,p,q,kept,note
-keltner_breakout@v10,keltner_breakout,segment,vol_reg,low,15,0.8847,25,-0.5467,1.4313,1.0381,0.19536,1.0,0,
-keltner_breakout@v10,keltner_breakout,segment,trend_reg,flat,15,-0.4798,25,0.272,-0.7518,0.756,0.34345,1.0,0,
-keltner_breakout@v10,keltner_breakout,segment,trend_reg,down,21,0.4581,19,-0.5271,0.9852,0.8437,0.26562,1.0,0,
-keltner_breakout@v10,keltner_breakout,segment,exit,SL,21,-1.0646,19,1.1558,-2.2203,0.7229,0.01181,1.0,0,
-keltner_breakout@v10,keltner_breakout,mfe,losers_mfe_1r,0.25,28,0.501,,,0.25,,,,0,losers first reached +1R: target or break-even too far
-keltner_breakout@v9,keltner_breakout,mfe,losers_mfe_1r,0.24,21,0.5825,,,0.2381,,,,0,losers first reached +1R: target or break-even too far
+keltner_breakout@v10,keltner_breakout,segment,wd,Wed,15,0.7422,26,-0.4704,1.2126,1.0994,0.29866,1.0,0,
+keltner_breakout@v10,keltner_breakout,segment,vol_reg,low,15,0.8847,26,-0.5526,1.4372,1.0365,0.193,1.0,0,
+keltner_breakout@v10,keltner_breakout,segment,trend_reg,flat,16,-0.4936,25,0.272,-0.7656,0.7501,0.32938,1.0,0,
+keltner_breakout@v10,keltner_breakout,segment,trend_reg,down,21,0.4581,20,-0.5358,0.9939,0.8405,0.2599,1.0,0,
+keltner_breakout@v10,keltner_breakout,segment,exit,SL,21,-1.0646,20,1.063,-2.1275,0.7022,0.01146,1.0,0,
+keltner_breakout@v10,keltner_breakout,mfe,losers_mfe_1r,0.28,29,0.5081,,,0.2759,,,,0,losers first reached +1R: target or break-even too far
+keltner_breakout@v9,keltner_breakout,mfe,losers_mfe_1r,0.27,22,0.6524,,,0.2727,,,,0,losers first reached +1R: target or break-even too far
