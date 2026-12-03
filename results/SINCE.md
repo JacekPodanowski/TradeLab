@@ -32,8 +32,8 @@ Decisions left for the Executor:
 - routine stopped (tradelab doctor): Inventor last wrote 2026-11-02 08:50 UTC (30.6 days old, limit 49 h); Developer last wrote 2026-10-31 22:00 UTC (32.1 days old, limit 49 h); Keeper last wrote 2026-11-01 06:40 UTC (31.7 days old, limit 49 h); Executor last wrote 2026-11-02 10:15 UTC (30.6 days old, limit 25 h)
 - harvested drafts that survived (review against the item's Rules, EXECUTOR.md task 4): xauusd_h4_donchian, xauusd_h4_breakout_ema, golden_master, ger40_h1_dual_ma_long_trend, keltner_breakout …
 - 'looks broken' items: 5 → results/ARCHIVE.md: strategy jp225_msci_review_close_short: v1: 39 trades over 10Y (under ; strategy nas100_witching_day_short: v1: 40 trades over 10Y (under 50):; strategy trend_filter_200dma_h4: v1: 48 trades over 10Y (under 50): un …
-- archive rule lists 1 strategy family(ies), 2 formation(s) → `tradelab archive suggest`
-- with the Inventor (7 days): jp225_msci_review_close_short, nas100_witching_day_short, trend_filter_200dma_h4
+- archive rule lists 0 strategy family(ies), 2 formation(s) → `tradelab archive suggest`
+- with the Inventor (7 days): jp225_msci_review_close_short, nas100_witching_day_short, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
 ## Inventor: since its last run (2026-11-02 08:14, 5edc69f)
 - backfill: 13 version(s) new or moved → results/BACKFILL.md, the 10Y total first:
@@ -59,7 +59,7 @@ Decisions left for the Executor:
 - nothing new: version switches, strategies from formations
 
 Decisions left for the Inventor:
-- with the Inventor (7 days): jp225_msci_review_close_short, nas100_witching_day_short, trend_filter_200dma_h4
+- with the Inventor (7 days): jp225_msci_review_close_short, nas100_witching_day_short, trend_filter_200dma_h4, xauusd_horizon_coil_breakout
 
 ## Inbox: 138 file(s) waiting → research/inbox/free/<name>.md
 - explore-20261016-0541: testable 2 (1 strategy, 1 formation), files imported 2

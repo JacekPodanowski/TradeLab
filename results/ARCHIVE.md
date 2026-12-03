@@ -22,7 +22,6 @@ Written by the Lab (src/tradelab/archive.py `auto`; CLAUDE.md task F). It archiv
 - **jp225_msci_review_close_short**: 10Y done with 39 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
 - **nas100_witching_day_short**: 10Y done with 40 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
 - **trend_filter_200dma_h4**: 10Y done with 48 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-12-02)
-- **xauusd_horizon_coil_breakout**: 10Y done with 31 trades: too few to ever conclude (more symbols?) (with the Inventor since 2026-11-26)
 
 ## Formations inconclusive on the full period (a strategy test, or archive)
 - nothing
