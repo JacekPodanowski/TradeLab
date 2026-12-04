@@ -1,8 +1,18 @@
-# HEALTH 7d | uptime 99.2% | gaps 105 | reconnects 0 | orders 42 ok / 0 rejected
-window 11-26 22:15 → 12-03 19:27 UTC (ends at the Trader's last collected row)
+# HEALTH 7d | uptime 99.3% | gaps 97 | reconnects 0 | orders 44 ok / 0 rejected
+window 11-27 22:15 → 12-04 19:29 UTC (ends at the Trader's last collected row)
 
 ## GAPS (asleep, offline or stopped: bars not evaluated)
 |start UTC|dur|why|positions affected|handled|
+|12-04 18:00|0h01m|GAP|13|13 resumed|
+|12-04 16:00|0h01m|GAP|13|13 resumed|
+|12-04 14:00|0h01m|GAP|11|11 resumed|
+|12-04 12:00|0h01m|GAP|12|12 resumed|
+|12-04 10:00|0h01m|GAP|12|12 resumed|
+|12-04 06:00|0h01m|GAP|12|12 resumed|
+|12-04 02:00|0h01m|GAP|10|10 resumed|
+|12-04 00:00|0h01m|GAP|10|10 resumed|
+|12-03 23:00|0h01m|GAP|10|10 resumed|
+|12-03 22:00|0h01m|GAP|10|10 resumed|
 |12-03 18:00|0h01m|GAP|9|9 resumed|
 |12-03 16:00|0h01m|GAP|9|9 resumed|
 |12-03 14:00|0h01m|GAP|8|8 resumed|
@@ -18,31 +28,21 @@ window 11-26 22:15 → 12-03 19:27 UTC (ends at the Trader's last collected row)
 |12-02 18:00|0h01m|GAP|10|10 resumed|
 |12-02 17:00|0h01m|GAP|15|15 resumed|
 |12-02 16:00|0h01m|GAP|15|15 resumed|
-|12-02 14:00|0h01m|GAP|13|13 resumed|
-|12-02 12:00|0h01m|GAP|13|13 resumed|
-|12-02 10:00|0h01m|GAP|13|13 resumed|
-|12-02 06:00|0h01m|GAP|14|14 resumed|
-|12-02 02:00|0h01m|GAP|14|14 resumed|
-|12-02 00:00|0h01m|GAP|14|14 resumed|
-|12-01 23:00|0h01m|GAP|14|14 resumed|
-|12-01 22:00|0h01m|GAP|14|14 resumed|
-|12-01 18:00|0h01m|GAP|14|14 resumed|
-|12-01 16:00|0h01m|GAP|14|14 resumed|
-(+80 more → the panel's Health page)
+(+72 more → the panel's Health page)
 
 ## ERRORS (grouped)
 |code|count|first|last|example|
 |TRACK_ERROR|6|11-29 22:20|11-29 23:00|BLOCKED_PAYLOAD_TYPE: You are being rate limited|
 
 ## JOURNAL
-trades 369 | open 11 | dropped 0 | hash changes 0 | versions loaded 48
+trades 378 | open 10 | dropped 0 | hash changes 0 | versions loaded 48
 
 ## LAB (disk, workers, containers)
 disk: data/ 7.0 GB of 70 GB
 workers: 4 of 4 cores | RAM cap 4096 MB, shared per task | mode vps | 4 cores; the tasks share 4096 MB, a heavy one takes several slots' room | in use now 0
-containers: 9 | not running: none | restarts since created: none | as of 2026-12-03 22:15 UTC
+containers: 9 | not running: none | restarts since created: none | as of 2026-12-04 22:15 UTC
 
 ## BAR DATA (the Lab's M1 cache; topped up hourly; stale = over 2 h behind on a trading day)
-last top-up 2026-12-03 21:55 UTC (through the Trader)
-AUDUSD 22m | BTCUSD 22m | ETHUSD 22m | EURJPY 22m | EURUSD 22m | GBPJPY 22m | GBPUSD 22m | GER40 22m | JP225 22m | NAS100 22m | NZDUSD 22m | SOLUSD 22m | UK100 22m | US500 22m | USDCAD 22m | USDCHF 22m | USDJPY 22m | XAGUSD 22m | XAUUSD 22m | XMRUSD 22m | XNGUSD 22m | XRPUSD 22m | XTIUSD 22m
+last top-up 2026-12-04 22:15 UTC (through the Trader)
+AUDUSD 1m | BTCUSD 1m | ETHUSD 1m | EURJPY 1m | EURUSD 1m | GBPJPY 1m | GBPUSD 1m | GER40 1m | JP225 1m | NAS100 1m | NZDUSD 1m | SOLUSD 1m | UK100 1m | US500 1m | USDCAD 1m | USDCHF 1m | USDJPY 1m | XAGUSD 1m | XAUUSD 1m | XMRUSD 1m | XNGUSD 1m | XRPUSD 1m | XTIUSD 1m
 stale: none
