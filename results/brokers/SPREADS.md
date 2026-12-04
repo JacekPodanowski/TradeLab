@@ -1,4 +1,4 @@
-# SPREADS · IC Markets and Pepperstone EU, measured · 2026-12-04 14:44 UTC
+# SPREADS · IC Markets and Pepperstone EU, measured · 2026-12-04 15:48 UTC
 read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.py), one sample a minute from each broker's live prices, a quote older than 5 min (a closed market) left out. Spreads in price units, like config/costs.yaml; `good` = the median outside 17:00-18:59 New York (the rollover, what costs.yaml's `spread` means), `p90` its 90th percentile, `all` = every hour, `days` = UTC days with samples, `×costs` = good ÷ costs.yaml. Commission is not in a quote: compare it on the deals. Every hour: results/brokers/spreads.csv.
 
 ## Brokers
@@ -27,6 +27,6 @@ read: the last 14 days of the spread logger (T-136, src/tradelab/broker/spreads.
 | USDJPY | 0.003 | 0.001 | 0.002 | 0.001 | 6 | 0.33 | 0.002 | 0.003 | 0.002 | 6 | 0.67 |
 | XAGUSD | 0.025 | 0.009 | 0.015 | 0.009 | 6 | 0.36 | 0.03 | 0.03 | 0.03 | 6 | 1.20 |
 | XAUUSD | 0.15 | 0.11 | 0.12 | 0.11 | 6 | 0.73 | 0.12 | 0.14 | 0.12 | 6 | 0.80 |
-| XNGUSD | 0.015 | 0.004 | 0.005 | 0.004 | 6 | 0.27 | - | - | - | - | - |
+| XNGUSD | 0.015 | 0.005 | 0.005 | 0.004 | 6 | 0.33 | - | - | - | - | - |
 | XRPUSD | 0.005 | 0.0024 | 0.0025 | 0.0024 | 6 | 0.48 | 0.005 | 0.005 | 0.005 | 6 | 1.00 |
 | XTIUSD | 0.03 | 0.02 | 0.02 | 0.02 | 6 | 0.67 | 0.024 | 0.024 | 0.024 | 6 | 0.80 |
