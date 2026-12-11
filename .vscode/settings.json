@@ -1,0 +1,13 @@
+{
+    "files.watcherExclude": {
+        "**/results/**": true,
+        "**/data/**": true
+    },
+    "search.exclude": {
+        "**/results": true,
+        "**/data": true
+    },
+    "python.analysis.exclude": [
+        "**/.venv/**", "**/results/**", "**/data/**", "**/node_modules/**"
+    ]
+}
