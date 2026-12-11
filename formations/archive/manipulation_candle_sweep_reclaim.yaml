@@ -1,0 +1,62 @@
+# Harvested from explore-20261028-0647#2 by the free research agents (2026-11-11); imported untested (T-64).
+formation: '1'
+id: manipulation_candle_sweep_reclaim
+name: Manipulation candle sweep-and-reclaim
+kind: reversal
+source:
+  type: practitioner
+  ref: clubbingbuy.exchange, Manipulation Candle (XAUUSD 30m/4H)
+  link: https://clubbingbuy.exchange/threads/manipulation-candle.4960/
+  summary: 'One candle sweeps the low or high of the candle before it, then closes back through it; that reclaim sets the
+    bias. Backtested on gold XAUUSD: 4H PF 2.71, WR 57.9% (11/19), 30m PF 1.85, WR 59.7% (43/72) over last 365 days; NQ 4H
+    PF 1.55.
+
+    '
+  harvest: explore-20261028-0647#2
+description: 'A single candle takes out the previous candle''s low (or high) and then closes back above that level (or below
+  it), signalling a failed sweep / reclaim of the prior extreme.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - XTIUSD
+  timeframes:
+  - M30
+  - H1
+  - H4
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: low < low[1] and close > low[1]
+  short: high > high[1] and close < high[1]
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 49813
+  excess_r: -0.003
+  ci: [-0.009, 0.003]
+  p: 0.44683
+  q: 0.818
+  hit: 0.46
+  baseline_hit: 0.463
+  backtest:
+    trades: 81394
+    e_r: -0.145
+    ci: [-0.15, -0.139]
+    pf: 0.73
+    total_r: -11778.3
+    cost_atr: 0.158
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.00 < 0.1; as a trade -0.14R after costs on 81394'
+  report: results/formations/manipulation_candle_sweep_reclaim.md

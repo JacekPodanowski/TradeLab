@@ -1,0 +1,82 @@
+# Harvested from explore-20261025-1333#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_intraday_mom_r1
+  version: 1
+  name: XTIUSD intraday momentum - first half-hour predicts last half-hour
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD (WTI). M30, US cash session (15:30-16:00 ET entry). Enter long when the overnight-plus-first-half-hour
+    return (r1: previous close 16:00 ET to 10:00 ET) is positive, short when negative; hold to the session close (30 min).
+    Stop 1.0 ATR(14). Source: Xu, Bouri, Saeed & Wen (2020), "Intraday return predictability: Evidence from commodity ETFs
+    and their related volatility indices", Resources Policy 69: USO first half-hour return predicts last half-hour (beta 0.0118,
+    t=2.86, R2 0.67%, OOS ROS2 0.38%); stronger on high volatility/jump days. Revisits the failed ORB/PDH lines with a different
+    trigger: sign of the overnight+first-30-min return, not a level break.
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1333#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M30
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:30'
+    - '15:35'
+  flatten:
+    before_weekend: true
+  max_hold: 30m
+params:
+  sl_atr: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: close[11] > pd.close
+    order:
+      type: market
+  short:
+    trigger: close[11] < pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 30m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default

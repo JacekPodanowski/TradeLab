@@ -1,0 +1,101 @@
+# Harvested from explore-20261018-0854#2 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bearish_comeback_eth_m15
+  version: 1
+  name: Bearish comeback (log-scaled decline threshold)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: ETHUSD. Mean reversion after a sharp decline. Enter long when the open-to-open decline
+    over $period bars, divided by the prior bar''s standard deviation, exceeds a log-scaled threshold (A - B*ln(period+1)),
+    and the previous bar is bearish. Exit via ATR stop/target. Source: https://github.com/JamieWells1/quant_trading_backtester
+    (core/strategies.py bearish_comeback; config ETH 15m, A=3.72, B=1.67, period=7, stdDevPeriod=26, stoplossAtrMultiplier=1.62,
+    takeprofitAtrMultiplier=3.21).
+
+    '
+  tags:
+  - mean-reversion
+  - decline-threshold
+  - crypto
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-0854#2
+market:
+  symbols:
+  - ETHUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  period: 7
+  threshold: 0.25
+  std_len: 26
+  atr_len: 21
+  sl_atr: 1.62
+  tp_atr: 3.21
+indicators:
+  sd:
+    fn: stdev
+    length: $std_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: (open[$period] - open[1]) / sd[1] > $threshold and close[1] < open[1]
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    period:
+      role: entry
+      choices:
+      - 5
+      - 7
+      - 10
+    threshold:
+      role: entry
+      min: 0.1
+      max: 0.5
+      step: 0.05
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default

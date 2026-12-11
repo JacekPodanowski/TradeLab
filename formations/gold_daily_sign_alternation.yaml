@@ -1,0 +1,57 @@
+# Harvested from explore-20261027-0430#2 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: gold_daily_sign_alternation
+name: Gold daily sign alternation
+kind: reversal
+source:
+  type: paper
+  ref: 'Vu, H. X. (2026), Quantex Research WP 03, Gold calendar patterns: what survives a family-wide test and new data'
+  link: https://quantex.com.sg/research/gold-calendar-effects/
+  summary: 'In 20 years of XAUUSD, daily up and down closes alternate more often than chance. The runs test survived Holm
+    correction in sample and repeated on a new broker feed in 2025-2026; the author notes the effect is in sign counts, not
+    in return size, and is measured before costs.
+
+    '
+  harvest: explore-20261027-0430#2
+description: 'At the first H1 bar after the broker server day boundary, measure the previous 24-hour return. If the prior
+  day closed down, the next day tends to close up; if it closed up, the next day tends to close down. Directional claim equivalent
+  to a daily runs test finding more alternations than a coin with the same up share. Europe/Athens is used as a proxy for
+  the source''s UTC+2/+3 broker server time; 01:00 avoids the daily break, when hour 00 has almost no bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+session:
+  timezone: Europe/Athens
+  windows:
+  - - 01:00
+    - 01:05
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_in('01:00','01:05') and close[1] < close[24]
+  short: time_in('01:00','01:05') and close[1] > close[24]
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 0
+  excess_r: null
+  ci: [null, null]
+  p: null
+  q: null
+  hit: null
+  baseline_hit: null
+  why: 0 events < 100
+  report: results/formations/gold_daily_sign_alternation.md

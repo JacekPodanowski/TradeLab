@@ -1,0 +1,96 @@
+# Harvested from explore-20261025-0600#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: inrange_open_prior_close_long
+  version: 1
+  name: LIR open fades back to the prior close (long)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. At the 09:30 ET RTH open, if the open is inside the prior day''s range
+    and below the prior close (LIR), go long back to the prior close. Target is the prior close, coded as a close crossing
+    above it; disaster stop 0.5 ATR(14); flat at 16:00 ET. A minimum open-to-prior-close distance of 0.15 ATR keeps the target
+    above costs. This is the long mirror of the HIR short; it revisits the failed session_open_fade / opening_gap_size_reversion
+    lines with the market-profile open type (in-range, split by the prior close) and the prior close as the target. Noesis
+    ES, ~1,337 sessions: LIR prior-close touch 75.9% (386 days), prior low 51.3%, prior high 43.5%; HIR is the mirror (70.3%
+    prior-close touch, 427 days). TradingStats 12,390 RTH sessions 2014-2026 puts in-range prior-close touch at 71-73%. These
+    are unconditional touch rates, not stop-adjusted win rates. Sources: https://noesisanalytics.io/blog/market-profile-open-types
+    ; https://tradingstats.net/session-open-analysis-futures
+
+    '
+  tags:
+  - mean-reversion
+  - session
+  - open-type
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0600#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:35
+  flatten:
+    before_weekend: true
+  max_hold: 385m
+params:
+  sl_atr: 0.5
+  min_dist_atr: 0.15
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  prev_day:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: open < prev_day.close and open > prev_day.low and open < prev_day.high and (prev_day.close - open) >= $min_dist_atr
+      * atr
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_above(close, prev_day.close)
+  time_exit: 385m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.25
+      max: 1.0
+      step: 0.125
+    min_dist_atr:
+      role: filter
+      min: 0.0
+      max: 0.4
+      step: 0.05
+    atr_len:
+      role: filter
+      choices:
+      - 14
+      - 20
+  constraints: []
+risk:
+  size: default

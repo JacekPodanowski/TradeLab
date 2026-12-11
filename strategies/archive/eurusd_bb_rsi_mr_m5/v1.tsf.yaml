@@ -1,0 +1,117 @@
+# Harvested from explore-20261027-2302#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: eurusd_bb_rsi_mr_m5
+  version: 1
+  name: EURUSD M5 Bollinger(20,1.75) + RSI(7) extreme mean reversion
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD. M5 mean reversion: buy when close < lower Bollinger Band(20,1.75) and RSI(7) <
+    10; sell when close > upper band and RSI(7) > 90. SL 1.5 ATR(14), TP at opposite Bollinger Band (full mean reversion),
+    time exit 30 bars. Session 07:00-20:00 UTC, spread guard <= 3 pips, cooldown 3 bars, min R:R >= 1.0, BB-width percentile
+    >= 30 over 200 bars. Source: https://github.com/sbrakni/mean-reversion-mql5 (MeanReversionScalper.mq5 v3, default inputs).
+    Omitted: BB-width percentile filter (no percentile in engine), spread guard, cooldown, min R:R gate (not expressible exactly).
+
+    '
+  tags:
+  - mean-reversion
+  - bollinger
+  - rsi
+  - eurusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2302#2
+market:
+  symbols:
+  - EURUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '20:00'
+  flatten:
+    before_weekend: false
+  max_hold: 2.5h
+params:
+  bb_len: 20
+  bb_dev: 1.75
+  rsi_len: 7
+  rsi_os: 10
+  rsi_ob: 90
+  atr_len: 14
+  sl_atr: 1.5
+  time_exit: 30
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_dev
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: close < bb.lower and rsi < $rsi_os
+    order:
+      type: market
+  short:
+    trigger: close > bb.upper and rsi > $rsi_ob
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: close >= bb.upper
+    short: close <= bb.lower
+  time_exit_bars: $time_exit
+evolution:
+  tune:
+    bb_dev:
+      role: entry
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    rsi_os:
+      role: entry
+      min: 5
+      max: 15
+      step: 5
+    rsi_ob:
+      role: entry
+      min: 85
+      max: 95
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.0
+      step: 0.25
+    time_exit:
+      role: exit
+      choices:
+      - 20
+      - 30
+      - 40
+risk:
+  size: default

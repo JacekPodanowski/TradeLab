@@ -1,0 +1,78 @@
+# Harvested from explore-20261025-0214#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opex_week_drift
+  version: 1
+  name: OPEX Week Drift Long
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Long equity index from Monday open of options-expiration week through Friday
+    close.
+
+    '
+  tags:
+  - seasonality
+  - opex
+  - trend
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0214#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 5d
+params:
+  atr_len: 20
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+  long:
+  - name: opex_week_monday
+    when: weekday_in(mon) and between(day_of_month(), 11, 17)
+open:
+  long:
+    trigger: time_in('09:30','10:00')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: weekday_in(fri) and between(day_of_month(), 15, 21) and hour_of_day() >= 15
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

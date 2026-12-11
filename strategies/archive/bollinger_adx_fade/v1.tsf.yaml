@@ -1,0 +1,99 @@
+# Harvested from explore-20261027-1728#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bollinger_adx_fade
+  version: 1
+  name: Bollinger 2-sigma fade inside a confirmed trend
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, XAUUSD, EURUSD, GBPUSD. Mean-reversion fade: when price touches the outer
+    2-sigma Bollinger band while ADX > 25 (trend confirmed), fade the spike back to the middle band. Source: Reddit r/algotrading
+    practitioner test (68k bars): fade-the-trend Sharpe 1.56 vs trend-following 0.33 at H1. Revisits the failed mean-reversion
+    family with an ADX trend-confirmation filter.
+
+    '
+  tags:
+  - mean-reversion
+  - bollinger
+  - adx
+  - fade
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1728#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  adx_min: 25
+  sl_atr: 2.0
+  time_exit_bars: 12
+indicators:
+  bb:
+    fn: bbands
+    length: 20
+    mult: 2.0
+  adx:
+    fn: adx
+    length: 14
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: low <= bb.lower and adx.adx > $adx_min
+    order:
+      type: market
+  short:
+    trigger: high >= bb.upper and adx.adx > $adx_min
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    price: bb.mid
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    adx_min:
+      role: filter
+      min: 20
+      max: 30
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

@@ -1,5 +1,7 @@
 # Written by the Lab (research/candidates.py; owner, 2026-10-06): golden_master@v10 is profitable in every
 # backfill period (results/BACKFILL.md), a candidate for a good strategy, so it is tested at once.
+# Inventor, 2026-11-02: run again. This answer (10-16 00:43) predates the one-unit fix for level stops (research/jobs.py
+# timing_samples, 10-16); job timing-level-stops measured 10Y timing p 0.085 since. The file of record must show the fixed number.
 job: placebo
 question: Does golden_master@v10's direction beat a random direction at the same moments
   and distances?

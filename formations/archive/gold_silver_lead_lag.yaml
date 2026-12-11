@@ -1,0 +1,58 @@
+# Harvested from explore-20261027-1443#1 by the free research agents (2026-11-11); imported untested (T-64).
+formation: '1'
+id: gold_silver_lead_lag
+name: Gold leads silver (short-horizon cross-metal spillover)
+kind: flow
+source:
+  type: paper
+  ref: World Gold Council (Burnette & De Pessemier, 18 March 2026), 'Gold the safe haven versus silver the wildcard', Table
+    1
+  link: https://www.gold.org/goldhub/research/gold-safe-haven-versus-silver-wildcard
+  summary: 'Bivariate VAR on 1-minute spot returns from 31 December 1999 to 27 February 2026, controlling for the US dollar:
+    gold returns Granger-cause silver returns at the 1-minute lag at the 1% level; silver returns do not Granger-cause gold.
+    Silver''s weekly beta to gold averages about 1.3, so it amplifies gold''s moves.
+
+    '
+  harvest: explore-20261027-1443#1
+description: 'A completed gold bar moves more than a threshold in percentage terms; the claim is that silver moves in the
+  same direction over the next few bars (gold is the information anchor, silver the higher-beta satellite). Detect on the
+  bar where the gold move completes; the trade is on XAGUSD. The source proves a 1-minute lead statistically but reports no
+  magnitude; M5 and M15 are included to test whether the spillover survives to a horizon whose target can clear the silver
+  round trip.
+
+  '
+market:
+  symbols:
+  - XAGUSD
+  timeframes:
+  - M1
+  - M5
+  - M15
+params:
+  gold_move_pct: 0.001
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close@XAUUSD / close@XAUUSD[1] - 1 > $gold_move_pct
+  short: close@XAUUSD / close@XAUUSD[1] - 1 < -$gold_move_pct
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 72262
+  excess_r: -0.012
+  ci: [-0.018, -0.006]
+  p: 0.00081
+  q: 0.0157
+  hit: 0.437
+  baseline_hit: 0.432
+  why: 'moves the other way: excess -0.01 R (q 0.016); the inverse gold_silver_lead_lag_inverse: rejected'
+  report: results/formations/gold_silver_lead_lag.md
+  inverse: {id: gold_silver_lead_lag_inverse, status: rejected, file: formations/gold_silver_lead_lag_inverse.yaml}

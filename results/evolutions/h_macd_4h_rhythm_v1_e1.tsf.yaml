@@ -1,0 +1,96 @@
+# Evolution e1 of h_macd_4h_rhythm@v1 (C-0350): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/h_macd_4h_rhythm/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: h_macd_4h_rhythm
+  version: 1e1
+  name: MACD 4H Rhythm (histogram turn with EMA trend filter)
+  author: webharvester
+  created: 2026-11-08
+  scope: {type: general}
+  description: '[GENERAL] Works on: EURUSD, GBPUSD, USDJPY. 4H MACD: enter when the MACD histogram turns positive
+    (negative) while EMA21 is above (below) EMA50; fixed 50-pip stop, 100-pip target. Source: LePotoRico2105/pine-script-strategies
+    (macd_4h_rhythm.pine), "classic 4H MACD Forex Strategy (Phillip Nel)".
+
+    '
+  tags: [macd, trend, h4]
+  lineage:
+    parent: h_macd_4h_rhythm@v1
+    origin: evolver
+    created: 2026-11-08T01:48Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_short_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: '>=', cut: -1.706, side: short}
+    - path: evolution.optional_filters.inv_range20_short_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: range20, op: '>=', cut: 0.346, side: short}
+    evidence:
+      chain: C-0350
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_short_min [invented: trend >= -1.706 (short)]; +inv_range20_short_min [invented: range20
+          >= 0.346 (short)]']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 916, total_r: 15.21, r_per_trade: 0.017, score: 0.416}
+        new: {n: 544, total_r: 43.33, r_per_trade: 0.08, score: 1.555}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_short_min [invented: trend >= -1.706 (short)]', '+inv_range20_short_min [invented:
+          range20 >= 0.346 (short)]']
+  source: explore-20261026-1812#4
+market:
+  symbols: [EURUSD, GBPUSD, USDJPY]
+  timeframes: [H4]
+  context_timeframes: []
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 48h
+params: {fast_len: 12, slow_len: 26, signal_len: 9, ema_fast_len: 21, ema_slow_len: 50, sl_pips: 50, tp_pips: 100}
+indicators:
+  macd: {fn: macd, fast: $fast_len, slow: $slow_len, signal: $signal_len}
+  ema_fast: {fn: ema, length: $ema_fast_len}
+  ema_slow: {fn: ema, length: $ema_slow_len}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+  short:
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= -1.706}
+  - {name: inv_range20_short_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >=
+      0.346'}
+open:
+  long:
+    trigger: macd.hist > 0 and macd.hist[1] <= 0 and ema_fast > ema_slow
+    order: {type: market}
+  short:
+    trigger: macd.hist < 0 and macd.hist[1] >= 0 and ema_fast < ema_slow
+    order: {type: market}
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss: {pips: $sl_pips}
+  take_profit: {pips: $tp_pips}
+evolution:
+  tune:
+    sl_pips: {role: stop, min: 30, max: 80, step: 5}
+    tp_pips: {role: exit, min: 60, max: 150, step: 10}
+    ema_fast_len:
+      role: filter
+      choices: [13, 21, 34]
+    ema_slow_len:
+      role: filter
+      choices: [50, 89, 100]
+  optional_filters:
+  - {name: inv_trend_short_min, when: ((close - inv_sma50) / inv_atr14) >= -1.706, side: short}
+  - {name: inv_range20_short_min, when: '((close - lowest(low, 20)) / (highest(high, 20) - lowest(low, 20))) >=
+      0.346', side: short}
+risk: {size: default}

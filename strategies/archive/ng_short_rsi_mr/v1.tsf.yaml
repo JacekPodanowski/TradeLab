@@ -1,0 +1,101 @@
+# Harvested from explore-20261027-1931#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ng_short_rsi_mr
+  version: 1
+  name: Natural Gas Short RSI Mean Reversion (NG short-side tendency)
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XNGUSD. Practitioner claim: natural gas has a short-side mean-reversion tendency - when
+    RSI spikes into overbought territory the move tends to revert down within a few bars. Entry: RSI(3) crosses above 90 (overbought).
+    Exit: RSI(2) crosses below 30, or time exit after 5 bars. Short only. Source: Tickblaze community post "Mean Reversion
+    Short Strategy Using RSI on NG Daily Charts" (2025-02-26). No published performance; treat as an unverified practitioner
+    claim.
+
+    '
+  tags:
+  - mean-reversion
+  - short
+  - rsi
+  - natural-gas
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1931#1
+market:
+  symbols:
+  - XNGUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 5d
+params:
+  rsi_entry_len: 3
+  rsi_entry_level: 90
+  rsi_exit_len: 2
+  rsi_exit_level: 30
+  time_exit_bars: 5
+  sl_atr: 2.0
+indicators:
+  rsi_entry:
+    fn: rsi
+    length: $rsi_entry_len
+    tf: D1
+  rsi_exit:
+    fn: rsi
+    length: $rsi_exit_len
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+filters: {}
+open:
+  short:
+    trigger: cross_above(rsi_entry, $rsi_entry_level)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(rsi_exit, $rsi_exit_level)
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    rsi_entry_level:
+      role: filter
+      min: 80
+      max: 95
+      step: 5
+    rsi_exit_level:
+      role: exit
+      min: 20
+      max: 40
+      step: 5
+    time_exit_bars:
+      role: exit
+      choices:
+      - 3
+      - 5
+      - 8
+risk:
+  size: default

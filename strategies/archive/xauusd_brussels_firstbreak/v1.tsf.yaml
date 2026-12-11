@@ -1,0 +1,90 @@
+# Harvested from explore-20261025-0927#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_brussels_firstbreak
+  version: 1
+  name: XAUUSD Brussels first-break wick-break (08:00-09:00 range)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. First-break intraday wick-break: build the session high/low from 08:00-09:00 Europe/Brussels,
+    then from 09:00 scan M1 bars; a close below the session low opens a long, a close above the session high opens a short.
+    First trigger only, max one trade per day. TP 10 points, SL 17 points (point_size 0.01). Source: https://github.com/AMItheWise/Goldbacktest
+    (README locked rules; Dukascopy tick data, 2025-02 to 2026-01).
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - mean-reversion
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0927#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+  context_timeframes: []
+session:
+  timezone: Europe/Brussels
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - '17:00'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  tp_pips: 10
+  sl_pips: 17
+indicators:
+  sr:
+    fn: session_range
+    start: 08:00
+    end: 09:00
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close < sr.low
+    order:
+      type: market
+  short:
+    trigger: close > sr.high
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    tp_pips:
+      role: exit
+      min: 5
+      max: 15
+      step: 1
+    sl_pips:
+      role: stop
+      min: 10
+      max: 25
+      step: 1
+  constraints:
+  - sl_pips >= tp_pips
+risk:
+  size: default

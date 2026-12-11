@@ -1,0 +1,80 @@
+# Harvested from explore-20261026-1201#2 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: turnaround_tuesday_us500
+  version: 1
+  name: Turnaround Tuesday — buy US index after a down Monday
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. If Monday closes below the previous trading day''s close, buy at Monday''s
+    close; exit at the first close above the previous day''s high (Monday''s high after entry). No fixed target; held to that
+    condition or 4 days. EdgeLab tested QQQ/SPY 2000-2026: OOS Sharpe 1.17-1.23, 81% win rate, in cash 4 of 5 days. Revisits
+    the failed Monday-drift line with a defined exit (first close above previous day''s high) rather than a fixed hold. Multi-day
+    hold, so swap applies. Source: edgelabtrading.com/blog/turnaround-tuesday (Robin Eriksson).
+
+    '
+  tags:
+  - seasonality
+  - mean-reversion
+  - multi-day
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1201#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '16:00'
+    - '16:05'
+  flatten:
+    before_weekend: true
+  max_hold: 96h
+params:
+  sl_atr: 5.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: close < pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > pd.high
+  time_exit_bars: 24
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 8.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

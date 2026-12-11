@@ -1,0 +1,78 @@
+# Harvested from explore-20261026-0323#1 by the free research agents (2026-11-12); imported untested (T-64).
+formation: '1'
+id: level_age_breakout_continuation
+name: Old-level breakout continuation (72-bar extreme older than 24 bars)
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Alejandro Orbananos Fernandez, ''The age of a price level: do breaks of older highs and lows continue more often?'',
+    MQL5 blog, 12 Nov 2026'
+  link: https://www.mql5.com/en/blogs/post/780188
+  summary: 'On XAUUSD M1 2019-2026, breaks of a 72-hour high/low that has stood for more than 24 hours continued 56.1% of
+    the time versus 49.8% for a level under 15 minutes old (symmetric barriers 0.10 x 14-day ADR, entry at the level or next
+    open).
+
+    '
+  harvest: explore-20261026-0323#1
+description: 'Price closes beyond the highest high (or lowest low) of the previous 72 H1 bars, and that extreme was NOT printed
+  in the most recent 24 bars - i.e. the level is at least 24 hours old. The proxy treats an equal touch inside 24 bars as
+  "fresh"; the source ignores equal touches and counts age from the first print, so this is the conservative form of the filter.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - EURUSD
+  - GBPUSD
+  - AUDUSD
+  - USDJPY
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  window: 72
+  recent: 24
+indicators:
+  dc:
+    fn: donchian
+    length: $window
+  dc_recent:
+    fn: donchian
+    length: $recent
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_above(close, dc.upper[1]) and dc_recent.upper[1] < dc.upper[1]
+  short: cross_below(close, dc.lower[1]) and dc_recent.lower[1] > dc.lower[1]
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-13'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 2067
+  excess_r: 0.04
+  ci: [0.001, 0.078]
+  p: 0.08944
+  q: 0.3966
+  hit: 0.518
+  baseline_hit: 0.5
+  backtest:
+    trades: 2067
+    e_r: -0.056
+    ci: [-0.094, -0.018]
+    pf: 0.89
+    total_r: -116.0
+    cost_atr: 0.098
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.04 R, 90% CI top +0.08 < 0.1; as a trade -0.06R after costs on 2067'
+  report: results/formations/level_age_breakout_continuation.md

@@ -1,0 +1,71 @@
+# Harvested from explore-20261026-2138#2 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: asia_range_failed_breakout_reclaim
+name: Asia-session range failed-breakout reclaim (fade)
+kind: reversal
+source:
+  type: practitioner
+  ref: Xiznit Range Return ORB (TradingView), protected-source strategy description
+  link: https://www.tradingview.com/script/jsQRziBB-Xiznit-Range-Return-ORB
+  summary: 'Asia session: lock opening range, wait for a close beyond it on a faster trigger, then enter on the FADE when
+    price reclaims back inside the range.
+
+    '
+  harvest: explore-20261026-2138#2
+description: 'During the Asia session price often pushes outside its early opening range and then fades back inside it. A
+  close beyond the locked range high/low followed by a later close back inside the range is treated as a failed breakout (fade
+  signal).
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - 08:00
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 00:00
+    end: 08:00
+detect:
+  long: close[1] < sr.low and close > sr.low
+  short: close[1] > sr.high and close < sr.high
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 1400
+  excess_r: -0.005
+  ci: [-0.053, 0.044]
+  p: 0.87143
+  q: 1.0
+  hit: 0.495
+  baseline_hit: 0.499
+  backtest:
+    trades: 1339
+    e_r: -0.379
+    ci: [-0.426, -0.332]
+    pf: 0.43
+    total_r: -507.3
+    cost_atr: 0.418
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.38R after costs on 1339'
+  report: results/formations/asia_range_failed_breakout_reclaim.md

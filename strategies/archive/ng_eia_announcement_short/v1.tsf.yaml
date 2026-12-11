@@ -1,0 +1,71 @@
+# Harvested from explore-20261027-1605#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: ng_eia_announcement_short
+  version: 1
+  name: Natural gas EIA storage report announcement short
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XNGUSD. Short natural gas 90 minutes before the Thursday 10:30 ET EIA storage release
+    and cover 30 minutes after it. Source: Prokopczuk, Wese Simen, Wichmann (2021) "The Natural Gas Announcement Day Puzzle",
+    Energy Journal 42(2): simple strategy short 90 min before to 30 min after announcement yields ~12% annual, Sharpe 1.76
+    after transaction and funding costs (anomaly weakened in recent years).
+
+    '
+  tags:
+  - commodity
+  - natural-gas
+  - event
+  - announcement
+  - short
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1605#1
+market:
+  symbols:
+  - XNGUSD
+  timeframes:
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - thu
+  entry_windows:
+  - - 09:00
+    - 09:05
+  flatten:
+    before_weekend: false
+  max_hold: 120m
+params:
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: high >= low
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 120m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 8.0
+      step: 1.0
+risk:
+  size: default

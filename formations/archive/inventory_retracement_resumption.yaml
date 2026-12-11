@@ -1,0 +1,77 @@
+# Harvested from explore-20261026-0323#2 by the free research agents (2026-11-12); imported untested (T-64).
+formation: '1'
+id: inventory_retracement_resumption
+name: Rob Hoffman inventory retracement bar (trend resumption)
+kind: continuation
+source:
+  type: practitioner
+  ref: Rob Hoffman (Become a Better Trader), Inventory Retracement Bar; rules restated in '4 Strategies For Trading Forex'
+    and WH SelfInvest IRB note; reference implementation m-marqx/Inventory.Retracement.Bar.APP
+  link: https://www.whselfinvest.com/en-lu/trading-platform/trader-tools/technical-analysis/13-rob-hoffman-irb-inventory-retracement-bar
+  summary: 'In an uptrend a bar opens and closes at least 45% of its range below its high (a counter-trend upper-wick bar).
+    Once that selling is absorbed, price resumes the uptrend; the entry is a buy stop one tick above the IRB high, stop one
+    tick below the IRB low, with a trailing exit. Short mirror in a downtrend.
+
+    '
+  harvest: explore-20261026-0323#2
+description: 'Warrick bar in the direction of the prevailing EMA(20) slope: in an up-move the bar leaves at least 45% of its
+  high-low range above max(open,close); in a down-move at least 45% of the range below min(open,close). The formation tests
+  the directional claim (trend resumption); the source''s stop-entry above/below the IRB extreme is the trade version.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  timeframes:
+  - M15
+  - H1
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  wick_pct: 0.45
+  trend_ema: 20
+indicators:
+  ema:
+    fn: ema
+    length: $trend_ema
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: high > low and close > ema and ema > ema[1] and (high - max(open, close)) >= $wick_pct * (high - low)
+  short: high > low and close < ema and ema < ema[1] and (min(open, close) - low) >= $wick_pct * (high - low)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-13'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 131168
+  excess_r: 0.007
+  ci: [0.002, 0.012]
+  p: 0.01446
+  q: 0.1378
+  hit: 0.464
+  baseline_hit: 0.46
+  backtest:
+    trades: 214746
+    e_r: -0.182
+    ci: [-0.187, -0.178]
+    pf: 0.67
+    total_r: -39157.9
+    cost_atr: 0.194
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.01 < 0.1; as a trade -0.18R after costs on 214746'
+  report: results/formations/inventory_retracement_resumption.md

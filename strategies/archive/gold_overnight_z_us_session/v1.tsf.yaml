@@ -1,0 +1,86 @@
+# Harvested from explore-20261027-0920#1 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_overnight_z_us_session
+  version: 1
+  name: Gold overnight z-score to US session direction
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. At the close of the H1 bar ending 08:00 New York, z-score the overnight
+    log return (18:00 NY to 08:00 NY, 14 H1 bars) by the standard deviation of the previous 20 sessions'' overnight returns.
+    z >= 0.5 goes long, z <= -0.5 goes short, filled at the next bar open (08:00 NY); exit at the 16:00 NY open so the position
+    never crosses the financing cut. Source: Stratmill research lead (spot gold intraday session momentum), anchoring Gao
+    et al. (2018) and Baltussen et al. (2021).
+
+    '
+  tags:
+  - momentum
+  - session
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-0920#1
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:00
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  z_entry: 0.5
+  z_lookback: 20
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: time_is("08:00") and (close / close[14] - 1) / stdev(close / close[14] - 1, 480) >= $z_entry
+    order:
+      type: market
+  short:
+    trigger: time_is("08:00") and (close / close[14] - 1) / stdev(close / close[14] - 1, 480) <= -$z_entry
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 8h
+evolution:
+  tune:
+    z_entry:
+      role: entry
+      choices:
+      - 0.25
+      - 0.5
+      - 1.0
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

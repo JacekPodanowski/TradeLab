@@ -1,0 +1,54 @@
+# Written by the Formationer (formations/widen.py): gold_daily_sign_alternation on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: gold_daily_sign_alternation_wide
+name: Gold daily sign alternation (widened)
+kind: reversal
+source: {type: widened, ref: gold_daily_sign_alternation, summary: 'gold_daily_sign_alternation on more data: +
+    AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD, UK100, US500,
+    USDCAD, USDCHF, USDJPY, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, M30, H4 (its own test was inconclusive on the
+    full 10 years: 0 events < 100). Written by the Formationer 2026-11-09, tested like any formation.'}
+description: 'At the first H1 bar after the broker server day boundary, measure the previous 24-hour return. If
+  the prior day closed down, the next day tends to close up; if it closed up, the next day tends to close down.
+  Directional claim equivalent to a daily runs test finding more alternations than a coin with the same up share.
+  Europe/Athens is used as a proxy for the source''s UTC+2/+3 broker server time; 01:00 avoids the daily break,
+  when hour 00 has almost no bars.
+
+  '
+market:
+  symbols: [XAUUSD, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NAS100, NZDUSD, SOLUSD,
+    UK100, US500, USDCAD, USDCHF, USDJPY, XAGUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [M30, H1, H4]
+session:
+  timezone: Europe/Athens
+  windows:
+  - ['01:00', '01:05']
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+detect: {long: 'time_in(''01:00'',''01:05'') and close[1] < close[24]', short: 'time_in(''01:00'',''01:05'') and
+    close[1] > close[24]'}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 44868
+  excess_r: -0.019
+  ci: [-0.031, -0.006]
+  p: 0.01412
+  q: 0.1402
+  hit: 0.49
+  baseline_hit: 0.499
+  backtest:
+    trades: 62773
+    e_r: -0.248
+    ci: [-0.258, -0.237]
+    pf: 0.59
+    total_r: -15562.0
+    cost_atr: 0.215
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top -0.01 < 0.1; as a trade -0.25R after costs on 62773'
+  report: results/formations/gold_daily_sign_alternation_wide.md

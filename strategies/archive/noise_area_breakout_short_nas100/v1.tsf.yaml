@@ -1,0 +1,77 @@
+# Harvested from explore-20261026-1201#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: noise_area_breakout_short_nas100
+  version: 1
+  name: Noise Area Breakout short (Zarattini) — first 5-min candle down
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Short side only of the Zarattini/Aziz/Barbon noise area breakout: if the
+    first 5-minute candle of the US session (09:30-09:35 ET) closes down, sell at 09:35, stop at that candle''s high, target
+    10x the risk, time exit at session close. Companion file covers the long side. Source: ripbacktest.com/posts/intraday-momentum-strategy-papers.
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - breakout
+  - short-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1201#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:35
+    - 09:40
+  flatten:
+    before_weekend: true
+  max_hold: 385m
+params:
+  target_mult: 10.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: close[1] < open[1]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: high[1]
+  take_profit:
+    price: open - $target_mult*(high[1] - open)
+  time_exit: 385m
+evolution:
+  tune:
+    target_mult:
+      role: exit
+      min: 5.0
+      max: 15.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

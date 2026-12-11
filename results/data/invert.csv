@@ -1,6 +1,4 @@
 variant,period,mode,n,e,hi,cost_r,flip_r,passed,why
-bb_squeeze_breakout_6m_low_f@v1,10Y,as_is,195,-0.0125,0.1131,0.1790,-0.4711,0,"E -0.01, 90% high +0.11 ≥ 0"
-elder_ray_bull_bear_power@v1,10Y,as_is,1212,-0.0991,-0.0373,0.0971,-0.1569,0,"flip ≥ -0.16R after costs (+0.10R a trade, twice) < 0.05"
 eu_close_selloff_continuation_f@v1,10Y,as_is,313,0.2060,0.3401,0.0462,-0.4324,0,"E +0.21, 90% high +0.34 ≥ 0"
 eu_close_selloff_continuation_f@v2,10Y,as_is,881,0.0606,0.1442,0.0600,-0.2642,0,"E +0.06, 90% high +0.14 ≥ 0"
 eu_close_selloff_continuation_f@v3,10Y,as_is,334,0.1932,0.3247,0.0454,-0.4155,0,"E +0.19, 90% high +0.32 ≥ 0"
@@ -30,6 +28,8 @@ index_orb@v4,10Y,drop_management,1676,0.1551,0.2458,0.0954,-0.4366,0,"E +0.16, 9
 index_orb@v5,10Y,as_is,1116,0.2218,0.3353,0.0835,-0.5023,0,"E +0.22, 90% high +0.34 ≥ 0"
 index_orb@v6,10Y,as_is,706,0.3246,0.4708,0.0808,-0.6324,0,"E +0.32, 90% high +0.47 ≥ 0"
 index_orb@v7,10Y,as_is,464,0.4584,0.6492,0.0796,-0.8084,0,"E +0.46, 90% high +0.65 ≥ 0"
+jp225_msci_review_close_short@v1,10Y,as_is,39,,,0.4118,,0,39 trades < 100
+us_index_preopen_high_opening_drive@v1,10Y,as_is,1032,0.0751,0.1419,0.0647,-0.2713,0,"E +0.08, 90% high +0.14 ≥ 0"
 xauusd_h4_breakout_ema@v1,10Y,as_is,325,0.1002,0.2248,0.0272,-0.2792,0,"E +0.10, 90% high +0.22 ≥ 0"
 xauusd_h4_breakout_ema@v2,10Y,as_is,241,0.1699,0.3155,0.0251,-0.3657,0,"E +0.17, 90% high +0.32 ≥ 0"
 xauusd_h4_breakout_ema@v3,10Y,as_is,178,0.2666,0.4393,0.0223,-0.4839,0,"E +0.27, 90% high +0.44 ≥ 0"

@@ -1,0 +1,72 @@
+# Harvested from explore-20261026-0201#2 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_asia_europe_session_long
+  version: 1
+  name: Gold long during Asian and European sessions only
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. Time-of-day filter from Wei 2026 session decomposition: gold/silver returns
+    concentrate in Asian (00:00-08:00 UTC) and European (08:00-14:30 UTC) sessions; the US session (14:30-24:00 UTC) subtracts.
+    Hold long from the Asian open to the European close, flat during US hours. 2 ATR stop.
+
+    '
+  tags:
+  - session
+  - time-of-day
+  - gold
+  - silver
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0201#2
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 00:59
+  flatten:
+    before_weekend: false
+  max_hold: 14h
+params:
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 14
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

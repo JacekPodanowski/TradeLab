@@ -1,0 +1,75 @@
+# Harvested from explore-20261016-0541#2 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: h_zscore_extreme_reversion
+name: Extreme Z-score mean reversion
+kind: reversal
+source:
+  type: practitioner
+  ref: blitz_locked, Z-Regime Switch (ZRS) Adaptive Z-Score Reversion and Trend Strategy, TradingView
+  link: https://www.tradingview.com/script/IWsVZZLF-Z-Regime-Switch-Adaptive-Z-Score-Reversion-and-Trend-Strategy/
+  summary: 'Adaptive Z-score strategy: in calm (low-volatility) regimes, fade price extremes; in hot regimes, follow the trend.
+    Reversion trades exit when Z returns to the mean zone.
+
+    '
+  harvest: explore-20261016-0541#2
+description: 'Price closes more than 2 standard deviations from its rolling mean (Z-score crossing +/-2). Claim: price reverts
+  toward the mean within the next 10 bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  z_len: 60
+  z_thresh: 2.0
+indicators:
+  z:
+    fn: zscore
+    length: $z_len
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(z, -$z_thresh)
+  short: cross_above(z, $z_thresh)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 51277
+  excess_r: -0.002
+  ci: [-0.01, 0.006]
+  p: 0.70778
+  q: 0.9755
+  hit: 0.479
+  baseline_hit: 0.472
+  backtest:
+    trades: 71170
+    e_r: -0.195
+    ci: [-0.202, -0.188]
+    pf: 0.66
+    total_r: -13871.0
+    cost_atr: 0.211
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.19R after costs on 71170'
+  report: results/formations/h_zscore_extreme_reversion.md

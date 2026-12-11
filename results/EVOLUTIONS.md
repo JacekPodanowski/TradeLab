@@ -1,6 +1,245 @@
-# EVOLUTIONS · 2026-11-01
+# EVOLUTIONS · 2026-11-12
 
 The evolver's climb (T-69, docs/EVOLUTION.md §4): from a family's best version, every round tries each tune param one step down and up and each optional filter on or off on **train** (and, T-144, up to 3 invented filters: cuts of the trades' own features, judged at 1.5 standard errors), keeps the steps better than the current best (total and R a trade higher, 80-125% of its trades, the gain >= 1 standard error, >= 60% of the years), combines them, and the round's best is evolution e<k>. **Check** (the last 36 months before the holdout) is read once, after the chain: the pick is the latest evolution at least the base's total and R a trade there, on >= 100 trades. Hints = how far the round's starting trades went (MFE, from the backtest's own record): the why of a change, never its judge.
+
+## us_index_preopen_high_opening_drive: C-0359 from us_index_preopen_high_opening_drive@v1 · 2026-11-12 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +77.5R on 1032; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 261 backtests (2 from backfill cells), 0.33 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_min [invented: range100 >= 0.914]; +inv_range20_min [invented: range20 >= 0.858] | +16.3R (+0.022R/tr, 751, score 0.52) | +58.6R (+0.209R/tr, 280, score 2.90) | 23 (invented: range100 >= 0.914, vol <= 0.915, range20 >= 0.858; 65 cuts made) | 2 | losers at +1R first 12%, winners' MFE 1.13R, TP 7%, stops back +1R 20% | yes |
+| 2 | e2 | time_exit_bars 29→28 | +58.6R (+0.209R/tr, 280, score 2.90) | +61.1R (+0.218R/tr, 280, score 3.01) | 22 | 1 | losers at +1R first 10%, winners' MFE 1.30R, TP 10%, stops back +1R 20% | yes |
+| 3 | e3 | time_exit_bars 28→27 | +61.1R (+0.218R/tr, 280, score 3.01) | +70.3R (+0.251R/tr, 280, score 3.44) | 22 | 1 | losers at +1R first 10%, winners' MFE 1.28R, TP 10%, stops back +1R 20% | yes |
+| 4 | e4 | time_exit_bars 27→26 | +70.3R (+0.251R/tr, 280, score 3.44) | +72.1R (+0.258R/tr, 280, score 3.54) | 22 | 1 | losers at +1R first 11%, winners' MFE 1.14R, TP 10%, stops back +1R 20% | yes |
+| 5 | e5 | - | +72.1R (+0.258R/tr, 280, score 3.54) | - | 22 | 0 | losers at +1R first 11%, winners' MFE 1.07R, TP 10%, stops back +1R 20% | no |
+| 6 (½ step) | e5 | - | +72.1R (+0.258R/tr, 280, score 3.54) | - | 4 | 0 | losers at +1R first 11%, winners' MFE 1.07R, TP 10%, stops back +1R 20% | no |
+
+Check (base: +61.2R (+0.218R/tr, 281, score 2.21)):
+
+- e1 (+inv_range100_min [invented: range100 >= 0.914]; +inv_range20_min [invented: range20 >= 0.858]): train +58.6R (+0.209R/tr, 280, score 2.90), check +6.8R (+0.060R/tr, 113, score 0.43): check score +2.21→+0.43, total +61.2→+6.8R: below the base
+- e2 (+inv_range100_min [invented: range100 >= 0.914]; +inv_range20_min [invented: range20 >= 0.858]; time_exit_bars 29→28): train +61.1R (+0.218R/tr, 280, score 3.01), check +7.4R (+0.065R/tr, 113, score 0.46): check score +2.21→+0.46, total +61.2→+7.4R: below the base
+- e3 (+inv_range100_min [invented: range100 >= 0.914]; +inv_range20_min [invented: range20 >= 0.858]; time_exit_bars 29→27): train +70.3R (+0.251R/tr, 280, score 3.44), check +6.5R (+0.058R/tr, 113, score 0.41): check score +2.21→+0.41, total +61.2→+6.5R: below the base
+- e4 (+inv_range100_min [invented: range100 >= 0.914]; +inv_range20_min [invented: range20 >= 0.858]; time_exit_bars 29→26): train +72.1R (+0.258R/tr, 280, score 3.54), check +4.6R (+0.041R/tr, 113, score 0.29): check score +2.21→+0.29, total +61.2→+4.6R: below the base
+
+## gold_seasonal_donchian: C-0358 from gold_seasonal_donchian@v1 · 2026-11-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +8.5R on 200; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 56 backtests (1 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -12.0R (-0.092R/tr, 131, score -0.79) | - | 22 (invented: trend_d1 >= 2.663, trend >= 2.173, trend_h4 >= 2.294; 17 cuts made) | 0 | losers at +1R first 19%, winners' MFE 1.88R, TP 4%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | -12.0R (-0.092R/tr, 131, score -0.79) | - | 6 | 0 | losers at +1R first 19%, winners' MFE 1.88R, TP 4%, stops back +1R 18% | no |
+
+## bernstein_sma18_reversal_m30: C-0357 from bernstein_sma18_reversal_m30@v1 · 2026-11-11 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +2.9R on 1307, 5Y +15.2R on 2202; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 54 backtests (1 from backfill cells), 0.03 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -62.7R (-0.019R/tr, 3240, score -3.04) | - | 21 (invented: body >= 1.114, range20 >= 0.584, hour <= 10; 173 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.45R, TP 5%, stops back +1R 0% | no |
+| 2 (½ step) | e1 | - | -62.7R (-0.019R/tr, 3240, score -3.04) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.45R, TP 5%, stops back +1R 0% | no |
+
+## xauusd_vol_band_breakout: C-0356 from xauusd_vol_band_breakout@v1 · 2026-11-10 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +22.2R on 772, 5Y +0.3R on 1299; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 53 backtests (1 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -54.6R (-0.031R/tr, 1771, score -1.02) | - | 20 (invented: body >= 1.379, vol >= 1.133, trend >= 2.558; 174 cuts made) | 0 | losers at +1R first 14%, winners' MFE 1.93R, TP 0%, stops back +1R 21% | no |
+| 2 (½ step) | e1 | - | -54.6R (-0.031R/tr, 1771, score -1.02) | - | 4 | 0 | losers at +1R first 14%, winners' MFE 1.93R, TP 0%, stops back +1R 21% | no |
+
+## first_15m_candle_direction: C-0354 from first_15m_candle_direction@v1 · 2026-11-10 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +45.1R on 1543, 5Y +83.7R on 2572; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 68 backtests (2 from backfill cells), 0.03 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -124.8R (-0.035R/tr, 3587, score -1.72) | - | 16 (invented: range20 >= 0.864, body >= 1.662, range100 >= 0.881; 156 cuts made) | 0 | losers at +1R first 6%, winners' MFE 1.12R, TP 0%, stops back +1R 10% | no |
+| 2 (½ step) | e1 | - | -124.8R (-0.035R/tr, 3587, score -1.72) | - | 2 | 0 | losers at +1R first 6%, winners' MFE 1.12R, TP 0%, stops back +1R 10% | no |
+
+## rsi_breakout_above_70: C-0353 from rsi_breakout_above_70@v1 · 2026-11-10 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +46.9R on 1148, 5Y +120.8R on 1914; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 80 backtests (2 from backfill cells), 0.08 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -102.1R (-0.039R/tr, 2626, score -1.37) | - | 22 (invented: trend >= 4.008, body >= 0.712, range100 >= 0.973; 170 cuts made) | 0 | losers at +1R first 11%, winners' MFE 1.53R, TP 0%, stops back +1R 12% | no |
+| 2 (½ step) | e1 | - | -102.1R (-0.039R/tr, 2626, score -1.37) | - | 2 | 0 | losers at +1R first 11%, winners' MFE 1.53R, TP 0%, stops back +1R 12% | no |
+
+## gap_down_continuation_ny_open: C-0352 from gap_down_continuation_ny_open@v1 · 2026-11-09 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +21.3R on 371, 5Y +36.3R on 722; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 288 backtests (6 from backfill cells), 0.17 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_max [invented: trend <= -3.56] | -171.0R (-0.185R/tr, 922, score -2.64) | +29.2R (+0.158R/tr, 185, score 0.79) | 18 (invented: trend <= -3.56, range100 <= 0.171, trend_d1 <= -13.871; 63 cuts made) | 1 | losers at +1R first 20%, winners' MFE 2.70R, TP 0%, stops back +1R 27% | yes |
+| 2 | e2 | +inv_trend_d1_max [invented: trend_d1 <= -4.009]; gap_min 0.005→0.006 | +29.2R (+0.158R/tr, 185, score 0.79) | +56.8R (+0.551R/tr, 103, score 1.78) | 19 (invented: trend_d1 <= -4.009, vol <= 1.444, range100 <= 0.162; 27 cuts made) | 3 | losers at +1R first 23%, winners' MFE 2.74R, TP 0%, stops back +1R 28% | yes |
+| 3 | e3 | - | +56.8R (+0.551R/tr, 103, score 1.78) | - | 17 | 0 | losers at +1R first 18%, winners' MFE 2.75R, TP 0%, stops back +1R 30% | no |
+| 4 (½ step) | e3 | - | +56.8R (+0.551R/tr, 103, score 1.78) | - | 4 | 0 | losers at +1R first 18%, winners' MFE 2.75R, TP 0%, stops back +1R 30% | no |
+
+Check (base: +21.3R (+0.057R/tr, 371, score 0.50)):
+
+- e1 (+inv_trend_max [invented: trend <= -3.56]): train +29.2R (+0.158R/tr, 185, score 0.79), check +0.8R (+0.008R/tr, 90): 90 trades < 100
+- e2 (+inv_trend_max [invented: trend <= -3.56]; +inv_trend_d1_max [invented: trend_d1 <= -4.009]; gap_min 0.005→0.006): train +56.8R (+0.551R/tr, 103, score 1.78), check -13.2R (-0.307R/tr, 43): 43 trades < 100
+
+## xauusd_friday_drift_long: C-0351 from xauusd_friday_drift_long@v1 · 2026-11-08 · **noise**
+
+the climb finds as much on shuffled prices: gain +1.178R a trade; 2 of 7 shuffled paths at least as good (best +1.720), p ≥ 0.030 > 0.02. Qualified by 10Y +60.1R on 507; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 557 backtests (2 from backfill cells), 0.46 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_range100_min [invented: range100 >= 0.191]; sl_atr 1.0→1.5 | +24.9R (+0.070R/tr, 355, score 0.56) | +56.9R (+0.200R/tr, 285, score 1.74) | 16 (invented: range100 >= 0.191, range20 >= 0.619, trend >= -0.631; 42 cuts made) | 2 | losers at +1R first 27%, winners' MFE 3.99R, TP 0%, stops back +1R 43% | yes |
+| 2 | e2 | - | +56.9R (+0.200R/tr, 285, score 1.74) | - | 17 (invented: trend <= 1.436, range20 <= 0.839, body <= 0.106; 36 cuts made) | 0 | losers at +1R first 24%, winners' MFE 2.70R, TP 0%, stops back +1R 38% | no |
+| 3 (½ step) | e2 | - | +56.9R (+0.200R/tr, 285, score 1.74) | - | 2 | 0 | losers at +1R first 24%, winners' MFE 2.70R, TP 0%, stops back +1R 38% | no |
+
+Check (base: +35.2R (+0.232R/tr, 152, score 1.14)):
+
+- e1 (+inv_range100_min [invented: range100 >= 0.191]; sl_atr 1.0→1.5): train +56.9R (+0.200R/tr, 285, score 1.74), check +26.6R (+0.200R/tr, 133, score 1.18): 133 trades; check score +1.14→+1.18, total +35.2→+26.6R ← **the pick**
+
+Noise test (the same climb on shuffled prices): **failed**: gain +1.178 in score; 2 of 7 paths at least as good (their best +1.720), p 0.0297, needs ≤ 0.02 on 100; 461 backtests on noise.
+
+## premarket_move_fade_us_index: C-0349 from premarket_move_fade_us_index@v1 · 2026-11-08 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +8.5R on 176, 5Y +12.5R on 393; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 220 backtests (4 from backfill cells), 0.27 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_vol_short_max [invented: vol <= 1.071 (short)]; +inv_weekday_short_max [invented: weekday <= 1 (short)] | -10.3R (-0.026R/tr, 400, score -0.46) | +23.0R (+0.092R/tr, 250, score 1.30) | 19 (invented: vol <= 1.071 (short), trend_h4 <= -26.766 (short), weekday <= 1 (short); 140 cuts made) | 3 | losers at +1R first 5%, winners' MFE 1.14R, TP 0%, stops back +1R 9% | yes |
+| 2 | e2 | sl_atr 10.0→9.0; move_pct 0.004→0.0045; hold_bars 44→49 | +23.0R (+0.092R/tr, 250, score 1.30) | +41.5R (+0.206R/tr, 202, score 2.33) | 18 | 3 | losers at +1R first 4%, winners' MFE 1.14R, TP 0%, stops back +1R 8% | yes |
+| 3 | e3 | - | +41.5R (+0.206R/tr, 202, score 2.33) | - | 17 | 0 | losers at +1R first 11%, winners' MFE 1.24R, TP 0%, stops back +1R 7% | no |
+| 4 (½ step) | e3 | - | +41.5R (+0.206R/tr, 202, score 2.33) | - | 5 | 0 | losers at +1R first 11%, winners' MFE 1.24R, TP 0%, stops back +1R 7% | no |
+
+Check (base: +8.5R (+0.048R/tr, 176, score 0.55)):
+
+- e1 (+inv_vol_short_max [invented: vol <= 1.071 (short)]; +inv_weekday_short_max [invented: weekday <= 1 (short)]): train +23.0R (+0.092R/tr, 250, score 1.30), check +3.4R (+0.037R/tr, 91): 91 trades < 100
+- e2 (+inv_vol_short_max [invented: vol <= 1.071 (short)]; +inv_weekday_short_max [invented: weekday <= 1 (short)]; sl_atr 10.0→9.0; move_pct 0.004→0.0045; hold_bars 44→49): train +41.5R (+0.206R/tr, 202, score 2.33), check +3.6R (+0.054R/tr, 67): 67 trades < 100
+
+## noise_area_breakout_short_nas100: C-0348 from noise_area_breakout_short_nas100@v1 · 2026-11-07 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +11.8R on 771, 5Y +27.6R on 1348; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 68 backtests (2 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -297.4R (-0.168R/tr, 1769, score -2.49) | - | 16 (invented: range20 <= 0.081, body <= -0.972, trend <= -3.428; 63 cuts made) | 0 | losers at +1R first 29%, winners' MFE 2.56R, TP 15%, stops back +1R 38% | no |
+| 2 (½ step) | e1 | - | -297.4R (-0.168R/tr, 1769, score -2.49) | - | 2 | 0 | losers at +1R first 29%, winners' MFE 2.56R, TP 15%, stops back +1R 38% | no |
+
+## nas100_floor_pivot_bounce: C-0346 from nas100_floor_pivot_bounce@v1 · 2026-11-06 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +140.6R on 2084, 5Y +122.7R on 3480; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 150 backtests (3 from backfill cells), 0.07 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -852.4R (-0.169R/tr, 5045, score -3.95) | - | 20 (invented: trend_h4 <= -4.149, trend_d1 <= -5.361, range100 <= 0.181; 176 cuts made) | 0 | losers at +1R first 24%, winners' MFE 2.58R, TP 0%, stops back +1R 38% | no |
+| 2 (½ step) | e1 | - | -852.4R (-0.169R/tr, 5045, score -3.95) | - | 2 | 0 | losers at +1R first 24%, winners' MFE 2.58R, TP 0%, stops back +1R 38% | no |
+
+## aroon_bb_dip_scalp: C-0345 from aroon_bb_dip_scalp@v1 · 2026-11-05 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +0.3R on 692; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 308 backtests (8 from backfill cells), 0.1 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_d1_min [invented: trend_d1 >= 4.452] | +9.6R (+0.022R/tr, 433, score 0.34) | +26.9R (+0.099R/tr, 272, score 1.08) | 22 (invented: hour <= 4, body >= -0.889, trend_d1 >= 4.452; 56 cuts made) | 1 | losers at +1R first 7%, winners' MFE 0.99R, TP 0%, stops back +1R 19% | yes |
+| 2 | e2 | - | +26.9R (+0.099R/tr, 272, score 1.08) | - | 23 (invented: trend <= 1.742, trend_h4 <= 6.064, range100 <= 0.787; 47 cuts made) | 0 | losers at +1R first 10%, winners' MFE 1.34R, TP 0%, stops back +1R 24% | no |
+| 3 (½ step) | e2 | - | +26.9R (+0.099R/tr, 272, score 1.08) | - | 2 | 0 | losers at +1R first 10%, winners' MFE 1.34R, TP 0%, stops back +1R 24% | no |
+
+Check (base: -9.3R (-0.036R/tr, 259, score -0.44)):
+
+- e1 (+inv_trend_d1_min [invented: trend_d1 >= 4.452]): train +26.9R (+0.099R/tr, 272, score 1.08), check -3.2R (-0.019R/tr, 164, score -0.18): check score -0.44→-0.18, total -9.3→-3.2R: below the base
+
+## rsi2_us_index_dip: C-0344 from rsi2_us_index_dip@v1 · 2026-11-05 · **nothing**
+
+no evolution: nothing left to change. Qualified by 10Y +0.0R on 198; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: nothing left to change; 52 backtests (2 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -7.5R (-0.063R/tr, 120, score -1.27) | - | 11 (invented: none; 0 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.20R, TP 0%, stops back +1R 7% | no |
+| 2 (½ step) | e1 | - | -7.5R (-0.063R/tr, 120, score -1.27) | - | 0 | 0 | losers at +1R first 0%, winners' MFE 0.20R, TP 0%, stops back +1R 7% | no |
+
+## stagge_dax_turnaround: C-0342 from stagge_dax_turnaround@v1 · 2026-11-05 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +23.7R on 182; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 97 backtests (2 from backfill cells), 0.11 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_h4_min [invented: trend_h4 >= -17.121] | +17.1R (+0.126R/tr, 136, score 1.54) | +23.4R (+0.215R/tr, 109, score 2.34) | 19 (invented: trend_h4 >= -17.121, body >= -0.413, trend >= -2.505; 14 cuts made) | 1 | losers at +1R first 4%, winners' MFE 0.85R, TP 0%, stops back +1R 22% | yes |
+| 2 | e2 | - | +23.4R (+0.215R/tr, 109, score 2.34) | - | 17 (invented: none; 0 cuts made) | 0 | losers at +1R first 5%, winners' MFE 0.84R, TP 0%, stops back +1R 26% | no |
+| 3 (½ step) | e2 | - | +23.4R (+0.215R/tr, 109, score 2.34) | - | 2 | 0 | losers at +1R first 5%, winners' MFE 0.84R, TP 0%, stops back +1R 26% | no |
+
+Check (base: +6.6R (+0.144R/tr, 46, score 0.97)):
+
+- e1 (+inv_trend_h4_min [invented: trend_h4 >= -17.121]): train +23.4R (+0.215R/tr, 109, score 2.34), check +5.3R (+0.127R/tr, 42): 42 trades < 100
+
+## xauusd_h4_donchian_ema200: C-0341 from xauusd_h4_donchian_ema200@v1 · 2026-11-04 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 10Y +9.8R on 476; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 53 backtests (1 from backfill cells), 0.02 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | -17.6R (-0.059R/tr, 298, score -1.15) | - | 21 (invented: weekday >= 3, vol <= 0.975, trend_d1 >= 5.16; 54 cuts made) | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 39%, stops back +1R 18% | no |
+| 2 (½ step) | e1 | - | -17.6R (-0.059R/tr, 298, score -1.15) | - | 4 | 0 | losers at +1R first 0%, winners' MFE 0.99R, TP 39%, stops back +1R 18% | no |
+
+## btc_h1_macd_d1_trend: C-0340 from btc_h1_macd_d1_trend@v1 · 2026-11-04 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 3Y +5.3R on 450, 5Y +4.8R on 709; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 192 backtests (2 from backfill cells), 0.05 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_trend_h4_min [invented: trend_h4 >= 7.224] | -45.6R (-0.065R/tr, 701, score -1.09) | +24.4R (+0.174R/tr, 140, score 1.08) | 19 (invented: body >= 0.631, trend >= 2.83, trend_h4 >= 7.224; 70 cuts made) | 1 | losers at +1R first 10%, winners' MFE 2.01R, TP 0%, stops back +1R 28% | yes |
+| 2 | e2 | sl_atr 2.0→1.5 | +24.4R (+0.174R/tr, 140, score 1.08) | +33.9R (+0.242R/tr, 140, score 1.21) | 20 (invented: trend <= 5.466, body >= 0.29, trend_d1 >= 9.833; 15 cuts made) | 1 | losers at +1R first 9%, winners' MFE 1.99R, TP 0%, stops back +1R 36% | yes |
+| 3 | e3 | +inv_trend_max [invented: trend <= 5.466] | +33.9R (+0.242R/tr, 140, score 1.21) | +42.6R (+0.384R/tr, 111, score 1.55) | 19 (invented: trend <= 5.466, body >= 0.29, trend_d1 >= 9.833; 15 cuts made) | 1 | losers at +1R first 16%, winners' MFE 2.63R, TP 0%, stops back +1R 25% | yes |
+| 4 | e4 | - | +42.6R (+0.384R/tr, 111, score 1.55) | - | 17 | 0 | losers at +1R first 16%, winners' MFE 2.89R, TP 0%, stops back +1R 28% | no |
+| 5 (½ step) | e4 | - | +42.6R (+0.384R/tr, 111, score 1.55) | - | 1 | 0 | losers at +1R first 16%, winners' MFE 2.89R, TP 0%, stops back +1R 28% | no |
+
+Check (base: +5.3R (+0.012R/tr, 450, score 0.19)):
+
+- e1 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]): train +24.4R (+0.174R/tr, 140, score 1.08), check +5.2R (+0.064R/tr, 81): 81 trades < 100
+- e2 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]; sl_atr 2.0→1.5): train +33.9R (+0.242R/tr, 140, score 1.21), check +8.4R (+0.104R/tr, 81): 81 trades < 100
+- e3 (+inv_trend_h4_min [invented: trend_h4 >= 7.224]; sl_atr 2.0→1.5; +inv_trend_max [invented: trend <= 5.466]): train +42.6R (+0.384R/tr, 111, score 1.55), check -0.9R (-0.013R/tr, 68): 68 trades < 100
+
+## first_hour_range_continuation: C-0338 from first_hour_range_continuation@v1 · 2026-11-04 · **refused**
+
+the base on train: 73 trades < 100. Qualified by 10Y +60.6R on 100; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: -; 2 backtests (2 from backfill cells), 0.0 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+
+## usdjpy_h1_donchian_engine: C-0337 from usdjpy_h1_donchian_engine@v1 · 2026-11-04 · **nothing**
+
+no evolution holds on check: at least the base's score there, on a total above 0. Qualified by 10Y +187.9R on 638; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 110 backtests (0 from backfill cells), 0.21 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | trail_atr 8.0→7.0 | +126.1R (+0.285R/tr, 442, score 2.76) | +128.4R (+0.290R/tr, 442, score 2.81) | 23 (invented: trend >= 2.581, body >= 0.706, range100 >= 0.582; 55 cuts made) | 1 | losers at +1R first 35%, winners' MFE 3.20R, TP 0%, stops back +1R 36% | yes |
+| 2 | e2 | - | +128.4R (+0.290R/tr, 442, score 2.81) | - | 23 (invented: trend >= 2.581, body >= 0.706, range100 >= 0.582; 55 cuts made) | 0 | losers at +1R first 34%, winners' MFE 3.20R, TP 0%, stops back +1R 35% | no |
+| 3 (½ step) | e2 | - | +128.4R (+0.290R/tr, 442, score 2.81) | - | 6 | 0 | losers at +1R first 34%, winners' MFE 3.20R, TP 0%, stops back +1R 35% | no |
+
+Check (base: +61.0R (+0.310R/tr, 197, score 2.15)):
+
+- e1 (trail_atr 8.0→7.0): train +128.4R (+0.290R/tr, 442, score 2.81), check +56.0R (+0.284R/tr, 197, score 2.05): check score +2.15→+2.05, total +61.0→+56.0R: below the base
+
+## macd_4h_rhythm: C-0336 from macd_4h_rhythm@v1 · 2026-11-03 · **too_few**
+
+too few trades to check (each evolution under 100 on check). Qualified by 10Y +15.1R on 826; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 142 backtests (4 from backfill cells), 0.04 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | +inv_body_max [invented: body <= 0.68]; +inv_range20_short_min [invented: range20 >= 0.377 (short)] | +17.9R (+0.031R/tr, 586, score 0.53) | +74.2R (+0.326R/tr, 228, score 3.28) | 20 (invented: range20 >= 0.377 (short), body <= 0.68, trend_d1 >= 1.31; 170 cuts made) | 2 | losers at +1R first 22%, winners' MFE 2.00R, TP 28%, stops back +1R 29% | yes |
+| 2 | e2 | - | +74.2R (+0.326R/tr, 228, score 3.28) | - | 19 | 0 | losers at +1R first 25%, winners' MFE 2.00R, TP 37%, stops back +1R 29% | no |
+| 3 (½ step) | e2 | - | +74.2R (+0.326R/tr, 228, score 3.28) | - | 2 | 0 | losers at +1R first 25%, winners' MFE 2.00R, TP 37%, stops back +1R 29% | no |
+
+Check (base: -2.8R (-0.012R/tr, 240, score -0.13)):
+
+- e1 (+inv_body_max [invented: body <= 0.68]; +inv_range20_short_min [invented: range20 >= 0.377 (short)]): train +74.2R (+0.326R/tr, 228, score 3.28), check -9.8R (-0.118R/tr, 83): 83 trades < 100
+
+## keltner_d1_trend: C-0334 from keltner_d1_trend@v8 · 2026-11-02 · **nothing**
+
+no evolution: no step better on train, at full and half steps. Qualified by 3Y +176.0R on 217, 5Y +216.6R on 338; train 2016-05-01..2023-05-01, check 2023-05-01..2026-05-01; ended: no step better on train, at full and half steps; 185 backtests (5 from backfill cells), 0.55 h.
+
+| round | e | change | train before | train after | tried | better | hints (before) | kept |
+|---|---|---|---|---|---|---|---|---|
+| 1 | e1 | - | +39.4R (+0.090R/tr, 436, score 0.62) | - | 15 (invented: trend_h4 >= 3.805, weekday <= 2, body >= 1.276; 54 cuts made) | 0 | losers at +1R first 41%, winners' MFE 6.23R, TP 0%, stops back +1R 36% | no |
+| 2 (½ step) | e1 | - | +39.4R (+0.090R/tr, 436, score 0.62) | - | 3 | 0 | losers at +1R first 41%, winners' MFE 6.23R, TP 0%, stops back +1R 36% | no |
 
 ## opex_week_mon_fri_long: C-0333 from opex_week_mon_fri_long@v1 · 2026-11-01 · **nothing**
 

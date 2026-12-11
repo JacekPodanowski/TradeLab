@@ -1,0 +1,103 @@
+# Harvested from usdjpy-h1-breakout-trend-evidence#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: usdjpy_h1_donchian_engine
+  version: 1
+  name: USDJPY H1 Donchian Engine (long-only, wide trail, timed exit)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY H1 only, long-only. Reopens the Donchian/Turtle continuation line with the exact
+    FXEA365 "DONCHIAN ENGINE Free" settings: buy when the just-closed bar closes above the previous 40-bar Donchian upper
+    channel; initial stop 2.0 x ATR(14); trail 8.0 x ATR(14); close after 60 bars; one position at a time. The vendor reports
+    631 trades, PF 1.50, 34.55% wins, 10.34% max equity drawdown on 2017-2026 Dukascopy real ticks, but charges zero commission
+    and zero swap, and an independent H1 Donchian sweep reports 0/2,400 positive configurations. Test as a falsification of
+    the vendor claim, not as a recommended edge. Source: https://fxea365.com/en/ea/donchian-engine-free
+
+    '
+  tags:
+  - trend
+  - breakout
+  - donchian
+  - usdjpy
+  - long_only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: usdjpy-h1-breakout-trend-evidence#1
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 7d
+params:
+  channel: 40
+  sl_atr: 2.0
+  trail_atr: 8.0
+  hold_bars: 60
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  dc:
+    fn: donchian
+    length: $channel
+open:
+  long:
+    trigger: close > dc.upper[1]
+    order:
+      type: market
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_atr
+    activate_r: 0
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    channel:
+      role: entry
+      choices:
+      - 20
+      - 40
+      - 55
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    trail_atr:
+      role: exit
+      min: 4.0
+      max: 12.0
+      step: 1.0
+    hold_bars:
+      role: exit
+      min: 30
+      max: 120
+      step: 10
+  constraints:
+  - trail_atr >= sl_atr
+risk:
+  size: default

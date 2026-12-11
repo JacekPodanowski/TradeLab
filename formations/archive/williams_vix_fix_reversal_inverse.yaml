@@ -1,0 +1,53 @@
+# Written by the Formationer: the inverse of williams_vix_fix_reversal (its event study moved against its claim).
+# Rewritten whenever williams_vix_fix_reversal is tested; change williams_vix_fix_reversal, not this file.
+formation: '1'
+id: williams_vix_fix_reversal_inverse
+name: Williams Vix Fix volatility-spike reversal (inverse)
+kind: reversal
+source: {type: inverted, ref: williams_vix_fix_reversal, summary: 'The opposite of williams_vix_fix_reversal: its
+    event study moved against its claim (2026-11-06). Written and tested by the Formationer together with it, never
+    on its own.'}
+description: 'When the Williams Vix Fix (a price-derived volatility measure) reaches an extreme (above its 2-sigma
+  band or its 85th percentile over 50 bars) and price closes below the lower Bollinger band, price tends to revert
+  upward. Mirror for shorts: inverted WVF extreme with price above the upper Bollinger band.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, US500, BTCUSD]
+  timeframes: [M15, H1]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {}
+indicators:
+  hh: {fn: highest, length: 20}
+  ll: {fn: lowest, length: 20}
+  bb: {fn: bbands, length: 20, mult: 2.0}
+  atr: {fn: atr, length: 14}
+detect: {long: '((((hh - low) / hh * 100) >= (mean(((hh - low) / hh * 100), 20) + 2 * stdev(((hh - low) / hh * 100),
+    20))) or (((hh - low) / hh * 100) >= (highest(((hh - low) / hh * 100), 50) * 0.85))) and close < bb.lower',
+  short: '((((high - ll) / ll * 100) <= (mean(((high - ll) / ll * 100), 20) + 2 * stdev(((high - ll) / ll * 100),
+    20))) or (((high - ll) / ll * 100) <= (lowest(((high - ll) / ll * 100), 50) * 0.99))) and close > bb.upper'}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  inverted_from: williams_vix_fix_reversal
+  period: 2016-05 .. 2026-05
+  events: 36913
+  excess_r: 0.02
+  ci: [0.01, 0.029]
+  p: 0.00102
+  q: 0.0092
+  backtest:
+    trades: 64697
+    e_r: -0.242
+    ci: [-0.251, -0.233]
+    pf: 0.59
+    total_r: -15639.8
+    cost_atr: 0.269
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.009) doesn''t pay: -0.24R after costs'
+  report: results/formations/williams_vix_fix_reversal_inverse.md

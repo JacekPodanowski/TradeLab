@@ -27,7 +27,7 @@
 <rect x='331' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 13h UTC: no trades</title></rect>
 <rect x='353' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 14h UTC: no trades</title></rect>
 <rect x='375' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 15h UTC: no trades</title></rect>
-<rect x='397' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 16h UTC: E -1.11R, N 2</title></rect>
+<rect x='397' y='45' width='20' height='20' rx='3' fill='#33A690' fill-opacity='0.72'><title>Mon 16h UTC: E +0.63R, N 6</title></rect>
 <rect x='419' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 17h UTC: no trades</title></rect>
 <rect x='441' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 18h UTC: no trades</title></rect>
 <rect x='463' y='45' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Mon 19h UTC: no trades</title></rect>
@@ -52,7 +52,7 @@
 <rect x='331' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 13h UTC: no trades</title></rect>
 <rect x='353' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 14h UTC: no trades</title></rect>
 <rect x='375' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 15h UTC: E -1.13R, N 2</title></rect>
-<rect x='397' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 16h UTC: E -1.25R, N 2</title></rect>
+<rect x='397' y='67' width='20' height='20' rx='3' fill='#33A690' fill-opacity='0.69'><title>Tue 16h UTC: E +0.58R, N 6</title></rect>
 <rect x='419' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 17h UTC: no trades</title></rect>
 <rect x='441' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 18h UTC: no trades</title></rect>
 <rect x='463' y='67' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Tue 19h UTC: no trades</title></rect>
@@ -77,7 +77,7 @@
 <rect x='331' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 13h UTC: no trades</title></rect>
 <rect x='353' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 14h UTC: no trades</title></rect>
 <rect x='375' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 15h UTC: E -1.15R, N 2</title></rect>
-<rect x='397' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 16h UTC: E +4.15R, N 2</title></rect>
+<rect x='397' y='89' width='20' height='20' rx='3' fill='#33A690' fill-opacity='1.0'><title>Wed 16h UTC: E +1.49R, N 8</title></rect>
 <rect x='419' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 17h UTC: no trades</title></rect>
 <rect x='441' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 18h UTC: no trades</title></rect>
 <rect x='463' y='89' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Wed 19h UTC: no trades</title></rect>
@@ -127,7 +127,7 @@
 <rect x='331' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 13h UTC: no trades</title></rect>
 <rect x='353' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 14h UTC: no trades</title></rect>
 <rect x='375' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 15h UTC: E -1.13R, N 2</title></rect>
-<rect x='397' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 16h UTC: no trades</title></rect>
+<rect x='397' y='133' width='20' height='20' rx='3' fill='#33A690' fill-opacity='0.99'><title>Fri 16h UTC: E +0.98R, N 6</title></rect>
 <rect x='419' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 17h UTC: no trades</title></rect>
 <rect x='441' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 18h UTC: no trades</title></rect>
 <rect x='463' y='133' width='20' height='20' rx='3' fill='#2E292C' fill-opacity='1.0'><title>Fri 19h UTC: no trades</title></rect>

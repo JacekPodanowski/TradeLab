@@ -1,0 +1,88 @@
+# Harvested from explore-20261026-1935#2 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: zscore_meanrev_asian_fx
+  version: 1
+  name: Z-score mean reversion in the Asian session (FX)
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD. Price deviation from a 50-period mean beyond 2.5 standard deviations reverts
+    to the mean; the Asian session (00:00-08:00 UTC) shows higher win rates for this. Source: BacktestEverything (2025) forex
+    mean-reversion backtest on major pairs.
+
+    '
+  tags:
+  - mean-reversion
+  - zscore
+  - asian-session
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1935#2
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 07:59
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  z_entry: 2.5
+  ma_len: 50
+  sl_atr: 1.0
+indicators:
+  z:
+    fn: zscore
+    length: $ma_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: z <= -$z_entry
+    order:
+      type: market
+  short:
+    trigger: z >= $z_entry
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: abs(z) < 0.5
+  time_exit_bars: 8
+evolution:
+  tune:
+    z_entry:
+      role: entry
+      min: 2.0
+      max: 3.0
+      step: 0.25
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

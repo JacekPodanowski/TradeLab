@@ -1,0 +1,67 @@
+# Harvested from explore-20261025-0437#1 by the free research agents (2026-11-05); imported untested (T-64).
+formation: '1'
+id: xauusd_5th_halfhour_momentum
+name: Gold 5th half-hour momentum into the US close
+kind: continuation
+source:
+  type: paper
+  ref: 'Xu, Bouri, Saeed & Wen (2020), Intraday return predictability: Evidence from commodity ETFs and their related volatility
+    indices, Resources Policy 69:101830'
+  link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7480318/
+  summary: 'Across the 13 half-hour intervals of the US equity day (09:30-16:00 ET), the 5th half-hour return (11:30-12:00
+    ET) positively predicts the last half-hour return (15:30-16:00 ET) for GLD. In-sample t = 3.03 (n = 3,532 half-hours,
+    R2 0.49%); the first half-hour is not significant for gold (t = 1.28). Expanding-window out-of-sample R2 = 0.26%. The
+    effect is stronger in the high first-half-hour-volatility split (beta 0.0591, t = 2.82) than in the low split (beta 0.0084,
+    t = 0.44).
+
+    '
+  harvest: explore-20261025-0437#1
+description: 'At 15:30 New York time, measure the sign of the 11:30-12:00 ET return (the 5th of the day''s thirteen half-hours)
+  and take that direction for the last half-hour, 15:30-16:00 ET. The detection bar is 15:25 on M5 (it completes at 15:30);
+  offsets 42 and 48 M5 bars are the closes at 12:00 and 11:30 ET under open-stamped bars. This revisits the failed intraday-momentum
+  line (first-half-hour -> last, and the noise-area breakout), but the predictor here is the 5th half-hour, not the first,
+  and it is specific to gold rather than a generic US-index momentum.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators: {}
+detect:
+  long: time_in('15:25','15:25') and close[42] > close[48]
+  short: time_in('15:25','15:25') and close[42] < close[48]
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-05'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 2486
+  excess_r: 0.003
+  ci: [-0.027, 0.033]
+  p: 0.8758
+  q: 1.0
+  hit: 0.399
+  baseline_hit: 0.397
+  backtest:
+    trades: 2486
+    e_r: -0.314
+    ci: [-0.342, -0.285]
+    pf: 0.46
+    total_r: -779.9
+    cost_atr: 0.36
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.31R after costs on 2486'
+  report: results/formations/xauusd_5th_halfhour_momentum.md

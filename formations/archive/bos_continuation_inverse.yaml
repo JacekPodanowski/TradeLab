@@ -1,0 +1,42 @@
+# Written by the Formationer: the inverse of bos_continuation (its event study moved against its claim).
+# Rewritten whenever bos_continuation is tested; change bos_continuation, not this file.
+formation: '1'
+id: bos_continuation_inverse
+name: Break of structure continuation (inverse)
+kind: continuation
+source: {type: inverted, ref: bos_continuation, summary: 'The opposite of bos_continuation: its event study moved
+    against its claim (2026-11-08). Written and tested by the Formationer together with it, never on its own.'}
+description: 'Market structure break: price closes beyond the prior swing high/low, suggesting the prevailing trend
+  is continuing rather than reversing.
+
+  '
+market:
+  symbols: [XAUUSD, NAS100, EURUSD, GBPUSD]
+  timeframes: [M15, H1]
+params: {}
+indicators:
+  atr: {fn: atr, length: 14}
+  st: {fn: structure}
+detect: {long: st.bos == 1, short: st.bos == -1}
+claim: {horizon_bars: 10, direction: against, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  inverted_from: bos_continuation
+  period: 2016-05 .. 2026-05
+  events: 52857
+  excess_r: 0.016
+  ci: [0.008, 0.024]
+  p: 0.00053
+  q: 0.0098
+  backtest:
+    trades: 56466
+    e_r: -0.172
+    ci: [-0.179, -0.165]
+    pf: 0.69
+    total_r: -9723.3
+    cost_atr: 0.196
+    bracket: not needed
+  why: 'edge +0.02 R (q 0.010) doesn''t pay: -0.17R after costs'
+  report: results/formations/bos_continuation_inverse.md

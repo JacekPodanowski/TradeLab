@@ -1,0 +1,75 @@
+# Harvested from explore-20261025-1819#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: european_open_index_long
+  version: 1
+  name: European-open four-hour S&P 500 long
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. Long-only, once a day: buy the E-mini S&P 500 at 23:30 New York time and exit at
+    03:30 New York, the four hours around the European cash open. No filters, no target. The paper reports that this window
+    accounts for the entire average market return, with a Sharpe of about 1.6 net of costs and a positive return in every
+    year. The source has no stop; a wide 30 x ATR(14) safety stop is added here as a testable param. It revisits the failed
+    long-only overnight index holds (and the index_overnight_tuesday_nas100 draft) with new evidence: a peer-reviewed paper,
+    an exact window, and a much shorter hold than the multi-day cash-CFD holds that financing killed. Source: Bondarenko &
+    Muravyev, "Market Return Around the Clock: A Puzzle", JFQA; https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022109022000783/resource/name/S0022109022000783sup001.pdf
+
+    '
+  tags:
+  - intraday
+  - seasonality
+  - index
+  - overnight
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1819#1
+market:
+  symbols:
+  - US500
+  timeframes:
+  - M1
+session:
+  timezone: America/New_York
+  days:
+  - sun
+  - mon
+  - tue
+  - wed
+  - thu
+  entry_windows:
+  - - '23:30'
+    - 03:30
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  sl_atr: 30.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: time_is("23:30")
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: time_is("03:30")
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 15.0
+      max: 60.0
+      step: 5.0
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,64 @@
+# Harvested from explore-20261026-1528#2 by the free research agents (2026-11-11); imported untested (T-64).
+formation: '1'
+id: nas100_medium_gap_fill
+name: NAS100 medium opening gap fill
+kind: reversal
+source:
+  type: paper
+  ref: 'biagDev/nq-edge-system E1d: 25-50pt gap fills same day 67.6% (NQ)'
+  link: https://github.com/biagDev/nq-edge-system
+  summary: 'A 25-50 point opening gap on NAS100 tends to fill back to the prior close the same session (67.6% fill rate, BH-significant).
+
+    '
+  harvest: explore-20261026-1528#2
+description: 'Medium gap (25-50 index points) between yesterday''s close and today''s open; price tends to revert and fill
+  the gap by the afternoon.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - 09:45
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+detect:
+  long: pd.close - open >= 25 and pd.close - open <= 50
+  short: open - pd.close >= 25 and open - pd.close <= 50
+claim:
+  horizon_bars: 26
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 725
+  excess_r: -0.06
+  ci: [-0.121, 0.001]
+  p: 0.10432
+  q: 0.4333
+  hit: 0.466
+  baseline_hit: 0.496
+  backtest:
+    trades: 1085
+    e_r: -0.154
+    ci: [-0.202, -0.106]
+    pf: 0.72
+    total_r: -167.1
+    cost_atr: 0.171
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top +0.00 < 0.1; as a trade -0.15R after costs on 1085'
+  report: results/formations/nas100_medium_gap_fill.md

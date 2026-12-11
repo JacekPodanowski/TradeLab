@@ -1,0 +1,78 @@
+# Harvested from explore-20261025-2104#2 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: overnight_nasdaq_3down
+  version: 1
+  name: Buy NAS100 after three down closes, hold to next close
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Buy at the close after three consecutive down closes, sell at the next close.
+    Source: EdgeLab Trading, "The Overnight Trading Strategy, Tested on 27 Years of Nasdaq Data" (2026), rules: signal QQQ
+    closes down three days in a row; entry buy at that third close; exit sell at next close; no stops/targets/filters. Revisits
+    the failed overnight-drift line (btc_night_drift) with a selective entry.
+
+    '
+  tags:
+  - intraday
+  - meanreversion
+  - overnight
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-2104#2
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:55'
+    - '16:05'
+  flatten:
+    before_weekend: true
+  max_hold: 24h
+params:
+  sl_atr: 10.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  d1close:
+    fn: price_at
+    time: '16:00'
+    tf: D1
+filters: []
+open:
+  long:
+    trigger: d1close < d1close[1] and d1close[1] < d1close[2] and d1close[2] < d1close[3]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 24h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 5.0
+      max: 15.0
+      step: 2.5
+  constraints: []
+risk:
+  size: default

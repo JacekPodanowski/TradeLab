@@ -507,3 +507,57 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-10-30 · **london_outer_level_take** · rejected; 10,282 events; excess -0.02 R; as a trade -0.24R after costs on 10,244
 - 2026-11-01 · **xauusd_monday_gap_fill** · rejected; 750 events; excess +0.01 R; as a trade -0.08R after costs on 750
 - 2026-11-01 · **failed_breakout_prev_day_high_reversal** · rejected; 38,876 events; excess -0.00 R; as a trade -0.29R after costs on 79,927
+- 2026-11-03 · **asia_expansion_fade** · rejected; 11,207 events; excess +0.01 R; as a trade -0.54R after costs on 12,442
+- 2026-11-03 · **prev_bar_high_break_extension** (+ its inverse) · rejected (its inverse too); 264,743 events; excess -0.01 R
+- 2026-11-03 · **h_zscore_extreme_reversion** · rejected; 51,277 events; excess -0.00 R; as a trade -0.20R after costs on 71,170
+- 2026-11-03 · **asia_range_sweep_reclaim** · rejected; 4,394 events; excess -0.06 R; as a trade -0.31R after costs on 7,442
+- 2026-11-03 · **initial_balance_break_continuation** · rejected; 5,433 events; excess +0.00 R; as a trade -0.17R after costs on 8,353
+- 2026-11-03 · **magic_hours_premarket_reversion** · rejected; 3,213 events; excess +0.00 R; as a trade -0.20R after costs on 4,262
+- 2026-11-03 · **td_sequential_exhaustion_reversal** · rejected; 4,726 events; excess -0.02 R; as a trade -0.14R after costs on 4,863
+- 2026-11-03 · **volatility_spike_reversal** · rejected; 1,094 events; excess -0.04 R; as a trade -0.11R after costs on 1,542
+- 2026-11-04 · **tdi_cross_momentum** · rejected; 4,510 events; excess +0.01 R; as a trade -0.06R after costs on 6,546
+- 2026-11-04 · **session_close_location_continuation** · rejected; 9,898 events; excess +0.00 R; as a trade -0.36R after costs on 9,850
+- 2026-11-04 · **range_expansion_reversal** · rejected; 32,450 events; excess +0.01 R; as a trade -0.24R after costs on 48,604
+- 2026-11-05 · **xauusd_5th_halfhour_momentum** · rejected; 2,486 events; excess +0.00 R; as a trade -0.31R after costs on 2,486
+- 2026-11-05 · **xauusd_am_fix_short** · rejected; 2,578 events; excess +0.00 R; as a trade -0.76R after costs on 2,462
+- 2026-11-05 · **liquidity_sweep_reversal_xauusd** · rejected; 12,248 events; excess -0.00 R; as a trade -0.17R after costs on 14,180
+- 2026-11-05 · **asia_session_expansion_reversal** · rejected; 33,619 events; excess +0.01 R; as a trade -0.43R after costs on 44,811
+- 2026-11-05 · **session_vwap_deviation_breakout** · rejected; 4,763 events; excess -0.00 R; as a trade -0.14R after costs on 7,933
+- 2026-11-06 · **crypto_weekend_negative_monday_decline** · rejected; 916 events; excess +0.01 R; as a trade -0.10R after costs on 916
+- 2026-11-06 · **williams_vix_fix_reversal** (+ its inverse) · rejected (its inverse too); 36,913 events; excess -0.02 R
+- 2026-11-06 · **nas100_vix_band_reversion** (+ its inverse) · rejected (its inverse too); 1,281 events; excess -0.09 R
+- 2026-11-06 · **us_index_930_midpoint_reversion** · rejected; 8,175 events; excess +0.01 R; as a trade -0.17R after costs on 14,908
+- 2026-11-06 · **us_index_930_retest_continuation** · rejected; 3,728 events; excess +0.02 R; as a trade -0.15R after costs on 3,973
+- 2026-11-07 · **wide_range_bar_continuation** · rejected; 50,101 events; excess +0.01 R; as a trade -0.18R after costs on 62,323
+- 2026-11-07 · **h_shallow_session_extreme_fade_2** · rejected; 272 events; excess +0.03 R; as a trade -0.14R after costs on 272
+- 2026-11-08 · **crypto_21utc_up_tilt** · rejected; 13,583 events; excess +0.00 R; as a trade -0.32R after costs on 12,288
+- 2026-11-08 · **bos_continuation** (+ its inverse) · rejected (its inverse too); 52,857 events; excess -0.02 R
+- 2026-11-08 · **liquidity_sweep_reversal** · rejected; 228,378 events; excess +0.01 R; as a trade -0.30R after costs on 425,608
+- 2026-11-08 · **td13_rsi_exhaustion_reversal** · rejected; 1,594 events; excess +0.02 R; as a trade -0.10R after costs on 1,740
+- 2026-11-08 · **eia_inventory_shock_reversal** · superseded by eia_inventory_shock_reversal_wide (the same claim on more data: rejected); 78 events; excess +0.16 R
+- 2026-11-08 · **eia_inventory_shock_reversal_wide** · rejected; 260 events; excess +0.03 R; as a trade -0.34R after costs on 251
+- 2026-11-08 · **asia_range_failed_breakout_reclaim** · rejected; 1,400 events; excess -0.01 R; as a trade -0.38R after costs on 1,339
+- 2026-11-09 · **btc_12h_session_reversal** · rejected; 3,009 events; excess -0.04 R; as a trade -0.28R after costs on 4,527
+- 2026-11-09 · **eth_daytime_session_reversal** · rejected; 2,211 events; excess +0.03 R; as a trade -0.25R after costs on 2,176
+- 2026-11-09 · **us_index_open_gap_fill** · rejected; 4,985 events; excess +0.00 R; as a trade -0.23R after costs on 4,931
+- 2026-11-09 · **large_bar_shock_reversal** · rejected; 38,074 events; excess +0.02 R; as a trade -0.26R after costs on 42,170
+- 2026-11-09 · **london_ny_open_bias** · rejected; 11,938 events; excess +0.02 R; as a trade -0.30R after costs on 15,986
+- 2026-11-09 · **orb_internal_direction_continuation** · rejected; 5,130 events; excess -0.00 R; as a trade -0.21R after costs on 5,122
+- 2026-11-09 · **small_gap_fill_ny_open** · rejected; 273 events; excess +0.04 R; as a trade -0.18R after costs on 297
+- 2026-11-09 · **us_index_gap_up_continuation** · rejected; 1,865 events; excess +0.03 R; as a trade -0.18R after costs on 1,865
+- 2026-11-09 · **pivot_pullback** · rejected; 590 events; excess +0.04 R; as a trade -0.11R after costs on 717
+- 2026-11-10 · **algorex_ny_sweep_fvg** · rejected; 1,705 events; excess +0.05 R; as a trade -0.11R after costs on 3,045
+- 2026-11-10 · **large_momentum_bar_continuation** · rejected; 112,830 events; excess +0.00 R; as a trade -0.18R after costs on 165,188
+- 2026-11-10 · **gold_silver_ratio_reversion** · rejected; 4,496 events; excess +0.03 R; as a trade -0.12R after costs on 7,624
+- 2026-11-10 · **us_index_first30_reversal** · rejected; 1,114 events; excess -0.06 R; as a trade -0.13R after costs on 1,298
+- 2026-11-10 · **crypto_extreme_drop_no_recovery** · rejected; 8,786 events; excess +0.12 R; as a trade -0.36R after costs on 8,785
+- 2026-11-11 · **nas100_medium_gap_fill** · rejected; 725 events; excess -0.06 R; as a trade -0.15R after costs on 1,085
+- 2026-11-11 · **nas100_three_day_laggard_reversal** · rejected; 303 events; excess -0.04 R; as a trade -0.04R after costs on 449
+- 2026-11-11 · **two_day_drop_reversal** · superseded by two_day_drop_reversal_wide (the same claim on more data: rejected); 33 events; excess -0.23 R
+- 2026-11-11 · **two_day_drop_reversal_wide** · rejected; 2,402 events; excess -0.02 R; as a trade -0.29R after costs on 3,298
+- 2026-11-11 · **manipulation_candle_sweep_reclaim** · rejected; 49,813 events; excess -0.00 R; as a trade -0.14R after costs on 81,394
+- 2026-11-11 · **gold_silver_lead_lag** (+ its inverse) · rejected (its inverse too); 72,262 events; excess -0.01 R
+- 2026-11-12 · **afs_plus_failed_sweep_continuation** · rejected; 14,499 events; excess -0.01 R; as a trade -0.16R after costs on 31,965
+- 2026-11-12 · **gap_shakeout_continuation** · rejected; 13,324 events; excess +0.00 R; as a trade -0.21R after costs on 16,352
+- 2026-11-13 · **inventory_retracement_resumption** · rejected; 131,168 events; excess +0.01 R; as a trade -0.18R after costs on 214,746
+- 2026-11-13 · **level_age_breakout_continuation** · rejected; 2,067 events; excess +0.04 R; as a trade -0.06R after costs on 2,067

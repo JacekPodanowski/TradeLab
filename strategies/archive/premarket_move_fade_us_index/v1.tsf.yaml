@@ -1,0 +1,94 @@
+# Harvested from explore-20261026-1609#1 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: premarket_move_fade_us_index
+  version: 1
+  name: Premarket move fade on US indices (Thinridge Morning Move)
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Measure the 08:00-09:30 ET move of the US index vs its 08:00 open. If it
+    is at least 0.40% down, buy on the next bar''s open; if it is at least 0.40% up, sell short. Exit at 10:15 ET; source
+    has no stop and no target, one trade a day. The draft adds a 10-ATR M1 stop only because the engine requires one. Source:
+    Thinridge, "Morning move" (TR-26-0003), tested on NQ/ES/RTY/YM futures, 2008-2026.
+
+    '
+  tags:
+  - intraday
+  - reversal
+  - premarket
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1609#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - 09:35
+  flatten:
+    before_weekend: false
+  max_hold: 45m
+params:
+  move_pct: 0.004
+  hold_bars: 44
+  sl_atr: 10.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 08:00
+    end: 09:30
+filters: []
+open:
+  long:
+    trigger: sr.close <= sr.open * (1 - $move_pct)
+    order:
+      type: market
+  short:
+    trigger: sr.close >= sr.open * (1 + $move_pct)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    move_pct:
+      role: entry
+      min: 0.003
+      max: 0.005
+      step: 0.0005
+    hold_bars:
+      role: exit
+      min: 35
+      max: 50
+      step: 5
+    sl_atr:
+      role: stop
+      min: 6.0
+      max: 15.0
+      step: 1.0
+risk:
+  size: default

@@ -293,3 +293,168 @@ What stopped being tested or used, and why (src/tradelab/archive.py; `tradelab a
 - 2026-11-01 · **xauusd_bhatti_vwap_ema_m15** · 3Y -0.08R/tr ±0.06 on 613: loses now, the interval is below 0
 - 2026-11-01 · **keltner_ema_scalper** · 3Y -0.29R/tr ±0.04 on 3588: loses now, the interval is below 0
 - 2026-11-01 · **xrp_d1_bb_breakout_wide** · restored
+- 2026-11-03 · **gold_monday_short** · 3Y -0.107R/tr on 153 (not above +0.02: no edge now), 10Y -14.9R (-0.03R/tr) on 512: none overall
+- 2026-11-03 · **bearish_comeback_eth_m15** · 3Y -0.19R/tr ±0.03 on 3902: loses now, the interval is below 0
+- 2026-11-03 · **williams_vix_fix_panic_buy** · 3Y -0.004R/tr on 200 (not above +0.02: no edge now), 10Y -29.6R (-0.04R/tr) on 674: none overall
+- 2026-11-03 · **trend_safety_switch** · 10Y -0.089R/tr on 55 (not above +0.02: no edge now), 10Y -4.9R (-0.09R/tr) on 55: none overall
+- 2026-11-03 · **eight_am_hour_reversion** · 10Y: only 5 of 9 years positive (under 60%)
+- 2026-11-03 · **nas100_tiny_gap_fade** · 3Y -0.001R/tr on 249 (not above +0.02: no edge now), 10Y -8.6R (-0.01R/tr) on 818: none overall
+- 2026-11-03 · **daily_gap_fade_us500** · 10Y: only 5 of 10 years positive (under 60%)
+- 2026-11-03 · **mtf_confluence_trend** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-03 · **williams_r_zone_scalper** · 3Y -0.095R/tr on 93 (not above +0.02: no edge now), 10Y -230.8R (-0.53R/tr) on 435: none overall
+- 2026-11-03 · **aroon_levels_mr** · 3Y -0.08R/tr ±0.02 on 5093: loses now, the interval is below 0
+- 2026-11-03 · **aroon_trend_h1** · 6-month check failed: -11.5R on 43 trades
+- 2026-11-03 · **vortex_trend_h1** · 6-month check failed: -28.3R on 165 trades
+- 2026-11-03 · **td_sequential_reversal** · 3Y -0.06R/tr ±0.04 on 1566: loses now, the interval is below 0
+- 2026-11-03 · **macd_4h_rhythm** · 10Y: 2025 is 60% of the total and the other years earn +0.007R/tr (the profit rests on one year)
+- 2026-11-03 · **eth_ema_pullback_reclaim** · 3Y -0.15R/tr ±0.04 on 2797: loses now, the interval is below 0
+- 2026-11-03 · **gold_propfirm_session_mr** · 3Y -0.050R/tr on 210 (not above +0.02: no edge now), 10Y -118.7R (-0.17R/tr) on 684: none overall
+- 2026-11-03 · **gold_zone_rejection** · 3Y -0.040R/tr on 1997 (not above +0.02: no edge now), 10Y -842.7R (-0.12R/tr) on 6840: none overall
+- 2026-11-04 · **bb_squeeze_breakout_6m_low_f** · 3Y +0.113R/tr on 80 works now, but 10Y -2.4R (-0.01R/tr) on 195: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-04 · **structure_break_continuation** · 3Y -0.07R/tr ±0.03 on 1961: loses now, the interval is below 0
+- 2026-11-04 · **btc_large_move_reversal** · 3Y -0.06R/tr ±0.02 on 2148: loses now, the interval is below 0
+- 2026-11-04 · **oil_first30_last30** · 3Y -0.15R/tr ±0.06 on 772: loses now, the interval is below 0
+- 2026-11-04 · **h_usdjpy_london_open_momentum** · 3Y +0.011R/tr on 2334 (not above +0.02: no edge now), 10Y -126.8R (-0.02R/tr) on 7773: none overall
+- 2026-11-04 · **nas100_vxn_band_reversion** · 5Y -0.101R/tr on 96 (not above +0.02: no edge now), 10Y -19.9R (-0.09R/tr) on 223: none overall
+- 2026-11-04 · **eod_reversal_last_half_hour** · 3Y -0.05R/tr ±0.04 on 1489: loses now, the interval is below 0
+- 2026-11-04 · **nextday_intraday_asymmetry** · 6-month check failed: -13.6R on 262 trades
+- 2026-11-04 · **overnight_gap_first30_fade** · 6-month check failed: -58.5R on 262 trades
+- 2026-11-04 · **intraday_overextension_fade** · 5Y -0.16R/tr ±0.14 on 175: loses now, the interval is below 0
+- 2026-11-04 · **large_candle_body_continuation** · 3Y -0.52R/tr ±0.01 on 81928: loses now, the interval is below 0
+- 2026-11-04 · **nr7_range_contraction_breakout** · 3Y -0.015R/tr on 2394 (not above +0.02: no edge now), 10Y -421.6R (-0.05R/tr) on 7848: none overall
+- 2026-11-04 · **gold_morning_short_sma** · 6-month check failed: -10.1R on 78 trades
+- 2026-11-04 · **kama_cross_trend** · 3Y -0.04R/tr ±0.02 on 2978: loses now, the interval is below 0
+- 2026-11-04 · **gold_h1_bb_newhigh_breakout** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-04 · **jpn225_quiet_drift_long** · 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 236: none overall
+- 2026-11-04 · **option_expiry_week_long** · 6-month check failed: -12.2R on 12 trades
+- 2026-11-04 · **pattern_rotation_vol_filter** · 3Y -0.041R/tr on 1600 (not above +0.02: no edge now), 10Y -239.0R (-0.05R/tr) on 4737: none overall
+- 2026-11-04 · **pullback_reversion_ma** · 3Y -0.001R/tr on 1160 (not above +0.02: no edge now), 10Y -93.2R (-0.03R/tr) on 3482: none overall
+- 2026-11-04 · **vwap_band_reversion_adx** · 3Y -0.11R/tr ±0.06 on 1290: loses now, the interval is below 0
+- 2026-11-04 · **fibo_correction** · 3Y +0.005R/tr on 1284 (not above +0.02: no edge now), 10Y -253.1R (-0.07R/tr) on 3769: none overall
+- 2026-11-04 · **btc_h1_macd_d1_trend** · 3Y +0.012R/tr on 450 (not above +0.02: no edge now), 10Y -40.3R (-0.04R/tr) on 1151: none overall
+- 2026-11-04 · **ema9_21_rsi_session_scalp** · 3Y -0.11R/tr ±0.04 on 1276: loses now, the interval is below 0
+- 2026-11-04 · **opening_closing_time_v2_gold** · 6-month check failed: -23.7R on 131 trades
+- 2026-11-04 · **opentime_gold_nightly_short** · 3Y -0.011R/tr on 763 (not above +0.02: no edge now), 10Y -32.6R (-0.01R/tr) on 2531: none overall
+- 2026-11-04 · **xauusd_h4_donchian_ema200** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-04 · **xauusd_stoch_bb_daily_breakout** · 5Y -0.073R/tr on 66 (not above +0.02: no edge now), 10Y -10.8R (-0.09R/tr) on 125: none overall
+- 2026-11-05 · **brent_hour11_minus_hour17** · 3Y -0.02R/tr ±0.01 on 1549: loses now, the interval is below 0
+- 2026-11-05 · **btc_turn_of_month** · 5Y -0.027R/tr on 60 (not above +0.02: no edge now), 10Y -1.8R (-0.02R/tr) on 106: none overall
+- 2026-11-05 · **inrange_open_prior_close_short** · 3Y -0.34R/tr ±0.25 on 584: loses now, the interval is below 0
+- 2026-11-05 · **inrange_open_prior_close_long** · 3Y -0.074R/tr on 485 (not above +0.02: no edge now), 10Y -505.8R (-0.30R/tr) on 1712: none overall
+- 2026-11-05 · **opex_third_friday_overnight_long** · 3Y -0.181R/tr on 70 (not above +0.02: no edge now), 10Y -49.4R (-0.21R/tr) on 236: none overall
+- 2026-11-05 · **opex_third_friday_reversal** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-05 · **eurusd_h1_bb_band_fade** · 3Y -0.057R/tr on 1052 (not above +0.02: no edge now), 10Y -227.8R (-0.06R/tr) on 3562: none overall
+- 2026-11-05 · **h_gold_offcalendar_shock_absorption** · 10Y -0.071R/tr on 63 (not above +0.02: no edge now), 10Y -4.5R (-0.07R/tr) on 63: none overall
+- 2026-11-05 · **xauusd_brussels_firstbreak** · 3Y -0.27R/tr ±0.05 on 774: loses now, the interval is below 0
+- 2026-11-05 · **manipulation_candle_trap** · 3Y -0.14R/tr ±0.02 on 7116: loses now, the interval is below 0
+- 2026-11-05 · **intraday_prior_day_level_breakout** · 3Y -0.17R/tr ±0.04 on 2808: loses now, the interval is below 0
+- 2026-11-05 · **aroon_bb_dip_scalp** · 10Y: 2021 is 7441% of the total and the other years earn -0.032R/tr (the profit rests on one year)
+- 2026-11-05 · **daily_gap_fade** · 6-month check failed: -9.3R on 77 trades
+- 2026-11-05 · **index_overnight_tuesday_nas100** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
+- 2026-11-05 · **monday_antiusd_drift_fx** · 6-month check failed: -5.4R on 25 trades
+- 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_long** · 3Y +0.001R/tr on 553 (not above +0.02: no edge now), 10Y -132.4R (-0.08R/tr) on 1702: none overall
+- 2026-11-05 · **stoch_pullback_continuation_xauusd_m15_short** · 3Y -0.14R/tr ±0.07 on 497: loses now, the interval is below 0
+- 2026-11-05 · **tokyo_range_fade_long** · 3Y -0.33R/tr ±0.09 on 929: loses now, the interval is below 0
+- 2026-11-05 · **tokyo_range_fade_short** · 3Y -0.39R/tr ±0.09 on 1096: loses now, the interval is below 0
+- 2026-11-05 · **xauusd_m5_rsi_ema_phamtam** · 3Y -0.43R/tr ±0.03 on 4666: loses now, the interval is below 0
+- 2026-11-05 · **xagusd_intraday_mom_r12** · 3Y -0.31R/tr ±0.02 on 737: loses now, the interval is below 0
+- 2026-11-05 · **xauusd_intraday_mom_r5** · 3Y -0.04R/tr ±0.03 on 748: loses now, the interval is below 0
+- 2026-11-05 · **xtiusd_intraday_mom_r1** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
+- 2026-11-05 · **btc_peak_hours_21utc** · 10Y: only 4 of 7 years positive (under 60%)
+- 2026-11-05 · **gold_session_momentum** · 6-month check failed: -17.5R on 132 trades
+- 2026-11-05 · **elder_ray_power** · 3Y -0.04R/tr ±0.03 on 4851: loses now, the interval is below 0
+- 2026-11-05 · **breakout_follow_trend_xauusd** · 3Y -0.07R/tr ±0.03 on 3147: loses now, the interval is below 0
+- 2026-11-05 · **fx_fix_pre_ecb_short** · 6-month check failed: -83.3R on 262 trades
+- 2026-11-05 · **xtiusd_first_halfhour_momentum** · 3Y -0.08R/tr ±0.07 on 767: loses now, the interval is below 0
+- 2026-11-05 · **h_td_sequential_reversal** · 3Y -0.12R/tr ±0.02 on 4247: loses now, the interval is below 0
+- 2026-11-05 · **vortex_emergence_chop** · 3Y -0.037R/tr on 610 (not above +0.02: no edge now), 10Y -186.6R (-0.10R/tr) on 1944: none overall
+- 2026-11-06 · **elder_ray_bull_bear_power** · 3Y +0.063R/tr on 390 works now, but 10Y -120.1R (-0.10R/tr) on 1212: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-06 · **pdh_failed_breakout_short** · 3Y +0.048R/tr on 575 works now, but 10Y -191.5R (-0.10R/tr) on 1891: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-06 · **european_open_index_long** · 3Y -0.14R/tr ±0.03 on 678: loses now, the interval is below 0
+- 2026-11-06 · **nas100_floor_pivot_bounce** · 6-month check failed: -83.2R on 406 trades
+- 2026-11-06 · **kairos_bb_mr_long_m5** · 3Y -0.11R/tr ±0.02 on 1118: loses now, the interval is below 0
+- 2026-11-06 · **kairos_bb_mr_short_m5** · 3Y -0.11R/tr ±0.03 on 805: loses now, the interval is below 0
+- 2026-11-06 · **overnight_gap_reversal** · 6-month check failed: -50.4R on 255 trades
+- 2026-11-06 · **h_bhatti_vwap_regime_xauusd_m15** · 3Y -0.07R/tr ±0.06 on 2630: loses now, the interval is below 0
+- 2026-11-06 · **h_usdjpy_london_open_momentum_2** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-06 · **xauusd_asia_europe_session_long** · 3Y +0.017R/tr on 1544 (not above +0.02: no edge now), 10Y -483.6R (-0.09R/tr) on 5154: none overall
+- 2026-11-06 · **xauusd_asia_up_europe_long** · 3Y -0.018R/tr on 854 (not above +0.02: no edge now), 10Y -359.7R (-0.13R/tr) on 2689: none overall
+- 2026-11-07 · **oil_thursday_drift** · 3Y +0.010R/tr on 153 (not above +0.02: no edge now), 10Y -4.2R (-0.01R/tr) on 449: none overall
+- 2026-11-07 · **wednesday_jpy_drift** · 10Y: 2024 is 40% of the total and the other years earn +0.015R/tr (the profit rests on one year)
+- 2026-11-07 · **xauusd_daily_swing_breakout_managed** · 3Y -0.028R/tr on 126 (not above +0.02: no edge now), 10Y -13.0R (-0.03R/tr) on 476: none overall
+- 2026-11-07 · **gold_overnight_ny_momentum** · 3Y -0.474R/tr on 624 (not above +0.02: no edge now), 10Y -1446.2R (-0.72R/tr) on 2017: none overall
+- 2026-11-07 · **overnight_dip_buy_nas100** · 3Y -0.06R/tr ±0.05 on 128: loses now, the interval is below 0
+- 2026-11-07 · **liquidity_sweep_meanrev_xauusd** · 3Y -0.54R/tr ±0.07 on 692: loses now, the interval is below 0
+- 2026-11-07 · **eurusd_bizday_cycle** · 3Y -0.05R/tr ±0.04 on 1556: loses now, the interval is below 0
+- 2026-11-07 · **asian_range_sweep_reversal_xauusd_m5** · 3Y -0.20R/tr ±0.04 on 1329: loses now, the interval is below 0
+- 2026-11-07 · **nikkei_quiet_volume_long** · 3Y -0.013R/tr on 55 (not above +0.02: no edge now), 10Y -21.6R (-0.09R/tr) on 236: none overall
+- 2026-11-07 · **gold_propfirm_nyam_trend** · 5Y -0.067R/tr on 75 (not above +0.02: no edge now), 10Y -14.5R (-0.09R/tr) on 157: none overall
+- 2026-11-07 · **h_intraday_overextension_fade** · 5Y -0.15R/tr ±0.10 on 183: loses now, the interval is below 0
+- 2026-11-07 · **xauusd_trend_pullback_m5** · 10Y: 2024 is 72% of the total and the other years earn +0.019R/tr (the profit rests on one year)
+- 2026-11-07 · **noise_area_breakout_long_nas100** · 3Y -0.22R/tr ±0.10 on 917: loses now, the interval is below 0
+- 2026-11-07 · **noise_area_breakout_short_nas100** · 6-month check failed: -64.4R on 144 trades
+- 2026-11-07 · **tsmom_blend_gold_h4** · 10Y: 2025 is 57% of the total and the other years earn +0.025R/tr (the profit rests on one year)
+- 2026-11-07 · **bb_rsi_reversal_long_eurusd_m5** · 3Y -0.13R/tr ±0.02 on 1888: loses now, the interval is below 0
+- 2026-11-07 · **bb_rsi_reversal_short_eurusd_m5** · 3Y -0.10R/tr ±0.02 on 1805: loses now, the interval is below 0
+- 2026-11-08 · **prior_day_breakout_long_gold** · 10Y: 2025 is 635% of the total and the other years earn -0.016R/tr (the profit rests on one year)
+- 2026-11-08 · **h4_zone_rejection_gold** · 5Y -0.091R/tr on 92 (not above +0.02: no edge now), 10Y -23.7R (-0.12R/tr) on 200: none overall
+- 2026-11-08 · **btc_option_expiry_reversal** · 3Y -0.11R/tr ±0.04 on 991: loses now, the interval is below 0
+- 2026-11-08 · **stoch_pullback_xauusd** · 3Y -0.028R/tr on 423 (not above +0.02: no edge now), 10Y -123.9R (-0.09R/tr) on 1324: none overall
+- 2026-11-08 · **h_macd_4h_rhythm** · 6-month check failed: -20.0R on 66 trades
+- 2026-11-08 · **zscore_meanrev_asian_fx** · 3Y -0.162R/tr on 118 (not above +0.02: no edge now), 10Y -10.0R (-0.03R/tr) on 370: none overall
+- 2026-11-08 · **us_index_930_color_continuation_breakout** · 3Y -0.058R/tr on 213 (not above +0.02: no edge now), 10Y -25.6R (-0.04R/tr) on 709: none overall
+- 2026-11-08 · **h_asia_expansion_reversal** · 3Y -0.56R/tr ±0.02 on 4318: loses now, the interval is below 0
+- 2026-11-08 · **rsi14_200ema_xauusd_m5** · 3Y -0.51R/tr ±0.07 on 725: loses now, the interval is below 0
+- 2026-11-08 · **momentum_breakout_vol_expansion** · 3Y -0.25R/tr ±0.13 on 3357: loses now, the interval is below 0
+- 2026-11-08 · **bhatti_vwap_regime_xauusd** · 3Y -0.051R/tr on 2928 (not above +0.02: no edge now), 10Y -1027.2R (-0.11R/tr) on 9732: none overall
+- 2026-11-09 · **adx_di_trend** · 3Y -0.09R/tr ±0.01 on 13275: loses now, the interval is below 0
+- 2026-11-09 · **aroon_crossover_trend** · 3Y -0.09R/tr ±0.02 on 5888: loses now, the interval is below 0
+- 2026-11-09 · **chop_macd_trend** · 3Y -0.06R/tr ±0.05 on 1160: loses now, the interval is below 0
+- 2026-11-09 · **kama_er_trend** · 3Y -0.11R/tr ±0.01 on 13241: loses now, the interval is below 0
+- 2026-11-09 · **williams_r_reversion** · 3Y -0.11R/tr ±0.01 on 19768: loses now, the interval is below 0
+- 2026-11-09 · **keltner_mean_reversion** · 3Y -0.56R/tr ±0.02 on 5339: loses now, the interval is below 0
+- 2026-11-09 · **oil_first_half_hour_momentum** · 3Y -0.12R/tr ±0.09 on 774: loses now, the interval is below 0
+- 2026-11-09 · **zscore_mean_reversion** · 3Y -0.12R/tr ±0.02 on 10656: loses now, the interval is below 0
+- 2026-11-09 · **oil_intraday_momentum** · 3Y -0.17R/tr ±0.02 on 748: loses now, the interval is below 0
+- 2026-11-09 · **gold_overnight_z_us_session** · 3Y -0.097R/tr on 230 (not above +0.02: no edge now), 10Y -135.5R (-0.19R/tr) on 711: none overall
+- 2026-11-09 · **nas100_friday_orb_followthrough** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-10 · **larry_oops_gap_reversal** · 3Y -0.16R/tr ±0.09 on 388: loses now, the interval is below 0
+- 2026-11-10 · **bollinger_adx_fade** · 3Y -0.04R/tr ±0.02 on 4456: loses now, the interval is below 0
+- 2026-11-10 · **jp225_spx_prevday_first30_reversal** · 3Y -0.165R/tr on 433 (not above +0.02: no edge now), 10Y -551.3R (-0.39R/tr) on 1397: none overall
+- 2026-11-10 · **jp225_spx_prevday_last30_momentum** · 3Y -0.30R/tr ±0.08 on 433: loses now, the interval is below 0
+- 2026-11-10 · **us_index_overnight_gap_reversal** · 6-month check failed: -58.5R on 262 trades
+- 2026-11-10 · **ng_short_rsi_mr** · 10Y -0.073R/tr on 73 (not above +0.02: no edge now), 10Y -5.3R (-0.07R/tr) on 73: none overall
+- 2026-11-10 · **midnight_open_retrace_us** · 3Y -0.18R/tr ±0.14 on 260: loses now, the interval is below 0
+- 2026-11-10 · **gbpjpy_monday_seasonal_long** · 10Y: 2023 is 129% of the total and the other years earn -0.003R/tr (the profit rests on one year)
+- 2026-11-10 · **turnaround_tuesday_atr_filter** · 10Y: 2020 is 64% of the total and the other years earn +0.023R/tr (the profit rests on one year)
+- 2026-11-10 · **fx_invoice_effect_eu** · 3Y -0.018R/tr on 778 (not above +0.02: no edge now), 10Y -10.9R (-0.00R/tr) on 2592: none overall
+- 2026-11-10 · **fx_invoice_effect_us** · 3Y -0.09R/tr ±0.05 on 778: loses now, the interval is below 0
+- 2026-11-10 · **prev_close_range_breakout** · 3Y -0.052R/tr on 3749 (not above +0.02: no edge now), 10Y -425.3R (-0.04R/tr) on 11976: none overall
+- 2026-11-10 · **eurusd_bb_rsi_mr_m5** · 3Y -0.125R/tr on 476 (not above +0.02: no edge now), 10Y -225.9R (-0.17R/tr) on 1367: none overall
+- 2026-11-10 · **xauusd_rsi14_mr_50ema** · 3Y -0.006R/tr on 1887 (not above +0.02: no edge now), 10Y -23.3R (-0.00R/tr) on 6309: none overall
+- 2026-11-11 · **bernstein_inside_day_breakout** · 3Y -0.036R/tr on 169 (not above +0.02: no edge now), 10Y -67.8R (-0.12R/tr) on 572: none overall
+- 2026-11-11 · **bernstein_sma18_reversal_m30** · 3Y +0.002R/tr on 1307 (not above +0.02: no edge now), 10Y -59.8R (-0.01R/tr) on 4547: none overall
+- 2026-11-11 · **xngusd_thursday_bounce_short** · 3Y -0.32R/tr ±0.22 on 51: loses now, the interval is below 0
+- 2026-11-11 · **jp225_pre_holiday_long** · 3Y -0.36R/tr ±0.28 on 54: loses now, the interval is below 0
+- 2026-11-11 · **us_index_post_holiday_long** · 3Y -0.35R/tr ±0.24 on 70: loses now, the interval is below 0
+- 2026-11-11 · **nas100_ib_retest_fade** · 3Y -0.16R/tr ±0.10 on 165: loses now, the interval is below 0
+- 2026-11-11 · **ng_eia_announcement_short** · 3Y -0.39R/tr ±0.08 on 310: loses now, the interval is below 0
+- 2026-11-11 · **gap_and_go_us_index** · 3Y -0.109R/tr on 245 (not above +0.02: no edge now), 10Y -60.8R (-0.08R/tr) on 753: none overall
+- 2026-11-11 · **overnight_index_drift_long** · 3Y -0.01R/tr ±0.00 on 1490: loses now, the interval is below 0
+- 2026-11-11 · **midweek_nas100_overnight_drift** · 10Y +10.2R (+0.020R/tr) on 514: under the +0.03R a trade minimum
+- 2026-11-11 · **vwap_deviation_mr** · 3Y -0.11R/tr ±0.02 on 6138: loses now, the interval is below 0
+- 2026-11-11 · **xtiusd_last30_overnight_gap** · 3Y -0.52R/tr ±0.05 on 748: loses now, the interval is below 0
+- 2026-11-11 · **gold_propfirm_session_regime** · 3Y -0.08R/tr ±0.07 on 641: loses now, the interval is below 0
+- 2026-11-11 · **gold_seasonal_donchian** · 10Y: only 5 of 11 years positive (under 60%)
+- 2026-11-11 · **bbands_rsi_meanrev_eurusd_m5** · 3Y -0.15R/tr ±0.04 on 1703: loses now, the interval is below 0
+- 2026-11-11 · **cp1_candlestick_pattern_eurjpy_m1** · 3Y -0.71R/tr ±0.01 on 16213: loses now, the interval is below 0
+- 2026-11-11 · **crypto_tea_time_peak_long** · 3Y -0.09R/tr ±0.03 on 1988: loses now, the interval is below 0
+- 2026-11-12 · **rsi2_us_index_dip** · 3Y +0.097R/tr on 78 works now, but 10Y +0.0R (+0.00R/tr) on 198: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-14 · **gold_propfirm_pm_mr** · 3Y +0.034R/tr on 203 works now, but 10Y -87.5R (-0.13R/tr) on 667: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-15 · **gold_london_range_breakout_xauusd** · 3Y +0.074R/tr on 61 works now, but 10Y -5.2R (-0.03R/tr) on 158: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-15 · **premarket_move_fade_us_index** · 3Y +0.048R/tr on 176 works now, but 10Y -1.7R (-0.00R/tr) on 576: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-16 · **crude_oil_ma_reversion** · 5Y +0.116R/tr on 70 works now, but 10Y -2.2R (-0.02R/tr) on 119: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-16 · **gap_down_continuation_ny_open** · 3Y +0.057R/tr on 371 works now, but 10Y -149.8R (-0.12R/tr) on 1293: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-17 · **first_15m_candle_direction** · 3Y +0.029R/tr on 1543 works now, but 10Y -79.8R (-0.02R/tr) on 5130: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-17 · **rsi_breakout_above_70** · 3Y +0.041R/tr on 1148 works now, but 10Y -55.3R (-0.01R/tr) on 3774: a new regime, or luck?; 7 days with the Inventor, no new version
+- 2026-11-17 · **xauusd_vol_band_breakout** · 3Y +0.029R/tr on 772 works now, but 10Y -32.4R (-0.01R/tr) on 2543: a new regime, or luck?; 7 days with the Inventor, no new version

@@ -1,0 +1,112 @@
+# Harvested from explore-20261024-2205#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: fibo_correction
+  version: 1
+  name: Fibo 61.8% correction entry
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD, XAUUSD, NAS100. After a strong impulse candle (green/red, solid body,
+    small wick), wait for price to retrace to the 61.8% level of that candle''s range; if the current bar touches or breaches
+    that level and closes back beyond it and beyond the SMA(20) trend filter, enter in the impulse direction. Stop and target
+    both 5 x ATR(14) (1:1). Source: Script_Algo "Fibo Correction Strategy", TradingView open source.
+
+    '
+  tags:
+  - reversal
+  - pullback
+  - fibonacci
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2205#1
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  fib: 0.618
+  min_body: 0.0005
+  wick_max: 0.3
+  sl_atr: 5.0
+  tp_atr: 5.0
+  sma_len: 20
+  atr_len: 14
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+  sma:
+    fn: sma
+    length: $sma_len
+filters: []
+open:
+  long:
+    trigger: close[1] > open[1] and abs(close[1] - open[1]) >= $min_body and high[1] - max(open[1], close[1]) <= $wick_max
+      * abs(close[1] - open[1]) and low <= high[1] - $fib * (high[1] - low[1]) and close > high[1] - $fib * (high[1] - low[1])
+      and close > sma
+    order:
+      type: market
+  short:
+    trigger: close[1] < open[1] and abs(close[1] - open[1]) >= $min_body and min(open[1], close[1]) - low[1] <= $wick_max
+      * abs(close[1] - open[1]) and high >= low[1] + $fib * (high[1] - low[1]) and close < low[1] + $fib * (high[1] - low[1])
+      and close < sma
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 7.0
+      step: 1.0
+    tp_atr:
+      role: exit
+      min: 3.0
+      max: 7.0
+      step: 1.0
+    min_body:
+      role: filter
+      choices:
+      - 0.0005
+      - 0.001
+    sma_len:
+      role: filter
+      choices:
+      - 10
+      - 20
+      - 50
+  constraints: []
+risk:
+  size: default

@@ -1,0 +1,76 @@
+# Harvested from explore-20261025-2306#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_usdjpy_london_open_momentum_2
+  version: 1
+  name: USDJPY London-open 30-min intraday momentum
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY. Intraday momentum (Gao et al.): first 30 min of London session sign predicts rest
+    of day; JPY amplification makes USDJPY the only cost-positive instrument (Seeck 2026, OOS Sortino +0.383). Enter in first-30-min
+    direction after it completes; hold to London close.
+
+    '
+  tags:
+  - momentum
+  - intraday
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-2306#1
+market:
+  symbols:
+  - USDJPY
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:30
+    - 08:30
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close[1] > open[2]
+    order:
+      type: market
+  short:
+    trigger: close[1] < open[2]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: hour_of_day() >= 16
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+  constraints: []
+risk:
+  size: default

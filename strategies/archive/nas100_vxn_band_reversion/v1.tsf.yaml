@@ -1,0 +1,91 @@
+# Harvested from explore-20261017-1937#2 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_vxn_band_reversion
+  version: 1
+  name: NAS100 intraday mean reversion on a VXN volatility band
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Works on: NAS100 (NQ-style). When price breaches an implied-volatility
+    band around the prior session''s close, fade it (revert) before the session closes. Band = prior close +/- VXN/16 (annualised
+    VXN converted to a one-day standard deviation). Strongest when VXN >= 30. Source: Seeck 2026, "Volatility as a Signal
+    Switch" (SSRN 7364204): 860 band-breach events 2018-2026, 85.2% same-session reversion, IS Sharpe 0.47 / OOS 1.29, strongest
+    edge when VXN >= 30; momentum alternative rejected. NOTE: uses the engine''s VIX series as a proxy for VXN (NASDAQ vol);
+    ideally VXN should be wired in.'
+  tags:
+  - intraday
+  - mean-reversion
+  - volatility
+  - nasdaq
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1937#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:45
+    - '15:30'
+  flatten:
+    before_weekend: true
+  max_hold: 360m
+params:
+  vxn_min: 30
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  prev_day:
+    fn: prev_day
+  vix:
+    fn: vix
+filters:
+- name: high_vol
+  when: vix >= $vxn_min
+open:
+  long:
+    trigger: close < prev_day.close - prev_day.close * vix / 1600
+    order:
+      type: market
+  short:
+    trigger: close > prev_day.close + prev_day.close * vix / 1600
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    vxn_min:
+      role: filter
+      choices:
+      - 20
+      - 25
+      - 30
+      - 35
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 1.0
+risk:
+  size: default

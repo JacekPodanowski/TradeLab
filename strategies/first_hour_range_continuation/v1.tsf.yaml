@@ -1,0 +1,86 @@
+# Harvested from explore-20261024-1637#4 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: first_hour_range_continuation
+  version: 1
+  name: Large first-hour range continues to the close
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. When the first hour''s range exceeds the daily ATR, the first-hour direction
+    (close vs open of the first hour) continues to the close. Source: OptionAlpha SPY first-hour analysis (large opening range
+    trend continuation).
+
+    '
+  tags:
+  - intraday
+  - trend
+  - opening-range
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1637#4
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M5
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:30'
+    - '10:30'
+  flatten:
+    before_weekend: false
+  max_hold: 330m
+params:
+  sl_atr: 1.5
+  range_mult: 1.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  atr_d:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: close > open[12] and highest(high, 12) - lowest(low, 12) > atr_d * $range_mult
+    order:
+      type: market
+  short:
+    trigger: close < open[12] and highest(high, 12) - lowest(low, 12) > atr_d * $range_mult
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 66
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.25
+    range_mult:
+      role: filter
+      min: 0.8
+      max: 1.5
+      step: 0.1
+risk:
+  size: default

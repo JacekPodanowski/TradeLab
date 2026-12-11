@@ -1,0 +1,89 @@
+# Harvested from explore-20261025-1455#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: elder_ray_power
+  version: 1
+  name: Elder Ray Power (Bull/Bear Power trend pullback)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, XAUUSD, BTCUSD. Alexander Elder''s Elder Ray: Bull Power = high - EMA(13),
+    Bear Power = low - EMA(13). Long when the 13-EMA is rising and Bear Power is negative but rising (sellers weakening);
+    short when the 13-EMA is falling and Bull Power is positive but falling. Stop 2 ATR(14). Source: https://www.daytrading.com/elder-ray-index
+    (rules); backtest claims on https://pinescriptforge.com/strategy/elder-ray-bull-bear (unverified, 2023-2026 futures).
+
+    '
+  tags:
+  - trend
+  - momentum
+  - elder-ray
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1455#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  ema_len: 13
+  atr_len: 14
+  sl_atr: 2.0
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  atr:
+    fn: atr
+    length: $atr_len
+filters: []
+open:
+  long:
+    trigger: rising(ema, 1) and (low - ema) < 0 and rising(low - ema, 1)
+    order:
+      type: market
+  short:
+    trigger: falling(ema, 1) and (high - ema) > 0 and falling(high - ema, 1)
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      choices:
+      - 8
+      - 13
+      - 21
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5

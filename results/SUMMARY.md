@@ -1,76 +1,76 @@
-# SUMMARY 2026-10-31 W44 | DEMO | eq 997,433 (-0.31% 7d, -2,567 since start; base 1,000,000 demo) | open risk 0.05% | up 99.0%
+# SUMMARY 2026-12-04 W49 | DEMO | eq 1,002,600 (+0.24% 7d, +2,600 since start; base 1,000,000 demo) | open risk 0.07% | up 99.3%
 LEGEND N=trades WR=win% E=avg R/trade CI=90% CI of E, clustered by exit day PF=profit factor DD=max DD in R
        E30=last 30 trades cost=spread+slippage+commission in R ★=champion ◆=challenger ✕=retired v=verdict (FAV/AVOID/OPEN; n<100: none yet)
 
 ## LEADERBOARD (live demo, sorted by E, N≥10)
 |variant|st|N|WR|E|CI|PF|DD|E30|cost R|v|
+|ger40_h1_dual_ma_long_trend@v6|★|18|39|+0.66|-0.28..+1.60|1.9|-6.3|-|0.01|n<100|
+|index_orb@v4|◆|23|35|+0.63|-0.38..+1.64|2.0|-8.3|-|0.01|n<100|
+|ger40_h1_dual_ma_long_trend@v7|◆|17|35|+0.47|-0.53..+1.46|1.6|-6.3|-|0.01|n<100|
+|tokyo_fix_gotobi@v3|◆|21|62|+0.24|-0.05..+0.52|3.9|-0.9|-|0.09|n<100|
+|tokyo_fix_gotobi@v5|★|21|62|+0.15|-0.07..+0.38|3.6|-0.6|-|0.06|n<100|
+|tokyo_fix_gotobi@v2|◆|27|63|+0.08|-0.27..+0.43|1.4|-2.9|-|0.10|n<100|
+|tokyo_fix_gotobi@v4|◆|21|43|+0.07|-0.28..+0.41|1.5|-1.6|-|0.09|n<100|
 |ema_pullback@v1|✕|15|40|-0.01|-0.59..+0.58|1.0|-5.2|-|0.05|n<100|
 |rsi2_reversion@v1|✕|23|61|-0.01|-0.24..+0.23|1.0|-4.2|-|0.05|n<100|
+|keltner_breakout@v10|◆|42|29|-0.05|-0.82..+0.72|0.9|-14.9|+0.22|0.01|n<100|
 |supertrend_adx@v1|✕|12|33|-0.24|-1.13..+0.66|0.4|-4.9|-|0.01|n<100|
+|supertrend_ema200_trend@v13|★|12|17|-0.26|-0.89..+0.38|0.5|-3.8|-|0.00|n<100|
+|keltner_breakout@v9|◆|27|19|-0.57|-0.90..-0.24|0.2|-15.5|-|0.01|n<100|
 |donchian_trend@v1|✕|10|10|-0.71|-1.31..-0.12|0.1|-7.1|-|0.02|n<100|
-|keltner_breakout@v10|◆|16|12|-0.76|-1.02..-0.51|0.0|-12.2|-|0.01|n<100|
-|keltner_breakout@v9|◆|13|8|-0.80|-1.02..-0.58|0.0|-10.4|-|0.01|n<100|
-(N<10: 31 variants hidden → data/variants.csv)
+(N<10: 24 variants hidden → data/variants.csv)
 
 ## FLAGS
 |code|item|detail|
-|W-SLIP|NAS100|slippage 2.7966 avg (5.6x the cost model)|
-|W-LOWN|ger40_h1_dual_ma_long_trend@v6|8 trades in 17 days|
-|W-LOWN|ger40_h1_dual_ma_long_trend@v7|7 trades in 15 days|
-|W-LOWN|index_orb@v1|3 trades in 32 days|
-|W-LOWN|index_orb@v2|4 trades in 24 days|
-|W-LOWN|index_orb@v3|0 trades in 20 days|
-|W-LOWN|index_orb@v4|6 trades in 18 days|
-|W-LOWN|index_orb@v5|3 trades in 13 days|
-|W-LOWN|intraday_momentum@v1|4 trades in 32 days|
-|W-LOWN|keltner_breakout@v11|2 trades in 14 days|
-|W-LOWN|keltner_breakout@v12|4 trades in 14 days|
-|W-LOWN|keltner_breakout@v13|5 trades in 13 days|
-|W-LOWN|keltner_breakout@v6|1 trades in 14 days|
-|W-LOWN|london_breakout@v1|0 trades in 32 days|
-|W-LOWN|london_breakout_au@v1|0 trades in 32 days|
-(+24 more → BRIEF.md FLAGS)
+|W-COST|EURJPY|spread 0.012 median vs 0.006 in config/costs.yaml (2.0x)|
+|W-LOWN|index_orb@v1|3 trades in 66 days|
+|W-LOWN|index_orb@v2|4 trades in 58 days|
+|W-LOWN|index_orb@v3|0 trades in 54 days|
+|W-LOWN|index_orb@v5|4 trades in 47 days|
+|W-LOWN|index_orb@v6|2 trades in 39 days|
+|W-LOWN|index_orb@v7|2 trades in 38 days|
+|W-LOWN|intraday_momentum@v1|4 trades in 66 days|
+|W-LOWN|keltner_breakout@v11|4 trades in 48 days|
+|W-LOWN|keltner_breakout@v12|9 trades in 48 days|
+|W-LOWN|keltner_breakout@v13|7 trades in 47 days|
+|W-LOWN|keltner_breakout@v14|5 trades in 39 days|
+|W-LOWN|keltner_breakout@v6|1 trades in 48 days|
+|W-LOWN|london_breakout@v1|0 trades in 66 days|
+|W-LOWN|london_breakout_au@v1|0 trades in 66 days|
+(+20 more → BRIEF.md FLAGS)
 
 ## COSTS (recorded vs config/costs.yaml, price units; slippage last 30 days; by order type and hour → COSTS.md)
 |symbol|N|spread|model|x|slip|model|cost R|
-|BTCUSD|49|5|20|0.2x|1.0586|10|0.01|
-|EURJPY|8|0.012|0.006|2.0x|-0.000875|0.004|0.11|
-|EURUSD|13|1e-05|2e-05|0.5x|4.5e-05|2e-05|0.05|
-|GBPJPY|9|0.009|0.012|0.7x|0.0011111|0.008|0.11|
-|GBPUSD|9|2e-05|4e-05|0.5x|8.3333e-06|3e-05|0.05|
-|GER40|27|0.5|1.2|0.4x|0|0.6|0.01|
-|NAS100|36|0.9|1|0.9x|2.7966|0.5|0.02|
-|USDJPY|15|0.002|0.003|0.7x|0.00088889|0.003|0.05|
+|BTCUSD|61|5|20|0.2x|2.9292|10|0.01|
+|EURJPY|31|0.012|0.006|2.0x|0.00036364|0.004|0.10|
+|EURUSD|13|1e-05|2e-05|0.5x|-|2e-05|0.05|
+|GBPJPY|31|0.009|0.012|0.7x|0.00036364|0.008|0.10|
+|GBPUSD|9|2e-05|4e-05|0.5x|-|3e-05|0.05|
+|GER40|66|0.5|1.2|0.4x|-0.12857|0.6|0.01|
+|NAS100|62|0.9|1|0.9x|0.81739|0.5|0.02|
+|USDJPY|38|0.002|0.003|0.7x|0.00027273|0.003|0.05|
 (+2 more → data/trades.csv)
 
-## BACKTESTS (backfill before the holdout; 4582 cells; best 8 / worst 4 by E, N≥30; iid CI)
+## BACKTESTS (backfill before the holdout; 6289 cells; best 8 / worst 4 by E, N≥30; iid CI)
 |variant|track|period|N|E|CI|PF|DD|v|
-|keltner_breakout@v12|BTCUSD@H4|3Y|35|+1.20|+0.45..+1.94|3.8|-3.6|n<100|
-|keltner_breakout@v12|BTCUSD@H4|5Y|36|+1.15|+0.42..+1.88|3.7|-3.6|n<100|
-|ichimoku_tk_cloud@v1|XAUUSD@M30|1Y|85|+1.08|+0.20..+1.97|2.3|-18.4|n<100|
-|keltner_d1_trend@v7|BTCUSD@H4|10Y|70|+0.99|+0.19..+1.80|2.4|-8.1|n<100|
-|crypto_donchian_trend@v1|ETHUSD@H4|5Y|32|+0.97|+0.09..+1.85|2.7|-5.3|n<100|
-|ichimoku_tk_cloud@v2|XAUUSD@H1|1Y|60|+0.95|+0.37..+1.53|2.8|-4.9|n<100|
-|crypto_ma_momentum_d1@v1|BTCUSD@H4|10Y|72|+0.94|-0.65..+2.53|2.7|-11.2|n<100|
-|keltner_d1_trend@v7|BTCUSD@H4|5Y|43|+0.87|-0.17..+1.91|2.3|-8.0|n<100|
+|opex_third_friday_reversal@v1|US500@M1|3Y|35|+3.13|-2.37..+8.64|4.2|-23.8|n<100|
+|opex_third_friday_reversal@v1|NAS100@M1|3Y|35|+2.63|-0.59..+5.85|3.9|-11.4|n<100|
+|opex_third_friday_reversal@v1|US500@M1|5Y|58|+2.04|-1.33..+5.41|3.0|-38.5|n<100|
+|opex_third_friday_reversal@v1|NAS100@M1|5Y|58|+1.86|-0.23..+3.96|3.0|-12.5|n<100|
+|xrp_d1_bb_breakout_wide@v2|XRPUSD@H4|5Y|40|+1.70|-1.50..+4.91|3.2|-15.0|n<100|
+|xrp_d1_bb_breakout_wide@v2|XRPUSD@H4|10Y|68|+1.33|-0.66..+3.31|2.5|-20.6|n<100|
+|keltner_d1_trend@v8|BTCUSD@H4|3Y|30|+1.27|-0.39..+2.92|2.9|-6.5|n<100|
+|keltner_d1_trend@v8|BTCUSD@H4|10Y|74|+1.25|+0.32..+2.18|2.7|-9.1|n<100|
 |xauusd_m1_momentum@v1|XAUUSD@M1|10Y|258015|-1.34|-1.34..-1.34|0.1|-346145.3|AVOID|
 |liquidity_sweep_mtf_xauusd@v1|XAUUSD@M1|3Y|32|-1.38|-1.51..-1.24|0.0|-44.0|n<100|
 |liquidity_sweep_mtf_xauusd@v1|XAUUSD@M1|5Y|32|-1.38|-1.51..-1.24|0.0|-44.0|n<100|
 |liquidity_sweep_mtf_xauusd@v1|XAUUSD@M1|10Y|35|-1.40|-1.53..-1.27|0.0|-49.0|n<100|
 
 ## EVOLUTION 7d
-|when |event    |variant|change|why|
-|10-25|refused|pgo_exact_f@v1|-|the climb finds as much on shuffled prices: gain +1.343R a trade; 2 of 2 shuffled paths at least as good (best +4.867), |
-|10-26|refused|eu_close_selloff_continuation_f@v4|-|no evolution holds on check: at least the base's score there, on a total above 0|
-|10-26|refused|eu_close_selloff_continuation_f@v5|-|no evolution: no step better on train, at full and half steps|
-|10-28|refused|keltner_d1_trend@v5|-|no evolution: no step better on train, at full and half steps|
-|10-28|refused|gold_friday_calendar_long@v3|-|too few trades to check (each evolution under 100 on check)|
-|10-28|refused|tokyo_fix_gotobi_fade@v1|-|no evolution: no step better on train, at full and half steps|
-|10-30|refused|pdh_failed_breakout_short@v1|-|no evolution: no step better on train, at full and half steps|
-|10-31|refused|keltner_d1_trend@v7|-|no evolution: no step better on train, at full and half steps|
+- (no evolver events in 7 days)
 
 ## EVIDENCE
-forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-10-30T12:30
+forward outcomes (tier-2 winners on the demo): good 0, bad 0; calibrator last run 2026-12-04T12:46
 
 | value | now | tunes | owner's bounds |
 |---|---|---|---|
@@ -116,5 +116,5 @@ Moves:
 - 2026-10-09 screen.evolver.halving.eta 3→4.0: tighten: yield 0% < 10%
 
 Held last run:
-- screen.evolver.halving.eta: moved 2026-10-09: at most one step per 30 days
+- screen.evolver.halving.eta: tighten: yield 0% < 10%, but 4.0 is at the owner's bound
 (cut at 120 lines → data/)

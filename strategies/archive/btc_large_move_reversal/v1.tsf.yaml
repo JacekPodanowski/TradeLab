@@ -1,0 +1,84 @@
+# Harvested from explore-20261024-1515#2 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_large_move_reversal
+  version: 1
+  name: Bitcoin large-move mean reversion
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. De Nicola (2021): negative first-order autocorrelation of BTC returns at 1-4h
+    timeframes; fade a move larger than z_threshold standard deviations of the recent 1-bar return, hold one bar. Source:
+    De Nicola (2021) Ledger 6, pp.58-80.
+
+    '
+  tags:
+  - mean_reversion
+  - crypto
+  - jump
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1515#2
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  z_threshold: 2.0
+  sl_atr: 2.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: (close - close[1]) < -$z_threshold * stdev(close - close[1], 20)
+    order:
+      type: market
+  short:
+    trigger: (close - close[1]) > $z_threshold * stdev(close - close[1], 20)
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 1
+evolution:
+  tune:
+    z_threshold:
+      role: filter
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

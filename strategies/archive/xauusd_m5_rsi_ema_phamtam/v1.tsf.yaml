@@ -1,0 +1,116 @@
+# Harvested from explore-20261025-1252#3 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_m5_rsi_ema_phamtam
+  version: 1
+  name: XAUUSD M5 RSI+EMA (PhamTam) - trend-following RSI confirmation
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. M5 gold scalping: long when close > EMA(500) and RSI(8) crosses above 30 (oversold);
+    short when close < EMA(500) and RSI(8) crosses below 70 (overbought). Fixed TP 14 / SL 7 (price points scaled by pip size),
+    R:R ~2:1. Source: TradingView open-source script "Strategy XAU/M5 RSI+EMA" by PhamTam_04 (https://www.tradingview.com/script/oA1qEiFk/).
+
+    '
+  tags:
+  - trend
+  - momentum
+  - rsi
+  - ema
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1252#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  ema_len: 500
+  rsi_len: 8
+  os: 30
+  ob: 70
+  tp_pips: 14
+  sl_pips: 7
+indicators:
+  ema:
+    fn: ema
+    length: $ema_len
+  rsi:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: close > ema and cross_above(rsi, $os)
+    order:
+      type: market
+  short:
+    trigger: close < ema and cross_below(rsi, $ob)
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    ema_len:
+      role: filter
+      choices:
+      - 200
+      - 500
+    rsi_len:
+      role: entry
+      choices:
+      - 7
+      - 8
+      - 14
+    os:
+      role: entry
+      min: 25
+      max: 35
+      step: 5
+    ob:
+      role: entry
+      min: 65
+      max: 75
+      step: 5
+    tp_pips:
+      role: exit
+      min: 10
+      max: 20
+      step: 2
+    sl_pips:
+      role: stop
+      min: 5
+      max: 10
+      step: 1
+  constraints:
+  - tp_pips >= sl_pips
+risk:
+  size: default

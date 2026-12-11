@@ -1,0 +1,83 @@
+# Harvested from explore-20261025-1414#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_session_momentum
+  version: 1
+  name: Gold/silver session momentum into Asia (long-only)
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, XAGUSD. SSRN (Wei 2026): Asia session (00:00-08:00 UTC) carried 77.2% of gold''s
+    / 61.7% of silver''s cumulative return 2024-2026; short-horizon momentum into Asia (lag-1 autocorr +0.13 gold, +0.12 silver);
+    long-only survives a 0.02%/change cost (Sharpe 1.68 gold, 0.84 silver, ~half the buy-and-hold drawdown). This draft approximates
+    the paper''s "positive prior US session" trigger with prev_day.close > prev_day.open because the engine tracks one session;
+    the paper''s exact rule is session-specific (US 14:30-24:00 UTC).
+
+    '
+  tags:
+  - seasonality
+  - session
+  - momentum
+  - metals
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1414#2
+market:
+  symbols:
+  - XAUUSD
+  - XAGUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 00:15
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  sl_atr: 1.5
+  tp_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters:
+- name: prior_day_up
+  when: pd.close > pd.open
+open:
+  long:
+    trigger: time_in('00:00','00:15')
+    order:
+      type: market
+  short:
+    trigger: 'false'
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 8h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+  constraints: []
+risk:
+  size: default

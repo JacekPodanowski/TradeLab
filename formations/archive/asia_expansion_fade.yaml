@@ -1,0 +1,67 @@
+# Harvested from explore-20261019-0136#4 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: asia_expansion_fade
+name: Asia-session expansion-bar reversal (fade)
+kind: reversal
+source:
+  type: paper
+  ref: Mesfin 2026, Structural Limits of OHLCV-Based Intraday Momentum Signals in MNQ Futures
+  link: https://arxiv.org/abs/2605.04004
+  summary: 'MNQ 5-min study: an Asia-session (20:00-02:00 ET) bar whose range exceeds 1.5x the rolling 20-bar average closes
+    in one direction, but the continuation entry next bar loses (T = -11.52 at bar+1); the move is consumed inside the breakout
+    bar, so the post-bar drift reverses. Fade the expansion bar.
+
+    '
+  harvest: explore-20261019-0136#4
+description: 'In the Asia session, a bar whose true range is at least 1.5 ATR in one direction is an exhaustion move, not
+  a continuation: price reverses over the next ~6 bars.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - '20:00'
+    - '23:59'
+  - - 00:00
+    - 02:00
+params:
+  expansion_mult: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < open and (high - low) > $expansion_mult * atr
+  short: close > open and (high - low) > $expansion_mult * atr
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 11207
+  excess_r: 0.008
+  ci: [-0.007, 0.023]
+  p: 0.36791
+  q: 0.7587
+  hit: 0.46
+  baseline_hit: 0.44
+  backtest:
+    trades: 12442
+    e_r: -0.537
+    ci: [-0.548, -0.526]
+    pf: 0.19
+    total_r: -6677.1
+    cost_atr: 0.564
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.54R after costs on 12442'
+  report: results/formations/asia_expansion_fade.md

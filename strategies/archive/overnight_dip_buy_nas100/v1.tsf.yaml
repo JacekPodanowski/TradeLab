@@ -1,0 +1,81 @@
+# Harvested from explore-20261018-1400#2 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: overnight_dip_buy_nas100
+  version: 1
+  name: Overnight Dip Buy (prior NY low) on NAS100
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Due Diligence study: buy a dip to the prior NY session low during the overnight
+    session (18:00-03:00 ET), long only, stop 0.8R below entry, target 0.1R (default) or 0.2R, flat by 08:25 ET. Source: duediligence.fyi
+    Overnight Dip Buy paper.
+
+    '
+  tags:
+  - mean-reversion
+  - overnight
+  - nasdaq
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261018-1400#2
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '18:00'
+    - 03:00
+  flatten:
+    before_weekend: true
+  max_hold: 14h
+params:
+  stop_r: 0.8
+  target_r: 0.1
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: low <= pd.low and open <= pd.high and open >= pd.low
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: close - $stop_r*(pd.high - pd.low)
+  take_profit:
+    price: close + $target_r*(pd.high - pd.low)
+  time_exit: 14h
+evolution:
+  tune:
+    stop_r:
+      role: stop
+      min: 0.6
+      max: 1.0
+      step: 0.1
+    target_r:
+      role: exit
+      choices:
+      - 0.1
+      - 0.2
+risk:
+  size: default

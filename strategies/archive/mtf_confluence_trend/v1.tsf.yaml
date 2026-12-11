@@ -1,0 +1,101 @@
+# Harvested from explore-20261024-1028#1 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: mtf_confluence_trend
+  version: 1
+  name: MTF Confluence Trend (Supertrend H1 + H4 + ADX)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long/short when Supertrend flips on H1 in the same direction as H4 Supertrend,
+    with ADX above 22. SL 2 ATR, no fixed target; exit when H4 Supertrend flips against the position. Source: aretephi/MTF-Confluence-Trend
+    (TradingView/MT5).
+
+    '
+  tags:
+  - trend
+  - supertrend
+  - mtf
+  - adx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1028#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 48h
+params:
+  st_atr: 10
+  st_mult: 2.0
+  adx_len: 14
+  adx_min: 22
+  sl_atr: 2.0
+indicators:
+  st:
+    fn: supertrend
+    length: $st_atr
+    mult: $st_mult
+  st_htf:
+    fn: supertrend
+    length: $st_atr
+    mult: $st_mult
+    tf: H4
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: $st_atr
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] == -1 and st_htf.dir == 1 and adx.adx > $adx_min
+    order:
+      type: market
+  short:
+    trigger: st.dir == -1 and st.dir[1] == 1 and st_htf.dir == -1 and adx.adx > $adx_min
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: st_htf.dir == -1
+    short: st_htf.dir == 1
+  time_exit_bars: 200
+evolution:
+  tune:
+    adx_min:
+      role: filter
+      min: 18
+      max: 30
+      step: 2
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

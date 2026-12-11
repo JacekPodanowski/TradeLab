@@ -1,0 +1,90 @@
+# Harvested from explore-20261027-0552#1 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: crude_oil_ma_reversion
+  version: 1
+  name: WTI crude 20-day MA mean reversion (buy the 5% dip)
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Mean-reversion on WTI: buy when price is more than 5% below its 20-day moving
+    average, hold until price recovers above the 20-day MA. Source: JavierLuqueGarcia/Crude-oil-Backtest (11.5y WTI, +74.5
+    pct-pts over 59 trades vs +35.5% buy-and-hold; costs ignored in source).
+
+    '
+  tags:
+  - mean-reversion
+  - commodity
+  - seasonal
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-0552#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 720h
+params:
+  ma_bars: 120
+  entry_dev: 0.05
+  sl_atr: 3.0
+indicators:
+  ma20:
+    fn: sma
+    length: $ma_bars
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close < ma20 * (1 - $entry_dev)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: close > ma20
+  time_exit: 720h
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    entry_dev:
+      role: entry
+      min: 0.03
+      max: 0.08
+      step: 0.01
+    ma_bars:
+      role: entry
+      choices:
+      - 60
+      - 120
+      - 240
+  constraints: []
+risk:
+  size: default

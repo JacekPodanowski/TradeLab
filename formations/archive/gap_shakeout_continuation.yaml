@@ -1,0 +1,69 @@
+# Harvested from explore-20261026-1447#2 by the free research agents (2026-11-12); imported untested (T-64).
+formation: '1'
+id: gap_shakeout_continuation
+name: 3-candle gap shakeout continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: Max Maserati MMM Strategy Book, C.M4 Gap Shakeout Long and C.M1 Gap Shakeout
+  link: https://www.maxmaserati.com/strategies/
+  summary: 'A three-candle jump leaves a gap (GMC); the third candle then pokes to a new extreme but closes back inside the
+    second candle (a failed sweep, AFs) without filling the gap. The source trades the gap direction, calling the rejection
+    a shakeout of weak counter-trend traders rather than a reversal.
+
+    '
+  harvest: explore-20261026-1447#2
+description: 'Bullish: candle 2 closes above candle 1''s high and candle 3 stays above candle 1''s high (the gap survives);
+  candle 3 makes a new high above candle 2''s high but closes back inside candle 2''s range. Bearish mirror. The three candles
+  are the two bars before the current bar (indices 2 and 1) and the current bar (index 0).
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - '18:00'
+    - 00:00
+  - - 09:30
+    - '13:30'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close[1] > high[2] and low > high[2] and high > high[1] and close < high[1] and close > low[1]
+  short: close[1] < low[2] and high < low[2] and low < low[1] and close > low[1] and close < high[1]
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-12'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 13324
+  excess_r: 0.004
+  ci: [-0.012, 0.019]
+  p: 0.68365
+  q: 0.9674
+  hit: 0.493
+  baseline_hit: 0.489
+  backtest:
+    trades: 16352
+    e_r: -0.212
+    ci: [-0.226, -0.199]
+    pf: 0.62
+    total_r: -3472.7
+    cost_atr: 0.236
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.21R after costs on 16352'
+  report: results/formations/gap_shakeout_continuation.md

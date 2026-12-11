@@ -1,0 +1,65 @@
+# Harvested from explore-20261027-1728#3 by the free research agents (2026-11-10); imported untested (T-64).
+formation: '1'
+id: gold_silver_ratio_reversion
+name: Gold/silver ratio z-score reversion
+kind: reversal
+source:
+  type: paper
+  ref: 'Rahul S. cross-asset lead-lag study: gold/silver ratio mean-reverts on intraday horizons; z-score of rolling ratio'
+  link: https://rahulsp.com/papers/cross-asset-lead-lag
+  summary: 'When the gold/silver ratio''s rolling z-score crosses +/-2, gold tends to revert toward silver over the next ~20
+    bars. Daily ratio reversion failed (tickfloor, -10.9 pts/yr) but intraday may differ. Revisits the dropped "Gold/silver
+    cointegration pairs" lead with an intraday z-score trigger.
+
+    '
+  harvest: explore-20261027-1728#3
+description: 'Detects the bar on which the rolling z-score of (XAUUSD close / XAGUSD close) crosses +2 (gold expensive vs
+  silver -> expect gold to fall) or -2 (gold cheap -> expect gold to rise). Traded with a 1-ATR stop and 1-ATR target.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(zscore(close / close@XAGUSD, 100), -2)
+  short: cross_above(zscore(close / close@XAGUSD, 100), 2)
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-10'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4496
+  excess_r: 0.031
+  ci: [0.006, 0.056]
+  p: 0.04444
+  q: 0.2773
+  hit: 0.509
+  baseline_hit: 0.492
+  backtest:
+    trades: 7624
+    e_r: -0.125
+    ci: [-0.145, -0.106]
+    pf: 0.77
+    total_r: -955.7
+    cost_atr: 0.166
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.06 < 0.1; as a trade -0.13R after costs on 7624'
+  report: results/formations/gold_silver_ratio_reversion.md

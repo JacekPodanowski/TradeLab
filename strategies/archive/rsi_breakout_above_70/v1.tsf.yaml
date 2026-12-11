@@ -1,0 +1,106 @@
+# Harvested from explore-20261027-1850#1 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: rsi_breakout_above_70
+  version: 1
+  name: RSI 14 breakout above 70 (momentum) with RSI-50 exit
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Momentum continuation: enter long when RSI(14) crosses above 70, short
+    when it crosses below 30; exit when RSI crosses back through 50 (or end of day). Source: CE Market Solutions strategy
+    library (rsi-14-breakout-above-70), NQ/ES 15m 2024-2026, gross, no costs: NQ 342 trades PF 1.20 net +3,904 pts; ES 362
+    trades PF 1.20 net +740 pts. Revisits the failed RSI momentum continuation family but on index futures with a different
+    exit (RSI 50) and a 2-year window; treat as a test, not a proven edge.
+
+    '
+  tags:
+  - momentum
+  - rsi
+  - intraday
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-1850#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '15:30'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  rsi_len: 14
+  rsi_high: 70
+  rsi_low: 30
+  rsi_exit: 50
+  sl_atr: 3.0
+indicators:
+  rsi_ind:
+    fn: rsi
+    length: $rsi_len
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: cross_above(rsi_ind, $rsi_high)
+    order:
+      type: market
+  short:
+    trigger: cross_below(rsi_ind, $rsi_low)
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: rsi_ind < $rsi_exit
+    short: rsi_ind > $rsi_exit
+  time_exit_bars: 26
+evolution:
+  tune:
+    rsi_high:
+      role: entry
+      choices:
+      - 65
+      - 70
+      - 75
+    rsi_low:
+      role: entry
+      choices:
+      - 25
+      - 30
+      - 35
+    rsi_exit:
+      role: exit
+      choices:
+      - 45
+      - 50
+      - 55
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+risk:
+  size: default

@@ -1,0 +1,124 @@
+# Harvested from explore-20261026-1731#1 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: stoch_pullback_xauusd
+  version: 1
+  name: XAUUSD M15 Stochastic trend-continuation pullback (2R)
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. ACY "How to Trade Gold Using Stochastics (2R/3R)" trend-continuation pullback
+    on M15. Trend filter: EMA(50) slope + price at least 1 ATR from EMA on the trend side. Pullback: Stoch(14,3) %K cools
+    into the 20-30 zone (long) / 70-80 (short) within the last 10 bars. Entry: close breaks the prior 5-bar consolidation
+    range in the trend direction with %K back across %D. Structural stop behind the range, target 2R. London+NY session 07:00-21:00
+    UTC. Source: vrd07/Quant_Trading stoch_pullback_strategy.py (research: 2026 PF 1.31, 2025 OOS 1.19, walk-forward).
+
+    '
+  tags:
+  - trend
+  - continuation
+  - pullback
+  - stochastic
+  - xauusd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1731#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '21:00'
+  flatten:
+    before_weekend: true
+  max_hold: 8h
+params:
+  trend_ema: 50
+  stoch_k: 14
+  stoch_d: 3
+  pull_lo: 20
+  pull_hi: 30
+  arm_window: 10
+  range_bars: 5
+  buffer_pts: 0.1
+  min_ema_dist_atr: 1.0
+  atr_len: 14
+  rr: 2.0
+indicators:
+  ema:
+    fn: ema
+    length: $trend_ema
+  stoch:
+    fn: stoch
+    k: $stoch_k
+    d: $stoch_d
+  atr:
+    fn: atr
+    length: $atr_len
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: 'time_in("07:00","21:00") and close > ema + $min_ema_dist_atr*atr and ema > ema[5] and lowest(stoch.k[1],$arm_window)
+      <= $pull_hi and close > highest(high[1],$range_bars) and stoch.k > stoch.d and stoch.k > $pull_lo
+
+      '
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: lowest(low[1],$range_bars) - $buffer_pts
+  take_profit:
+    price: close + $rr*(close - (lowest(low[1],$range_bars) - $buffer_pts))
+  time_exit: 8h
+evolution:
+  tune:
+    trend_ema:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+    pull_hi:
+      role: filter
+      min: 25
+      max: 35
+      step: 5
+    range_bars:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 8
+    min_ema_dist_atr:
+      role: filter
+      min: 0.5
+      max: 1.5
+      step: 0.5
+    rr:
+      role: exit
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+  constraints: []
+risk:
+  size: default

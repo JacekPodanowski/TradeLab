@@ -1,0 +1,94 @@
+# Harvested from explore-20261027-2053#2 by the free research agents (2026-11-10); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: turnaround_tuesday_atr_filter
+  version: 1
+  name: Turnaround Tuesday with ATR Filter
+  author: webharvester
+  created: '2026-11-10'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, XAUUSD, US500 (and GBPJPY). If Monday closes below its open, buy at the start
+    of Tuesday; if Monday closes above its open, sell. Trade only when Monday''s range exceeds 1.5x the daily ATR. Stop and
+    target in daily-ATR units. Source: MQL5 Code Base "001 - Turnaround Tuesday" (dj_ermoloff): baseline no edge; with ATR
+    filter XAUUSD +38%, SP500 +40% (2016-2026).
+
+    '
+  tags:
+  - seasonal
+  - calendar
+  - turnaround-tuesday
+  - atr-filter
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261027-2053#2
+market:
+  symbols:
+  - EURUSD
+  - XAUUSD
+  - US500
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - tue
+  entry_windows:
+  - - 00:00
+    - 00:15
+  flatten:
+    before_weekend: false
+  max_hold: 23h
+params:
+  sl_atr: 1.0
+  tp_atr: 2.0
+  min_mon_range_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+  pd:
+    fn: prev_day
+filters:
+- pd.high - pd.low > $min_mon_range_atr * atr
+open:
+  long:
+    trigger: pd.close < pd.open
+    order:
+      type: market
+  short:
+    trigger: pd.close > pd.open
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    tp_atr:
+      role: exit
+      min: 1.0
+      max: 4.0
+      step: 0.5
+    min_mon_range_atr:
+      role: filter
+      min: 1.0
+      max: 2.5
+      step: 0.25
+risk:
+  size: default

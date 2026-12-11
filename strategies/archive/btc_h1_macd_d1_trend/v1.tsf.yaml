@@ -1,0 +1,101 @@
+# Harvested from explore-20261024-2246#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_h1_macd_d1_trend
+  version: 1
+  name: BTC H1 MACD with Daily Trend Filter
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. Long-only trend following: enter on H1 MACD line crossing above its signal when
+    the daily MACD is already positive (D1 trend up); exit when the H1 MACD crosses back below its signal. Source: QuantPedia,
+    "How to Design a Simple Multi-Timeframe Trend Strategy on Bitcoin" (2025-11-13).
+
+    '
+  tags:
+  - trend
+  - macd
+  - multi-timeframe
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2246#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  fast: 12
+  slow: 26
+  signal: 9
+  sl_atr: 2.0
+indicators:
+  macd_h1:
+    fn: macd
+    fast: $fast
+    slow: $slow
+    signal: $signal
+  macd_d1:
+    fn: macd
+    fast: $fast
+    slow: $slow
+    signal: $signal
+    tf: D1
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long:
+  - name: daily_uptrend
+    when: macd_d1.line > macd_d1.signal
+open:
+  long:
+    trigger: cross_above(macd_h1.line, macd_h1.signal)
+    order:
+      type: market
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: cross_below(macd_h1.line, macd_h1.signal)
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+    slow:
+      role: entry
+      choices:
+      - 21
+      - 26
+risk:
+  size: default

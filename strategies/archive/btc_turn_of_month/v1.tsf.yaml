@@ -1,0 +1,93 @@
+# Harvested from explore-20261025-0519#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: btc_turn_of_month
+  version: 1
+  name: Bitcoin turn-of-the-month long
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD. Long-only calendar strategy. Buy BTCUSD at the close of the last trading day of
+    the month and hold through the first three trading days of the next month, then exit at the close. The (-1,+3) window
+    is the classic Lakonishok-Smidt turn-of-the-month definition; Vasileiou (2022, SSRN 4230561) finds the turn-of-the-month
+    effect in Bitcoin (and ETH) and that the TOM-only strategy has better return-to-risk than buy-and-hold even though it
+    does not always earn more. Papers With Backtest''s replication on daily crypto prices reports 7.89%/yr, Sharpe 0.54, max
+    drawdown 29.7% over 2010-2026, but flags it as faded since 2022. The source has no stop; a wide daily-ATR catastrophe
+    stop is added here as a risk overlay. Source: https://paperswithbacktest.com/strategies/is-the-turn-of-the-month-an-anomaly-on-which-an-investment-strategy-could-be-based-evidence-from-bitcoin-and-ethereum
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0519#1
+market:
+  symbols:
+  - BTCUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  - sat
+  - sun
+  entry_windows:
+  - - '23:00'
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  entry_days_to_month_end: 1
+  hold_bars: 96
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+filters: []
+open:
+  long:
+    trigger: trading_days_to_month_end() == $entry_days_to_month_end
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    entry_days_to_month_end:
+      role: entry
+      choices:
+      - 0
+      - 1
+    hold_bars:
+      role: exit
+      choices:
+      - 72
+      - 96
+      - 120
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

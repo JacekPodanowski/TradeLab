@@ -1,0 +1,113 @@
+# Harvested from explore-20261025-0047#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xauusd_stoch_bb_daily_breakout
+  version: 1
+  name: Gold H1 stochastic-turn daily breakout (stop at PDH/PDL)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Stochastic(23,3,7) signal line peaks/troughs plus a Bollinger(9,2.0) filter arms
+    a stop order at yesterday''s high (buy) or low (sell); stop and target 1.9% of entry price; unfilled orders expire after
+    9 bars. Source: MQL5 code base "Stochastic Daily Breakout for Gold", Bruno Myrrha, 2026 (+245% 2021-2026, but lost 2009-2020).
+
+    '
+  tags:
+  - breakout
+  - stochastic
+  - bollinger
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0047#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  stoch_k: 23
+  stoch_d: 3
+  bb_len: 9
+  bb_dev: 2.0
+  sl_pips: 50
+  tp_pips: 50
+  expiry_bars: 9
+indicators:
+  stoch:
+    fn: stoch
+    k: $stoch_k
+    d: $stoch_d
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_dev
+  pd:
+    fn: prev_day
+filters:
+  long:
+  - name: bb_filter
+    when: open[3] < bb.upper
+  short:
+  - name: bb_filter
+    when: open[3] > bb.lower
+open:
+  long:
+    trigger: stoch.d[1] > stoch.d[2] and stoch.d[1] > stoch.d and cross_above(close, pd.high)
+    order:
+      type: market
+  short:
+    trigger: stoch.d[1] < stoch.d[2] and stoch.d[1] < stoch.d and cross_below(close, pd.low)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+evolution:
+  tune:
+    stoch_k:
+      role: filter
+      choices:
+      - 14
+      - 23
+      - 34
+    bb_dev:
+      role: filter
+      min: 1.5
+      max: 2.5
+      step: 0.25
+    sl_pips:
+      role: stop
+      min: 30
+      max: 80
+      step: 5
+    tp_pips:
+      role: exit
+      min: 30
+      max: 80
+      step: 5
+risk:
+  size: default

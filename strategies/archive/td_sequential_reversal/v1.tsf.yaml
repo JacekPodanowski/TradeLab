@@ -1,0 +1,97 @@
+# Harvested from explore-20261024-1150#1 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: td_sequential_reversal
+  version: 1
+  name: TD Sequential 9-13 Exhaustion Reversal
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. Tom DeMark TD Sequential: when
+    a 9-bar setup completes into a 13-bar countdown, trend exhaustion is signalled; enter in the reversing direction. Source:
+    DeMark, The New Science of Technical Analysis (1994); oxfordstrat.com TD Sequential.
+
+    '
+  tags:
+  - reversal
+  - demark
+  - td-sequential
+  - exhaustion
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1150#1
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - H4
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 72h
+params:
+  sl_atr: 2.0
+  tp_atr: 3.0
+  time_exit: 20
+indicators:
+  td:
+    fn: td
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: td.buy_countdown == 13
+    order:
+      type: market
+  short:
+    trigger: td.sell_countdown == 13
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: $time_exit
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 5.0
+      step: 0.5
+  constraints:
+  - tp_atr >= sl_atr
+risk:
+  size: default

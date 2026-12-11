@@ -1,0 +1,66 @@
+# Harvested from explore-20261024-2003#2 by the free research agents (2026-11-04); imported untested (T-64).
+formation: '1'
+id: range_expansion_reversal
+name: Range-expansion bar reversal (Mesfin 2026 MNQ)
+kind: reversal
+description: 'A bar whose range is >= 1.5x the recent ATR is followed by a reversal within ~6 bars; the breakout move is consumed
+  inside the bar.
+
+  '
+source:
+  type: paper
+  ref: Mesfin 2026, Structural Limits of OHLCV-Based Intraday Signals in MNQ Futures
+  link: https://arxiv.org/abs/2605.04004
+  summary: 'Asia-session expansion bars (range >= 1.5x 20-bar avg) show T=-11.52 continuation failure: the move is consumed
+    inside the bar; next-bar entry captures the reversal.
+
+    '
+  harvest: explore-20261024-2003#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params:
+  expansion_mult: 1.5
+  range_lookback: 20
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: (high[1] - low[1]) >= $expansion_mult * atr[1] and close[1] < open[1]
+  short: (high[1] - low[1]) >= $expansion_mult * atr[1] and close[1] > open[1]
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-04'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 32450
+  excess_r: 0.012
+  ci: [0.002, 0.022]
+  p: 0.05907
+  q: 0.3221
+  hit: 0.468
+  baseline_hit: 0.455
+  backtest:
+    trades: 48604
+    e_r: -0.241
+    ci: [-0.251, -0.232]
+    pf: 0.58
+    total_r: -11728.1
+    cost_atr: 0.273
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.24R after costs on 48604'
+  report: results/formations/range_expansion_reversal.md

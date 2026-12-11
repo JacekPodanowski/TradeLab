@@ -1,0 +1,68 @@
+# Harvested from explore-20261026-1447#3 by the free research agents (2026-11-12); imported untested (T-64).
+formation: '1'
+id: afs_plus_failed_sweep_continuation
+name: AFs+ failed-sweep continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: Max Maserati MMM Strategy Book, AFs+ definition and the 1h AFs+ pullback setup in the backtest notes
+  link: https://www.maxmaserati.com/backtests/
+  summary: 'A bar sweeps the previous bar''s low, closes back inside the previous bar''s range, and closes in the upper half
+    of its own range (AFs+). The source''s only grid setup that passed all seven of its checks uses this bar on H1 with a
+    12.5% pullback limit entry, a stop below the bar low, a 1:3 target and a BC trail.
+
+    '
+  harvest: explore-20261026-1447#3
+description: 'Bullish: the current bar trades below the previous bar''s low (a failed sweep), closes back inside the previous
+  bar''s range, and closes above the midpoint of its own range. Bearish mirror: sweep above the previous high, close back
+  inside, close below the own-range midpoint. The good-half close is what separates AFs+ from a plain failed sweep.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  - XAUUSD
+  - XTIUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: low < low[1] and close > low[1] and close < high[1] and close > (high+low)/2
+  short: high > high[1] and close < high[1] and close > low[1] and close < (high+low)/2
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-12'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 14499
+  excess_r: -0.009
+  ci: [-0.022, 0.005]
+  p: 0.29078
+  q: 0.6901
+  hit: 0.495
+  baseline_hit: 0.5
+  backtest:
+    trades: 31965
+    e_r: -0.156
+    ci: [-0.166, -0.146]
+    pf: 0.72
+    total_r: -4976.5
+    cost_atr: 0.145
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.01 R, 90% CI top +0.00 < 0.1; as a trade -0.16R after costs on 31965'
+  report: results/formations/afs_plus_failed_sweep_continuation.md

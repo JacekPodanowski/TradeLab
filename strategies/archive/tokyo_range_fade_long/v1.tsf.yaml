@@ -1,0 +1,95 @@
+# Harvested from explore-20261025-1252#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: tokyo_range_fade_long
+  version: 1
+  name: Tokyo-range fade (long) - London breakout below overnight range
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: BTCUSD, NAS100, US500. Fade a London-session break just below the Tokyo (overnight, 23:00-06:00
+    UTC) range.
+
+    '
+  tags:
+  - mean-reversion
+  - session
+  - tokyo-range
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1252#1
+market:
+  symbols:
+  - BTCUSD
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  context_timeframes:
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '14:59'
+  flatten:
+    before_weekend: false
+  max_hold: 8h
+params:
+  prox: 0.12
+  sl_frac: 0.236
+  tp_frac: 0.382
+indicators:
+  tokyo:
+    fn: session_range
+    start: 08:00
+    end: '15:00'
+    timezone: Asia/Tokyo
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: valid_range
+  when: tokyo.size > 0
+open:
+  long:
+    trigger: low <= tokyo.low - $prox*tokyo.size
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: tokyo.low - $sl_frac*tokyo.size
+  take_profit:
+    price: tokyo.low + $tp_frac*tokyo.size
+  time_exit: 8h
+evolution:
+  tune:
+    prox:
+      role: entry
+      min: 0.08
+      max: 0.16
+      step: 0.04
+    sl_frac:
+      role: stop
+      min: 0.15
+      max: 0.3
+      step: 0.04
+    tp_frac:
+      role: exit
+      min: 0.3
+      max: 0.5
+      step: 0.04
+  constraints: []
+risk:
+  size: default

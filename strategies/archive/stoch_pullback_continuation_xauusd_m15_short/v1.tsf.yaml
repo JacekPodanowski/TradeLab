@@ -1,0 +1,123 @@
+# Harvested from explore-20261025-1211#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: stoch_pullback_continuation_xauusd_m15_short
+  version: 1
+  name: Stochastic pullback continuation (short side) on XAUUSD M15
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Short side of the ACY stochastic trend-continuation pullback: established downtrend
+    (EMA50 slope down, price >= 1 ATR below EMA), stochastic(14,3) rises into 70-80 within prior 10 bars, then breaks below
+    the 5-bar range with %K back under %D. Structural stop above the range, TP = 2R. Session UTC 07-21. Source: https://github.com/vrd07/Quant_Trading
+    (src/strategies/stoch_pullback_strategy.py).
+
+    '
+  tags:
+  - trend
+  - pullback
+  - stochastic
+  - structural-stop
+  - short-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1211#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '21:00'
+  flatten:
+    before_weekend: false
+  max_hold: 4h
+params:
+  trend_ema: 50
+  stoch_k: 14
+  stoch_d: 3
+  pull_lo: 20
+  pull_hi: 30
+  arm_window: 10
+  range_bars: 5
+  buffer_pts: 0.1
+  min_ema_dist_atr: 1.0
+  atr_len: 14
+  rr: 2.0
+indicators:
+  ema:
+    fn: ema
+    length: $trend_ema
+  stoch:
+    fn: stoch
+    k: $stoch_k
+    d: $stoch_d
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  short:
+    trigger: 'close < ema - $min_ema_dist_atr * atr and ema < ema[6] and highest(stoch.k[1], $arm_window) >= 100 - $pull_hi
+      and stoch.k < stoch.d and close < lowest(low[1], $range_bars) and stoch.k < 100 - $pull_lo
+
+      '
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    price: highest(high[1], $range_bars) + $buffer_pts
+  take_profit:
+    r: $rr
+  time_exit_bars: 16
+evolution:
+  tune:
+    trend_ema:
+      role: filter
+      choices:
+      - 20
+      - 50
+      - 100
+    pull_hi:
+      role: entry
+      choices:
+      - 25
+      - 30
+      - 35
+    range_bars:
+      role: entry
+      choices:
+      - 3
+      - 5
+      - 8
+    min_ema_dist_atr:
+      role: filter
+      min: 0.5
+      max: 1.5
+      step: 0.25
+    rr:
+      role: exit
+      choices:
+      - 1.5
+      - 2.0
+      - 3.0
+    buffer_pts:
+      role: stop
+      min: 0.05
+      max: 0.2
+      step: 0.05
+risk:
+  size: default

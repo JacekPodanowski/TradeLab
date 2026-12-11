@@ -1,0 +1,115 @@
+# Harvested from explore-20261026-0959#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_propfirm_nyam_trend
+  version: 1
+  name: Gold prop-firm NY AM trend breakout long
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long only, NY session 08:30-11:30 ET. NY AM trend/breakout: ADX(14)>30, close
+    above EMA200, plus either EMA21 crosses above EMA55 or a close above the prior 20-bar high, with a volume spike (>1.4x
+    20-bar SMA of volume - volume not available in our engine, omitted). Stop 1.7 ATR, trailing 1.0 ATR after +1.0 ATR profit,
+    partial target 1.2R then 3R runner. Source: TradingView script 7fdK8QOM (mattkelly914).
+
+    '
+  tags:
+  - gold
+  - trend
+  - breakout
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0959#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:30
+    - '11:30'
+  flatten:
+    before_weekend: true
+  max_hold: 240m
+params:
+  adx_min: 30
+  ema_fast: 21
+  ema_slow: 55
+  ema_filter: 200
+  breakout_bars: 20
+  sl_atr: 1.7
+  trail_mult: 1.0
+  trail_activate_r: 1.0
+  tp1_r: 1.2
+  tp2_r: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  adx:
+    fn: adx
+    length: 14
+  ema21:
+    fn: ema
+    length: $ema_fast
+  ema55:
+    fn: ema
+    length: $ema_slow
+  ema200:
+    fn: ema
+    length: $ema_filter
+filters:
+- name: strong_trend
+  when: adx.adx > $adx_min
+- name: above_200ema
+  when: close > ema200
+open:
+  long:
+    trigger: cross_above(ema21, ema55) or close > highest(high, $breakout_bars)
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $trail_mult
+    activate_r: $trail_activate_r
+  take_profit:
+    atr: $tp2_r
+evolution:
+  tune:
+    adx_min:
+      role: filter
+      min: 25
+      max: 35
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.2
+      max: 2.2
+      step: 0.1
+    trail_mult:
+      role: exit
+      min: 0.8
+      max: 1.5
+      step: 0.1
+  constraints: []
+risk:
+  size: default

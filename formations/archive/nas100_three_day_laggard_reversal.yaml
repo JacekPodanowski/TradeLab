@@ -1,0 +1,67 @@
+# Harvested from explore-20261028-0525#2 by the free research agents (2026-11-11); imported untested (T-64).
+formation: '1'
+id: nas100_three_day_laggard_reversal
+name: NAS100 three-day underperformance vs US500 reversal
+kind: reversal
+source:
+  type: practitioner
+  ref: FinLab Quant Research, Short-Term Mean Reversion Trading Strategy Backtest (TQQQ/TECL laggard rule)
+  link: https://finlab.finance/en/blog/us-mean-reversion-strategy
+  summary: 'In a positive trend, the asset that lagged over the last three days tends to recover relative to the leader. Adapted
+    from a leveraged-ETF rule to NAS100 vs US500 on H4 bars.
+
+    '
+  harvest: explore-20261028-0525#2
+description: 'NAS100''s three-day return crosses below US500''s three-day return while NAS100 is above its 200-bar average;
+  NAS100 is expected to outperform over the next few bars.
+
+  '
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  trend_len: 200
+indicators:
+  sma:
+    fn: sma
+    length: $trend_len
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(close / close[18], close@US500 / close@US500[18]) and close > sma
+  short: 1 == 0
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 303
+  excess_r: -0.036
+  ci: [-0.129, 0.056]
+  p: 0.51815
+  q: 0.8842
+  hit: 0.485
+  baseline_hit: 0.486
+  backtest:
+    trades: 449
+    e_r: -0.035
+    ci: [-0.108, 0.037]
+    pf: 0.92
+    total_r: -15.9
+    cost_atr: 0.067
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.04 R, 90% CI top +0.06 < 0.1; as a trade -0.04R after costs on 449'
+  report: results/formations/nas100_three_day_laggard_reversal.md

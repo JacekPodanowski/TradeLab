@@ -1,0 +1,70 @@
+# Harvested from explore-20261024-1434#1 by the free research agents (2026-11-04); imported untested (T-64).
+formation: '1'
+id: tdi_cross_momentum
+name: TDI green/red cross momentum
+kind: continuation
+source:
+  type: practitioner
+  ref: 'RIP Backtest, TDI Indicator Strategy Backtest: 22 Years of EUR/USD (4H)'
+  link: https://ripbacktest.com/posts/tdi-indicator-strategy-eurusd/
+  summary: 'The Traders Dynamic Index (Dean Malone / "Big E") turns bullish when the green line (2-period average of RSI(13))
+    crosses above the red line (7-period average of the same RSI), and bearish on the opposite cross. The source traded the
+    cross as an always-in strategy and found +0.92 pips a trade before a 1-pip round trip and -0.08 after, over 6,189 EUR/USD
+    4H trades. This formation isolates the directional claim from the exits.
+
+    '
+  harvest: explore-20261024-1434#1
+description: 'The green TDI line crosses the red TDI line. Claim: price follows the cross direction over the next few H4 bars.
+
+  '
+market:
+  symbols:
+  - EURUSD
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  rsi_len: 13
+  fast_len: 2
+  slow_len: 7
+  horizon_bars: 10
+indicators:
+  rsi13:
+    fn: rsi
+    length: $rsi_len
+detect:
+  long: cross_above(mean(rsi13, $fast_len), mean(rsi13, $slow_len))
+  short: cross_below(mean(rsi13, $fast_len), mean(rsi13, $slow_len))
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-04'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4510
+  excess_r: 0.014
+  ci: [-0.011, 0.039]
+  p: 0.35291
+  q: 0.7492
+  hit: 0.497
+  baseline_hit: 0.489
+  backtest:
+    trades: 6546
+    e_r: -0.061
+    ci: [-0.081, -0.041]
+    pf: 0.88
+    total_r: -399.8
+    cost_atr: 0.055
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.04 < 0.1; as a trade -0.06R after costs on 6546'
+  report: results/formations/tdi_cross_momentum.md

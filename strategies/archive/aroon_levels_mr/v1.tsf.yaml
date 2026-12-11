@@ -1,0 +1,108 @@
+# Harvested from explore-20261024-1109#5 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: aroon_levels_mr
+  version: 1
+  name: Aroon levels mean reversion (down-line thresholds)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100, XAUUSD. Mean reversion on the Aroon down-line: long when Aroon Down < 10
+    (down-trend exhausted), short when Aroon Down > 50. ADX(14) < 30 (range only). Stop 1.5 ATR, target 1.5 ATR, time stop
+    24h. Source: MQL5 "Building and testing Aroon Trading Systems" (Aroon Levels).
+
+    '
+  tags:
+  - mean-reversion
+  - aroon
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1109#5
+market:
+  symbols:
+  - US500
+  - NAS100
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  aroon_len: 25
+  adx_len: 14
+  adx_max: 30
+  sl_atr: 1.5
+  tp_mult: 1.5
+indicators:
+  aroon:
+    fn: aroon
+    length: $aroon_len
+  adx:
+    fn: adx
+    length: $adx_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: ranging
+  when: adx.adx < $adx_max
+open:
+  long:
+    trigger: aroon.down < 10
+    order:
+      type: market
+  short:
+    trigger: aroon.down > 50
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_mult
+  time_exit: 24h
+evolution:
+  tune:
+    aroon_len:
+      role: entry
+      choices:
+      - 14
+      - 25
+      - 50
+    adx_max:
+      role: filter
+      min: 20
+      max: 40
+      step: 5
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+    tp_mult:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

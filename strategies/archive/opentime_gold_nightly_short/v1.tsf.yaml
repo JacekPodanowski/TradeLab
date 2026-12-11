@@ -1,0 +1,75 @@
+# Harvested from explore-20261024-2328#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opentime_gold_nightly_short
+  version: 1
+  name: OpenTime nightly gold short (18:45-20:45 UTC)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Every trading day at 18:45 UTC open one short on gold (M15), flatten at 20:45
+    UTC (8 bars later). No indicator, no stop, no target: a pure timetable bet on the evening drift lower. Source: cloudQuant
+    backtrader time-session compendium, test_0003_opentime.py (XAUUSD M15, 67 trades, 55.2% win, PF 1.53 over 3 months).
+
+    '
+  tags:
+  - intraday
+  - short
+  - time_session
+  - gold
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2328#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '18:30'
+    - '19:00'
+  flatten:
+    before_weekend: true
+  max_hold: 2h
+params:
+  hold_bars: 8
+  sl_atr: 10.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  short:
+    trigger: time_is('18:45')
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $hold_bars
+evolution:
+  tune:
+    hold_bars:
+      role: exit
+      choices:
+      - 6
+      - 8
+      - 10
+  constraints: []
+risk:
+  size: default

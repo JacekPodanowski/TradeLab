@@ -3,25 +3,29 @@
 
 ## LINEAGE (live)
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
-|ger40_h1_dual_ma_long_trend@v6|★|8|25|+0.15|-1.32..+1.63|1.2|-5.7|-|n<100|
-|ger40_h1_dual_ma_long_trend@v7|◆|7|14|-0.41|-1.88..+1.06|0.6|-5.8|-|n<100|
+|ger40_h1_dual_ma_long_trend@v6|★|18|39|+0.66|-0.28..+1.60|1.9|-6.3|-|n<100|
+|ger40_h1_dual_ma_long_trend@v7|◆|17|35|+0.47|-0.53..+1.46|1.6|-6.3|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
-|ger40_h1_dual_ma_long_trend@v6|GER40@H1|8|+0.15|-1.32..+1.63|n<100|
-|ger40_h1_dual_ma_long_trend@v7|GER40@H1|7|-0.41|-1.88..+1.06|n<100|
+|ger40_h1_dual_ma_long_trend@v6|GER40@H1|18|+0.66|-0.28..+1.60|n<100|
+|ger40_h1_dual_ma_long_trend@v7|GER40@H1|17|+0.47|-0.53..+1.46|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
-|ger40_h1_dual_ma_long_trend@v6|SL|6|-1.16|
-|ger40_h1_dual_ma_long_trend@v6|TP|2|+4.10|
-|ger40_h1_dual_ma_long_trend@v7|SL|6|-1.17|
-|ger40_h1_dual_ma_long_trend@v7|TP|1|+4.13|
+|ger40_h1_dual_ma_long_trend@v6|OFFLINE_TP|1|+4.14|
+|ger40_h1_dual_ma_long_trend@v6|SL|11|-1.16|
+|ger40_h1_dual_ma_long_trend@v6|TIME|2|+2.01|
+|ger40_h1_dual_ma_long_trend@v6|TP|4|+4.12|
+|ger40_h1_dual_ma_long_trend@v7|OFFLINE_TP|1|+4.22|
+|ger40_h1_dual_ma_long_trend@v7|SL|11|-1.16|
+|ger40_h1_dual_ma_long_trend@v7|TIME|2|+2.04|
+|ger40_h1_dual_ma_long_trend@v7|TP|3|+4.13|
 
 ## MANAGEMENT (live; E and SD of the same trades: real, first bracket untouched, no stop/target moves)
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
-|ger40_h1_dual_ma_long_trend@v6|8|+0.15|+0.17|+0.17|+2.44|+2.19|+2.19|
-|ger40_h1_dual_ma_long_trend@v7|7|-0.41|-0.33|-0.33|+2.00|+1.81|+1.81|
+|ger40_h1_dual_ma_long_trend@v6|18|+0.66|+0.32|+0.65|+2.43|+2.21|+2.21|
+|ger40_h1_dual_ma_long_trend@v7|17|+0.47|+0.13|+0.48|+2.35|+2.11|+2.15|
 
 ![equity](../charts/ger40_h1_dual_ma_long_trend_equity.svg) ![hours](../charts/ger40_h1_dual_ma_long_trend_hours.svg)
 

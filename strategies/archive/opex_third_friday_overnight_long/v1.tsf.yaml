@@ -1,0 +1,81 @@
+# Harvested from explore-20261025-0641#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: opex_third_friday_overnight_long
+  version: 1
+  name: Third-Friday OPEX overnight drift long
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. The overnight leg of the third-Friday price spike: buy the index at the
+    16:00 ET close on the Thursday immediately before the third-Friday a.m. option settlement and sell at the Friday 09:30
+    ET open. The Thursday before the 3rd Friday is identified as a Thursday with day of month 14-20; the source uses the 4:15
+    ET index value but our CFD bar closes at 16:00 ET. The source reports an average overnight return of +9.80 bp (t = 3.04,
+    Nov 1992-Dec 2023) on the Thursday before expiry versus near-zero on other days, +12 bp in E-mini futures from 2003, and
+    15.5 bp on quarterly versus 7.0 bp on non-quarterly expiries. No stop is specified; this draft uses a wide 2x daily ATR
+    stop. Source: Baltussen, Terstegge & Whelan, "The Third Friday Price Spike" (Aug 2026), https://julianterstegge.com/assets/papers/third_friday_price_spike.pdf
+
+    '
+  tags:
+  - calendar
+  - opex
+  - overnight
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0641#2
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - M15
+  context_timeframes:
+  - H4
+session:
+  timezone: America/New_York
+  days:
+  - thu
+  entry_windows:
+  - - '15:45'
+    - '15:50'
+  flatten:
+    before_weekend: false
+  max_hold: 18h
+params:
+  sl_atr: 2.0
+  atr_len: 96
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+open:
+  long:
+    trigger: weekday_in(thu) and day_of_month() >= 14 and day_of_month() <= 20
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 1050m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 3.0
+      step: 0.5
+    atr_len:
+      role: stop
+      choices:
+      - 48
+      - 96
+      - 192
+  constraints: []
+risk:
+  size: default

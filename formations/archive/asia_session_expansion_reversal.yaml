@@ -1,0 +1,65 @@
+# Harvested from explore-20261025-1008#2 by the free research agents (2026-11-05); imported untested (T-64).
+formation: '1'
+id: asia_session_expansion_reversal
+name: Asia-session 5-min expansion bar reversal
+kind: reversal
+source:
+  type: paper
+  ref: Mesfin 2026, Structural Limits of OHLCV-Based Intraday Signals in MNQ Futures
+  link: https://arxiv.org/abs/2605.04004
+  summary: 'A 5-min bar in the Asia session (20:00-02:00 ET) whose range exceeds 1.5x the 20-bar ATR predicts a reversal,
+    not continuation: T = -11.52 at bar+1 (MNQ, 2021-2025, 947 days).
+
+    '
+  harvest: explore-20261025-1008#2
+description: 'A 5-minute bar during the Asia session whose high-low range exceeds 1.5 times the 20-bar ATR; the bar''s direction
+  is expected to reverse within the next 6 bars.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - BTCUSD
+  - XAUUSD
+  timeframes:
+  - M5
+session:
+  timezone: America/New_York
+  windows:
+  - - '20:00'
+    - 02:00
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 20
+detect:
+  long: high - low > 1.5 * atr and close < open
+  short: high - low > 1.5 * atr and close > open
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-05'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 33619
+  excess_r: 0.007
+  ci: [-0.002, 0.015]
+  p: 0.18772
+  q: 0.5761
+  hit: 0.463
+  baseline_hit: 0.436
+  backtest:
+    trades: 44811
+    e_r: -0.432
+    ci: [-0.441, -0.424]
+    pf: 0.34
+    total_r: -19377.2
+    cost_atr: 0.485
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.02 < 0.1; as a trade -0.43R after costs on 44811'
+  report: results/formations/asia_session_expansion_reversal.md

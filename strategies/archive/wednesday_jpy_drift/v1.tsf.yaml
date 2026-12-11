@@ -1,0 +1,70 @@
+# Harvested from explore-20261025-0336#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: wednesday_jpy_drift
+  version: 1
+  name: Midweek JPY-weakness drift (Tuesday close to Wednesday close)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURJPY (source validated AUDJPY only; EURJPY confirms the same JPY-weakness direction
+    but is weaker in the source). Day-of-week calendar drift: buy at the Tuesday 19:45 UTC bar close and hold to the Wednesday
+    20:00 UTC session close. Long only, one trade per week, stop 1.5 x daily ATR(14) as a wide catastrophe guard, no target.
+    Source: https://github.com/vrd07/Quant_Trading (src/strategies/wednesday_drift_strategy.py, reports/backtest_wednesday_drift_2026-06-27/)
+
+    '
+  tags:
+  - calendar
+  - drift
+  - fx
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-0336#1
+market:
+  symbols:
+  - EURJPY
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - tue
+  entry_windows:
+  - - '19:45'
+    - '20:00'
+  flatten:
+    before_weekend: false
+  max_hold: 25h
+params:
+  sl_atr: 1.5
+indicators:
+  atr:
+    fn: atr
+    length: 14
+    tf: D1
+open:
+  long:
+    trigger: close > 0
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit: 1440m
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 1.0
+      max: 2.5
+      step: 0.5
+  constraints: []
+risk:
+  size: default

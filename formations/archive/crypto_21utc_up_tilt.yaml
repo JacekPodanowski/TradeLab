@@ -1,0 +1,67 @@
+# Harvested from explore-20261026-1812#2 by the free research agents (2026-11-08); imported untested (T-64).
+formation: '1'
+id: crypto_21utc_up_tilt
+name: Crypto 21:00 UTC up-tilt (timing)
+kind: timing
+source:
+  type: practitioner
+  ref: TDZNBEER crypto-backtest-lab SEASONALITY_FINDINGS.md (2026-07-02)
+  link: https://github.com/TDZNBEER/crypto-backtest-lab
+  summary: 'Intraday time-of-day seasonality: 21:00 and 22:00 UTC are the best hours of the crypto day (market-wide, 10 coins,
+    out-of-sample); 23:00 UTC is consistently the worst. Real but execution-fragile as a standalone trade; used here as a
+    timing tilt / formation.
+
+    '
+  harvest: explore-20261026-1812#2
+description: 'On BTC/ETH/SOL/XRP/ADA/etc. the 21:00 UTC hour shows a persistent positive drift over the next two hours, out-of-sample
+  and across coins, while 23:00 UTC is the day''s worst hour.
+
+  '
+market:
+  symbols:
+  - BTCUSD
+  - ETHUSD
+  - SOLUSD
+  - XRPUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - '20:00'
+    - '23:59'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_is('21:00')
+  short: time_is('23:00')
+claim:
+  horizon_bars: 2
+  direction: with
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-11-08'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 13583
+  excess_r: 0.001
+  ci: [-0.01, 0.011]
+  p: 0.92889
+  q: 1.0
+  hit: 0.54
+  baseline_hit: 0.541
+  backtest:
+    trades: 12288
+    e_r: -0.317
+    ci: [-0.33, -0.304]
+    pf: 0.32
+    total_r: -3889.8
+    cost_atr: 0.401
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.01 < 0.1; as a trade -0.32R after costs on 12288'
+  report: results/formations/crypto_21utc_up_tilt.md

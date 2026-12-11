@@ -1,0 +1,83 @@
+# Harvested from explore-20261028-0301#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: xtiusd_last30_overnight_gap
+  version: 1
+  name: WTI last-half-hour momentum from overnight gap
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XTIUSD. Intraday momentum in crude oil (Wen et al. 2021, Economic Modelling): the overnight
+    component of the first half-hour return predicts the last half-hour return. Trade the last 30 minutes of the US session
+    in the direction of the overnight gap (session open vs previous close). Source: https://ideas.repec.org/a/eee/ecmode/v95y2021icp374-384.html
+
+    '
+  tags:
+  - intraday
+  - momentum
+  - oil
+  - overnight-gap
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0301#1
+market:
+  symbols:
+  - XTIUSD
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '15:30'
+    - '15:55'
+  flatten:
+    before_weekend: false
+  max_hold: 30m
+params:
+  sl_atr: 1.0
+  time_exit_bars: 6
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: sr.open > pd.close
+    order:
+      type: market
+  short:
+    trigger: sr.open < pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+risk:
+  size: default

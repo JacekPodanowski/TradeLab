@@ -1,0 +1,100 @@
+# Harvested from explore-20261025-1738#2 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bernstein_inside_day_breakout
+  version: 1
+  name: Bernstein Inside Day breakout, same-day session trade (B62)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100. Jake Bernstein''s Inside Day breakout (The Compleat Day Trader II, 1998,
+    ch. 7, pp. 81-86) in seasonaledge.app''s same-day adaptation (Sheran Investments). Rule: if yesterday was an inside day
+    (yesterday''s high below the day-before-yesterday''s high AND yesterday''s low above the day-before''s low), buy the first
+    break above yesterday''s high or sell the first break below yesterday''s low during the 09:30-16:00 New York session;
+    flat at the session end. The study used the 09:30-16:00 ET window on gold too (not COMEX''s pit session). The published
+    stop/target management is course material and is NOT printed: encoded as an unknown - a tunable ATR stop and an R-multiple
+    target stand in for it. Evidence (futures, Jan 2016 to Sep 2026, five gates applied to all 54 Bernstein configs): gold
+    +$4,556 net on 264 positions, 54.9% win, PF 1.21, max DD -$4,892, t 1.0, 9/11 years up, +$596 at a $20 round-trip fee
+    - the ONLY config passing all five gates on gold; NQ +$38,335 on 252 positions, 50.0% win, PF 1.18, t 0.9, 6/11 years
+    up, +$34,555 at $20 - the only one passing on NQ. Cost read: the gold edge is $17 per trade = 0.17 oz, BELOW our ~0.32-0.42
+    XAUUSD round trip; the NQ edge is $152 per trade = 7.6 points, well above our ~2 point NAS100 round trip. TradeLab''s
+    own 10-year test decides. This revisits our failed inside_bar_breakout formation and the published null "inside days predict
+    wide days" (20.9% vs 25% top-quartile base rate) with new independent futures evidence passing five gates on two markets.
+
+    '
+  tags:
+  - intraday
+  - breakout
+  - pattern
+  - prev-day-level
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1738#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '16:00'
+  flatten:
+    before_weekend: true
+  max_hold: 7h
+params:
+  sl_atr: 2.0
+  tp_rr: 2.0
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+filters:
+- name: yesterday_inside_day
+  when: high[1] < high[2] and low[1] > low[2]
+  tf: D1
+open:
+  long:
+    trigger: cross_above(close, pd.high)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, pd.low)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_rr
+  exit_when: time_in('16:00', '23:59')
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_rr:
+      role: exit
+      min: 1.0
+      max: 3.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

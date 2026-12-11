@@ -5,19 +5,19 @@
 |variant|st|N|WR|E|CI|PF|DD|E30|v|
 |index_orb@v1|✕|3|0|-0.94|-1.27..-0.61|0.0|-2.8|-|n<100|
 |index_orb@v2|✕|4|75|+2.99|-2.86..+8.85|12.2|-1.1|-|n<100|
-|index_orb@v4|◆|6|33|+1.38|-2.28..+5.04|3.1|-4.0|-|n<100|
-|index_orb@v5|★|3|0|-1.03|-1.11..-0.96|0.0|-3.1|-|n<100|
+|index_orb@v4|◆|23|35|+0.63|-0.38..+1.64|2.0|-8.3|-|n<100|
+|index_orb@v5|★|4|25|-0.53|-1.71..+0.65|0.3|-3.1|-|n<100|
 |index_orb@v6|◆|2|0|-1.02|-1.15..-0.88|0.0|-2.0|-|n<100|
 |index_orb@v7|◆|2|0|-1.02|-1.14..-0.90|0.0|-2.0|-|n<100|
 
 ## TRACKS (live, by E)
 |variant|track|N|E|CI|v|
 |index_orb@v2|NAS100@M5|4|+2.99|-2.86..+8.85|n<100|
-|index_orb@v4|NAS100@M5|6|+1.38|-2.28..+5.04|n<100|
+|index_orb@v4|NAS100@M5|23|+0.63|-0.38..+1.64|n<100|
+|index_orb@v5|NAS100@M5|4|-0.53|-1.71..+0.65|n<100|
 |index_orb@v1|NAS100@M5|3|-0.94|-1.27..-0.61|n<100|
 |index_orb@v6|NAS100@M5|2|-1.02|-1.15..-0.88|n<100|
 |index_orb@v7|NAS100@M5|2|-1.02|-1.14..-0.90|n<100|
-|index_orb@v5|NAS100@M5|3|-1.03|-1.11..-0.96|n<100|
 
 ## EXITS (live)
 |variant|exit|N|avg R|
@@ -26,9 +26,10 @@
 |index_orb@v2|FLATTEN|2|+1.42|
 |index_orb@v2|SL|1|-1.07|
 |index_orb@v2|TP|1|+10.20|
-|index_orb@v4|FLATTEN|1|+2.25|
-|index_orb@v4|SL|4|-1.01|
+|index_orb@v4|FLATTEN|8|+2.35|
+|index_orb@v4|SL|14|-1.02|
 |index_orb@v4|TP|1|+10.06|
+|index_orb@v5|FLATTEN|1|+0.97|
 |index_orb@v5|SL|3|-1.03|
 |index_orb@v6|SL|2|-1.02|
 |index_orb@v7|SL|2|-1.02|
@@ -37,15 +38,15 @@
 |variant|N|E real|E bracket|E no-manage|SD real|SD bracket|SD no-manage|
 |index_orb@v1|3|-0.94|-1.01|-0.84|+0.19|+0.01|+0.29|
 |index_orb@v2|4|+2.99|+4.65|+3.03|+4.98|+6.54|+4.97|
-|index_orb@v4|6|+1.38|+0.84|+1.40|+4.45|+4.51|+4.45|
-|index_orb@v5|3|-1.03|-1.00|-1.00|+0.05|0.00|0.00|
+|index_orb@v4|23|+0.63|+0.09|+0.65|+2.82|+3.65|+2.83|
+|index_orb@v5|4|-0.53|-1.00|-0.51|+1.00|0.00|+0.98|
 |index_orb@v6|2|-1.02|-1.00|-1.00|+0.03|0.00|0.00|
 |index_orb@v7|2|-1.02|-1.00|-1.00|+0.03|0.00|0.00|
 
 ![equity](../charts/index_orb_equity.svg) ![hours](../charts/index_orb_hours.svg)
 
 ## FINDINGS (live; kept: >= 15 trades, |effect| >= 0.15R, BH q <= 0.1; MFE/MAE checks)
-- (fewer than 15 trades per segment yet)
+- (none kept of 1 tested → data/findings.csv)
 
 ## BACKTESTS (backfill, iid CI)
 |variant|track|period|N|E|CI|PF|v|

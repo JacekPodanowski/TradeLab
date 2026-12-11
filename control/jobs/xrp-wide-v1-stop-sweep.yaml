@@ -1,0 +1,11 @@
+# Inventor, 2026-11-02 (PLAN.md Day plan bet 2, direction 1). xrp_d1_bb_breakout_wide v1 (BTC, ETH, XRP, SOL, XMR H4:
+# long a daily close above the 11-day 2.2-sd band, out at the middle band) earns in every period (3Y +0.29 [-0.06] on 111,
+# 5Y +0.25 [-0.005] on 154, 10Y +0.25 [+0.04] on 235) but its 4-daily-ATR stop never acts; v2's 1.0 ATR (the keltner_d1
+# v7 change) raised the mean and the spread together (5Y score 1.51 < 1.62: dead). The middle: a stop that cuts the deep
+# failed breaks without stopping crypto's daily noise. Proves: a value whose 3Y and 5Y intervals are above 0 with scores
+# >= v1 -> v3 = v1 + that value. Kills: no value lifts the 3Y interval above 0 -> the family is let go to the archive.
+job: sweep
+question: "Does a 2-3 daily-ATR stop narrow the crypto daily band breakout's interval without losing its score?"
+strategies: [xrp_d1_bb_breakout_wide@v1]
+periods: [3Y, 5Y, 10Y]
+params: {sl_atr: [2.0, 2.5, 3.0]}

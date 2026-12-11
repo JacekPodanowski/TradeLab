@@ -1,0 +1,69 @@
+# Harvested from explore-20261024-1028#2 by the free research agents (2026-11-03); imported untested (T-64).
+formation: '1'
+id: asia_range_sweep_reclaim
+name: Asian-session range sweep and reclaim (XAUUSD)
+kind: reversal
+source:
+  type: practitioner
+  ref: AnasRizwan1/Auralis (Asian Session Liquidity Sweep, XAUUSD M5)
+  link: https://github.com/AnasRizwan1/Auralis
+  summary: 'Price sweeps one side of the Asian session range (00:00-06:00 UTC) and closes back inside during the London session;
+    expects continuation toward the opposite side of the range.
+
+    '
+  harvest: explore-20261024-1028#2
+description: 'During London (07:00-11:00 UTC), a bar whose previous bar traded beyond the Asian session high/low but which
+  closes back inside the Asian range.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  - M15
+session:
+  timezone: UTC
+  windows:
+  - - 07:00
+    - '11:00'
+params: {}
+indicators:
+  asia:
+    fn: session_range
+    start: 00:00
+    end: 06:00
+    timezone: UTC
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: low[1] < asia.low and close > asia.low
+  short: high[1] > asia.high and close < asia.high
+claim:
+  horizon_bars: 24
+  direction: with
+  move_atr: 2.0
+status: rejected
+results:
+  tested: '2026-11-03'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 4394
+  excess_r: -0.057
+  ci: [-0.097, -0.017]
+  p: 0.01851
+  q: 0.1701
+  hit: 0.31
+  baseline_hit: 0.331
+  backtest:
+    trades: 7442
+    e_r: -0.309
+    ci: [-0.34, -0.278]
+    pf: 0.61
+    total_r: -2298.2
+    cost_atr: 0.307
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.06 R, 90% CI top -0.02 < 0.1; as a trade -0.31R after costs on 7442'
+  report: results/formations/asia_range_sweep_reclaim.md

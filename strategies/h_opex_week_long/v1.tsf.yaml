@@ -1,0 +1,80 @@
+# Harvested from explore-20261026-0035#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_opex_week_long
+  version: 1
+  name: OPEX week long (S&P 500 / NASDAQ)
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500, NAS100. Long the index during the options-expiration week (week containing the
+    third Friday), entering Monday of that week and exiting Friday''s close. Source: Quantpedia / Stivers & Sun (JBF 2013),
+    "Returns and Option Activity over the Option-Expiration Week for S&P 100 Stocks".
+
+    '
+  tags:
+  - seasonality
+  - calendar
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0035#1
+market:
+  symbols:
+  - US500
+  - NAS100
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:00'
+  flatten:
+    before_weekend: true
+  max_hold: 120h
+params:
+  sl_atr: 3.0
+  tp_atr: 6.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: weekday_in('mon') and between(day_of_month(), 11, 17)
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  exit_when: weekday_in('fri') and between(day_of_month(), 15, 21)
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 3.0
+      max: 8.0
+      step: 1.0
+risk:
+  size: default

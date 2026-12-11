@@ -1,0 +1,108 @@
+# Harvested from explore-20261026-0919#1 by the free research agents (2026-11-07); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nikkei_quiet_volume_long
+  version: 1
+  name: Nikkei 225 Quiet-Volume Long (M15)
+  author: webharvester
+  created: '2026-11-07'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: JP225. Long-only Nikkei 225 M15 strategy: enters when price leans up (zscore of close
+    over 34 bars > 0.5), momentum is not stretched (MACD hist / ATR < 0.2) and tick volume is quiet for that time of day (<
+    60% of the same-time-of-day average over the last 20 days). Stop 4 ATR, target 3.5 ATR, flat by 17:00 server time. Source:
+    MQL5 code base "JPN225 Quiet Drift" by Tomasz Wojciech Forszpaniak (2026-10-04).
+
+    '
+  tags:
+  - momentum
+  - volume
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0919#1
+market:
+  symbols:
+  - JP225
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: Europe/Athens
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '11:15'
+    - '15:00'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  ma_len: 34
+  stdev_mult: 0.5
+  hist_atr_max: 0.2
+  vol_quiet: 0.6
+  sl_atr: 4.0
+  tp_atr: 3.5
+indicators:
+  z:
+    fn: zscore
+    length: $ma_len
+  macd:
+    fn: macd
+  atr:
+    fn: atr
+    length: 14
+  todv:
+    fn: tod_mean
+    source: volume
+filters: []
+open:
+  long:
+    trigger: z > $stdev_mult and macd.hist / atr < $hist_atr_max and volume < $vol_quiet * todv
+    order:
+      type: market
+  max_per_day: 5
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  exit_when: time_in('17:00','23:59')
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 5.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.5
+      max: 4.5
+      step: 0.5
+    stdev_mult:
+      role: entry
+      min: 0.3
+      max: 0.7
+      step: 0.1
+    hist_atr_max:
+      role: filter
+      min: 0.1
+      max: 0.3
+      step: 0.05
+    vol_quiet:
+      role: filter
+      min: 0.5
+      max: 0.7
+      step: 0.05
+  constraints: []
+risk:
+  size: default

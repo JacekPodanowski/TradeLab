@@ -1,0 +1,82 @@
+# Harvested from explore-20261024-1028#3 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: daily_gap_fade_us500
+  version: 1
+  name: Daily gap-down fade (US500)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500. If the index opens more than 1% below the previous close, buy at the open and hold
+    to the close (or a 4-ATR stop). Source: abhishinde24/intraday-research (daily gap-fade, NSE, PF 1.35, n=14,570, profitable
+    all 12 years).
+
+    '
+  tags:
+  - gap
+  - fade
+  - daily
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1028#3
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:00'
+  flatten:
+    before_weekend: false
+  max_hold: 6h
+params:
+  gap_min: 0.99
+  sl_atr: 4.0
+indicators:
+  prev_day:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+open:
+  long:
+    trigger: open < prev_day.close * $gap_min
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: 6
+evolution:
+  tune:
+    gap_min:
+      role: entry
+      choices:
+      - 0.99
+      - 0.98
+      - 0.97
+    sl_atr:
+      role: stop
+      min: 3.0
+      max: 6.0
+      step: 1.0
+  constraints: []
+risk:
+  size: default

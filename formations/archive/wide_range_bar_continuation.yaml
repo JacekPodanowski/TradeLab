@@ -1,0 +1,74 @@
+# Harvested from explore-20261026-1040#2 by the free research agents (2026-11-07); imported untested (T-64).
+formation: '1'
+id: wide_range_bar_continuation
+name: Wide-range bar (WRB) continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: 'Price-action practitioner rule: a bar whose range is at least 2x ATR(14) and closes in the top quarter (bottom quarter
+    for shorts) of its range tends to be followed by continuation in the same direction.'
+  link: https://www.tradingview.com/
+  summary: 'A single wide-range bar closing near its extreme is read as a commitment bar: the side that won the session keeps
+    control for the next several bars. Tested here as a formation (1-ATR stop, move_atr target, ~10-bar horizon) rather than
+    as a fixed entry/exit system.
+
+    '
+  harvest: explore-20261026-1040#2
+description: 'On M15 or H1, the current bar''s range is at least 2 x ATR(14) and it closes in the top quarter of its own range
+  (long) or the bottom quarter (short). The claim is that price continues in the bar''s direction over the next ~10 bars.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  atr_len: 14
+  range_mult: 2.0
+  close_frac: 0.25
+indicators:
+  atr:
+    fn: atr
+    length: $atr_len
+detect:
+  long: (high - low) >= $range_mult * atr and close >= high - $close_frac * (high - low)
+  short: (high - low) >= $range_mult * atr and close <= low + $close_frac * (high - low)
+claim:
+  horizon_bars: 10
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-07'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 50101
+  excess_r: 0.014
+  ci: [0.006, 0.022]
+  p: 0.00583
+  q: 0.0776
+  hit: 0.496
+  baseline_hit: 0.478
+  backtest:
+    trades: 62323
+    e_r: -0.178
+    ci: [-0.186, -0.17]
+    pf: 0.69
+    total_r: -11092.5
+    cost_atr: 0.208
+    bracket: not needed
+  why: 'edge +0.01 R (q 0.078) doesn''t pay: -0.18R after costs'
+  report: results/formations/wide_range_bar_continuation.md

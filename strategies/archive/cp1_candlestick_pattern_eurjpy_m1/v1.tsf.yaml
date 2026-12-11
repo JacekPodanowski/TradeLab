@@ -1,0 +1,62 @@
+# Harvested from explore-20261028-0728#2 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: cp1_candlestick_pattern_eurjpy_m1
+  version: 1
+  name: CP1 two-bar candlestick pattern (EURJPY M1)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURJPY. Two consecutive same-direction candles where the second opens inside the first
+    and closes beyond it, with the current low below the previous low. Long side only; the short side is the mirror. Stop
+    at the current bar''s low, target 1:1 R. Source: geraked/tradingview CP1.pine (MIT); source default uses reverse=true.
+
+    '
+  tags:
+  - candlestick
+  - pattern
+  - scalping
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0728#2
+market:
+  symbols:
+  - EURJPY
+  timeframes:
+  - M1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params: {}
+indicators: {}
+filters: []
+open:
+  long:
+    trigger: close > open and close[1] > open[1] and open[1] < open and close > close[1] and low < low[1] and low < open[1]
+    order:
+      type: market
+  max_per_day: 50
+  one_position: true
+close:
+  stop_loss:
+    price: low
+  take_profit:
+    price: close + (close - low)
+evolution:
+  tune: {}
+risk:
+  size: default

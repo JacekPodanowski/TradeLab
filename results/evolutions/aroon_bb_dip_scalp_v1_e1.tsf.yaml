@@ -1,0 +1,92 @@
+# Evolution e1 of aroon_bb_dip_scalp@v1 (C-0345): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/aroon_bb_dip_scalp/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: aroon_bb_dip_scalp
+  version: 1e1
+  name: Bollinger-Band dip buy with Aroon uptrend confirmation
+  author: webharvester
+  created: 2026-11-05
+  scope: {type: general}
+  description: '[GENERAL] Works on: BTCUSD, ETHUSD. Long only. On H4 (or H1), buy when price crosses below the Bollinger
+    middle band while the 288-period Aroon is above 90 (long-term uptrend). Exit when price crosses below the upper
+    Bollinger band and Aroon drops below 70. Source: Coinrule, "Bollinger Bands And Aroon Scalping", TradingView
+    open-source script (2021).
+
+    '
+  tags: [crypto, meanreversion, trend]
+  lineage:
+    parent: aroon_bb_dip_scalp@v1
+    origin: evolver
+    created: 2026-11-05T04:52Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_d1_min
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: '>=', cut: 4.452, side: null}
+    evidence:
+      chain: C-0345
+      evolution: 1
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_d1_min [invented: trend_d1 >= 4.452]']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 433, total_r: 9.57, r_per_trade: 0.022, score: 0.343}
+        new: {n: 272, total_r: 26.91, r_per_trade: 0.099, score: 1.085}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_d1_min [invented: trend_d1 >= 4.452]']
+  source: explore-20261025-1130#1
+market:
+  symbols: [BTCUSD, ETHUSD]
+  timeframes: [H4, H1]
+  context_timeframes: [D1]
+session:
+  timezone: UTC
+  days: [mon, tue, wed, thu, fri, sat, sun]
+  entry_windows:
+  - ['00:00', '23:59']
+  flatten: {before_weekend: false}
+  max_hold: 72h
+params: {bb_length: 20, bb_mult: 2.0, aroon_len: 288, aroon_entry_min: 90, aroon_exit_max: 70, sl_atr: 4.0}
+indicators:
+  bb: {fn: bbands, length: $bb_length, mult: $bb_mult}
+  aroon: {fn: aroon, length: $aroon_len}
+  atr: {fn: atr, length: 14}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+  inv_atr14: {fn: atr, length: 14}
+filters:
+- {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 4.452}
+open:
+  long:
+    trigger: cross_below(close, bb.mid) and aroon.up > $aroon_entry_min
+    order: {type: market}
+  max_per_day: 3
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  exit_when: cross_below(close, bb.upper) and aroon.up < $aroon_exit_max
+evolution:
+  tune:
+    bb_length:
+      role: entry
+      choices: [20, 50]
+    bb_mult: {role: entry, min: 1.5, max: 2.5, step: 0.5}
+    aroon_len:
+      role: filter
+      choices: [144, 288]
+    aroon_entry_min:
+      role: filter
+      choices: [80, 90]
+    aroon_exit_max:
+      role: exit
+      choices: [60, 70]
+    sl_atr:
+      role: stop
+      choices: [3.0, 4.0, 5.0]
+  constraints: []
+  optional_filters:
+  - {name: inv_trend_d1_min, when: ((close - inv_ema20_d1) / inv_atr14) >= 4.452}
+risk: {size: default}

@@ -1,0 +1,63 @@
+# Harvested from explore-20261027-0324#2 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: eth_daytime_session_reversal
+name: Ethereum daytime-session reversal
+kind: reversal
+source:
+  type: paper
+  ref: Wu & Pinsky (2026), JRFM 19(9):692; replication code and tables
+  link: https://github.com/wzf01195010-png/Crypto-day-night-effects
+  summary: 'With a 05:00-17:00 UTC Ethereum daytime session and 17:00-05:00 nighttime session, the paper''s full-sample selection
+    combines an unconditional long overnight with a daytime reversal rule.
+
+    '
+  harvest: explore-20261027-0324#2
+description: 'At 05:00 UTC, measure the previous daytime session return from close[24] to close[12] (05:00-17:00 the previous
+  day). If it was negative, the next daytime session tends to rise; if positive, it tends to fall.
+
+  '
+market:
+  symbols:
+  - ETHUSD
+  timeframes:
+  - H1
+session:
+  timezone: UTC
+  windows:
+  - - 05:00
+    - 05:01
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: time_in('05:00','05:01') and close[12] < close[24]
+  short: time_in('05:00','05:01') and close[12] > close[24]
+claim:
+  horizon_bars: 12
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 2211
+  excess_r: 0.032
+  ci: [-0.003, 0.067]
+  p: 0.1316
+  q: 0.4922
+  hit: 0.508
+  baseline_hit: 0.49
+  backtest:
+    trades: 2176
+    e_r: -0.248
+    ci: [-0.282, -0.215]
+    pf: 0.59
+    total_r: -540.4
+    cost_atr: 0.318
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.03 R, 90% CI top +0.07 < 0.1; as a trade -0.25R after costs on 2176'
+  report: results/formations/eth_daytime_session_reversal.md

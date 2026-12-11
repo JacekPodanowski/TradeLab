@@ -1,0 +1,89 @@
+# Evolution e2 of gap_down_continuation_ny_open@v1 (C-0352): for reading only, never loaded, backfilled or traded.
+# The chain's version, if any, is in strategies/gap_down_continuation_ny_open/; results/EVOLUTIONS.md.
+tsf: '1.2'
+meta:
+  id: gap_down_continuation_ny_open
+  version: 1e2
+  name: Large overnight gap-down continuation at the NY open
+  author: webharvester
+  created: 2026-11-09
+  scope: {type: general}
+  description: '[GENERAL] Works on: NAS100, US500, GER40. When the NY cash open gaps down by more than $gap_min
+    (default 0.5%) versus the previous session close, enter short at the open and hold one hour: large down-gaps
+    continued for the first hour in the talalmalikllc market-anomaly replication (edge +7.2 pts at 1h, decaying
+    to -4.2 by the close). Gap-up continuation showed no edge. Source: talalmalikllc-debug/market-anomaly- replications,
+    study 02, continuation_check.py.
+
+    '
+  tags: [gap, continuation, intraday]
+  lineage:
+    parent: gap_down_continuation_ny_open@v1
+    origin: evolver
+    created: 2026-11-09T02:57Z
+    changes:
+    - path: evolution.optional_filters.inv_trend_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend, op: <=, cut: -3.56, side: null}
+    - path: evolution.optional_filters.inv_trend_d1_max
+      from: 'off'
+      to: 'on'
+      invented: {feature: trend_d1, op: <=, cut: -4.009, side: null}
+    - {path: params.gap_min, from: 0.005, to: 0.006}
+    evidence:
+      chain: C-0352
+      evolution: 2
+      why: 'the climb (T-69): each step better than the one before on train (decide.climb_better: by the swing score
+        since T-120), the pick at least the base''s score with a total above 0 on check (decide.climb_check)'
+      steps: ['+inv_trend_max [invented: trend <= -3.56]', '+inv_trend_d1_max [invented: trend_d1 <= -4.009]; gap_min
+          0.005→0.006']
+      window:
+        train: ['2016-05-01', '2023-05-01']
+        check: ['2023-05-01', '2026-05-01']
+      train:
+        base: {n: 922, total_r: -171.05, r_per_trade: -0.185, score: -2.642}
+        new: {n: 103, total_r: 56.8, r_per_trade: 0.551, score: 1.78}
+      check: {base: null, new: null}
+      invented: ['+inv_trend_max [invented: trend <= -3.56]', '+inv_trend_d1_max [invented: trend_d1 <= -4.009]']
+  source: explore-20261027-0920#2
+market:
+  symbols: [NAS100, US500, GER40]
+  timeframes: [M5]
+  context_timeframes: [D1]
+session:
+  timezone: America/New_York
+  days: [mon, tue, wed, thu, fri]
+  entry_windows:
+  - ['09:30', '09:30']
+  flatten: {before_weekend: false}
+  max_hold: 1h
+params: {gap_min: 0.006, sl_atr: 2.0}
+indicators:
+  atr: {fn: atr, length: 14}
+  pd: {fn: prev_day}
+  inv_sma50: {fn: sma, source: close, length: 50}
+  inv_atr14: {fn: atr, length: 14}
+  inv_ema20_d1: {fn: ema, source: close, length: 20, tf: D1}
+filters:
+- {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= -3.56}
+- {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= -4.009}
+open:
+  long:
+    trigger: 1 == 0
+    order: {type: market}
+  short:
+    trigger: time_is("09:30") and (open / pd.close - 1) <= -$gap_min
+    order: {type: market}
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss: {atr: $sl_atr}
+  time_exit: 1h
+evolution:
+  tune:
+    gap_min: {role: entry, min: 0.003, max: 0.01, step: 0.001}
+    sl_atr: {role: stop, min: 1.0, max: 4.0, step: 0.5}
+  optional_filters:
+  - {name: inv_trend_max, when: ((close - inv_sma50) / inv_atr14) <= -3.56}
+  - {name: inv_trend_d1_max, when: ((close - inv_ema20_d1) / inv_atr14) <= -4.009}
+risk: {size: default}

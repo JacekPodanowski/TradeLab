@@ -1,0 +1,78 @@
+# Harvested from explore-20261028-0606#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_witching_day_short
+  version: 1
+  name: Nasdaq witching-day short (open to close)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. On quadruple witching days (third Friday of Mar/Jun/Sep/Dec), US index prices
+    tend to close below the open; short at the open, cover at the close. Source: Caporale & Plastun (2023), Cogent Economics
+    & Finance, 2000-2021.
+
+    '
+  tags:
+  - calendar
+  - witching
+  - short
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261028-0606#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - H1
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '10:30'
+  flatten:
+    before_weekend: false
+  max_hold: 7h
+params:
+  sl_atr: 4.0
+  time_exit_bars: 6
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close < close
+    order:
+      type: market
+  short:
+    trigger: (month_of_year() == 3 or month_of_year() == 6 or month_of_year() == 9 or month_of_year() == 12) and weekday_in('fri')
+      and day_of_month() >= 15 and day_of_month() <= 21
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 6.0
+      step: 0.5
+risk:
+  size: default

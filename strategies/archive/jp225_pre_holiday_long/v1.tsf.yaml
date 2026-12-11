@@ -1,0 +1,92 @@
+# Harvested from explore-20261026-0431#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: jp225_pre_holiday_long
+  version: 1
+  name: JP225 pre-holiday Tokyo day-session long
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: JP225. Long the Tokyo day session on the last trading day before Japanese public holidays:
+    pre-holiday days in Asian indices returned about 7x a regular day over 1990-2024. Calendar is coded with fixed-date and
+    nth-Monday approximations (equinox holidays not expressible, skipped); about 10-11 true pre-holiday days a year, the date
+    rules also catch some neighbouring days. Long from the Tokyo open to the close, stop and target in ATR, time exit into
+    the close. Source: Vidal-Garcia & Vidal (2025), The Holiday Effect, https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5073776
+    (abstract; full text blocked); Kim & Park (1994) via Ko (2021), https://cfr.ivo-welch.org/published-old/papers/ko2021pre.pdf.
+
+    '
+  tags:
+  - calendar
+  - seasonal
+  - holiday
+  - japan
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0431#1
+market:
+  symbols:
+  - JP225
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: Asia/Tokyo
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - 09:15
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  sl_atr: 2.0
+  tp_atr: 4.0
+  time_exit_bars: 72
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: '(month_of_year() == 12 and day_of_month() >= 28) or (month_of_year() == 4 and day_of_month() >= 28) or (month_of_year()
+      == 1 and weekday_in(fri, fri) and between(day_of_month(), 5, 11)) or (month_of_year() == 2 and between(day_of_month(),
+      9, 10)) or (month_of_year() == 2 and between(day_of_month(), 20, 22)) or (month_of_year() == 7 and weekday_in(fri, fri)
+      and between(day_of_month(), 12, 18)) or (month_of_year() == 9 and weekday_in(fri, fri) and between(day_of_month(), 12,
+      18)) or (month_of_year() == 10 and weekday_in(fri, fri) and between(day_of_month(), 5, 11)) or (month_of_year() == 8
+      and between(day_of_month(), 8, 10)) or (month_of_year() == 11 and between(day_of_month(), 1, 2)) or (month_of_year()
+      == 11 and between(day_of_month(), 20, 22))
+
+      '
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $tp_atr
+  time_exit_bars: $time_exit_bars
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+    tp_atr:
+      role: exit
+    time_exit_bars:
+      role: exit
+      min: 60
+      max: 84
+      step: 6
+risk:
+  size: default

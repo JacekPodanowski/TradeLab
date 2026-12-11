@@ -1,0 +1,107 @@
+# Harvested from explore-20261024-1150#3 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: macd_4h_rhythm
+  version: 1
+  name: MACD 4H Rhythm (histogram turn + EMA trend)
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: EURUSD, GBPUSD. Classic 4H MACD Forex strategy (Phillip Nel): enter when the MACD histogram
+    turns positive while EMA21 > EMA50 (bull trend), or turns negative while EMA21 < EMA50 (bear trend). SL 50 pips, TP 100
+    pips. Source: LePotoRico2105/pine-script-strategies (MIT), macd_4h_rhythm.pine, 10y M1, 2-pip spread, anti-repaint, OOS
+    split 2016-22 / 2023-26.
+
+    '
+  tags:
+  - trend
+  - macd
+  - ema
+  - momentum
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1150#3
+market:
+  symbols:
+  - EURUSD
+  - GBPUSD
+  timeframes:
+  - H4
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 120h
+params:
+  ema_fast: 21
+  ema_slow: 50
+  sl_pips: 50
+  tp_pips: 100
+indicators:
+  macd:
+    fn: macd
+  ema_fast:
+    fn: ema
+    length: $ema_fast
+  ema_slow:
+    fn: ema
+    length: $ema_slow
+filters: []
+open:
+  long:
+    trigger: macd.hist > 0 and macd.hist[1] <= 0 and ema_fast > ema_slow
+    order:
+      type: market
+  short:
+    trigger: macd.hist < 0 and macd.hist[1] >= 0 and ema_fast < ema_slow
+    order:
+      type: market
+  max_per_day: 2
+  one_position: true
+close:
+  stop_loss:
+    pips: $sl_pips
+  take_profit:
+    pips: $tp_pips
+  time_exit_bars: 40
+evolution:
+  tune:
+    ema_fast:
+      role: filter
+      choices:
+      - 13
+      - 21
+      - 34
+    ema_slow:
+      role: filter
+      choices:
+      - 34
+      - 50
+      - 89
+    sl_pips:
+      role: stop
+      min: 30
+      max: 80
+      step: 5
+    tp_pips:
+      role: exit
+      min: 60
+      max: 150
+      step: 10
+  constraints:
+  - tp_pips >= 2*sl_pips
+risk:
+  size: default

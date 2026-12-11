@@ -1,0 +1,71 @@
+# Harvested from explore-20261024-1556#2 by the free research agents (2026-11-04); imported untested (T-64).
+formation: '1'
+id: session_close_location_continuation
+name: Session close-location continuation
+kind: continuation
+source:
+  type: practitioner
+  ref: Intraday close-location-value continuation; practitioner claim that a session closing in its upper (lower) half continues
+    next session
+  link: https://www.luxalgo.com/blog/market-structure-breakouts-for-intraday-trading
+  summary: 'Practitioner claim: a session that closes in the upper half of its range tends to continue upward into the next
+    session (and vice versa). Tested here as a formation on index CFDs.
+
+    '
+  harvest: explore-20261024-1556#2
+description: 'On the bar where a trading session just completes, if the close is above the session mid (upper half of the
+  range) the formation is long; if below the mid (lower half) it is short. Claim: price continues in that direction within
+  the following ~20 bars.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+  - M30
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:30
+    - '16:00'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  sr:
+    fn: session_range
+    start: 09:30
+    end: '16:00'
+detect:
+  long: sr.just_completed and close > sr.mid
+  short: sr.just_completed and close < sr.mid
+claim:
+  horizon_bars: 20
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-04'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 9898
+  excess_r: 0.002
+  ci: [-0.028, 0.032]
+  p: 0.91402
+  q: 1.0
+  hit: 0.43
+  baseline_hit: 0.427
+  backtest:
+    trades: 9850
+    e_r: -0.357
+    ci: [-0.384, -0.33]
+    pf: 0.43
+    total_r: -3520.7
+    cost_atr: 0.281
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.03 < 0.1; as a trade -0.36R after costs on 9850'
+  report: results/formations/session_close_location_continuation.md

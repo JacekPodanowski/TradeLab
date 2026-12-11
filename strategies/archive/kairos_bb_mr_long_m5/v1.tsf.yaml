@@ -1,0 +1,96 @@
+# Harvested from explore-20261025-1941#1 by the free research agents (2026-11-06); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: kairos_bb_mr_long_m5
+  version: 1
+  name: Kairos Bollinger mean-reversion long (M5, XAUUSD)
+  author: webharvester
+  created: '2026-11-06'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Mean-reversion scalp on XAUUSD M5.
+
+    '
+  tags:
+  - mean-reversion
+  - bollinger
+  - scalping
+  - session
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1941#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M5
+  context_timeframes:
+  - M15
+  - H1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 07:00
+    - '22:00'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  bb_len: 20
+  bb_dev: 2.0
+  atr_len: 14
+  ema_len: 8
+  stop_mult: 0.25
+indicators:
+  bb:
+    fn: bbands
+    length: $bb_len
+    mult: $bb_dev
+  atr:
+    fn: atr
+    length: $atr_len
+  ema_f:
+    fn: ema
+    length: $ema_len
+    tf: M15
+filters: []
+open:
+  long:
+    trigger: low[1] <= bb.lower[1] and close > bb.lower and close > open and close > ema_f
+    order:
+      type: market
+  max_per_day: 20
+  one_position: true
+close:
+  stop_loss:
+    price: bb.lower[1] - $stop_mult * atr[1]
+  exit_when: high >= bb.mid
+evolution:
+  tune:
+    bb_dev:
+      role: entry
+      min: 1.8
+      max: 2.4
+      step: 0.2
+    stop_mult:
+      role: stop
+      min: 0.1
+      max: 0.5
+      step: 0.05
+    ema_len:
+      role: filter
+      choices:
+      - 5
+      - 8
+      - 13
+  constraints: []
+risk:
+  size: default

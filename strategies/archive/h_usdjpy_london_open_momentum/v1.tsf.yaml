@@ -1,0 +1,77 @@
+# Harvested from explore-20261017-1937#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: h_usdjpy_london_open_momentum
+  version: 1
+  name: USDJPY London-open intraday momentum (first 30 minutes)
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: USDJPY, EURJPY, GBPJPY. Works on: USDJPY (and other JPY pairs, amplified). Long/short
+    the rest of the London session in the direction of the first 30 minutes after the London open. Source: Seeck 2026, "Intraday
+    Momentum in Spot FX and Currency Futures" (SSRN 7008318): London Open 30-minute sign signal, permutation p<0.001 on 5
+    of 6 instruments, USDJPY sole positive after costs (OOS Sortino +0.748); JPY pairs show ~3.8x amplification. GBPUSD shows
+    a reversed signal (excluded).'
+  tags:
+  - intraday
+  - momentum
+  - fx
+  - jpy
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261017-1937#1
+market:
+  symbols:
+  - USDJPY
+  - EURJPY
+  - GBPJPY
+  timeframes:
+  - M5
+  context_timeframes: []
+session:
+  timezone: Europe/London
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:30
+    - 08:35
+  flatten:
+    before_weekend: true
+  max_hold: 450m
+params:
+  sl_atr: 4.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: close[1] > open[6]
+    order:
+      type: market
+  short:
+    trigger: close[1] < open[6]
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 6.0
+      step: 1.0
+risk:
+  size: default

@@ -1,0 +1,64 @@
+# Harvested from explore-20261025-0437#2 by the free research agents (2026-11-05); imported untested (T-64).
+formation: '1'
+id: xauusd_am_fix_short
+name: Gold falls into the London AM fix
+kind: timing
+source:
+  type: practitioner
+  ref: Vesper / until next session, 'Is gold sold into the London AM fix? (2025, a second feed)'
+  link: https://untilnextsession.com/experiments/is-gold-sold-into-the-london-am-fix/
+  summary: 'Sealed before the data: on Dukascopy XAUUSD 1-minute quotes, gold falls from 10:15 to 10:30 Europe/London on more
+    days than in same-length placebo windows drawn from 08:00-12:00. 234 London days in 2025, 150 down (64.1%) against a placebo
+    centre of 48.4%, one-sided p < 0.0001 (0 of 10,000 draws); mean -2.44 bp, per-day sd 9.54 bp. Descriptive breakdown: the
+    fall is concentrated in the last two one-minute bars (10:28-10:29 down 70% of days, -1.19 bp; 10:29-10:30 down 60%, -0.82
+    bp); 10:15-10:28 is a coin (55.7%, -0.36 bp).
+
+    '
+  harvest: explore-20261025-0437#2
+description: 'At 10:14 Europe/London on M1 (the bar that completes at 10:15), enter short for the fifteen minutes into the
+  London AM fix; the claim is that price at 10:30 is below price at 10:15. This revisits the failed fix-window family: the
+  London 3 pm PM fix was killed in the same project, and FX post-fix drift failed, but this 10:30 AM window survived a pre-registered
+  out-of-sample test on a year and feed the observation never touched, with a placebo-window null.
+
+  '
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M1
+session:
+  timezone: Europe/London
+  windows:
+  - - '10:14'
+    - '10:15'
+params: {}
+indicators: {}
+detect:
+  short: time_in('10:14','10:14')
+claim:
+  horizon_bars: 15
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-05'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 2578
+  excess_r: 0.003
+  ci: [-0.03, 0.036]
+  p: 0.87948
+  q: 1.0
+  hit: 0.497
+  baseline_hit: 0.496
+  backtest:
+    trades: 2462
+    e_r: -0.76
+    ci: [-0.793, -0.728]
+    pf: 0.21
+    total_r: -1871.7
+    cost_atr: 0.824
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.00 R, 90% CI top +0.04 < 0.1; as a trade -0.76R after costs on 2462'
+  report: results/formations/xauusd_am_fix_short.md

@@ -1,0 +1,82 @@
+# Harvested from explore-20261026-1528#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: nas100_ib_retest_fade
+  version: 1
+  name: NAS100 initial-balance retest fade (B1)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Auction-rotation fade: after price extends beyond the 9:30-10:30 initial balance
+    (1h candle) high/low, fade back to the opposite IB extreme. Source: biagDev/nq-edge-system (B1 9-10am candle retest 90.5%
+    by 11:00; Crabel/Fisher ACD).
+
+    '
+  tags:
+  - intraday
+  - retest
+  - fade
+  - initial-balance
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-1528#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - '10:00'
+    - '11:30'
+  flatten:
+    before_weekend: false
+  max_hold: 2h
+params:
+  ib_start: 09:30
+  ib_end: '10:30'
+indicators:
+  atr:
+    fn: atr
+    length: 14
+  ib:
+    fn: session_range
+    start: 09:30
+    end: '10:30'
+filters: []
+open:
+  long:
+    trigger: low[1] < ib.low and cross_above(close, ib.low)
+    order:
+      type: market
+  short:
+    trigger: high[1] > ib.high and cross_below(close, ib.high)
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    price:
+      long: ib.low - 0.5 * (ib.high - ib.low)
+      short: ib.high + 0.5 * (ib.high - ib.low)
+  take_profit:
+    price:
+      long: ib.high
+      short: ib.low
+  time_exit_bars: 8
+evolution:
+  tune: {}
+risk:
+  size: default

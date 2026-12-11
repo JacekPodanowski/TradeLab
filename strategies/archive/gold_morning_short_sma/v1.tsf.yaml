@@ -1,0 +1,91 @@
+# Harvested from explore-20261024-1840#3 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: gold_morning_short_sma
+  version: 1
+  name: Gold morning short below 5-day SMA
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Short gold from 08:00 to 15:45 Europe/Berlin, but only when price is below its
+    5-day SMA; 1% stop, 0.5% target. Revisits the failed gold drift line with a daily-trend filter and a fixed intraday window.
+    Source: Breuer/Traders'' Mag, "Die lukrativsten Intraday-Muster (Gold)".
+
+    '
+  tags:
+  - intraday
+  - gold
+  - short
+  - seasonality
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-1840#3
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Berlin
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 08:00
+    - 08:15
+  flatten:
+    before_weekend: true
+  max_hold: 465m
+params:
+  sma_len: 5
+  sl_pct: 1.0
+  tp_pct: 0.5
+indicators:
+  sma_d:
+    fn: sma
+    length: $sma_len
+    tf: D1
+filters:
+- name: below_sma5
+  when: close < sma_d
+open:
+  short:
+    trigger: close < sma_d
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    pct: $sl_pct
+  take_profit:
+    pct: $tp_pct
+evolution:
+  tune:
+    sma_len:
+      role: filter
+      choices:
+      - 3
+      - 5
+      - 10
+    sl_pct:
+      role: stop
+      min: 0.5
+      max: 2.0
+      step: 0.25
+    tp_pct:
+      role: exit
+      min: 0.25
+      max: 1.0
+      step: 0.25
+  constraints: []
+risk:
+  size: default

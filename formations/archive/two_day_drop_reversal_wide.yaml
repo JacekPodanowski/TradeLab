@@ -1,0 +1,51 @@
+# Written by the Formationer (formations/widen.py): two_day_drop_reversal on more symbols and timeframes,
+# because its own test was inconclusive on the full 10 years. Tested like any formation.
+formation: '1'
+id: two_day_drop_reversal_wide
+name: Two-day drop reversal in an uptrend (widened)
+kind: reversal
+source: {type: widened, ref: two_day_drop_reversal, summary: 'two_day_drop_reversal on more data: + AUDUSD, BTCUSD,
+    ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD, UK100, USDCAD, USDCHF, USDJPY, XAGUSD,
+    XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD, H1 (its own test was inconclusive on the full 10 years: 33 events <
+    100). Written by the Formationer 2026-11-11, tested like any formation.'}
+description: 'Price falls at least 3% over two days while still above its 200-bar average; the next few bars are
+  expected to bounce.
+
+  '
+market:
+  symbols: [NAS100, US500, AUDUSD, BTCUSD, ETHUSD, EURJPY, EURUSD, GBPJPY, GBPUSD, GER40, JP225, NZDUSD, SOLUSD,
+    UK100, USDCAD, USDCHF, USDJPY, XAGUSD, XAUUSD, XMRUSD, XNGUSD, XRPUSD, XTIUSD]
+  timeframes: [H1, H4]
+session:
+  timezone: UTC
+  windows:
+  - ['00:00', '23:59']
+params: {drop_pct: 0.03, trend_len: 200}
+indicators:
+  sma: {fn: sma, length: $trend_len}
+  atr: {fn: atr, length: 14}
+detect: {long: 'cross_below(close, close[12] / (1 + $drop_pct)) and close > sma', short: 1 == 0}
+claim: {horizon: 1d, direction: with, move_atr: 1.0}
+status: rejected
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 2402
+  excess_r: -0.023
+  ci: [-0.059, 0.013]
+  p: 0.29332
+  q: 0.6909
+  hit: 0.433
+  baseline_hit: 0.44
+  backtest:
+    trades: 3298
+    e_r: -0.292
+    ci: [-0.321, -0.263]
+    pf: 0.49
+    total_r: -963.1
+    cost_atr: 0.296
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.02 R, 90% CI top +0.01 < 0.1; as a trade -0.29R after costs on 3298'
+  report: results/formations/two_day_drop_reversal_wide.md

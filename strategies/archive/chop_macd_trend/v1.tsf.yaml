@@ -1,0 +1,126 @@
+# Harvested from explore-20261016-0943#2 by the free research agents (2026-11-09); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: chop_macd_trend
+  version: 1
+  name: Chop filter + MACD trend
+  author: webharvester
+  created: '2026-11-09'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD, NAS100, EURUSD, GBPUSD, USDJPY, BTCUSD, XTIUSD. MACD line/signal crossover taken
+    only when the Choppiness Index is below a threshold (trending market), with a 50-period SMA trend filter. Stop 2 ATR,
+    target 3 ATR.
+
+    '
+  tags:
+  - trend
+  - chop
+  - macd
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0943#2
+market:
+  symbols:
+  - XAUUSD
+  - NAS100
+  - EURUSD
+  - GBPUSD
+  - USDJPY
+  - BTCUSD
+  - XTIUSD
+  timeframes:
+  - M15
+  - H1
+  context_timeframes:
+  - H4
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - '23:59'
+  flatten:
+    before_weekend: false
+  max_hold: 24h
+params:
+  chop_len: 14
+  chop_trend_max: 38.2
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  sma_len: 50
+  sl_atr: 2.0
+  tp_atr: 3.0
+indicators:
+  chop:
+    fn: chop
+    length: $chop_len
+  macd:
+    fn: macd
+    fast: $macd_fast
+    slow: $macd_slow
+    signal: $macd_signal
+  sma:
+    fn: sma
+    length: $sma_len
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: chop < $chop_trend_max and cross_above(macd.line, macd.signal) and close > sma
+    order:
+      type: market
+  short:
+    trigger: chop < $chop_trend_max and cross_below(macd.line, macd.signal) and close < sma
+    order:
+      type: market
+  max_per_day: 4
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_atr
+  time_exit_bars: 48
+evolution:
+  tune:
+    chop_trend_max:
+      role: filter
+      choices:
+      - 38.2
+      - 50.0
+    macd_fast:
+      role: entry
+      choices:
+      - 8
+      - 12
+    macd_slow:
+      role: entry
+      choices:
+      - 21
+      - 26
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_atr:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints:
+  - tp_atr >= 1.5*sl_atr
+risk:
+  size: default

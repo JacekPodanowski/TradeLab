@@ -1,0 +1,113 @@
+# Harvested from explore-20261025-1536#1 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: breakout_follow_trend_xauusd
+  version: 1
+  name: Breakout Follow Trend (BB breakout + EMA200) XAUUSD
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Volatility expansion: enter on a close beyond Bollinger Bands (15, 1.5) in the
+    direction of the EMA200 trend, with the signal candle staying on one side of the EMA200 (body filter). Source: jzd101,
+    Breakout Follow Trend, TradingView + GitHub breakout-follow-101. Note: volume filter (Volume > Vol SMA15), partial take
+    profit, cooldown and daily loss limit from the source are omitted (volume not available in engine; partial TP/cooldown/daily-loss
+    not expressible); core breakout + trend filter coded.
+
+    '
+  tags:
+  - breakout
+  - trend
+  - bollinger
+  - ema200
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1536#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - M15
+  context_timeframes: []
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 04:00
+    - '19:00'
+  flatten:
+    before_weekend: false
+  max_hold: 12h
+params:
+  ema_period: 200
+  bb_period: 15
+  bb_dev: 1.5
+  atr_period: 18
+  sl_atr: 2.0
+  tp_rr: 2.0
+indicators:
+  ema:
+    fn: ema
+    length: $ema_period
+  bb:
+    fn: bbands
+    length: $bb_period
+    mult: $bb_dev
+  atr:
+    fn: atr
+    length: $atr_period
+open:
+  long:
+    trigger: close > bb.upper and close > ema and low > ema
+    order:
+      type: market
+  short:
+    trigger: close < bb.lower and close < ema and high < ema
+    order:
+      type: market
+  max_per_day: 6
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_rr
+evolution:
+  tune:
+    ema_period:
+      role: filter
+      choices:
+      - 100
+      - 200
+    bb_period:
+      role: entry
+      choices:
+      - 10
+      - 15
+      - 20
+    bb_dev:
+      role: entry
+      choices:
+      - 1.0
+      - 1.5
+      - 2.0
+    sl_atr:
+      role: stop
+      min: 1.5
+      max: 3.0
+      step: 0.5
+    tp_rr:
+      role: exit
+      min: 1.5
+      max: 3.0
+      step: 0.5
+risk:
+  size: default

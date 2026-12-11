@@ -1,0 +1,82 @@
+# Harvested from explore-20261026-0553#1 by the free research agents (2026-11-08); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: prior_day_breakout_long_gold
+  version: 1
+  name: Prior-day high first-close breakout, long side (XAUEUR -> XAUUSD)
+  author: webharvester
+  created: '2026-11-08'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: XAUUSD. Long side only, H1. On a closed H1 bar that opened at or after 01:00 server time,
+    the first close above yesterday''s high is a buy, once per day. Enter at the next bar''s open, but only if that bar opens
+    before 20:00. Stop at yesterday''s low; target 2R. Flat at 23:00 server time. The source also trades the short side, but
+    its out-of-sample short side was only +2.4R over 612 H1 trades (vs +36.9R for longs), so the long side is tested exactly
+    here and the short mirror is left out rather than approximated. The source skips a signal when the stop distance is under
+    8x the entry spread; that gate is omitted because the engine has no spread value in expressions. Source: Allan Niñal,
+    "Prior Day Breakout", XAUEUR H1/M15 out-of-sample 2023-07 to 2026-10. Revisits the failed previous-day breakout-retest
+    line, but this is a plain first-close breakout (no retest) with a pre-registered out-of-sample result.
+
+    '
+  tags:
+  - breakout
+  - prior-day
+  - gold
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261026-0553#1
+market:
+  symbols:
+  - XAUUSD
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: Europe/Athens
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 02:00
+    - '19:59'
+  flatten:
+    before_weekend: true
+  max_hold: 23h
+params:
+  target_r: 2.0
+indicators:
+  pd:
+    fn: prev_day
+filters: []
+open:
+  long:
+    trigger: close > pd.high
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    price: pd.low
+  take_profit:
+    price: close + $target_r*(close - pd.low)
+  exit_when: time_in('23:00','23:59')
+evolution:
+  tune:
+    target_r:
+      role: exit
+      choices:
+      - 1.0
+      - 1.5
+      - 2.0
+      - 2.5
+  constraints: []
+risk:
+  size: default

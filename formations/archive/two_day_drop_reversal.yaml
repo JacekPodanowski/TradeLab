@@ -1,0 +1,60 @@
+# Harvested from explore-20261028-0525#1 by the free research agents (2026-11-11); imported untested (T-64).
+formation: '1'
+id: two_day_drop_reversal
+name: Two-day drop reversal in an uptrend
+kind: reversal
+source:
+  type: practitioner
+  ref: 'Trading & Investing Strategies (Medium), New Trading Strategy: 76.84% Win Rate on QQQ Since 1999'
+  link: https://medium.com/@TradingInvestingStrategies/new-trading-strategy-76-84-win-rate-on-qqq-since-1999-0fcd5db2577c
+  summary: 'A two-day decline of at least 3% inside an uptrend (price above its long-term average) tends to snap back; the
+    trade exits on the first close higher than the previous close. Adapted from a QQQ daily rule to H4 bars on US indices.
+
+    '
+  harvest: explore-20261028-0525#1
+description: 'Price falls at least 3% over two days while still above its 200-bar average; the next few bars are expected
+  to bounce.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H4
+session:
+  timezone: UTC
+  windows:
+  - - 00:00
+    - '23:59'
+params:
+  drop_pct: 0.03
+  trend_len: 200
+indicators:
+  sma:
+    fn: sma
+    length: $trend_len
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: cross_below(close, close[12] / (1 + $drop_pct)) and close > sma
+  short: 1 == 0
+claim:
+  horizon_bars: 6
+  direction: with
+  move_atr: 1.0
+status: needs_more_data
+results:
+  tested: '2026-11-11'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 33
+  excess_r: -0.228
+  ci: [-0.509, 0.054]
+  p: 0.17965
+  q: null
+  hit: 0.364
+  baseline_hit: 0.471
+  why: 33 events < 100
+  report: results/formations/two_day_drop_reversal.md

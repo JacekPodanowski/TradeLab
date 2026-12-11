@@ -2,15 +2,15 @@
 <title>ger40_h1_dual_ma_long_trend: cumulative R per variant (live)</title>
 <rect width='640' height='260' rx='8' fill='#1C191C'/>
 <text x='16' y='24' font-size='13' fill='#E6DFDC'>ger40_h1_dual_ma_long_trend: cumulative R per variant (live)</text>
-<line x1='44' x2='530' y1='118.8' y2='118.8' stroke='#272225' stroke-width='1'/>
-<text x='38' y='122.8' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
-<text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+4</text>
+<line x1='44' x2='530' y1='172.7' y2='172.7' stroke='#272225' stroke-width='1'/>
+<text x='38' y='176.7' font-size='10' fill='#948A87' text-anchor='end'>0R</text>
+<text x='38' y='44.0' font-size='10' fill='#948A87' text-anchor='end'>+14</text>
 <text x='38' y='236.0' font-size='10' fill='#948A87' text-anchor='end'>-6</text>
-<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 8</text>
-<polyline points='44.0,118.8 104.8,141.1 165.5,163.3 226.2,185.7 287.0,207.6 347.8,232.0 408.5,151.4 469.2,175.3' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v7: -2.9R over 7 trades</title></polyline>
-<polyline points='44.0,118.8 104.8,40.0 165.5,61.8 226.2,83.9 287.0,106.4 347.8,127.8 408.5,152.2 469.2,70.9 530.0,94.8' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v6: +1.2R over 8 trades</title></polyline>
-<circle cx='530.0' cy='94.8' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='98.8' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v6 +1.2R</text>
-<circle cx='469.2' cy='175.3' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
-<text x='538' y='179.3' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v7 -2.9R</text>
+<text x='530' y='252' font-size='10' fill='#948A87' text-anchor='end'>trades → 18</text>
+<polyline points='44.0,172.7 71.0,183.4 98.0,194.0 125.0,204.8 152.0,215.3 179.0,227.0 206.0,188.4 233.0,199.8 260.0,210.4 287.0,220.9 314.0,232.0 341.0,193.3 368.0,153.8 395.0,131.3 422.0,115.6 449.0,76.9 476.0,87.9 503.0,98.2' fill='none' stroke='#948A87' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v7: +8.0R over 17 trades</title></polyline>
+<polyline points='44.0,172.7 71.0,134.9 98.0,145.4 125.0,156.0 152.0,166.8 179.0,177.0 206.0,188.7 233.0,149.7 260.0,161.2 287.0,171.8 314.0,182.7 341.0,194.0 368.0,155.3 395.0,116.6 422.0,94.9 449.0,78.9 476.0,40.0 503.0,50.9 530.0,61.3' fill='none' stroke='#D9826F' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'><title>ger40_h1_dual_ma_long_trend@v6: +11.9R over 18 trades</title></polyline>
+<circle cx='530.0' cy='61.3' r='4' fill='#D9826F' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='65.3' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v6 +11.9R</text>
+<circle cx='503.0' cy='98.2' r='4' fill='#948A87' stroke='#1C191C' stroke-width='2'/>
+<text x='538' y='102.2' font-size='11' fill='#BDB3AF'>ger40_h1_dual_ma_long_trend@v7 +8.0R</text>
 </svg>

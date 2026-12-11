@@ -1,0 +1,61 @@
+# Harvested from explore-20261027-0756#3 by the free research agents (2026-11-09); imported untested (T-64).
+formation: '1'
+id: orb_internal_direction_continuation
+name: ORB bar internal direction predicts first break
+kind: continuation
+source:
+  type: practitioner
+  ref: 'TradingStats, ORB Strategy Deep Dive: Context Filters & Backtest'
+  link: https://tradingstats.net/orb-strategy-research/
+  summary: 'On 6,142+ ES/NQ days (2014-2026), aligning with the ORB candle''s close direction gives ~80% first-break prediction
+    accuracy and a 3-7 point improvement in continuation. Monday cleanest; Wednesday choppiest; ATR regime has no impact.
+
+    '
+  harvest: explore-20261027-0756#3
+description: 'The first 15-minute (or 30-minute) opening-range bar''s own close direction (bullish/bearish body) predicts
+  which side of the range breaks first and the continuation direction.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:45
+    - 09:45
+params: {}
+indicators: {}
+detect:
+  long: time_in("09:45", "09:45") and close > open
+  short: time_in("09:45", "09:45") and close < open
+claim:
+  horizon_bars: 30
+  direction: with
+  move_atr: 1.0
+status: rejected
+results:
+  tested: '2026-11-09'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 5130
+  excess_r: -0.004
+  ci: [-0.03, 0.023]
+  p: 0.81263
+  q: 1.0
+  hit: 0.498
+  baseline_hit: 0.5
+  backtest:
+    trades: 5122
+    e_r: -0.207
+    ci: [-0.232, -0.182]
+    pf: 0.64
+    total_r: -1058.6
+    cost_atr: 0.226
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess -0.00 R, 90% CI top +0.02 < 0.1; as a trade -0.21R after costs on 5122'
+  report: results/formations/orb_internal_direction_continuation.md

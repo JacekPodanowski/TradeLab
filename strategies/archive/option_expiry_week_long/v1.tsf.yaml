@@ -1,0 +1,75 @@
+# Harvested from explore-20261024-2044#1 by the free research agents (2026-11-04); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: option_expiry_week_long
+  version: 1
+  name: Long US index during the option-expiration week
+  author: webharvester
+  created: '2026-11-04'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500. Calendar anomaly: large-cap US index tends to rise during the week before
+    monthly option expiration (third Friday). Enter long on the Monday of that week, hold to the Friday expiry, 3-ATR stop,
+    no fixed target. Source: QuantConnect tutorial "Option Expiration Week Effect", citing Chris & Licheng (2014), Returns
+    and option activity over the option-expiration week for S&P 100 stocks, Journal of Banking & Finance.
+
+    '
+  tags:
+  - calendar
+  - seasonality
+  - index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261024-2044#1
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:00
+    - '10:00'
+  flatten:
+    before_weekend: true
+  max_hold: 96h
+params:
+  sl_atr: 3.0
+indicators:
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: day_of_week() == 1 and day_of_month() >= 12 and day_of_month() <= 18 and hour_of_day() == 9
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when: day_of_week() == 5 and day_of_month() >= 15 and day_of_month() <= 21 and hour_of_day() >= 9
+evolution:
+  tune:
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 5.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default

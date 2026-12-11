@@ -1,0 +1,68 @@
+# Harvested from explore-20261026-0242#2 by the free research agents (2026-11-06); imported untested (T-64).
+formation: '1'
+id: us_index_930_midpoint_reversion
+name: US index 09:30 candle midpoint mean reversion
+kind: reversal
+source:
+  type: lead
+  ref: biagDev/nq-edge-system, extended-stats/06-midpoint-mean-reversion (NQ 15m, 223 days, as of 2026-04-26)
+  link: https://github.com/biagDev/nq-edge-system
+  summary: 'On NQ 15m, after the 09:30-09:45 bar, price touches that bar''s midpoint ((H+L)/2) by 10:15 ~65% of days (by 11:00
+    ~71%, by EOD ~79%). ~21% of days never return to the midpoint (the "expand and never look back" trend days). Conditional
+    reversion setup: fade the 09:30 move toward the midpoint.
+
+    '
+  harvest: explore-20261026-0242#2
+description: 'After the first 15-minute bar of the US session, price tends to revert to that bar''s midpoint within the next
+  30 minutes. On NAS100 and US500 M15. The setup candle''s midpoint acts as a magnet; days that never touch it are the trend
+  days.
+
+  '
+market:
+  symbols:
+  - NAS100
+  - US500
+  timeframes:
+  - M15
+session:
+  timezone: America/New_York
+  windows:
+  - - 09:45
+    - '10:15'
+params: {}
+indicators:
+  atr:
+    fn: atr
+    length: 14
+detect:
+  long: close < (high[1]+low[1])/2
+  short: close > (high[1]+low[1])/2
+claim:
+  horizon_bars: 2
+  direction: against
+  move_atr: 0.5
+status: rejected
+results:
+  tested: '2026-11-06'
+  study_v: 4
+  period: 2016-05 .. 2026-05
+  events: 8175
+  excess_r: 0.013
+  ci: [-0.002, 0.028]
+  p: 0.14819
+  q: 0.5187
+  hit: 0.669
+  baseline_hit: 0.646
+  warnings: ['random bars reach the 0.5-ATR target first 65% of the time (> 60%): a wider target makes it a real
+      claim']
+  backtest:
+    trades: 14908
+    e_r: -0.172
+    ci: [-0.184, -0.16]
+    pf: 0.56
+    total_r: -2562.4
+    cost_atr: 0.211
+    bracket: not needed
+    screen: true
+  why: 'no edge: excess +0.01 R, 90% CI top +0.03 < 0.1; as a trade -0.17R after costs on 14908'
+  report: results/formations/us_index_930_midpoint_reversion.md

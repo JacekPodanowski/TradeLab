@@ -1,0 +1,116 @@
+# Harvested from explore-20261025-1738#1 by the free research agents (2026-11-11); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: bernstein_sma18_reversal_m30
+  version: 1
+  name: Bernstein price vs 18-SMA stop-and-reverse, 30-min NY session (B36)
+  author: webharvester
+  created: '2026-11-11'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100. Jake Bernstein''s book example (The Compleat Day Trader, 1995, ch. 4, pp. 35-37),
+    tested independently on NQ futures by seasonaledge.app (Sheran Investments, "Jake Bernstein Strategy Index and Nasdaq
+    Backtests"): price versus an 18-period SMA on 30-minute bars in the New York cash session 09:30-16:00. A completed-bar
+    close crossing above the SMA goes long, crossing below goes short; the opposite crossover closes and reverses the position;
+    everything is flat at the session end; each day starts flat. The source uses no stop and no target - the exits are the
+    reversal signal and the 16:00 flatten. The stop/target params below are wide emergency exits for the engine only; the
+    source''s own management is the reversal. NQ futures 2016-2026 (Jan 4 to Sep 4): +$301,925 net on 3,398 positions at $20
+    per point, 38.3% win, profit factor 1.19, t-statistic 3.1, 8/11 years up; +$250,955 at a $20 round-trip fee; +$199,985
+    at 1.00 point per-side slippage; 2026 partial year +$40,710. 93 of 132 settings of their single-MA grid were net positive
+    on NQ, so this is a family edge, not one lucky period. The same rules LOST on gold futures (-$6,338, PF 0.96), so NAS100
+    only. Known deviations from the source: they fill at the next minute''s open after a completed 30-min bar and compute
+    the SMA on session-only bars; we fill at the next M30 bar open on the continuous CFD feed, so overnight bars enter the
+    SMA. This revisits our failed MA-crossover family (xauusd_ma_cross_rsi_h1, fx_ema_cross_daily_trend, kama_cross_trend,
+    macd_sma200_cross, vortex_pure_cross, and the 15-minute sign reversal that lost after costs on 2026-10-17) with new independent
+    index-futures evidence: a book-published parameter set, 11 years, t 3.1, and cost stress tests.
+
+    '
+  tags:
+  - intraday
+  - trend
+  - ma
+  - stop-and-reverse
+  - us-index
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1738#1
+market:
+  symbols:
+  - NAS100
+  timeframes:
+  - M30
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '15:59'
+  flatten:
+    before_weekend: true
+  max_hold: 7h
+params:
+  sma_len: 18
+  sl_atr: 6.0
+  tp_mult: 8.0
+indicators:
+  sma18:
+    fn: sma
+    length: $sma_len
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long: []
+  short: []
+open:
+  long:
+    trigger: cross_above(close, sma18)
+    order:
+      type: market
+  short:
+    trigger: cross_below(close, sma18)
+    order:
+      type: market
+  max_per_day: 10
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  take_profit:
+    atr: $sl_atr
+    mult: $tp_mult
+  exit_when:
+    long: cross_below(close, sma18) or time_in('16:00', '23:59')
+    short: cross_above(close, sma18) or time_in('16:00', '23:59')
+evolution:
+  tune:
+    sma_len:
+      role: entry
+      choices:
+      - 10
+      - 14
+      - 18
+      - 20
+      - 30
+    sl_atr:
+      role: stop
+      min: 4.0
+      max: 10.0
+      step: 1.0
+    tp_mult:
+      role: exit
+      min: 4.0
+      max: 12.0
+      step: 2.0
+  constraints: []
+risk:
+  size: default

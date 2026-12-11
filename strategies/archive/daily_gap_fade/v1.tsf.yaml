@@ -1,0 +1,96 @@
+# Harvested from explore-20261025-1130#2 by the free research agents (2026-11-05); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: daily_gap_fade
+  version: 1
+  name: Overnight (daily) gap fade to previous close
+  author: webharvester
+  created: '2026-11-05'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: NAS100, US500, GER40, UK100. Fade the daily open gap back to the previous day''s close:
+    short an up-gap, long a down-gap, when the gap is >= 0.20% of price and between 15% and 85% of the previous day''s range.
+    Exit at the previous close if reached intraday, else at the day close. Source: daniel100peer/stocks_master (gap_close),
+    26y SPY/QQQ backtest (68% base win rate, up to 79% with filters).
+
+    '
+  tags:
+  - gap
+  - meanreversion
+  - intraday
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261025-1130#2
+market:
+  symbols:
+  - NAS100
+  - US500
+  - GER40
+  - UK100
+  timeframes:
+  - H1
+  context_timeframes:
+  - D1
+session:
+  timezone: UTC
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 00:00
+    - 00:59
+  flatten:
+    before_weekend: true
+  max_hold: 23h
+params:
+  min_gap_pct: 0.2
+  min_gap_range: 0.15
+  max_gap_range: 0.85
+  sl_atr: 3.0
+indicators:
+  pd:
+    fn: prev_day
+  atr:
+    fn: atr
+    length: 14
+filters: []
+open:
+  long:
+    trigger: abs((open - pd.close) / pd.close * 100) >= $min_gap_pct and abs(open - pd.close) / pd.range >= $min_gap_range
+      and abs(open - pd.close) / pd.range <= $max_gap_range and open < pd.close
+    order:
+      type: market
+  short:
+    trigger: abs((open - pd.close) / pd.close * 100) >= $min_gap_pct and abs(open - pd.close) / pd.range >= $min_gap_range
+      and abs(open - pd.close) / pd.range <= $max_gap_range and open > pd.close
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  exit_when:
+    long: high >= pd.close
+    short: low <= pd.close
+evolution:
+  tune:
+    min_gap_pct:
+      role: filter
+      choices:
+      - 0.2
+      - 0.5
+    sl_atr:
+      role: stop
+      choices:
+      - 2.0
+      - 3.0
+      - 4.0
+  constraints: []
+risk:
+  size: default

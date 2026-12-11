@@ -1,0 +1,110 @@
+# Harvested from explore-20261016-0541#1 by the free research agents (2026-11-03); imported untested (T-64).
+tsf: '1.2'
+meta:
+  id: trend_safety_switch
+  version: 1
+  name: Long-only SuperTrend with ADX and VIX risk-off filter
+  author: webharvester
+  created: '2026-11-03'
+  scope:
+    type: general
+  description: '[GENERAL] Works on: US500 (daily/H4). Long only. SuperTrend (ATR 10, mult 3.0) flip up is the entry, but only
+    when ADX(14) >= 15 and VIX is not in a risk-off state (below a fixed threshold). Position is held until SuperTrend flips
+    down. Source: oridahari, "Trend Safety Switch", TradingView (open source). VIX risk-off filter simplified to a fixed level
+    instead of the source''s 200-bar average +15% drawdown rule.
+
+    '
+  tags:
+  - trend
+  - supertrend
+  - long-only
+  lineage:
+    parent: null
+    origin: harvester
+    changes: []
+  source: explore-20261016-0541#1
+market:
+  symbols:
+  - US500
+  timeframes:
+  - H4
+  context_timeframes:
+  - D1
+session:
+  timezone: America/New_York
+  days:
+  - mon
+  - tue
+  - wed
+  - thu
+  - fri
+  entry_windows:
+  - - 09:30
+    - '16:00'
+  flatten:
+    before_weekend: true
+  max_hold: 5d
+params:
+  st_atr: 10
+  st_mult: 3.0
+  adx_min: 15
+  vix_max: 25.0
+  sl_atr: 3.0
+indicators:
+  st:
+    fn: supertrend
+    length: $st_atr
+    mult: $st_mult
+  adx:
+    fn: adx
+    length: 14
+  vix:
+    fn: vix
+  atr:
+    fn: atr
+    length: 14
+filters:
+  long:
+  - name: adx_ok
+    when: adx.adx >= $adx_min
+  - name: vix_ok
+    when: vix < $vix_max
+open:
+  long:
+    trigger: st.dir == 1 and st.dir[1] != 1
+    order:
+      type: market
+  max_per_day: 1
+  one_position: true
+close:
+  stop_loss:
+    atr: $sl_atr
+  trailing:
+    type: atr
+    mult: $sl_atr
+    activate_r: 0
+evolution:
+  tune:
+    st_mult:
+      role: exit
+      min: 2.0
+      max: 4.0
+      step: 0.5
+    adx_min:
+      role: filter
+      min: 10
+      max: 25
+      step: 5
+    vix_max:
+      role: filter
+      min: 20.0
+      max: 35.0
+      step: 5.0
+    sl_atr:
+      role: stop
+      min: 2.0
+      max: 4.0
+      step: 0.5
+  constraints: []
+risk:
+  size: default
