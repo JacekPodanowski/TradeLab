@@ -6,7 +6,7 @@ vps1 as the new version.
 ==================================================
 
 **Status:** Brainstorm · **Priority:** Low · **Model:** Opus
-Part of: ___NORTH_STAR___.md (Up next) · Touches: the whole repo, `control/agents.yaml`, the routines, vps1 ·
+Part of: __PROJECT_STAR__.md (UP NEXT: TradeLab v2) · Touches: the whole repo, `control/agents.yaml`, the routines, vps1 ·
 Linked: `RealSites/TODO/Now/SHIP2.md` (Stage T took TradeLab off vps1)
 
 

@@ -50,6 +50,12 @@ Schedules are in UTC; the owner does not care about the Polish clock change (CES
 - Report a task to the owner by its id alone: always its title first (Start of every session, 4).
 - Draft, read, file or send partner messages unless the owner asks (task D).
 
+## TODO/ and Ordynator
+
+`__PROJECT_STAR__.md` (L1) sets the project's priorities; `TODO/ORDYNATOR_PLAN.md` is the run table and the claim board; plans live in `TODO/Now`, `TODO/Future` and `TODO/Done` (format: `C:\Users\Jacek\.claude\skills\md\reference\plans.md`; run rules: `~/.claude/skills/ordynator/PLAN_RULES.md`). `TODO.md` at the root stays the Lab's agent board, with its own rules at its top; Ordynator does not read it.
+Before editing code, check the Running rows of `TODO/ORDYNATOR_PLAN.md`: a file owned by a running lane is not yours; the session Jacek sits in always keeps its files.
+Skills: `ordynator-new-idea` (brainstorm), `ordynator-prepare` (sort), `ordynator` (run), `ordynator-for-me`, `ordynator-document`.
+
 ## Start of every session
 
 0. **Get the newest `main` before anything else, and again before every new task** (owner, 2026-10-06: avoids conflicts with the routines, other sessions and the Lab's commits): `git fetch origin main`, then `git pull --rebase origin main` (a cloud session: `git checkout -B main origin/main`). Uncommitted edits block it: commit your finished work first (or `git stash`, pull, `git stash pop`). Pull again right before you commit and push; never leave finished work uncommitted in the shared checkout (the Lab can't sync past it).
