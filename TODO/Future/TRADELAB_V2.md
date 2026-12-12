@@ -1,6 +1,6 @@
 # TradeLab v2: one routine, light, slow and steady
 
-L1 plan to rebuild TradeLab on the PC as a much simpler, lighter app run by one Opus routine a day, then put it back on
+L2 plan to rebuild TradeLab on the PC as a much simpler, lighter app run by one Opus routine a day, then put it back on
 vps1 as the new version.
 
 ==================================================
