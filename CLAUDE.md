@@ -1,3 +1,5 @@
+**Offline since 2026-12-12: rebuild in TODO/Future/TRADELAB_V2.md; routines disabled.**
+
 # CLAUDE.md: how TradeLab works
 
 TradeLab exists to **make profit**: it finds the trading strategies that make the most money after costs, proves them on our own data, and trades them (on a demo account until the owner decides on real money). The app is the tool for that, never the goal. **Phase 4 target (owner, 2026-10-09): 10 proven profitable strategies before the owner decides on live real money.** The owner (Jacek) sets direction and approves big steps. **Python does the work; agents decide and build.** This file is for every agent working in the repo: the rules, how the work is done, and where things are.
