@@ -52,7 +52,7 @@ Schedules are in UTC; the owner does not care about the Polish clock change (CES
 
 ## TODO/ and Ordynator
 
-`__PROJECT_STAR__.md` (L1) sets the project's priorities; `TODO/ORDYNATOR_PLAN.md` is the run table and the claim board; plans live in `TODO/Now`, `TODO/Future` and `TODO/Done` (format: `C:\Users\Jacek\.claude\skills\md\reference\plans.md`; run rules: `~/.claude/skills/ordynator/PLAN_RULES.md`). `TODO.md` at the root stays the Lab's agent board, with its own rules at its top; Ordynator does not read it.
+`__PROJECT_STAR__.md` (L1) sets the project's priorities; `TODO/ORDYNATOR_PLAN.md` is the run table and the claim board; plans live in `TODO/Now`, `TODO/Future` and `TODO/Done` (format and run rules: `~/.claude/skills/ordynator/PLAN_FORMAT.md` and `PLAN_RULES.md`). `TODO.md` at the root stays the Lab's agent board, with its own rules at its top; Ordynator does not read it.
 Before editing code, check the Running rows of `TODO/ORDYNATOR_PLAN.md`: a file owned by a running lane is not yours; the session Jacek sits in always keeps its files.
 Skills: `ordynator-new-idea` (brainstorm), `ordynator-prepare` (sort), `ordynator` (run), `ordynator-for-me`, `ordynator-document`.
 
