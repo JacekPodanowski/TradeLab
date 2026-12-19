@@ -86,6 +86,16 @@ def needs_action(m, new_flags, open_items, state, window_trades, kill_dd, dd, jo
     return why
 
 
+def _peak_history(p: Path, now: datetime, kind: str, peak: int, keep: int = 90) -> None:
+    """One line per run (time, kind, own peak MB), the last `keep` kept: a peak that grows from night to night is a leak."""
+    try:
+        old = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
+        line = json.dumps({"at": iso(now), "kind": kind, "peak_mb": peak})
+        _write(p, "\n".join([*old, line][-keep:]) + "\n")
+    except OSError:
+        log.warning("analyzer: could not write the peak history", exc_info=True)
+
+
 def _archive_brief(results: Path, now: datetime) -> None:
     """The previous BRIEF.md moves to history/brief/ (named after its own stamp); copies older than
     BRIEF_KEEP_DAYS are removed."""
@@ -231,6 +241,7 @@ def run(root: Path, engine, kind: str = "nightly", now: datetime | None = None, 
         info["last_nightly"] = iso(now)
     if peak_reset and (peak := own_peak_mb()):
         info["peak_mb"] = peak                                 # the next run waits for this much free (service.py)
+        _peak_history(out / "peaks.jsonl", now, kind, peak)   # night-to-night growth shows here (VPS report 2026-12-19)
     panel.write(m, out, {**_state(out / "run.json"), **info})
     _write(state_p, json.dumps({"at": iso(now), "flags": sorted(flag_key(f) for f in m.flags),
                                 "review_ids": sorted(it["id"] for it in open_items), "invert": inv_ids}, indent=1))

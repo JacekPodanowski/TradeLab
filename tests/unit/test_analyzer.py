@@ -385,6 +385,7 @@ def test_a_run_records_its_own_memory_peak(lab, monkeypatch):
     monkeypatch.setattr(M, "own_peak_mb", lambda: 321)
     lab.run()
     assert json.loads((lab.data / "analyzer" / "run.json").read_text())["peak_mb"] == 321
+    assert json.loads((lab.data / "analyzer" / "peaks.jsonl").read_text().splitlines()[-1])["peak_mb"] == 321
 
 
 def test_a_due_run_waits_for_room_on_the_machine(lab, tmp_path):
