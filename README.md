@@ -1,13 +1,9 @@
-# TradeLab v1: an agent-driven development experiment
+# TradeLab: an agent-driven development experiment
 
-An archive of the first TradeLab: a trading research lab built and run almost entirely by scheduled AI agents.
-It is no longer developed. The active work is TradeLab v2.
+TradeLab: a trading research lab built and run almost entirely by scheduled AI agents.
+**Status: archived, read-only.**
 
 ==================================================
-
-**Status: archived, read-only.**
-The code, the agents' prompts and their daily reports are kept as they were on 2026-12-19.
-Nothing here trades. The broker was always a demo account.
 
 ## The question
 
